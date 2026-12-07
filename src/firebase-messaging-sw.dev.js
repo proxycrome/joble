@@ -6,7 +6,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/9.0.1/firebase-messaging-sw.js';
 
 const app = initializeApp({
-  apiKey: 'AIzaSyB6llbvm2ksH74FNI2TIMcNUF7fMCwUM3M',
+  apiKey: '',
   authDomain: 'jobpro-prod.firebaseapp.com',
   projectId: 'jobpro-prod',
   storageBucket: 'jobpro-prod.firebasestorage.app',
