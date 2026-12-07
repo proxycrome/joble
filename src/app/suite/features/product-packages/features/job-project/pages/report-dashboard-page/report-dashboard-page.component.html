@@ -1,0 +1,100 @@
+<div class="report-dashboard-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="report-content">
+
+        <div class="zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-26 zt-fw-600 make-blue">{{selectedTab == 'SprintReports' ? 'Sprint Reports' : 'Project Reports'}}</div>
+            </div>
+        </div>
+
+        <div class="report-filters zt-mx-3 zt-d-flex justify-content-between align-items-center zt-pb-2 zt-gap-10">
+            <div class="tabs zt-d-flex">
+                <div class="tab active cursor-pointer" [class.selected]="selectedTab == 'ProjectReports'" (click)="selectATab('ProjectReports')">Project Reports</div>
+                <div class="tab inactive cursor-pointer" [class.selected]="selectedTab == 'SprintReports'" (click)="selectATab('SprintReports')">Sprint Reports</div>
+            </div>
+        </div>
+
+        <div class="report-body">
+            <div class="move-right zt-d-flex zt-gap-10 zt-mx-3" *ngIf="selectedTab == 'SprintReports'; else projectReport">
+                <div class="flex-wrap zt-w-per-100 zt-d-flex zt-gap-20" [ngSwitch]="sprints.length && sprints.length > 0">
+                    <ng-container *ngSwitchCase="true">
+                        <sprint-report-card 
+                            *ngFor="let sprint of sprints.slice().reverse()" 
+                            [Sprint]="sprint" 
+                            [routerLink]="'/suite/pkg/project/report/sprint/'+$any(sprint).Id" >
+                        </sprint-report-card>
+                    </ng-container>
+
+                    <div class="no-sprint-report flex-1" *ngSwitchCase="false">
+                        <div class="zt-t-center">
+                            <div>Sprint Reports will display here</div>
+                            <div *ngIf="message401" class="message401">{{message401}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #projectReport>
+                <div class="move-right zt-d-flex zt-gap-10 zt-mx-3">
+                    <div class="flex-wrap zt-w-per-100 zt-d-flex zt-gap-20" [ngSwitch]="projects.length && projects.length > 0"> 
+                        <ng-container *ngSwitchCase="true">
+                            <div *ngFor="let project of projects.slice().reverse(); let i = index" class="latest-project" [routerLink]="'/suite/pkg/project/report/project/'+$any(project).Id">
+                                <div class="card zt-p-1 zt-d-grid zt-row-gap-18 zt-w-300 cursor-pointer">
+                                    <div class="row-1 zt-d-flex justify-content-between">
+                                        <div class="zt-d-flex">
+                                            <div class="project-name zt-t-uppercase zt-mr-05">{{ project.ProjectName }}</div>
+                                            
+                                            <div class="project-status">
+                                                <span class="status-pill">REPORT</span>
+                                                <!-- <span class="status-pill"
+                                                [class.green]="project.Status == 'Active'"
+                                                [class.amber]="project.Status == 'In Progress'"
+                                                [class.red]="project.Status == 'Over Due'"
+                                                >{{ project.Status}}</span> -->
+                                            </div>
+                                        </div>
+                                        <three-dots (onDelete)="onDelete($event, 'project')" [editBtn]="false" [height]="22" [width]="22" name="Projects" [id]="project.Id"></three-dots>
+                                    </div>
+                
+                                    <div class="row-2">
+                                        <span class="per-completion zt-fs-30 zt-fw-600 zt-mr-033">{{ project.StartDate | date }}</span>
+                                        <!-- <span class="zt-fs-14">Completed</span> -->
+                                    </div>
+                
+                                    <div class="row-3 zt-d-flex justify-content-between align-items-end">
+                                        <div class="team-members zt-ml-05">
+                                            <stacked-avatars-two [padding]=1 [height]=30 [width]=30 [imagesAndIds]="projectAvatars[i].teamMembers" [fontSize]="14"></stacked-avatars-two>
+                                        </div>
+                                        <div class="delete zt-fs-12 make-blue" (click)="onDelete(project.Id, 'project'); $event.stopPropagation()">
+                                            <img class="zt-w-18 zt-max-h-26" [src]="iconBaseUrl + 'trash.png'" alt="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        
+                        <div class="no-sprint-report flex-1" *ngSwitchCase="false">
+                            <div class="zt-t-center">
+                                <div>Project Reports will display here</div>
+                                <div *ngIf="message401" class="message401">{{message401}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </ng-template>
+            
+        </div>
+
+    </div>
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,23 @@
+<div class="log-comment-widget-wrap zt-my-05">
+    <div class="activity-hint zt-fs-13 make-grey">{{data?.ActivitySummary}} at {{data?.CreatedAt | date}}</div>
+    <div class="zt-d-flex justify-content-between zt-gap-20 align-items-center zt-mt-05">
+
+        <div class="zt-d-flex zt-gap-15 align-items-center">
+            <!-- <ng-container *ngIf="data?.UserId"> -->
+                <user-profile-avatar [padding]="5" [height]="30" [width]="30" [name]="data?.By" imgUrl="" ></user-profile-avatar>
+            <!-- </ng-container> -->
+
+            <div class="activity-content zt-fs-13 zt-fw-300">
+                <span *ngIf="data?.By">Author <span class="make-blue make-link">@{{data?.By}}: </span></span> 
+                <span> {{data?.Description || 'This log has no description'}}</span>
+            </div>
+        </div>
+
+        <div class="activity-cta make-blue make-link zt-fs-13 cursor-pointer zt-t-right" (click)="goToEvent(data?.EventCategory, data?.EventId)">
+            Go to 
+            <span>
+                {{data?.EventCategory}}
+            </span>
+        </div>
+    </div>
+</div>

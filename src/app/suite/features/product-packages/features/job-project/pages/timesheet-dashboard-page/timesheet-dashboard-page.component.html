@@ -1,0 +1,183 @@
+<div class="timesheet-dashboard-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        <!-- <add-project-topbar></add-project-topbar> -->
+    </div>
+
+    <div class="dashboard-content">
+        <div class="zt-mx-3 zt-my-2 zt-d-flex justify-content-between align-items-center">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+
+                <div class="zt-fs-20 zt-fw-600">Timesheet Dashboard</div>
+            </div>
+
+            <div class="page_wide_date_range zt-d-flex align-items-center">
+                <graph-date [config]="{labelTextRight: true, placeholder: 'Select range'}"
+                            (fieldValue)="updateDateRange($event)"></graph-date>
+                <img [src]="iconBaseUrl + 'chevron_down_small.png'"/>
+            </div>
+        </div>
+
+        <div class="zt-mx-3">
+            <section class="grid-cards zt-gap-25">
+                <div class="timesheet-card">
+                    <svg width="50" height="50" viewBox="0 0 66 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.956055" width="65" height="65" rx="32.5" fill="#CCE8FF"/>
+                        <path d="M37.6659 36.18L34.5659 34.33C34.0259 34.01 33.5859 33.24 33.5859 32.61V28.51" stroke="#07C0EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25.9561 27C24.7061 28.67 23.9561 30.75 23.9561 33C23.9561 38.52 28.4361 43 33.9561 43C39.4761 43 43.9561 38.52 43.9561 33C43.9561 27.48 39.4761 23 33.9561 23C32.5261 23 31.1561 23.3 29.9261 23.85" stroke="#07C0EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+
+                    <div class="zt-d-grid justify-content-center align-items-center zt-gap-5">
+                        <span class="key zt-t-center">Total Time</span>
+                        <span class="zt-t-center zt-fs-18">{{(dashboardData?.TotalTimeInMin ? (dashboardData?.TotalTimeInMin) : '00:00:00')}}</span>
+                    </div>
+                </div>
+                <div class="timesheet-card">
+                    <svg width="50" height="50" viewBox="0 0 66 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.956055" width="65" height="65" rx="32.5" fill="#FDEAD3"/>
+                        <path d="M23.7871 28.92C23.7871 25.84 25.5471 24.52 28.1871 24.52H36.9771C39.2171 24.52 40.8271 25.47 41.2571 27.64C41.3371 28.03 41.3771 28.45 41.3771 28.92V34.07C41.3771 37.15 39.6171 38.47 36.9771 38.47H28.1871C27.7371 38.47 27.3071 38.43 26.9071 38.34C26.6571 38.3 26.4171 38.23 26.1971 38.15C24.6971 37.59 23.7871 36.29 23.7871 34.07V33" stroke="#F79521" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M44.387 36.0101V37.0701C44.387 40.1501 42.627 41.4701 39.987 41.4701H31.197C30.457 41.4701 29.787 41.3701 29.207 41.1501C28.017 40.7101 27.207 39.8001 26.917 38.3401C27.317 38.4301 27.747 38.4701 28.197 38.4701H36.987C39.627 38.4701 41.387 37.1501 41.387 34.0701V28.9201C41.387 28.4501 41.347 28.0301 41.267 27.6401C43.177 28.0301 44.387 29.3701 44.387 31.9201" stroke="#F79521" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M35.2273 31.4999C35.2273 30.0399 34.0473 28.8599 32.5873 28.8599C31.1273 28.8599 29.9473 30.0399 29.9473 31.4999C29.9473 32.9599 31.1273 34.1399 32.5873 34.1399" stroke="#F79521" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26.8672 29.3V33.7001" stroke="#F79521" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M38.3071 29.3V33.7001" stroke="#F79521" stroke-width="2.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                     </svg>
+
+                    <div class="zt-d-grid justify-content-center align-items-center zt-gap-5">
+                        <span class="key zt-t-center">Total Earnings</span>
+                        <span class="zt-t-center zt-fs-16 zt-fw-600">${{(dashboardData?.TotalEarnings | number: '1.2-2') || '0.00' }}</span>
+                    </div>
+                </div>
+                <div class="timesheet-card">
+                    <svg width="50" height="50" viewBox="0 0 66 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.956055" width="65" height="65" rx="32.5" fill="#F2DAF7"/>
+                        <path d="M28.9668 39.1501V37.0801" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M34.0869 39.15V35.01" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M39.207 39.1499V32.9299" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M39.2068 26.8501L38.7468 27.3901C36.1968 30.3701 32.7768 32.4801 28.9668 33.4301" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M36.2773 26.8501H39.2073V29.7701" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24.0869 33.97V36C24.0869 41 26.0869 43 31.0869 43H37.0869C42.0869 43 44.0869 41 44.0869 36V30C44.0869 25 42.0869 23 37.0869 23H31.0869C26.0869 23 24.0869 25 24.0869 30" stroke="#BC48D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+
+                    <div class="zt-d-grid justify-content-center align-items-center zt-gap-5">
+                        <span class="key zt-t-center">Top Project</span>
+                        <span class="zt-t-center zt-fs-16 zt-fw-600 limit-wh">{{dashboardData?.TopProject || 'No Project'}}</span>
+                    </div>
+                </div>
+                <div class="timesheet-card">
+                    <svg width="50" height="50" viewBox="0 0 66 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0.869141" width="65" height="65" rx="32.5" fill="#F6D9D6"/>
+                        <path d="M40.1404 42.62C39.2604 42.88 38.2204 43 37.0004 43H31.0004C29.7804 43 28.7404 42.88 27.8604 42.62C28.0804 40.02 30.7504 37.97 34.0004 37.97C37.2504 37.97 39.9204 40.02 40.1404 42.62Z" stroke="#B1382B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 33.94V36C24 39.78 25.14 41.85 27.86 42.62C28.08 40.02 30.75 37.97 34 37.97C37.25 37.97 39.92 40.02 40.14 42.62C42.86 41.85 44 39.78 44 36V30C44 25 42 23 37 23H31C26 23 24 25 24 30V33.94ZM34 35.17C32.02 35.17 30.42 33.56 30.42 31.58C30.42 29.6 32.02 28 34 28C35.98 28 37.58 29.6 37.58 31.58C37.58 33.56 35.98 35.17 34 35.17Z" stroke="#B1382B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M37.5799 31.58C37.5799 33.56 35.9799 35.17 33.9999 35.17C32.0199 35.17 30.4199 33.56 30.4199 31.58C30.4199 29.6 32.0199 28 33.9999 28C35.9799 28 37.5799 29.6 37.5799 31.58Z" stroke="#B1382B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+
+                    <div class="zt-d-grid justify-content-center align-items-center zt-gap-5">
+                        <span class="key zt-t-center">Top Team Member</span>
+                        <span class="zt-t-center zt-fs-16 zt-fw-600 limit-wh">{{dashboardData?.TopTeamMember || 'No Member'}}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="zt-d-flex justify-content-between zt-mt-1 zt-gap-20">
+                <section class="flex-1">
+                    <div class="timesheet-filter-wrap  zt-d-flex zt-gap-20 justify-content-between flex-wrap zt-mt-1">
+
+                        <div style="align-self: center;">Filter by:</div>
+                        
+                        <!-- { name: 'Me', id: '-1', url: '', svg: '' }, -->
+                        <app-multi-select [options]="teams" name="Teams"
+                                (exportSelectedIds)="selectedTeams($event)">
+                        </app-multi-select>
+                    
+                        <app-multi-select [options]="teamMembers" name="Team Members"
+                                (exportSelectedIds)="selectedTeamMembers($event)">
+                        </app-multi-select>
+                    
+                        <app-multi-select [options]="projects" name="Project" 
+                                [selectedOptions]="ProjectIds"
+                                (exportSelectedIds)="selectedProjects($event)">
+                        </app-multi-select>
+                    </div>
+
+                    <div class="timesheet-chart-wrap zt-mt-2">
+
+                        <div class="zt-d-flex justify-content-between align-items-top" style="padding-bottom: 20px;
+                        border-bottom: 1px solid #F0F0F0;">
+                            <div>
+                                <div class="zt-fs-16 zt-fw-400">Hours Worked</div>
+                                <div class="zt-fs-22 zt-fw-400">{{dashboardData?.TotalHoursWorked || 0}}</div>
+                                <div class="zt-fs-11" *ngIf="projects.length != dashboardData?.ProjectOrTeamOrTeamMember?.toString().split(',').length ">{{dashboardData?.ProjectOrTeamOrTeamMember || 'Graph Data'}}</div>
+                                <div class="zt-fs-11" *ngIf="projects.length == dashboardData?.ProjectOrTeamOrTeamMember?.toString().split(',').length ">{{ 'All Projects'}}</div>
+                            </div>
+
+                            <div>
+                                <div class="date-wrap zt-d-flex align-items-center">
+                                    <graph-date [config]="{ labelTextRight: true, placeholder: 'Select date range' }" 
+                                    (fieldValue)="updateDateRange_BarChart($event)"></graph-date>
+                                    <img [src]="iconBaseUrl + 'chevron_down_small.png'"/>
+                                    <img [src]="iconBaseUrl + 'chevron_down_small.png'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart zt-mt-1" style="max-height: 50vh;">
+                            <zt-multi-bar-chart [analyticsData]="dashboardData?.BarChartData"></zt-multi-bar-chart>
+                            <!-- <img src="assets/Screenshot-2023-08-10.png" alt=""> -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="top-activities-wrap">
+                    <div class="zt-fs-13 zt-fw-700">Top activities</div>
+
+                    <div class="activities-table">
+                        <div class="activities-table-header justify-content-between align-items-center zt-d-flex">
+                            <span>Name</span>
+                            <span>Top {{numberOfActivities}}</span>
+                        </div>
+                        <div class="activities">
+                            <ng-container *ngIf="topRecentActivities.length">
+                                <div class="activity zt-d-flex justify-content-between align-items-center" *ngFor="let activity of topRecentActivities">
+                                    <div>
+                                        <div class="summarize zt-fw-300">{{activity?.ActivitySummary}}</div>
+                                        <div>{{activity?.EventCategory}}</div>
+                                    </div>
+                                    <!-- <div>{{activity?.CreatedAt | date: 'hh:mm:ss'}}</div> -->
+                                    <div>{{activity?.CreatedAt | date}}</div>
+                                    <!-- <div>
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_1083_164060)">
+                                            <path d="M12.0003 6.66671L9.33368 4.00004M1.66699 14.3334L3.92324 14.0827C4.1989 14.0521 4.33673 14.0367 4.46556 13.995C4.57985 13.958 4.68862 13.9058 4.78892 13.8396C4.90196 13.7651 5.00002 13.667 5.19614 13.4709L14.0003 4.66671C14.7367 3.93033 14.7367 2.73642 14.0003 2.00004C13.264 1.26366 12.0701 1.26366 11.3337 2.00004L2.52948 10.8042C2.33336 11.0003 2.2353 11.0984 2.16075 11.2114C2.09461 11.3117 2.04234 11.4205 2.00533 11.5348C1.96363 11.6636 1.94831 11.8015 1.91769 12.0771L1.66699 14.3334Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0_1083_164060">
+                                            <rect width="16" height="16" fill="white"/>
+                                            </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </div> -->
+                                </div>
+                            </ng-container>
+
+                            <div *ngIf="!topRecentActivities.length" class="noRecentActivities
+                            zt-d-flex justify-content-center align-items-center zt-min-h-100 zt-t-center zt-px-1
+                            ">Top activities will appear here</div>
+                        </div>
+                    </div>
+
+                    <div class="zt-mt-1 zt-mx-5">
+                        <form-button btnText="Add Timesheet" [solidBlue]="false" (submit)="openTimesheet()"></form-button>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+
+</div>
+
+<router-outlet></router-outlet>

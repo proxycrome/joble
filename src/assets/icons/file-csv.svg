@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="32"
+   height="43"
+   viewBox="0 0 32 43"
+   fill="none"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="file-csv.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   xml:space="preserve"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs3">
+	
+	
+	
+	
+	
+</defs><sodipodi:namedview
+     id="namedview3"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="3.4409789"
+     inkscape:cx="-9.7356016"
+     inkscape:cy="-65.243061"
+     inkscape:window-width="1920"
+     inkscape:window-height="1051"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" /><path
+     d="M0.529914 38.1538V4.23932C0.529914 2.19067 2.19067 0.529914 4.23931 0.529914H18.9709C19.9234 0.529914 20.8394 0.89631 21.5292 1.5532L30.1138 9.72902C30.8489 10.4291 31.265 11.4 31.265 12.4151V38.1538C31.265 40.2025 29.6042 41.8632 27.5556 41.8632H4.23932C2.19067 41.8632 0.529914 40.2025 0.529914 38.1538Z"
+     fill="white"
+     stroke="#E5E9EB"
+     stroke-width="1.05983"
+     id="path1" /><text
+     xml:space="preserve"
+     style="font-size:6.66667px;font-family:'Spicy Rice';-inkscape-font-specification:'Spicy Rice';fill:#008000;fill-opacity:1;stroke-width:2.924"
+     x="9.9560547"
+     y="36.335793"
+     id="text3"><tspan
+       sodipodi:role="line"
+       id="tspan3"
+       x="9.9560547"
+       y="36.335793"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:6.66667px;font-family:Inter;-inkscape-font-specification:'Inter Bold';fill:#008000;fill-opacity:1">Csv</tspan></text><path
+     style="fill:#008000;stroke-width:0.681998"
+     d="M 12.931011,11.096045 V 8.3680534 H 4.7470364 v 2.7279916 1.363996 1.363996 1.363996 1.363996 1.363996 1.363996 1.363996 2.727992 h 6.8199786 1.363996 14.321953 V 20.644017 19.280021 17.916025 16.552029 15.188033 13.824037 11.096045 Z M 6.1110302,9.7320491 H 11.567015 V 11.096045 H 6.1110302 Z m 0,2.7279919 h 5.4559848 v 1.363996 H 6.1110302 Z m 0,2.727992 h 5.4559848 v 1.363996 H 6.1110302 Z m 0,2.727992 h 5.4559848 v 1.363996 H 6.1110302 Z m 5.4559848,4.09198 H 6.1110302 v -1.363988 h 5.4559848 z m 14.321952,0 H 12.931011 v -1.363988 h 12.957956 z m 0,-2.727984 H 12.931011 v -1.363996 h 12.957956 z m 0,-2.727992 H 12.931011 V 15.188033 H 25.888967 Z M 12.931011,13.824037 v -1.363996 h 12.957956 v 1.363996 z"
+     id="path6" /></svg>

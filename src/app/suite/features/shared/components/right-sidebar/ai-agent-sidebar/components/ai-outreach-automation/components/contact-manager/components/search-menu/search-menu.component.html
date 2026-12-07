@@ -1,0 +1,23 @@
+<app-searchbox
+  [borderRadius]="'30px'"
+  [borderColor]="'#E6E6E6'"
+  [curvedBorder]="true"
+  [placeHolder]="'Search'"
+  [height]="'35px'"
+  (exportSearchTerm)="onSearch($event)"
+></app-searchbox>
+
+<div class="menu-pane zt-d-flex flex-column" *ngIf="showFilter">
+  <div class="zt-d-flex justify-content-between align-items-center zt-gap-5">
+    <ng-container *ngFor="let item of filters">
+      <button
+        type="button"
+        class="zt-btn"
+        [class.active]="item.selected"
+        (click)="toggleFilter(item)"
+      >
+        {{ item.name }}
+      </button>
+    </ng-container>
+  </div>
+</div>

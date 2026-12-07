@@ -1,0 +1,81 @@
+$switch-dim-1: (
+  d1: 1em,
+  d2: 1.6667em,
+  d3: 0.6667em,
+);
+$switch-dim-2: (
+  d1: 0.7em,
+  d2: 1.1667em,
+  d3: 0.4567em,
+);
+
+$prop-1: map-get($switch-dim-2, d1);
+$prop-2: map-get($switch-dim-2, d2);
+$prop-3: map-get($switch-dim-2, d3);
+$baseColor: var(--switch-base-color, #{var(--blue)});
+
+.zt-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  font: inherit;
+  padding: 0;
+  border: 1px solid #d8dbdc;
+  border-radius: var(--prop-1, $prop-1);
+  cursor: pointer;
+  display: inline-block !important;
+  height: var(--prop-1, $prop-1);
+  position: relative;
+  vertical-align: middle;
+  width: var(--prop-2, $prop-2) !important;
+  -moz-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  border-color: #dfdfdf;
+  box-shadow: #dfdfdf 0px 0px 0px 0px inset;
+  transition: border 0.4s, box-shadow 0.4s;
+  -webkit-transition: border 0.4s, box-shadow 0.4s;
+  background-color: #f6f7f8;
+  box-sizing: content-box;
+  margin: 0;
+  text-indent: 200%;
+  overflow: hidden;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+.zt-switch:after {
+  content: ' ';
+  background: #fff;
+  border-radius: 100%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  height: var(--prop-1, $prop-1);
+  position: absolute;
+  top: 0;
+  width: var(--prop-1, $prop-1);
+  left: 0px;
+  transition: background-color 0.4s, left 0.2s;
+  -webkit-transition: background-color 0.4s, left 0.2s;
+}
+
+.zt-switch.zt-switch-checked::after {
+  left: var(--prop-3, $prop-3);
+}
+
+.zt-switch {
+  position: relative;
+  margin-right: 0;
+}
+
+.zt-switch.zt-switch-checked {
+  border-color: $baseColor;
+  box-shadow: $baseColor 0 0 0 0.6em inset;
+  transition: border 0.4s, box-shadow 0.4s, background-color 1.2s;
+  -webkit-transition: border 0.4s, box-shadow 0.4s, background-color 1.2s;
+  background-color: $baseColor;
+}

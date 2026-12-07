@@ -1,0 +1,178 @@
+<div class="add-sprint-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="sprint-content">
+
+        <div class="add-sprint-wrap zt-mx-3 zt-my-2">
+            <div>
+                <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                        (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+                    <div class="zt-fs-28">Create New Sprint</div>
+                </div>
+                <div style="font-weight: 500; font-size: 13px; padding: 10px 0;"><span style="color: crimson;">Note:</span> Sprint Date
+                    must be between start date and end date of project</div>
+                <div style="font-size: 13px; font-weight: 500; display: flex; align-items: center; padding: 10px 0;">
+                    <div>Project Start Date: <span style="font-weight: 400;">{{minDate | date : 'medium'}}</span></div>
+                    &nbsp; | &nbsp;
+                    <div>Project End Date: <span style="font-weight: 400;">{{maxDate | date : 'medium'}}</span></div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <div class="add-sprint-form-wrap zt-pt-3 zt-fw-400 zt-d-grid zt-column-gap-40 zt-row-gap-10">
+                    <div class="desktop-left">
+                        <form-input [config]="{label: 'Sprint Name', placeholder: ''}"
+                            (fieldValue)="sprintName = $event"></form-input>
+
+                        <form-input [config]="{label: 'Sprint Summary', placeholder: ''}"
+                            (fieldValue)="sprintSummary = $event"></form-input>
+
+                        <form-textarea [config]="{label: 'Sprint Description', placeholder: ''}"
+                            (fieldValue)="sprintDescription = $event"></form-textarea>
+
+                        <ng-container *ngIf="!selectedTeamMemberAvatars.length; else foundMembers">
+                            <form-input
+                                [config]="{label: 'Choose Team Members', placeholder: 'Click to view team members'}"
+                                (click)="openMembersDialog()"></form-input>
+                        </ng-container>
+
+                        <ng-template #foundMembers>
+                            <label class="zt-d-block zt-mb-033">Choose Team Members</label>
+
+                            <div class="zt-d-flex justify-content-between zt-ml-1 align-items-end">
+                                <stacked-avatars-two [padding]=1 [height]=40 [width]=40
+                                    [imagesAndIds]="selectedTeamMemberAvatars" [fontSize]="14"
+                                    (exportIdOnClick)="removeAvatar($event)">
+                                </stacked-avatars-two>
+
+                                <img [src]="iconBaseUrl + 'add.png'" (click)="openMembersDialog()"
+                                    class="zt-max-h-45 cursor-pointer">
+                            </div>
+                        </ng-template>
+
+                        <ng-container *ngIf="!selectedTeamsAvatar.length; else foundTeams">
+                            <form-input [config]="{label: 'Choose Teams', placeholder: 'Click to view teams'}"
+                                (click)="openTeamsDialog()"></form-input>
+                        </ng-container>
+
+                        <ng-template #foundTeams>
+                            <label class="zt-d-block zt-mb-033">Choose Teams</label>
+
+                            <div class="zt-d-flex justify-content-between zt-ml-1 align-items-end">
+                                <stacked-avatars-two [padding]=1 [height]=40 [width]=40
+                                    [imagesAndIds]="selectedTeamsAvatar" [fontSize]="14"
+                                    (exportIdOnClick)="removeAvatar($event)">
+                                </stacked-avatars-two>
+
+                                <img [src]="iconBaseUrl + 'add.png'" (click)="openMembersDialog()"
+                                    class="zt-max-h-45 cursor-pointer">
+                            </div>
+                        </ng-template>
+
+                        <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                            <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                            <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                                <span *ngFor="let exEmails of selectedExternalMemberAvatars"
+                                    (click)="removeExternalEmails(exEmails)">{{ exEmails }}</span>
+                            </div>
+                        </ng-container>
+
+                    </div>
+
+                    <div class="desktop-right">
+
+                        <label class="zt-d-block zt-mb-033">Sprint Timeline</label>
+
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+                            <form-datepicker
+                                [config]="{label: 'Start Date', placeholder: '', maxDate: maxDate, minDate: minDate}"
+                                [isGrouped]="true" [myDateValue]="startDate"
+                                (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+
+                            <form-datepicker
+                                [config]="{label: 'End Date', placeholder: '', labelTextRight: true, maxDate: maxDate, minDate: minDate}"
+                                [isGrouped]="true" [myDateValue]="dueDate"
+                                (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+                        </div>
+
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+
+                            <form-timepicker [config]="{label: 'Start Time', placeholder: ''}" [isGrouped]="true"
+                                [myTime]="startTime"
+                                (fieldValue)="startTime = $event; onTimeChange('start')"></form-timepicker>
+
+                            <form-timepicker [config]="{label: 'End Time', placeholder: '', labelTextRight: true}"
+                                [isGrouped]="true" [myTime]="dueTime"
+                                (fieldValue)="dueTime = $event; onTimeChange('end')"></form-timepicker>
+
+                        </div>
+
+                        <form-input
+                            [config]="{label: 'Sprint Duration', value: sprintDuration, valueType: 'text', disabled: true}"
+                            (fieldValue)="sprintDuration = $event"></form-input>
+
+                        <!-- <form-input-pills [config]="{label: 'Choose Tags', placeholder:'Search tags...', options: sprintTagsFromApi}"
+                            (fieldValue)="tags = $event"
+                            (saveTagToApi)="saveTagToApi($event)">
+                        </form-input-pills> -->
+
+                        <ng-container>
+                            <label class="zt-d-block zt-mb-033 zt-mt-1">Enter Tag</label>
+                            <mat-form-field appearance="outline" class="custom-form" appearance="outline"
+                                style="width: 100%;">
+                                <mat-chip-grid #chipGrid aria-label="Enter Tag">
+                                    <ng-container *ngFor="let tag of sprintTagsFromApi">
+                                        <mat-chip-row (removed)="remove(tag)" [editable]="true"
+                                            (edited)="edit(tag, $event)"
+                                            [aria-description]="'press enter to edit ' + tag.value">
+                                            {{tag.value}}
+                                            <button matChipRemove [attr.aria-label]="'remove ' + tag.value">
+                                                <mat-icon>cancel</mat-icon>
+                                            </button>
+                                        </mat-chip-row>
+                                    </ng-container>
+                                    <input placeholder="Enter Tag" [matChipInputFor]="chipGrid"
+                                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                        (matChipInputTokenEnd)="add($event)" />
+                                </mat-chip-grid>
+                            </mat-form-field>
+                        </ng-container>
+
+                        <div class="zt-mx-2">
+                            <form-button btnText="Save Sprint" (submit)="onSubmit()"></form-button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <ng-container *ngIf="createSuccessful">
+        <div class="add-sprint-wrap created-dialog-wrap zt-p-absolute" (click)="closeDialog()">
+            <div class="created-dialog zt-pb-3 zt-pt-1 zt-px-4" (click)="$event.stopPropagation()">
+                <div class="d-img zt-d-flex justify-content-center">
+                    <img class="zt-max-w-180" [src]="imgBaseUrl + 'task-mgt.png'" alt="">
+                </div>
+                <div class="">
+                    <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">Sprint Created!</div>
+                    <div class="zt-t-center zt-fs-14 zt-pb-05">You can now create todos for you and your team</div>
+                </div>
+                <div class="d-actions zt-d-grid zt-mt-1">
+                    <form-button btnText="Start Later" (submit)="nextStep('startLater')"></form-button>
+                    <form-button btnText="Start Now" [solidBlue]="true" (submit)="nextStep('startNow')"></form-button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>
+
+<router-outlet></router-outlet>

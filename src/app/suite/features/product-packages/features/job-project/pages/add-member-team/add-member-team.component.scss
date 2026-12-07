@@ -1,0 +1,83 @@
+//
+
+.top{
+  padding: 15px 20px;
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.img-circle{
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background-color: #F2DAF7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &.txt{
+      font-size: 20px;
+      color: white;
+      // background-color: var(--blue);
+  }
+}
+
+.filter{
+  padding: 5px;
+  border: 1px solid #CACACA;
+  border-radius: 5px;
+  margin-left: 10px;
+  font-size: 18px ;
+}
+
+.mem-txt{
+  font-size: 12px;
+  color: crimson  ;
+}
+
+.list-wrap{
+  height: 40vh;
+  overflow: auto;
+  padding: 20px;
+
+  .list{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 10px;
+      padding: 10px;
+
+      border-radius: 9px;
+      background: #FFF;
+      box-shadow: 0px 0.75px 7.5px 0px rgba(0, 140, 254, 0.14);
+  }
+}
+
+.topic{
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.det{
+  font-size: 12px;
+}
+
+.flex-el{
+  display: flex;
+  align-items: center;
+}
+
+.close-icon{
+  padding: 5px;
+  border-radius: 50%;
+  background-color: white;
+  cursor: pointer;
+}
+
+.mat-submit-btn{
+  border-radius: 10px ;
+}

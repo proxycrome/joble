@@ -1,0 +1,105 @@
+<div class="chat-panel">
+  <!-- Chat Panel Header -->
+  <div class="chat-panel-header">
+    <div>
+      <!-- Chat Head -->
+      <div class="zt-d-flex align-items-center">
+        <button class="zt-btn back-btn" (click)="onGoBack()">
+          <mat-icon>keyboard_double_arrow_left</mat-icon>
+        </button>
+        <app-ai-avatar></app-ai-avatar>
+        <span class="username-label">{{ name }}</span>
+      </div>
+      <!-- Chat Head -->
+
+      <!-- Pinned Message Count -->
+      <!-- <button class="btn-transparent" color="transparent" mat-button>
+        0 Pinned Messages
+      </button> -->
+      <!-- Pinned Message Count -->
+    </div>
+  </div>
+  <!-- Chat Panel Header -->
+
+  <!-- Chat Panel Body -->
+  <div
+    class="chat-panel-body"
+    [ngClass]="{ 'no-scroll': isRecording }"
+    #scrollContainer
+  >
+    <ng-container *ngIf="newMessage">
+      <app-bot-chat-message [message]="newMessage"></app-bot-chat-message>
+    </ng-container>
+    <ng-container *ngFor="let message of messages; index as i">
+      <ng-container
+        *ngIf="
+          message.sender_full_name === bot || message.sender === bot;
+          else command
+        "
+      >
+        <app-bot-chat-message [message]="message"></app-bot-chat-message>
+      </ng-container>
+
+      <ng-template #command>
+        <app-bot-chat-command [message]="message"></app-bot-chat-command>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngIf="messages.length === 0">
+      <app-chat-empty-state></app-chat-empty-state>
+    </ng-container>
+
+    <ng-container *ngIf="isRecording">
+      <div class="record-pane">
+        <div class="record-wrapper">
+          <div class="voice-wave-1" [ngClass]="{ animate: isSpeaking }">
+            <div class="voice-wave-2" [ngClass]="{ animate: isSpeaking }">
+              <div class="voice-wave-3" [ngClass]="{ animate: isSpeaking }">
+                <div class="record-mic">
+                  <img [src]="iconBaseUrl + 'microphone_white.svg'" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <!-- Chat Panel Body -->
+
+  <!-- Chat Panel Footer -->
+  <div class="chat-panel-footer">
+    <!-- Typing -->
+    <div *ngIf="isStreaming" class="type-pane">
+      <span class="typing-user zt-t-truncate">
+        {{ name | titlecase }}
+      </span>
+      <span class="typing-container">
+        <div class="is-typing">is typing</div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </span>
+    </div>
+    <!-- Typing -->
+
+    <div class="zt-w-per-100 menu-wrapper">
+      <app-bot-menu
+        (onSelect)="sendMessage($event)"
+        (onRecord)="onRecord($event)"
+        (onSpeak)="onSpeak($event)"
+      ></app-bot-menu>
+    </div>
+    <app-editor-v2
+      [teamMembersMap]="teamMembersMap"
+      [selectedMessage]="selectedMessage"
+      [placeholderText]="'Write something'"
+      [canShow]="canShow"
+      (emitCancel)="cancelReply($event)"
+      (emitSend)="sendMessage($event)"
+      (emitMentions)="setMentions($event)"
+      (emitEmojiToggle)="emitEmojiToggle($event)"
+    ></app-editor-v2>
+  </div>
+  <!-- Chat Panel Footer -->
+</div>

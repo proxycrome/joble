@@ -1,0 +1,150 @@
+<ng-container *ngIf="loading; else mainTemplate">
+  <div class="load-container">
+    <div
+      class="zt-d-flex flex-column zt-gap-10 justify-content-center align-items-center"
+    >
+      <lord-icon
+        src="https://cdn.lordicon.com/ccrlythv.json"
+        trigger="loop"
+        state="loop-machine"
+        colors="primary:#008cfe"
+        style="width: 50px; height: 50px"
+      >
+      </lord-icon>
+      <p>Loading, please wait...</p>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #mainTemplate>
+  <div class="book-meeting-container">
+    <div class="book-meeting-card">
+      <div class="book-meeting-card-body profile-pane">
+        <header>
+          <app-avatar
+            [filled]="true"
+            [size]="50"
+            [user]="{
+              username: member?.userProfile?.FirstName,
+              profilePictureUrl: member?.userProfile?.ProfilePictureUrl
+            }"
+          ></app-avatar>
+          <p class="title">
+            {{ member?.userProfile?.FirstName }}
+            {{ member?.userProfile?.LastName }}
+          </p>
+          <p class="subtitle">{{ member?.userProfile?.Designation }}</p>
+        </header>
+
+        <div class="booking-list zt-d-flex flex-column zt-gap-5">
+          <ng-container *ngFor="let booking of bookings">
+            <div
+              class="booking-card"
+              role="button"
+              [class.active]="selectedBooking?.Id === booking.Id"
+              (click)="selectBooking(booking)"
+            >
+              <div class="booking-card-body zt-d-flex align-items-center">
+                <div class="zt-w-per-100">
+                  <p class="title">{{ booking.ExternalMeeting.MeetingName }}</p>
+                  <div class="zt-d-flex align-items-center zt-gap-5 mb-2">
+                    <div>
+                      <span class="icon-pane">
+                        <app-svg-icon
+                          [icon]="'timer'"
+                          [size]="15"
+                        ></app-svg-icon>
+                      </span>
+                    </div>
+                    <span
+                      >{{ booking.ExternalMeeting.MeetingDuration }} mins</span
+                    >
+                  </div>
+
+                  <div class="zt-d-flex align-items-center zt-gap-5">
+                    <div>
+                      <span class="icon-pane">
+                        <app-svg-icon
+                          [icon]="'location'"
+                          [size]="15"
+                        ></app-svg-icon>
+                      </span>
+                    </div>
+                    <span>{{
+                      booking.ExternalMeeting.Location === 'Online'
+                        ? 'Joble Video conference'
+                        : booking.ExternalMeeting.Location
+                    }}</span>
+                  </div>
+                </div>
+
+                <span [style.color]="'#07C0EA'">
+                  <app-svg-icon [icon]="'chevron-right'"></app-svg-icon>
+                </span>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      <div class="book-meeting-card-body calendar-pane">
+        <ng-container *ngIf="selectedBooking">
+          <div class="calendar-pane-header">
+            <p class="title">
+              {{ selectedBooking.ExternalMeeting.MeetingName }}
+            </p>
+          </div>
+
+          <div class="calendar-pane-body">
+            <mat-calendar
+              [(selected)]="selectedDate"
+              [maxDate]="maxDate"
+              [minDate]="minDate"
+            ></mat-calendar>
+          </div>
+
+          <div class="calendar-pane-footer">
+            <div class="zt-d-flex flex-column zt-gap-10">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <span class="icon-pane">
+                    <app-svg-icon
+                      [icon]="'globe-timezone'"
+                      [size]="15"
+                    ></app-svg-icon>
+                  </span>
+                </div>
+                <span class="small">{{ selectedBooking.TimeZone }} </span>
+              </div>
+
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon [icon]="'clock'" [size]="15"></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small"
+                  >{{
+                    selectedBooking.SelectedDateAndTime | timeFormat : 'hh:mm'
+                  }}
+                  -
+                  {{ selectedBookingEndTime }}
+                </span>
+              </div>
+
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon [icon]="'people'" [size]="15"></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small">{{ selectedBooking.FullName }} </span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ng-template>

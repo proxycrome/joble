@@ -1,0 +1,6 @@
+
+@for $i from 1 through 20 {
+    .zt-lh--#{$i} {
+        line-height: #{$i};
+    }
+}

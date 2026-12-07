@@ -1,0 +1,50 @@
+<div class="modal-body" *ngIf="!pageLoading && !errorOccured">
+    <div class="zt-d-flex align-items-center justify-content-between">
+        <div><img style="width: 7em;" [src]="iconBaseUrl + 'logos/joble.png'  " alt=""></div>
+        <div class="cancel cursor-pointer make-red" (click)="close()"><mat-icon class="make-red">logout</mat-icon> Logout</div>
+    </div>
+    <div>
+        <div class="lock-img"><img [src]="iconBaseUrl + 'lock.svg'" alt=""></div>
+        <div class="sub-message zt-fs-14 zt-mb-2 zt-fw-500">Welcome Back <b>{{data?.FirstName || userData?.userProfile?.FirstName}}</b>, Please input OTP code sent to <b *ngIf="type == 'Email'">{{data?.Email}}</b> <b *ngIf="type == 'Phone'">{{scramble(phoneNumber)}}</b> to continue.</div>
+    </div>
+
+    <div>
+        <div class="zt-d-flex justify-content-between">
+            <div class="zt-d-flex justify-content-between zt-gap-10" style="width: 100%;">
+                <input type="text" onlynumber (keyup)="addCode(0, text1.value, $event)" (change)="addCode(0, text1.value, $event)" matInput [(ngModel)]="code[0]" #text1 autofocus="true">
+                <input type="text" onlynumber (keyup)="addCode(1, text2.value, $event)" (change)="addCode(1, text2.value, $event)" matInput [(ngModel)]="code[1]" #text2>
+                <input type="text" onlynumber (keyup)="addCode(2, text3.value, $event)" (change)="addCode(2, text3.value, $event)" matInput [(ngModel)]="code[2]" #text3>
+                <input type="text" onlynumber (keydown)="show()" (keyup)="addCode(3, text4.value, $event)" (change)="addCode(3, text4.value, $event)" matInput [(ngModel)]="code[3]" #text4>
+            </div>
+        </div>
+
+        <div class="error-style zt-mt-1" *ngIf="codeError">{{codeError}}</div>
+        <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="verifyCode()" [disabled]="codeLoading || code.length != 4">
+            <div *ngIf="codeLoading">
+                <mat-progress-spinner diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+            </div>
+            <span *ngIf="!codeLoading">Verify</span>
+        </button>
+
+        <div class="zt-d-flex align-items-center" style="gap: 20px;">
+            <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500 make-blue">Didn't receive code? Resend in</div>
+            <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="!timerComplete">{{timer}}</div>
+            <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-600 make-blue cursor-pointer" *ngIf="timerComplete" (click)="sendAgain()">Resend</div>
+        </div>   
+        
+        <div *ngIf="userData._2FAOptions == 6">
+            <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="type == 'Email'">Use Phone Number instead? <span class="make-blue cursor-pointer" (click)="sendPhone()">Send to {{scramble(phoneNumber)}}</span></div>
+            <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="type == 'Phone'">Use Email instead? <span class="make-blue cursor-pointer" (click)="sendEmail()">Send to {{data?.Email}}</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body error-cover" *ngIf="errorOccured && !pageLoading">
+    <div class="zt-fs-24 zt-mb-1 zt-fw-600">Error getting Account</div>
+    <div class="sub-message zt-fs-12 zt-mb-1 zt-fw-500">Please check your network and try again</div>
+    <!-- <button mat-stroked-button color="accent" (click)="getUserData()">Try again</button> -->
+</div>
+
+<div class="error-cover" *ngIf="pageLoading">
+    <mat-progress-spinner diameter="50" color="accent" mode="indeterminate"></mat-progress-spinner>
+</div>

@@ -1,0 +1,31 @@
+<ng-container *ngIf="type != 'new' ">
+  <div class="tag_input" *ngIf="!editTag">
+    <input type="text" class="input_box" (keyup.enter)="onEnterPress($event)">
+    <div class="tag_input-subtitle">Press enter to create tag</div>
+  </div>
+
+
+
+  <div class="tag_input" *ngIf="editTag">
+    <input type="text" class="input_box" (keyup.enter)="onEditTag($event)" [(ngModel)]="editTagValue">
+    <div class="tag_input-subtitle">Press enter to edit tag</div>
+  </div>
+</ng-container>
+
+<ng-container>
+  <!-- <input type="text" [(ngModel)]="searchTag" placeholder="Enter Tag" (keyup)="checkForTag()" style="width: 100%;"> -->
+
+  <div style="padding: 10px;">
+    <div *ngFor="let pri of todoTagsFromApi" class="todo-list" [ngClass]="{'selected': pri.selected}"
+      (click)="selectTag(pri)">
+      <div class="todo">{{ pri.name }}</div>
+      <div *ngIf="pri.selected">
+        <i class="fa fa-check-square"></i>
+      </div>
+    </div>
+    <ng-container *ngIf="!todoTagsFromApi.length && !tagLoading">
+      <div (click)="addTag()" class="tag-but"><i class="fa fa-add"></i> Add new Tag</div>
+    </ng-container>
+    <div *ngIf="tagLoading" style="font-size: smaller; font-style: italic;">Loading...</div>
+  </div>
+</ng-container>

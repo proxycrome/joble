@@ -1,0 +1,13 @@
+<div class="zt-d-flex align-items-center" [matTooltip]="name">
+    <ng-container *ngIf="imgUrl">
+        <img [src]="imgUrl" onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+            class="profile-user zt-rounded-circle"
+            [ngStyle]="{'height' : height+'px', 'min-width' : width+'px', 'max-width' : width+'px', 'padding' : padding+'px'}">
+    </ng-container>
+
+    <div *ngIf="!imgUrl" class="zt-rounded-circle txt"
+        [ngStyle]="{'background-color': color ? color : '#07C0EA', 'height' : height+'px', 'min-width' : width+'px', 'max-width' : width+'px', 'padding' : padding+'px'}"
+        id="txt">
+        {{getInitial(name) | uppercase}}
+    </div>
+</div>

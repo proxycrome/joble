@@ -1,0 +1,144 @@
+<div class="panel-container floating-chat-pane">
+  <mat-tab-group
+    mat-stretch-tabs="true"
+    mat-align-tabs="center"
+    [disablePagination]="true"
+    [preserveContent]="true"
+    [selectedIndex]="selectedIndex"
+  >
+    <mat-tab label="main">
+      <ng-template mat-tab-label>
+        <span>main</span>
+      </ng-template>
+
+      <ng-template matTabContent>
+        <div class="panel">
+          <div class="panel-header zt-d-flex justify-content-between">
+            <div class="panel-title zt-d-flex align-items-center">
+              <img [src]="iconBaseUrl + 'wechat.svg'" />
+              <span>Chat</span>
+            </div>
+
+            <div>
+              <button class="zt-btn zt-close-btn" (click)="close()">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <mat-tab-group
+              mat-stretch-tabs="false"
+              mat-align-tabs="start"
+              [disablePagination]="true"
+              [dynamicHeight]="true"
+              [preserveContent]="true"
+              [selectedIndex]="selectedChatIndex"
+              (selectedIndexChange)="setChatIndex($event)"
+            >
+              <mat-tab label="all">
+                <ng-template mat-tab-label>
+                  <span>All</span>
+                </ng-template>
+
+                <ng-template matTabContent>
+                  <div class="panel-content">
+                    <app-chats
+                      (onSelectChat)="selectChat($event)"
+                      (onNewChat)="startChat()"
+                    ></app-chats>
+                  </div>
+                </ng-template>
+              </mat-tab>
+
+              <mat-tab label="britney">
+                <ng-template mat-tab-label>
+                  <span>Britney</span>
+                </ng-template>
+
+                <ng-template matTabContent>
+                  <div class="panel-content zt-pb-0">
+                    <app-chat-bot-main></app-chat-bot-main>
+                  </div>
+                </ng-template>
+              </mat-tab>
+
+              <mat-tab label="personal">
+                <ng-template mat-tab-label>
+                  <span>Personal</span>
+                </ng-template>
+
+                <ng-template matTabContent>
+                  <div class="panel-content">
+                    <app-chat-personal
+                      (onSelectChat)="selectChat($event)"
+                      (onNewChat)="startChat()"
+                    ></app-chat-personal></div
+                ></ng-template>
+              </mat-tab>
+
+              <mat-tab label="circles">
+                <ng-template mat-tab-label>
+                  <span>Circles</span>
+                </ng-template>
+
+                <ng-template matTabContent>
+                  <div class="panel-content">
+                    <app-chat-circle
+                      (onSelectChat)="selectChat($event)"
+                      (onNewChat)="startChat()"
+                    ></app-chat-circle>
+                  </div>
+                </ng-template>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+        </div>
+      </ng-template>
+    </mat-tab>
+
+    <!-- Chat -->
+    <mat-tab label="chat">
+      <ng-template mat-tab-label>
+        <span>chat</span>
+      </ng-template>
+
+      <ng-template matTabContent>
+        <ng-container>
+          <app-chat
+            [chat]="selectedChat"
+            (onGoBack)="selectMenu(prevIndex)"
+            (onGoToMain)="selectMain()"
+          ></app-chat>
+        </ng-container>
+      </ng-template>
+    </mat-tab>
+    <!-- Chat -->
+
+    <!-- Chat Bot -->
+    <mat-tab label="chat-bot">
+      <ng-template mat-tab-label>
+        <span>chat bot</span>
+      </ng-template>
+
+      <ng-template matTabContent>
+        <app-chat-bot></app-chat-bot>
+      </ng-template>
+    </mat-tab>
+    <!-- Chat Bot -->
+
+    <!-- Contacts -->
+    <mat-tab label="contacts">
+      <ng-template mat-tab-label>
+        <span>contacts</span>
+      </ng-template>
+
+      <ng-template matTabContent>
+        <app-contact
+          (onGoBack)="selectMenu(prevIndex)"
+          (onSelectChat)="selectChat($event)"
+        ></app-contact>
+      </ng-template>
+    </mat-tab>
+    <!-- Contacts -->
+  </mat-tab-group>
+</div>

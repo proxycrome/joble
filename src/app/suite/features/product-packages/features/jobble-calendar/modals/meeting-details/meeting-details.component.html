@@ -1,0 +1,292 @@
+<ng-container *ngIf="false">
+  <div class="menu-cover zt-py-1 zt-px-2">
+    <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+      <div class="pop-title">
+        <p>{{ selectedEvent.title }}</p>
+        <p>
+          <small>{{
+            selectedEvent?.meta?.Frequency ||
+              selectedEvent?.meta?.CustomFrequency?.frequency ||
+              selectedEvent?.meta?.ExternalMeeting?.MeetingFrequency
+          }}</small>
+        </p>
+      </div>
+      <div (click)="close()" style="cursor: pointer">
+        <mat-icon>close</mat-icon>
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center justify-content-between zt-mb-2">
+      <!-- <img [src]="iconBaseUrl + 'video.svg' " width="30" alt=""> -->
+      <!-- <div class="copied" *ngIf="copied">
+                <img [src]="iconBaseUrl + 'checkbox-fill.png' " width="30" alt="">
+            </div> -->
+      <img
+        [src]="iconBaseUrl + 'copy.svg'"
+        width="30"
+        alt=""
+        style="cursor: pointer"
+        *ngIf="!copied"
+        [cdkCopyToClipboard]="
+          link(
+            selectedEvent.meta.MeetingLink ||
+              selectedEvent.meta.ExternalMeeting.MeetingLink
+          )
+        "
+        (cdkCopyToClipboardCopied)="copy($event)"
+        class="meeting-details-icon"
+      />
+      <button
+        mat-flat-button
+        color="primary"
+        class="mat-submit-btn"
+        (click)="meeting(selectedEvent.meta)"
+      >
+        Join Meeting
+      </button>
+    </div>
+
+    <div
+      *ngIf="selectedEvent?.type != 'external'"
+      class="zt-d-flex align-items-center zt-mb-1"
+    >
+      <img
+        class="meeting-details-icon"
+        [src]="iconBaseUrl + 'timer.svg'"
+        alt=""
+      />
+      <div class="txt">
+        {{ selectedEvent.meta?.StartDate | date : 'shortTime' }} &dash;
+        {{ selectedEvent.end | date : 'shortTime' }}
+      </div>
+    </div>
+
+    <div
+      *ngIf="selectedEvent?.type == 'external'"
+      class="zt-d-flex align-items-center zt-mb-1"
+    >
+      <img
+        class="meeting-details-icon"
+        [src]="iconBaseUrl + 'timer.svg'"
+        alt=""
+      />
+      <div class="txt">
+        {{ selectedEvent.start | date : 'shortTime' }} &dash;
+        {{
+          getEndTime(
+            selectedEvent.start,
+            selectedEvent?.meta?.DurationInMinutes
+          )
+        }}
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-mb-1">
+      <img
+        class="meeting-details-icon"
+        [src]="iconBaseUrl + 'calendar.png'"
+        alt=""
+      />
+      <div class="txt">{{ selectedEvent.start | date : 'fullDate' }}</div>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-mb-1">
+      <img
+        class="meeting-details-icon"
+        [src]="iconBaseUrl + 'agenda.svg'"
+        alt=""
+      />
+      <!-- <div *ngIf="selectedEvent?.type != 'external'" class="txt">{{selectedEvent.title }}</div> -->
+      <div *ngIf="selectedEvent?.type == 'external'" class="txt">
+        {{ selectedEvent.meta.subtitle }}
+      </div>
+    </div>
+
+    <div *ngIf="selectedEvent?.type == 'external'" class="zt-d-flex zt-mb-1">
+      <div>
+        <img
+          class="meeting-details-icon"
+          [src]="iconBaseUrl + 'users.svg'"
+          alt=""
+        />
+      </div>
+      <div class="txt zt-w-per-100">
+        <p>{{ selectedEvent?.meta?.FullName }}</p>
+      </div>
+    </div>
+    <div *ngIf="selectedEvent?.type != 'external'" class="zt-d-flex zt-mb-1">
+      <div>
+        <img
+          class="meeting-details-icon"
+          [src]="iconBaseUrl + 'users.svg'"
+          alt=""
+        />
+      </div>
+      <div class="txt zt-w-per-100">
+        <p>{{ selectedEvent?.meta?.Members?.length }} guests</p>
+        <p>
+          <small class="zt-d-inline-block zt-mr-1"
+            >{{
+              selectedEvent?.meta?.MeetingResponse?.Accepted || 0
+            }}
+            Yes</small
+          >
+          <small class="zt-d-inline-block zt-mr-1"
+            >{{ selectedEvent?.meta?.MeetingResponse?.Rejected || 0 }} No</small
+          >
+          <small class="zt-d-inline-block"
+            >{{
+              selectedEvent?.meta?.MeetingResponse?.Pending || 0
+            }}
+            Waiting</small
+          >
+        </p>
+        <div class="member-list-container zt-w-per-100">
+          <div
+            class="zt-d-flex align-items-center zt-w-per-100"
+            *ngFor="let member of selectedEvent?.meta?.Members"
+          >
+            <div class="avatar-container">
+              <img
+                class="avatar-pop-icon"
+                [src]="member?.ProfilePictureUrl"
+                alt=""
+                *ngIf="member?.ProfilePictureUrl; else userInitials"
+              />
+              <ng-template #userInitials>
+                <div
+                  class="name-tag"
+                  id="txt"
+                  [title]="member.FirstName + ' ' + member.LastName"
+                >
+                  {{ getInitials(member) }}
+                </div>
+              </ng-template>
+            </div>
+            <div class="zt-d-flex align-items-center">
+              <p>{{ member['FirstName'] }} {{ member['LastName'] }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="selectedEvent?.type != 'external'"
+      class="zt-d-flex align-items-center zt-mb-1"
+    >
+      <img
+        class="meeting-details-icon"
+        [src]="iconBaseUrl + 'clock.svg'"
+        alt=""
+      />
+      <div class="txt">
+        {{ selectedEvent?.meta?.NotifyMembersIn }} mins before
+      </div>
+    </div>
+    <div class="zt-d-flex align-items-center zt-mb-1">
+      <button class="agender zt-mr-1" mat-button
+        *ngIf="selectedEvent.meta.MeetingRecordingLink">
+        <div class="zt-d-flex align-items-center">
+          <img src="{{ iconBaseUrl }}blue-doc.svg" alt="" />
+          <span class="zt-mx-1">Transcript</span>
+        </div>
+      </button>
+      <button
+        class="agender zt-mr-1"
+        mat-button
+        *ngIf="attachments && attachments.length > 0"
+        (click)="openAttachments()"
+      >
+        <div class="zt-d-flex align-items-center">
+          <img src="{{ iconBaseUrl }}download.png" alt="" />
+          <span class="zt-mx-1">Attachment</span>
+        </div>
+      </button>
+      <button
+        class="agender"
+        mat-button
+        *ngIf="selectedEvent.meta.MeetingRecordingLink"
+      >
+        <div class="zt-d-flex align-items-center">
+          <a
+            [attr.href]="selectedEvent.meta.MeetingRecordingLink"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="{{ iconBaseUrl }}orange-video.svg" alt="" />
+            <span class="zt-mx-1">Recording</span>
+          </a>
+        </div>
+      </button>
+    </div>
+    <!-- <div class="zt-d-flex justify-content-between align-items-center">
+            <div class="pop-icon"><img [src]="iconBaseUrl + 'note-text.svg' " width="30" alt=""></div>
+            <div class="txt">{{selectedEvent.event.start}}</div>
+        </div> -->
+
+    <div
+      *ngIf="
+        selectedEvent?.type != 'external' &&
+        selectedEvent?.meta?.CreatedBy != userId
+      "
+      class="zt-d-flex justify-content-between align-items-center zt-mt-2 zt-mb-2"
+    >
+      <div class="txt">Going?</div>
+      <div class="option">
+        <span [ngClass]="{ act: going == 'Yes' }" (click)="isgoing('Yes')"
+          >Yes</span
+        >
+        <span [ngClass]="{ act: going == 'No' }" (click)="isgoing('No')"
+          >No</span
+        >
+        <span [ngClass]="{ act: going == 'Maybe' }" (click)="isgoing('Maybe')"
+          >Maybe</span
+        >
+      </div>
+    </div>
+
+    <div class="block-option">
+      <span class="cursor" (click)="gotoAgenda(selectedEvent.meta.MeetingId || selectedEvent.meta.ExternalMeeting.MeetingId)">Agenda</span>
+      <span class="disable" [matTooltip]="'Coming soon'">Analytics</span>
+      <span class="disable" [matTooltip]="'Coming soon'">Report</span>
+      <!-- <span class="disable" (click)="gotoReport(selectedEvent?.id)">Report</span> -->
+    </div>
+  </div>
+  <div *ngIf="selectedEvent?.type != 'external'" class="meeting-details-footer">
+    <span
+      (click)="close()"
+      [routerLink]="['/suite/pkg/calendar/edit-meeting', selectedEvent?.id]"
+      *ngIf="selectedEvent?.meta?.CreatedBy == userId"
+      ><img src="{{ iconBaseUrl }}pencil.svg" alt=""
+    /></span>
+    <span (click)="shareMeeting()"
+      ><img src="{{ iconBaseUrl }}share.svg" alt=""
+    /></span>
+    <span
+      (click)="deleteMeeting()"
+      *ngIf="selectedEvent?.meta?.CreatedBy != userId"
+      ><img src="{{ iconBaseUrl }}trash.svg" alt=""
+    /></span>
+    <span
+      (click)="cancelMeeting()"
+      *ngIf="selectedEvent?.meta?.CreatedBy == userId"
+      ><img src="{{ iconBaseUrl }}trash.svg" alt=""
+    /></span>
+  </div>
+  <div *ngIf="selectedEvent?.type == 'external'" class="meeting-details-footer">
+    <span (click)="editExternalMeeting()"
+      ><img src="{{ iconBaseUrl }}pencil.svg" alt=""
+    /></span>
+    <span (click)="shareMeeting()"
+      ><img src="{{ iconBaseUrl }}share.svg" alt=""
+    /></span>
+    <span (click)="cancelExternalMeeting()"
+      ><img src="{{ iconBaseUrl }}trash.svg" alt=""
+    /></span>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="selectedEvent">
+  <app-event-detail (closeEvent)="close()" [event]="selectedEvent.meta"></app-event-detail>
+</ng-container>

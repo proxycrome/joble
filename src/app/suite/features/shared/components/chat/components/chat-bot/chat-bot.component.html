@@ -1,0 +1,68 @@
+<div class="panel">
+  <div class="panel-header">
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <!-- <div>
+        <button class="zt-btn btn-transparent zt-pl-0" (click)="goBack()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+      </div> -->
+
+      <div class="zt-d-flex align-items-center">
+        <!-- Avatar -->
+        <div class="avatar-pane">
+          <app-ai-avatar></app-ai-avatar>
+        </div>
+        <!-- Avatar -->
+
+        <!-- Chat Name -->
+        <div class="title-pane">
+          <p class="title">{{ name }}</p>
+        </div>
+        <!-- Chat Name -->
+      </div>
+    </div>
+  </div>
+  <div class="panel-body" #scrollPane (scroll)="onScroll($event)">
+    <!-- Empty State -->
+    <!-- <div class="empty-chat-container">
+      <div class="chat-placeholder">
+        <div class="image-pane">
+          <img src="assets/icons/empty-chat.png" alt="" />
+        </div>
+        <span class="empty-chat"> Your chats will show up here </span>
+      </div>
+    </div> -->
+    <!-- Empty State -->
+
+    <ng-container *ngIf="newMessage">
+      <app-bot-chat-message [message]="newMessage"></app-bot-chat-message>
+    </ng-container>
+
+    <ng-container *ngFor="let message of messages; index as i">
+      <ng-container
+        *ngIf="
+          message.sender_full_name === bot || message.sender === bot;
+          else command
+        "
+      >
+        <app-bot-chat-message [message]="message"></app-bot-chat-message>
+      </ng-container>
+
+      <ng-template #command>
+        <app-bot-chat-command [message]="message"></app-bot-chat-command>
+      </ng-template>
+    </ng-container>
+  </div>
+  <div class="panel-footer">
+    <app-editor-v2
+      [isMobile]="isMobile"
+      [selectedMessage]="selectedMessage"
+      [placeholderText]="'Write something'"
+      [canShow]="canShow"
+      (emitCancel)="cancelReply($event)"
+      (emitSend)="sendMessage($event)"
+      (emitMentions)="setMentions($event)"
+      (emitEmojiToggle)="emitEmojiToggle($event)"
+    ></app-editor-v2>
+  </div>
+</div>

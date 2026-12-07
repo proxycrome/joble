@@ -1,0 +1,19 @@
+<div class="dynamic-field-wrap graph-date" [class.isEven]="isEven">
+    <div class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0 zt-p-relative" [class.form-element-wrap]="hasBorder">
+       
+        <ng-container *ngIf="config.label">
+            <label [class.text-right]="config.labelTextRight" [class.gray-label]="isGrouped">{{ config.label }}</label>
+        </ng-container>
+
+        <input class="form-element zt-d-block zt-p-relative" 
+        [class.moveIconLeft]="iconLeft"
+        [type]="config.valueType" 
+        [attr.placeholder]="config.placeholder" 
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'calendar.png)'}"
+        #dp="bsDaterangepicker"
+        [placement]="placement"
+        bsDaterangepicker 
+        [bsValue]="bsRangeValue"
+        (onHidden)="exportValue($any(dp)._bsValue)">
+    </div>
+</div>

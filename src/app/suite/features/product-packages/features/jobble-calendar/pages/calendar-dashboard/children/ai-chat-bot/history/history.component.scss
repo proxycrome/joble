@@ -1,0 +1,188 @@
+
+.block-option{
+    border-radius: 27.241px;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid #797979;
+    // padding: 8px 0px;
+    display: flex;
+
+    span{
+        font-size: 14px;
+        // padding: 8px 0px;
+        display: inline-block;
+        border-right: 1px solid #797979;
+        width: 100%;
+        text-align: center;
+        line-height: 31.301px;
+
+        
+        &:first-child{
+            border-top-left-radius: 27.241px;
+            border-bottom-left-radius: 27.241px;
+        }
+        
+        &:last-child{
+            border-top-right-radius: 27.241px;
+            border-bottom-right-radius: 27.241px;
+        }
+
+
+        &.act{
+            background-color: #07C0EA;
+            color: white;
+        }
+    }
+
+    span:last-child{
+        border-right: none !important;
+    }
+}
+
+.history-header{
+    border: 1px solid #E6E6E6;
+    padding: 10px 20px;
+}
+
+.history-card{
+    background: #FAFAFA;
+    border-radius: 14px;
+
+    .history-card-header{
+        padding: 10px 20px;
+        border-bottom: 1px solid #E6E6E6;
+
+        .history-badge{
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .meeting{
+            background: #FEE9D3;
+            color: #F9A349;
+        }
+        .todo{
+            background: #E8FFFB;
+            color: #15B097;
+        }
+        .email{
+            background: #DEECFF;
+            color: #5B9FFE;
+        }
+
+        .ai-avater{
+            height: 35px;
+            width: 35px;
+            background: linear-gradient(159.94deg, rgba(0, 140, 254, 0.31) 6.81%, #BC48D9 6.82%, rgba(14, 141, 69, 0.45) 32.45%, #BD75EE 65.38%, #3497FD 81.4%);
+            padding: 3px;
+            border-radius: 50%;
+            box-sizing: border-box;
+            
+            span{
+                padding: 2px;
+                background: white;
+                border-radius: 50%;
+                display: inline-block;
+                height: 100%;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .ai_image {
+                height: 100%;
+                width: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+            }
+        }
+          
+          @media (max-width: 1400px) {
+            .ai_image {
+              height: 100%;
+              width: 100%;
+              border-radius: 50%;
+              margin-right: 1rem;
+              object-fit: cover;
+              object-position: center;
+            }
+          }
+    }
+
+    .history-card-content {
+        padding: 10px 20px;
+
+        .history-icon{
+            div{
+                height: 40px;
+                width: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #ffffff;
+                border-radius: 50%;
+            }
+        }
+    }
+}
+
+.history-participants{
+    min-width: 150px;
+    .assignee{
+        .attendee-avatar {
+            display: inline-flex;
+            border: 0.83px solid #E0E3E6;
+            border-radius: 25px;
+            padding: 5px 5px 0px 5px;
+            .avatar {
+              margin-left: -.5rem;
+    
+              &:first-child{
+                margin-left: 0;
+              }
+            }
+            
+            .team-count{
+              font-size: 10px;
+            }
+          }
+    }
+    
+    .attendees{
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        .attendee{
+            border-radius: 30px;
+            border: var(--Radius-Sharp, 1px) solid var(--Neutral-200, #E0E3E6);
+            background: var(--White, #FFF);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 2px 12px 2px 6px;
+            font-size: 14px;
+    
+            img{
+                width: 20px;
+                height: 20px;
+                // flex-shrink: 0;
+                border-radius: 50%;
+            }
+            .host-tag{
+                border-radius: 4px;
+                background: #FFF8E5;
+                height: 19px;
+                padding: 3px 4px;
+                color: #F80;
+                font-weight: 500;
+                line-height: normal;
+            }
+        }
+    }
+}
+
+.history-info{
+    .history-title{
+        font-size: 17px;
+        font-weight: 500;
+    }
+}

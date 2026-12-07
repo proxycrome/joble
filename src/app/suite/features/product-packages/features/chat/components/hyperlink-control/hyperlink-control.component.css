@@ -1,0 +1,132 @@
+.container {
+  background: #ffffff;
+  padding: 20px;
+  width: 450px;
+  font-family: 'Rubik';
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  padding-bottom: 10px;
+  background-color: white;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.page-subtitle {
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+.page-title-container {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+}
+
+.cancel-icon-btn {
+  background: #fcfcfc;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+  border: 1px solid transparent;
+  text-align: center;
+  background: #fcfcfc;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.cancel-icon-btn:active,
+.cancel-icon-btn:focus {
+  outline: 0;
+  border: 0;
+}
+
+.tool-icon {
+  height: 17px;
+  width: 17px;
+}
+
+.last-tab {
+  border: none;
+}
+
+.tool-divider {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 10px 0;
+}
+
+input[type='text'],
+input[type='password'],
+select,
+textarea {
+  outline: 1px solid transparent;
+  /* You can adjust the color and thickness of the outline */
+}
+
+.input-container span {
+  width: 30px;
+  color: #303030;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+input:focus,
+select:focus {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+  padding-left: 10px;
+  padding-right: 20px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+  padding-left: 10px;
+  padding-right: 20px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.cta-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+
+.cta-pane button {
+  display: block;
+  width: 100%;
+}

@@ -1,0 +1,1011 @@
+<div class="create-group-meeting zt-my-2 rubik">
+  <div class="zt-d-flex align-items-start justify-content-between">
+    <div>
+      <div
+        class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200"
+      >
+        <div
+          class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+          *ngIf="step != 1"
+          (click)="step = step - 1"
+        >
+          <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+        </div>
+        <div
+          class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+          *ngIf="step == 1"
+          (click)="goBack()"
+        >
+          <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+        </div>
+        <div class="zt-fs-24 inter zt-fw-500" *ngIf="!type">
+          Create Group Meeting
+        </div>
+        <div class="zt-fs-24 inter zt-fw-500" *ngIf="type">
+          Edit Group Meeting
+        </div>
+      </div>
+      <div class="zt-fs-12 zt-ml-4 zt-mt-05">
+        Create a meeting in your scedule like a meeting or interview. Meeting is
+        automatically saved in your calendar
+      </div>
+    </div>
+
+    <!-- <div class="zt-d-flex">
+          <a class="action-button zt-mr-1" routerLink="/suite/pkg/calendar/schedule">
+            <span class="zt-d-flex flex-wrap align-items-center">
+              <img class="icon" src="assets/icons/eye.svg" alt="action icon" />
+              <span>View Schedule</span>
+            </span>
+          </a>
+        </div> -->
+  </div>
+
+  <ng-container *ngIf="step == 1">
+    <div class="meeting-body" [formGroup]="groupForm">
+      <div class="zt-d-grid zt-gap-4 zt-mb-1">
+        <div class="zt-fs-18 zt-fw-400 poppins">Meeting details</div>
+      </div>
+      <div class="split-desktop-view zt-of-y-auto">
+        <div class="desktop-left">
+          <div>
+            <div class="label">Meeting Name *</div>
+            <form-input
+              [config]="{
+                label: '',
+                placeholder: '',
+                value: groupForm.value.name
+              }"
+              (fieldValue)="groupForm.get('name')?.setValue($event)"
+            >
+            </form-input>
+          </div>
+
+          <div>
+            <div class="label">Meeting Type *</div>
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: meet_types,
+                z_index: '2001'
+              }"
+              (fieldObject)="updateFormValueWithObject('meeting_type', $event)"
+            >
+            </form-select>
+          </div>
+
+          <div>
+            <div class="label">Duration of meeting (in minutes) *</div>
+            <form-input
+              [config]="{
+                valueType: 'number',
+                label: '',
+                placeholder: '',
+                value: groupForm.value.duration
+              }"
+              (fieldValue)="groupForm.get('duration')?.setValue($event)"
+            >
+            </form-input>
+          </div>
+
+          <div class="zt-mb-1">
+            <label class="zt-d-block zt-mb-033">Meeting Date Range *</label>
+            <app-date-range-picker
+              [endDate]="toDate"
+              [startDate]="fromDate"
+              (fieldValue)="setDateValue($event)"
+            ></app-date-range-picker>
+          </div>
+
+          <div>
+            <div class="label">Max Invitee per Meeting *</div>
+            <form-input
+              [config]="{
+                valueType: 'number',
+                label: '',
+                placeholder: '',
+                value: groupForm.value.maxBooking
+              }"
+              (fieldValue)="groupForm.get('invitees')?.setValue($event)"
+            >
+            </form-input>
+          </div>
+
+          <div>
+            <div class="label">Description *</div>
+            <form-textarea
+              [config]="{
+                label: '',
+                placeholder: '',
+                value: groupForm.value.description
+              }"
+              (fieldValue)="groupForm.get('description')?.setValue($event)"
+              [rows]="3"
+            >
+            </form-textarea>
+          </div>
+        </div>
+
+        <div class="desktop-right">
+          <div class="link zt-mt-2 poppins" (click)="openTeam()">
+            <mat-icon style="position: relative; top: 6px">add</mat-icon>
+            <span>Add Team Members as Hosts</span>
+          </div>
+
+          <div *ngIf="otherLists.length">
+            <div class="label">Other Meeting Hosts</div>
+            <div>
+              <app-searchbox
+                [showClearBtn]="true"
+                [hasBorder]="true"
+                [borderColor]="'#CACACA'"
+                [curvedBorder]="true"
+                [borderRadius]="'8px'"
+              ></app-searchbox>
+            </div>
+            <div style="max-height: 40vh; overflow: auto; margin-top: 1rem">
+              <div
+                class="cards"
+                *ngFor="let user of otherLists; let id = index"
+              >
+                <div class="flex-el">
+                  <!-- <div><mat-icon style="color: #CACACA; top: 4px; position: relative;">drag_indicator</mat-icon></div> -->
+                  <!-- <div><mat-checkbox color="primary" class="mat-check"></mat-checkbox></div> -->
+                  <div *ngIf="user.photoURL">
+                    <img
+                      [src]="user.photoURL"
+                      onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                      class="img-circle"
+                      alt=""
+                    />
+                  </div>
+                  <div *ngIf="!user.photoURL" class="img-circle txt" id="txt">
+                    {{ user.avatarText }}
+                  </div>
+                  <div>
+                    <div class="topic">{{ user.name }}</div>
+                    <div class="det">{{ user.email }}</div>
+                  </div>
+                </div>
+                <div>
+                  <mat-icon (click)="del(id)" color="warn">cancel</mat-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zt-d-grid zt-gap-4 zt-mb-1 zt-mt-1">
+            <div class="zt-fs-18 zt-fw-500 poppins">Set Availability</div>
+          </div>
+
+          <!-- <div>
+                        <div class="label">Choose Schedule</div>
+                        <form-select
+                            [config]="{label: '', placeholder: '', options: schedules, z_index: '2001' }"
+                            (fieldObject)="updateFormValueWithObject('schedule', $event)">
+                        </form-select>
+                    </div> -->
+
+          <div class="zt-mb-1">
+            <div class="label">Choose Schedule</div>
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: schedules,
+                z_index: '2001'
+              }"
+              [removeMargin]="true"
+              (fieldObject)="updateFormValueWithObject('schedule', $event)"
+            >
+            </form-select>
+          </div>
+          <!-- <div class="link poppins zt-mb-1 " (click)="createSchedule()">
+                    <mat-icon style="position: relative; top: 6px;">add</mat-icon>
+                    <span>Set schedule exceptions</span>
+                    </div> -->
+
+          <!-- <div>
+                          <label class="zt-d-block zt-mb-033">Set Date Range (Choose the window of time when people can book)</label>
+                          <app-date-range-picker (fieldValue)="setDateValue($event)"></app-date-range-picker>
+                        </div> -->
+
+          <div class="link poppins zt-mb-1" (click)="createSchedule()">
+            <mat-icon style="position: relative; top: 6px">add</mat-icon>
+            <span>Set schedule exceptions</span>
+          </div>
+
+          <div
+            class="zt-d-flex align-items-center justify-content-between zt-mt-1"
+          >
+            <div>
+              <div class="label poppins">Make Meeting Private</div>
+              <div class="sub-label">
+                Only those you invite will be able to attend the meeting
+              </div>
+            </div>
+            <div>
+              <app-switch
+                [tooltip]="''"
+                (switchStateEmitter)="private = $event"
+                [switchState]="private"
+              ></app-switch>
+            </div>
+          </div>
+
+          <div class="zt-my-2">
+            <div class="label">Location *</div>
+
+            <app-form-location
+              [initial]="groupForm.get('location')?.value"
+              (fieldValue)="groupForm.get('location')?.setValue($event)"
+            ></app-form-location>
+          </div>
+
+          <div class="zt-mb-2">
+            <label class="zt-d-block zt-mb-033">
+              Buffer between bookings
+            </label>
+
+            <div class="zt-d-flex zt-gap-10">
+              <ng-container *ngFor="let buffer of buffers; index as i">
+                <label [for]="'meeting-buffer-' + i" class="option-btn">
+                  <input
+                    type="radio"
+                    [id]="'meeting-buffer-' + i"
+                    name="buffer"
+                    formControlName="buffer"
+                    [value]="buffer.value"
+                  />
+                  <span>{{ buffer.name }}</span>
+                </label>
+              </ng-container>
+            </div>
+          </div>
+
+          <div class="zt-mb-2">
+            <div class="zt-d-flex align-items-center justify-content-between">
+              <p class="mb-0">Avoid conflict</p>
+
+              <app-switch
+                [switchState]="fc['avoidConflict'].value"
+                (switchStateEmitter)="fc['avoidConflict'].patchValue($event)"
+              ></app-switch>
+            </div>
+
+            <div *ngIf="!fc['avoidConflict'].value">
+              <div class="label">Max Booking*</div>
+              <form-input
+                [config]="{
+                  valueType: 'number',
+                  label: '',
+                  placeholder: '',
+                  value: groupForm.value.duration
+                }"
+                (fieldValue)="groupForm.get('maxBooking')?.setValue($event)"
+              >
+              </form-input>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="">
+        <form-stepper-button
+          btnText="Next"
+          (submit)="next()"
+        ></form-stepper-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="step == 10">
+    WACKED
+    <div class="meeting-body">
+      <div class="zt-d-grid zt-gap-4 zt-mb-1">
+        <div class="zt-fs-18 zt-fw-400 poppins">Set Availability</div>
+      </div>
+      <div class="split-desktop-view zt-of-y-auto">
+        <div class="desktop-left" [formGroup]="scheduleForm">
+          <div
+            class="zt-d-flex justify-content-between align-items-center zt-mb-1"
+          >
+            <div class="label">Day *:</div>
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: daysOptions,
+                z_index: '2001'
+              }"
+              (fieldValue)="updateWorkScheduleFormValue('day', $event)"
+              [removeMargin]="true"
+            >
+            </form-select>
+          </div>
+
+          <div class="zt-d-flex justify-content-between align-items-center">
+            <div class="label">Available? *</div>
+            <app-switch
+              [tooltip]="''"
+              (switchStateEmitter)="
+                updateWorkScheduleFormValue('isAvailable', $event)
+              "
+              [switchState]="scheduleForm.value.isAvailable"
+            ></app-switch>
+          </div>
+
+          <div
+            class="date-time-container align-items-center justify-content-between"
+          >
+            <div class="zt-w-per-40">
+              <div class="label zt-mr-1">From: *</div>
+              <app-input-mat-dropdown
+                [config]="{
+                  label: 'Start Time',
+                  placeholder: 'hh:mm',
+                  options: timeSlots,
+                  z_index: '2001',
+                  value: fromTime
+                }"
+                (fieldObject)="updateWorkScheduleFormValue('startDate', $event)"
+              >
+              </app-input-mat-dropdown>
+            </div>
+            <div class="zt-w-per-40">
+              <div class="label zt-mr-1">To: *</div>
+              <app-input-mat-dropdown
+                [config]="{
+                  label: 'End Time (Optional)',
+                  placeholder: 'hh:mm',
+                  options: timeSlots,
+                  z_index: '2001',
+                  value: toTime
+                }"
+                (fieldObject)="updateWorkScheduleFormValue('endDate', $event)"
+              >
+              </app-input-mat-dropdown>
+            </div>
+          </div>
+          <div class="zt-d-flex justify-content-between align-items-center">
+            <div class="label">Timezone *</div>
+            <div class="zt-w-per-70">
+              <form-select-search
+                [config]="{
+                  label: '',
+                  placeholder: '',
+                  options: timeZones,
+                  z_index: '2001'
+                }"
+                (fieldValue)="updateWorkScheduleFormValue('timezone', $event)"
+              >
+              </form-select-search>
+            </div>
+          </div>
+
+          <div class="zt-d-flex justify-content-center zt-mt-1">
+            <span class="add-field" (click)="save('work')"
+              ><img src="assets/icons/black-plus.svg" alt=""
+            /></span>
+          </div>
+
+          <div
+            class="zt-d-flex align-items-center justify-content-between zt-mt-1"
+          >
+            <div>
+              <div class="label poppins">Make Meeting Private</div>
+              <div class="sub-label">
+                Only those you invite will be able to attend the meeting
+              </div>
+            </div>
+            <div>
+              <app-switch
+                [tooltip]="''"
+                (switchStateEmitter)="private = $event"
+                [switchState]="private"
+              ></app-switch>
+            </div>
+          </div>
+        </div>
+
+        <div class="desktop-right">
+          <div
+            *ngIf="!scheduledException"
+            class="link poppins"
+            (click)="scheduledException = true"
+          >
+            <mat-icon style="position: relative; top: 6px">add</mat-icon>
+            <span>Set schedule exceptions</span>
+          </div>
+
+          <div
+            *ngIf="scheduledException"
+            class="desktop-left"
+            [formGroup]="scheduleEmergencyForm"
+          >
+            <div
+              class="zt-d-flex justify-content-between align-items-center zt-mb-1"
+            >
+              <div class="label">Day: *</div>
+              <form-select
+                [config]="{
+                  label: '',
+                  placeholder: '',
+                  options: daysOptions,
+                  z_index: '2001'
+                }"
+                (fieldValue)="updateWorkScheduleFormValue('day', $event)"
+                [removeMargin]="true"
+              >
+              </form-select>
+            </div>
+
+            <div class="zt-d-flex justify-content-between align-items-center">
+              <div class="label">Available? *</div>
+              <app-switch
+                [tooltip]="''"
+                (switchStateEmitter)="
+                  updateWorkScheduleFormValue('isAvailable', $event)
+                "
+                [switchState]="scheduleForm.value.isAvailable"
+              ></app-switch>
+            </div>
+
+            <div
+              class="date-time-container align-items-center justify-content-between"
+            >
+              <div class="zt-w-per-40">
+                <div class="label zt-mr-1">From: *</div>
+                <app-input-mat-dropdown
+                  [config]="{
+                    label: 'Start Time',
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    value: fromTime
+                  }"
+                  (fieldObject)="
+                    updateWorkScheduleFormValue('startDate', $event)
+                  "
+                >
+                </app-input-mat-dropdown>
+              </div>
+              <div class="zt-w-per-40">
+                <div class="label zt-mr-1">To: *</div>
+                <app-input-mat-dropdown
+                  [config]="{
+                    label: 'End Time (Optional)',
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    value: toTime
+                  }"
+                  (fieldObject)="updateWorkScheduleFormValue('endDate', $event)"
+                >
+                </app-input-mat-dropdown>
+              </div>
+            </div>
+            <div class="zt-d-flex justify-content-between align-items-center">
+              <div class="label">Timezone *</div>
+              <div class="zt-w-per-70">
+                <form-select-search
+                  [config]="{
+                    label: '',
+                    placeholder: '',
+                    options: timeZones,
+                    z_index: '2001'
+                  }"
+                  (fieldValue)="updateWorkScheduleFormValue('timezone', $event)"
+                >
+                </form-select-search>
+              </div>
+            </div>
+
+            <div>
+              <div class="label">Give Reason</div>
+              <form-textarea
+                [config]="{
+                  label: '',
+                  placeholder: '',
+                  value: groupForm.value.description
+                }"
+                (fieldValue)="groupForm.get('description')?.setValue($event)"
+                [rows]="3"
+              >
+              </form-textarea>
+            </div>
+
+            <div class="zt-d-flex justify-content-center zt-mt-1">
+              <span class="add-field" (click)="save('emergency')"
+                ><img src="assets/icons/black-plus.svg" alt=""
+              /></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="">
+        <form-stepper-button
+          btnText="Next"
+          (submit)="next()"
+        ></form-stepper-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="step == 2">
+    <div class="meeting-body" [formGroup]="groupForm">
+      <div class="zt-row zt-of-y-auto">
+        <div class="zt-col-4">
+          <div class="zt-d-grid zt-gap-4 zt-mb-1">
+            <div class="zt-fs-18 zt-fw-500">Set Availability</div>
+          </div>
+
+          <div>
+            <div class="label">Choose Schedule</div>
+            <mat-form-field class="custom-form-outline" appearance="outline">
+              <mat-select
+                placeholder="Select Schedule"
+                formControlName="schedule"
+              >
+                <mat-option
+                  value="Work"
+                  [disabled]="workingSchedule.length == 0"
+                >
+                  <span>Working Schedule</span>
+                  <span class="zt-fs-12" *ngIf="workingSchedule.length == 0"
+                    >-- no working schedule created
+                  </span>
+                </mat-option>
+
+                <mat-option
+                  value="Emergency"
+                  [disabled]="emergencySchedule.length == 0"
+                >
+                  <span>Emergency Schedule</span>
+                  <span class="zt-fs-12" *ngIf="emergencySchedule.length == 0"
+                    >-- no emergency schedule created</span
+                  >
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="zt-d-grid zt-gap-4 zt-mb-1 zt-mt-2">
+            <div class="zt-fs-18 zt-fw-500">Schedule Information</div>
+          </div>
+
+          <div
+            class="zt-d-flex align-items-center justify-content-between zt-mt-1"
+          >
+            <div>
+              <div class="label">
+                Teammates will be chosen based on availability
+              </div>
+              <div class="sub-label">
+                If one team mate is not available, the next team mate will take
+                his/her place in the round robin.
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="zt-d-flex align-items-center justify-content-between zt-mt-1"
+          >
+            <div>
+              <div class="label">Schedule is public</div>
+              <div class="sub-label">
+                Everyone will be able to access you and your team mates schedule
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zt-col-8">
+          <app-schedule-timesheet
+            [scheduleType]="fc['schedule'].value"
+            [schedules]="selectedSchedule"
+            [scheduleOwner]="selectedScheduleOwner"
+            [members]="members"
+            (scheduleOwnerChanged)="getMemberSchedule($event)"
+          ></app-schedule-timesheet>
+        </div>
+      </div>
+
+      <div class="flex-end zt-mt-1">
+        <form-stepper-button
+          btnText="Next"
+          (submit)="next()"
+        ></form-stepper-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="step == 3">
+    <div class="meeting-body question">
+      <div class="zt-d-grid zt-gap-4 zt-mb-1">
+        <div class="zt-fs-18 zt-fw-400">Invitee Questions</div>
+        <div class="zt-fs-14 zt-fw-200">
+          See the questions you want your attendees to answer
+        </div>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Full Name</div>
+          <div class="drop" [matMenuTriggerFor]="question1">
+            <div class="zt-fs-12 zt-fw-200">
+              {{ name ? 'Required' : 'Not Required' }}
+            </div>
+            &nbsp;
+            <mat-icon>expand_more</mat-icon>
+          </div>
+          <mat-menu #question1="matMenu">
+            <button mat-menu-item (click)="name = true">Required</button>
+            <button mat-menu-item (click)="name = false">Not Required</button>
+          </mat-menu>
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="isname = $event"
+          [switchState]="isname"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Email</div>
+          <div class="drop" [matMenuTriggerFor]="question2">
+            <div class="zt-fs-12 zt-fw-200">
+              {{ email ? 'Required' : 'Not Required' }}
+            </div>
+            &nbsp;
+            <mat-icon>expand_more</mat-icon>
+          </div>
+          <mat-menu #question2="matMenu">
+            <button mat-menu-item (click)="email = true">Required</button>
+            <button mat-menu-item (click)="email = false">Not Required</button>
+          </mat-menu>
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="isemail = $event"
+          [switchState]="isemail"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Location</div>
+          <div class="drop" [matMenuTriggerFor]="question3">
+            <div class="zt-fs-12 zt-fw-200">
+              {{ location ? 'Required' : 'Not Required' }}
+            </div>
+            &nbsp;
+            <mat-icon>expand_more</mat-icon>
+          </div>
+          <mat-menu #question3="matMenu">
+            <button mat-menu-item (click)="location = true">Required</button>
+            <button mat-menu-item (click)="location = false">
+              Not Required
+            </button>
+          </mat-menu>
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="islocation = $event"
+          [switchState]="islocation"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Add Guests</div>
+          <div class="drop" [matMenuTriggerFor]="question4">
+            <div class="zt-fs-12 zt-fw-200">
+              Maximum of {{ max_guest }} guests
+            </div>
+            &nbsp;
+            <mat-icon>expand_more</mat-icon>
+          </div>
+          <mat-menu #question4="matMenu">
+            <button mat-menu-item (click)="max_guest = 3">Maximum of 3</button>
+            <button mat-menu-item (click)="max_guest = 5">Maximum of 5</button>
+            <button mat-menu-item (click)="max_guest = 10">
+              Maximum of 10
+            </button>
+          </mat-menu>
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="guests = $event"
+          [switchState]="guests"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">
+            Any additional information you would like to share that would be
+            helpful in preparing for the meeting
+          </div>
+          <div class="drop" [matMenuTriggerFor]="question4">
+            <div class="zt-fs-12 zt-fw-200">
+              {{ addition ? 'Required' : 'Not Required' }}
+            </div>
+            &nbsp;
+            <mat-icon>expand_more</mat-icon>
+          </div>
+          <mat-menu #question4="matMenu">
+            <button mat-menu-item (click)="addition = true">Required</button>
+            <button mat-menu-item (click)="addition = false">
+              Not Required
+            </button>
+          </mat-menu>
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="isaddition = $event"
+          [switchState]="isaddition"
+        ></app-switch>
+      </div>
+
+      <div
+        class="zt-d-flex align-items-center justify-content-between zt-w-per-40 zt-mb-1"
+      >
+        <div>
+          <div class="zt-fs-14 zt-fw-400">Custom Question</div>
+        </div>
+
+        <div class="zt-d-flex zt-justify-content-center">
+          <div *ngIf="isCustomForm">
+            <small class="zt-mr-1">Required</small>
+            <app-switch
+              [tooltip]="''"
+              (switchStateEmitter)="isCustom = $event"
+              [switchState]="isCustom"
+            ></app-switch>
+          </div>
+          <span
+            class="add-field"
+            *ngIf="!isCustomForm"
+            (click)="isCustomForm = true"
+            ><img src="assets/icons/black-plus.svg" alt=""
+          /></span>
+        </div>
+      </div>
+
+      <div
+        *ngIf="isCustomForm"
+        class="zt-d-flex align-items-center justify-content-between zt-w-per-40"
+      >
+        <app-form-builder
+          (customValue)="customFormValue = $event"
+        ></app-form-builder>
+      </div>
+
+      <div class="zt-d-flex justify-content-end zt-mt-1">
+        <form-stepper-button
+          btnText="Next"
+          (submit)="next()"
+        ></form-stepper-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="step == 4">
+    <div class="meeting-body verf" [formGroup]="notificationForm">
+      <div class="zt-d-grid zt-gap-4 zt-mb-1">
+        <div class="zt-fs-18 zt-fw-400">
+          Notification and Cancellation Details
+        </div>
+        <div class="zt-fs-14 zt-fw-200">
+          Select from your existing schedule or create custom hours for this
+          meeting
+        </div>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Email Confirmation</div>
+          <div class="drop">
+            <!-- <div class="drop" [matMenuTriggerFor]="question5"> -->
+            <div class="zt-fs-12 zt-fw-200">
+              Attendees will receive email with confirmation details
+              {{ confirmation_minutes }}
+              after booking
+            </div>
+            &nbsp;
+            <!-- <mat-icon>expand_more</mat-icon> -->
+          </div>
+          <!-- <mat-menu #question5="matMenu">
+                  <button mat-menu-item (click)="confirmation_minutes = '10 minutes'">10 minutes</button>
+                  <button mat-menu-item (click)="confirmation_minutes = '20 minutes'">20 minutes</button>
+                  <button mat-menu-item (click)="confirmation_minutes = '30 minutes'">30 minutes</button>
+                  <button mat-menu-item (click)="confirmation_minutes = '40 minutes'">40 minutes</button>
+                  <button mat-menu-item (click)="confirmation_minutes = '50 minutes'">50 minutes</button>
+                  <button mat-menu-item (click)="confirmation_minutes = '60 minutes'">60 minutes</button>
+                </mat-menu> -->
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="email_confirmation = $event"
+          [switchState]="email_confirmation"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Email Reminders</div>
+          <div class="drop">
+            <!-- <div class="drop" [matMenuTriggerFor]="question6"> -->
+            <div class="zt-fs-12 zt-fw-200">
+              Attendees will receive email reminders
+              {{ reminder_minutes }} before meeting
+            </div>
+            &nbsp;
+            <!-- <mat-icon>expand_more</mat-icon> -->
+          </div>
+          <!-- <mat-menu #question6="matMenu">
+                  <button mat-menu-item (click)="reminder_minutes = '10 minutes'">10 minutes</button>
+                  <button mat-menu-item (click)="reminder_minutes = '20 minutes'">20 minutes</button>
+                  <button mat-menu-item (click)="reminder_minutes = '30 minutes'">30 minutes</button>
+                  <button mat-menu-item (click)="reminder_minutes = '40 minutes'">40 minutes</button>
+                  <button mat-menu-item (click)="reminder_minutes = '50 minutes'">50 minutes</button>
+                  <button mat-menu-item (click)="reminder_minutes = '60 minutes'">60 minutes</button>
+                </mat-menu> -->
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="email_reminders = $event"
+          [switchState]="email_reminders"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Email Follow up</div>
+          <div class="drop">
+            <!-- <div class="drop" [matMenuTriggerFor]="question7"> -->
+            <div class="zt-fs-12 zt-fw-200">
+              Attendees will receive follow up email
+              {{ follow_up_minutes }} after meeting
+            </div>
+            &nbsp;
+            <!-- <mat-icon>expand_more</mat-icon> -->
+          </div>
+          <!-- <mat-menu #question7="matMenu">
+                  <button mat-menu-item (click)="follow_up_minutes = '10 minutes'">10 minutes</button>
+                  <button mat-menu-item (click)="follow_up_minutes = '20 minutes'">20 minutes</button>
+                  <button mat-menu-item (click)="follow_up_minutes = '30 minutes'">30 minutes</button>
+                  <button mat-menu-item (click)="follow_up_minutes = '40 minutes'">40 minutes</button>
+                  <button mat-menu-item (click)="follow_up_minutes = '50 minutes'">50 minutes</button>
+                  <button mat-menu-item (click)="follow_up_minutes = '60 minutes'">60 minutes</button>
+                </mat-menu> -->
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="email_follow = $event"
+          [switchState]="email_follow"
+        ></app-switch>
+      </div>
+
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Cancellation Policy</div>
+          <div class="drop">
+            <!-- <div class="drop" [matMenuTriggerFor]="question4"> -->
+            <div class="zt-fs-12 zt-fw-200">
+              Attendee must cancel within {{ cancel_minutes }} of booking
+            </div>
+            &nbsp;
+            <!-- <mat-icon>expand_more</mat-icon> -->
+          </div>
+          <!-- <mat-menu #question4="matMenu">
+                  <button mat-menu-item (click)="cancel_minutes = '30 minutes'">30 minutes</button>
+                  <button mat-menu-item (click)="cancel_minutes = '1 hour'">1 hour</button>
+                  <button mat-menu-item (click)="cancel_minutes = '3 hour'">3 hour</button>
+                  <button mat-menu-item (click)="cancel_minutes = '6 hour'">6 hour</button>
+                  <button mat-menu-item (click)="cancel_minutes = '12 hour'">12 hour</button>
+                  <button mat-menu-item (click)="cancel_minutes = '24 hour'">24 hour</button>
+                </mat-menu> -->
+        </div>
+
+        <app-switch
+          [tooltip]="''"
+          (switchStateEmitter)="cancellation = $event"
+          [switchState]="cancellation"
+        ></app-switch>
+      </div>
+
+      <div>
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Internal Note</div>
+          <div class="zt-fs-12 zt-fw-200">
+            Only your Team members will see this
+          </div>
+        </div>
+        <div>
+          <form-textarea
+            [config]="{
+              label: '',
+              placeholder: '',
+              value: notificationForm.value.description
+            }"
+            (fieldValue)="notificationForm.get('description')?.setValue($event)"
+            [rows]="3"
+          >
+          </form-textarea>
+        </div>
+      </div>
+
+      <div>
+        <div class="zt-mb-1">
+          <div class="zt-fs-14 zt-fw-400">Confirmation Page</div>
+          <div class="zt-fs-12 zt-fw-200">
+            After registration, attendee should see:
+          </div>
+        </div>
+
+        <mat-form-field class="custom-form-outline" appearance="outline">
+          <mat-select
+            placeholder="Select Confirmation Page"
+            formControlName="confirmation"
+          >
+            <mat-option value="Default">Default</mat-option>
+            <mat-option value="ExternalWebsite">External Website</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="zt-d-flex align-items-center">
+        <div>
+          <div class="label">Paste Site URL</div>
+          <mat-form-field
+            class="custom-form-outline"
+            style="width: 30em"
+            appearance="outline"
+          >
+            <input type="text" matInput formControlName="url" />
+          </mat-form-field>
+        </div>
+
+        <mat-checkbox
+          color="primary"
+          class="mat-check"
+          formControlName="push"
+        ></mat-checkbox>
+        <span class="zt-fs-11">Push meeting info to website</span>
+      </div>
+    </div>
+
+    <div class="zt-pt-2" style="width: 20em; margin: 0 auto">
+      <button
+        mat-flat-button
+        color="primary"
+        class="mat-submit-btn"
+        [disabled]="groupForm.invalid || saveLoading"
+        (click)="onSubmit()"
+      >
+        <span *ngIf="!saveLoading">{{
+          type ? 'Update Meeting' : 'Create Meeting'
+        }}</span>
+        <mat-progress-spinner
+          *ngIf="saveLoading"
+          diameter="18"
+          color="accent"
+          mode="indeterminate"
+        ></mat-progress-spinner>
+      </button>
+    </div>
+  </ng-container>
+</div>

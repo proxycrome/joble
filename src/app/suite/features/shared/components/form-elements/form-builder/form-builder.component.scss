@@ -1,0 +1,70 @@
+.form-wrapper{
+    border-radius: 8px;
+    border-left: 5px solid var(--Colour-Tertiary-Purple-30, #6A2E66);
+    background: #FFF;
+    box-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.14);
+    padding: 1rem;
+
+    .form-container{
+        border-bottom: 1px solid #303030;
+        margin-bottom: 1.5rem;
+        
+        &:last-child{
+            border-bottom: none;
+            margin-bottom: 0;
+
+        }
+    }
+}
+
+.add-field{
+    display: flex;
+    width: 29px;
+    padding: 4px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-radius: 2px;
+    border: 1px solid var(--Colour-White-Neutral-10, #303030);
+}
+
+
+.form-element {
+    // width: 100%;
+    font-family: 'Inter';
+    border: 1px solid var(--gray-field-border);
+    outline: none;
+    padding: 10px 15px;
+    color: var(--black);
+    border-radius: 8px;
+    position: relative;
+    //height: 48px;
+    box-sizing: border-box;
+
+
+    &.small{
+        width: 8em !important;
+    }
+
+    &:focus {
+        color: var(--black);
+    }
+
+    &.ng-invalid.ng-dirty.ng-touched {
+        border-color: var(--red)-field-border;
+    }
+}
+
+.form-select{
+    font-family: inherit;
+    border: 1px solid var(--gray-field-border);
+    outline: none;
+    padding: 10px 15px;
+    color: var(--black);
+    border-radius: 8px;
+    background-repeat: no-repeat;
+    background-position: 97%;
+    background-size: 20px;
+    width: 100%;
+}

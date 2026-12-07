@@ -1,0 +1,155 @@
+<ng-container *ngIf="loading; else main">
+  <div class="load-container">
+    <div
+      class="zt-d-flex flex-column zt-gap-10 justify-content-center align-items-center"
+    >
+      <lord-icon
+        src="https://cdn.lordicon.com/ccrlythv.json"
+        trigger="loop"
+        state="loop-machine"
+        colors="primary:#008cfe"
+        style="width: 50px; height: 50px"
+      >
+      </lord-icon>
+      <p>Loading, please wait...</p>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Templates -->
+<ng-template #main>
+  <ng-container [ngSwitch]="currentView">
+    <ng-container
+      [ngTemplateOutlet]="mainTemplate"
+      *ngSwitchCase="CancelMeetingViews.Main"
+    ></ng-container>
+    <ng-container *ngSwitchCase="CancelMeetingViews.Information">
+      <app-booking-information
+        [status]="infoStatus"
+        [bookedMeeting]="bookedMeeting!"
+        [meeting]="meeting"
+        [selectedDate]="bookedMeeting?.SelectedDateAndTime ?? ''"
+        [selectedTime]="bookedMeeting?.SelectedDateAndTime ?? ''"
+        [selectedTimezone]="bookedMeeting?.TimeZone ?? ''"
+        [location]="meetingLocation"
+      ></app-booking-information>
+    </ng-container>
+  </ng-container>
+</ng-template>
+<ng-template #mainTemplate>
+  <div class="book-meeting-container">
+    <div class="book-meeting-card">
+      <div class="book-meeting-card-body">
+        <header>
+          <p class="title">{{ meeting?.MeetingName }}</p>
+
+          <div class="zt-row">
+            <div class="zt-col-12 zt-col-md-6 zt-col-lg-5 mb-3">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon
+                      [icon]="'calendar'"
+                      [size]="15"
+                    ></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small">{{
+                  bookedMeeting?.SelectedDateAndTime ?? ''
+                    | dateFormat : 'dddd MMMM Do YYYY'
+                }}</span>
+              </div>
+            </div>
+
+            <div class="zt-col-12 zt-col-md-6 zt-col-lg-7 mb-3">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon [icon]="'timer'" [size]="15"></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small">{{ meeting?.MeetingDuration }} mins</span>
+              </div>
+            </div>
+
+            <div class="zt-col-12 zt-col-md-6 zt-col-lg-5 mb-3">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon [icon]="'clock'" [size]="15"></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small"
+                  >{{
+                    bookedMeeting?.SelectedDateAndTime ?? ''
+                      | timeFormat : 'hh:mm'
+                  }}
+                  - {{ endTime }}</span
+                >
+              </div>
+            </div>
+
+            <div class="zt-col-12 zt-col-md-6 zt-col-lg-7 mb-3">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                <div>
+                  <div class="icon-pane">
+                    <app-svg-icon
+                      [icon]="'location'"
+                      [size]="15"
+                    ></app-svg-icon>
+                  </div>
+                </div>
+
+                <span class="small">{{ meetingLocation }}</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <p class="title">Cancelling Details</p>
+
+        <div class="mb-3">
+          <label for="information">
+            Any other information you would like to add
+          </label>
+
+          <mat-form-field class="custom-form-outline" appearance="outline">
+            <textarea
+              id="information"
+              type="text"
+              rows="4"
+              matInput
+              appFirstLetterCapitalize
+              [(ngModel)]="reason"
+            ></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="zt-d-flex justify-content-end">
+          <ng-container *ngIf="processing; else submitBtn">
+            <mat-spinner
+              [mode]="'indeterminate'"
+              [diameter]="20"
+              [style.strokeColor]="'#07c0ea'"
+              [style.color]="'#07c0ea'"
+            ></mat-spinner>
+          </ng-container>
+
+          <ng-template #submitBtn>
+            <button
+              type="button"
+              class="zt-btn zt-btn-primary"
+              (click)="cancelMeeting()"
+            >
+              Cancel Meeting
+            </button>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<!-- Templates -->

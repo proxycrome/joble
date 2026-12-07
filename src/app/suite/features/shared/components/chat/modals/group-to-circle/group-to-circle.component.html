@@ -1,0 +1,101 @@
+<div class="dialog-container" [formGroup]="form">
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="zt-d-flex justify-content-between">
+      <div>
+        <h4 class="title-text">Change to circle</h4>
+        <p class="subtitle-text">
+          This change cannot be undone and all previous messages will visible to
+          new members
+        </p>
+      </div>
+
+      <button class="close-btn justify-self-end" mat-dialog-close>
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+  <!-- Header -->
+
+  <!-- Body -->
+  <div class="dialog-body">
+    <div class="zt-d-flex privacy-pane">
+      <span>Private</span>
+      <app-switch
+        [switchState]="!!fc.isPublic.value"
+        (switchStateEmitter)="setPrivacy($event)"
+      ></app-switch>
+      <span>Public</span>
+    </div>
+    <div>
+      <label for="0"> Circle name </label>
+      <form-input
+        [id]="0"
+        [config]="{
+          valueType: 'text',
+          validation: validators,
+          disabled: false
+        }"
+        (fieldValue)="setName($event)"
+      ></form-input>
+      <p class="error" *ngIf="fc.name.touched && fc.name.errors">
+        Name is required
+      </p>
+    </div>
+
+    <div>
+      <label for="0"> Add team members</label>
+      <mat-form-field>
+        <mat-select
+          multiple
+          formControlName="members"
+          (selectionChange)="onSelection($event)"
+        >
+          <div class="menu">
+            <app-searchbox (exportSearchTerm)="search($event)"></app-searchbox>
+          </div>
+          <mat-option
+            *ngFor="let member of members"
+            [value]="member"
+            [ngClass]="{ 'zt-d-none': member.disabled }"
+            (keydown)="$event.stopPropagation()"
+          >
+            <div class="member-pane">
+              <app-avatar
+                [filled]="true"
+                [user]="{
+                  username: member.FirstName + ' ' + member.LastName,
+                  profilePictureUrl: member.ProfilePictureUrl
+                }"
+              ></app-avatar>
+              <span>{{ member.FirstName }} {{ member.LastName }}</span>
+            </div>
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <!-- Body -->
+
+  <!-- Footer -->
+  <div class="dialog-footer">
+    <button class="zt-btn zt-btn-primary zt-btn-block" (click)="submit()">
+      <span *ngIf="!processing">Change to circle</span>
+      <mat-spinner
+        [diameter]="20"
+        class="zt-d-inline-block"
+        [color]="'#ffffff'"
+        *ngIf="processing"
+      ></mat-spinner>
+    </button>
+
+    <button
+      class="zt-btn zt-btn-light zt-btn-block"
+      type="button"
+      mat-dialog-close
+    >
+      Cancel
+    </button>
+  </div>
+  <!-- Footer -->
+</div>

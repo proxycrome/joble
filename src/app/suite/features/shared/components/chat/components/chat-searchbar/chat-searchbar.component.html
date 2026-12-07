@@ -1,0 +1,67 @@
+<div class="chat-search-pane">
+  <app-searchbox
+    (exportSearchTerm)="search($event)"
+    [curvedBorder]="true"
+    [height]="'2.5rem'"
+    #searchBox
+  ></app-searchbox>
+  <button
+    class="chat-search-trigger-btn"
+    [matMenuTriggerFor]="searchMenu"
+    (menuOpened)="menuOpened()"
+  ></button>
+</div>
+
+<!-- Search Results -->
+<mat-menu
+  #searchMenu="matMenu"
+  class="chat-search-menu"
+  [xPosition]="'before'"
+  [yPosition]="'below'"
+  [hasBackdrop]="false"
+  (clickOutside)="closeMenu()"
+>
+  <div class="search-result-pane">
+    <ng-container *ngFor="let result of results">
+      <button mat-menu-item (click)="select(result)">
+        <ng-container [ngSwitch]="result.mode">
+          <ng-container *ngSwitchCase="ChatSearchModes.People">
+            <app-avatar
+              [user]="{
+                username:
+                  result[ChatSearchModes.People]?.FirstName +
+                  ' ' +
+                  result[ChatSearchModes.People]?.LastName,
+                profilePictureUrl:
+                  result[ChatSearchModes.People]?.ProfilePictureUrl
+              }"
+              [size]="28"
+              [filled]="true"
+            ></app-avatar>
+            <span
+              >{{ result[ChatSearchModes.People]?.FirstName }}
+              {{ result[ChatSearchModes.People]?.LastName }}</span
+            >
+          </ng-container>
+          <ng-container *ngSwitchCase="ChatSearchModes.Chat">
+            <span class="search-result-icon">
+              <ng-container
+                *ngIf="
+                  result[ChatSearchModes.Chat]?.isPrivate;
+                  else publicCircle
+                "
+              >
+                <img src="assets/icons/lock-circle-grey.svg" />
+              </ng-container>
+              <ng-template #publicCircle>
+                <img src="assets/icons/hash-circle-grey.svg" />
+              </ng-template>
+            </span>
+            <span>{{ result[ChatSearchModes.Chat]?.name }}</span>
+          </ng-container>
+        </ng-container>
+      </button>
+    </ng-container>
+  </div>
+</mat-menu>
+<!-- Search Results -->

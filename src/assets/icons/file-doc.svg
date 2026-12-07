@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="32"
+   height="43"
+   viewBox="0 0 32 43"
+   fill="none"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="file-doc.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="19.465116"
+     inkscape:cx="16.002987"
+     inkscape:cy="21.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1051"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" />
+  <path
+     d="M0.529914 38.1538V4.23932C0.529914 2.19067 2.19067 0.529914 4.23931 0.529914H18.9709C19.9234 0.529914 20.8394 0.89631 21.5292 1.5532L30.1138 9.72902C30.8489 10.4291 31.265 11.4 31.265 12.4151V38.1538C31.265 40.2025 29.6042 41.8632 27.5556 41.8632H4.23932C2.19067 41.8632 0.529914 40.2025 0.529914 38.1538Z"
+     fill="white"
+     stroke="#E5E9EB"
+     stroke-width="1.05983"
+     id="path1" />
+  <text
+     xml:space="preserve"
+     style="font-size:6.66667px;font-family:'Spicy Rice';-inkscape-font-specification:'Spicy Rice';fill:#5b9ffe;stroke-width:2.924;fill-opacity:1"
+     x="9.7825489"
+     y="36.335793"
+     id="text3"><tspan
+       sodipodi:role="line"
+       id="tspan3"
+       x="9.7825489"
+       y="36.335793"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:6.66667px;font-family:Inter;-inkscape-font-specification:'Inter Bold';fill:#5b9ffe;fill-opacity:1">Doc</tspan></text>
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M9.92969 10.7507C9.92969 10.2423 10.1316 9.75481 10.4911 9.39536C10.8505 9.03592 11.338 8.83398 11.8464 8.83398H16.2413C16.7496 8.83409 17.237 9.0361 17.5964 9.39557L20.8681 12.6673C21.2276 13.0267 21.4296 13.5141 21.4297 14.0224V22.2507C21.4297 22.759 21.2278 23.2465 20.8683 23.6059C20.5089 23.9654 20.0214 24.1673 19.513 24.1673H11.8464C11.338 24.1673 10.8505 23.9654 10.4911 23.6059C10.1316 23.2465 9.92969 22.759 9.92969 22.2507V10.7507ZM11.8464 16.5007C11.8464 16.2465 11.9473 16.0027 12.127 15.823C12.3068 15.6433 12.5505 15.5423 12.8047 15.5423H18.5547C18.8089 15.5423 19.0526 15.6433 19.2323 15.823C19.4121 16.0027 19.513 16.2465 19.513 16.5007C19.513 16.7548 19.4121 16.9986 19.2323 17.1783C19.0526 17.358 18.8089 17.459 18.5547 17.459H12.8047C12.5505 17.459 12.3068 17.358 12.127 17.1783C11.9473 16.9986 11.8464 16.7548 11.8464 16.5007ZM12.8047 19.3757C12.5505 19.3757 12.3068 19.4766 12.127 19.6563C11.9473 19.8361 11.8464 20.0798 11.8464 20.334C11.8464 20.5882 11.9473 20.8319 12.127 21.0116C12.3068 21.1914 12.5505 21.2923 12.8047 21.2923H18.5547C18.8089 21.2923 19.0526 21.1914 19.2323 21.0116C19.4121 20.8319 19.513 20.5882 19.513 20.334C19.513 20.0798 19.4121 19.8361 19.2323 19.6563C19.0526 19.4766 18.8089 19.3757 18.5547 19.3757H12.8047Z"
+     fill="#DB6255"
+     id="path3"
+     style="fill:#5b9ffe;fill-opacity:1" />
+</svg>

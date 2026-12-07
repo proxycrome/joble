@@ -1,0 +1,36 @@
+<div class="meeting-card" role="button" (click)="openMeetingDetails()">
+  <div class="meeting-card-body">
+    <div class="card-header zt-d-flex justify-content-between">
+      <p>Meeting ID: {{ meetingId | uppercase }}</p>
+      <div>
+        <!-- <button class="zt-btn menu-btn" [matMenuTriggerFor]="menu">
+          <img [src]="iconBaseUrl + 'ellipsis-light.svg'" />
+        </button>
+
+        <mat-menu #menu="matMenu" class="meeting-menu">
+          <ng-template matMenuContent>
+            <button mat-menu-item>Edit</button>
+            <button mat-menu-item>Delete</button>
+          </ng-template>
+        </mat-menu> -->
+      </div>
+    </div>
+
+    <p class="title">{{ name }}</p>
+    <div class="time-pane zt-d-flex align-items-center">
+      <img [src]="iconBaseUrl + 'clock-light.svg'" />
+
+      <span>{{ time }}</span>
+    </div>
+
+    <!-- Attendees -->
+    <div></div>
+    <!-- Attendees -->
+
+    <!-- CTA -->
+    <div>
+      <button class="zt-btn zt-cta-btn">Join Meeting</button>
+    </div>
+    <!-- CTA -->
+  </div>
+</div>

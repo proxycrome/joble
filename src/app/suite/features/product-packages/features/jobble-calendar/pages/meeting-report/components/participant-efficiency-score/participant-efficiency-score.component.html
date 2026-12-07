@@ -1,0 +1,193 @@
+<div
+  style="
+    box-shadow: 0px 4px 4px 0px #0000000d, 0px 2px 10px 0px #008cfe1a;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e9f4;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+  "
+>
+  <div style="flex: 1 1; display: flex; flex-direction: column; gap: 10px">
+    <div style="padding: 10px">
+      <!-- Badge -->
+      <div
+        style="
+          background-color: #eaf4ff;
+          border-radius: 30px;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          width: max-content;
+          padding: 5px 15px;
+        "
+      >
+        <span
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #ffffff;
+            border-radius: 50%;
+          "
+        >
+          <img [src]="Icons.logo" [width]="20" [height]="20" />
+        </span>
+        <span style="font-size: 10px; color: #07c0ea">
+          Joble Meeting Efficiency Score
+        </span>
+      </div>
+      <!-- Badge -->
+
+      <!-- Score -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 5px;
+          margin-bottom: 10px;
+        "
+      >
+        <div style="display: flex; flex-direction: column">
+          <p
+            style="margin: 0; font-size: 18px; font-weight: 700; color: #5d6481"
+          >
+            Design Meeting
+          </p>
+          <p style="font-size: 11px; color: #5d6481; margin: 0">
+            A meeting for all the designers at Lucid Company
+          </p>
+        </div>
+
+        <p style="margin: 0; font-size: 25px; font-weight: 700; color: #19213d">
+          {{ 90 }}%
+        </p>
+      </div>
+      <!-- Score -->
+
+      <!-- Owner -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 12px;
+          color: #868da6;
+        "
+      >
+        <div style="display: flex; align-items: center">
+          <p style="margin: 0">
+            Created By {{ user?.FirstName }} {{ user?.LastName }}
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 5px">
+          <img [src]="Icons.calendar" [width]="20" [height]="20" />
+          <span>{{ createdAt | date : 'MMMM d, y' }}</span>
+        </div>
+      </div>
+      <!-- Owner -->
+    </div>
+
+    <!-- Analysis -->
+    <div style="display: flex; border-top: 1px solid #e0e9f4">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          width: 50%;
+          border-right: 1px solid #e0e9f4;
+          flex: 1 1;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            height: 50%;
+            padding: 10px;
+            border-bottom: 1px solid #e0e9f4;
+          "
+        >
+          <p style="font-size: 13px; font-weight: 600; margin: 0">
+            Stakeholder Analysis
+          </p>
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 12px">Skill Match</span>
+            <span style="font-size: 12px">{{ 5 }}%</span>
+          </div>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            height: 50%;
+            padding: 10px;
+          "
+        >
+          <p style="font-size: 13px; font-weight: 600; margin: 0">
+            Agenda Score
+          </p>
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 12px">Agenda Creation</span>
+            <span style="font-size: 12px">{{ 13 }}%</span>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          width: 50%;
+          flex: 1 1;
+          padding: 10px;
+          gap: 5px;
+        "
+      >
+        <p style="font-size: 13px; font-weight: 600; margin: 0">
+          Meeting Analysis
+        </p>
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b">Attendance</span>
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b">Punctuality</span>
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b"
+            >Engagement and Participation</span
+          >
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b"
+            >Action Item Completion</span
+          >
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b">Agenda Adherence</span>
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between">
+          <span style="font-size: 12px; color: #64748b"
+            >Duration Effectiveness</span
+          >
+          <span style="font-size: 12px; font-weight: 500">{{ 5 }}%</span>
+        </div>
+      </div>
+    </div>
+    <!-- Analysis -->
+  </div>
+</div>

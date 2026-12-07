@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  width: 100%;
+  position: relative;
+
+  &:hover {
+    .todo-card {
+      height: auto;
+      min-height: 100%;
+    }
+  }
+}
+
+.todo-card {
+  box-shadow: 4px -4px 8px 0px #0619111f inset,
+    1.37px 1.37px 24.71px 0px #0000000d;
+  background-color: #fefefe;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Rubik';
+  height: 100%;
+  max-width: 14rem;
+  overflow: hidden;
+  user-select: none;
+  will-change: height;
+  transition: all 200ms ease-in;
+
+  .todo-card-header {
+    display: flex;
+    gap: 8px;
+    min-width: 13rem;
+    padding: 1rem 0.5rem 0rem 1rem;
+  }
+
+  .todo-badge {
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 400;
+    min-width: 3rem;
+    padding: 4px 8px;
+    text-align: center;
+
+    &.todo-badge-warning {
+      background-color: #fdead3;
+      color: #f79521;
+    }
+
+    &.todo-badge-primary {
+      background-color: #eff8ff;
+      color: #333333;
+    }
+  }
+
+  .todo-card-body {
+    flex: 1 1;
+    min-width: 13rem;
+    padding: 1rem;
+    color: #333333;
+
+    .content {
+      padding-left: 0.65rem;
+      position: relative;
+
+      &::before {
+        background-color: #ffbffa;
+        border-radius: 8px;
+        content: '';
+        display: block;
+        width: 4px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+      }
+
+      .title {
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 0;
+      }
+
+      .subtitle {
+        font-size: 10px;
+        font-weight: 300;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .todo-card-footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0rem 1rem 0.95rem 1rem;
+
+    .action-pane {
+      align-items: center;
+      display: flex;
+      gap: 5px;
+
+      button {
+        font-size: 8px;
+        border-radius: 6.5px;
+        background-color: #eff8ff;
+        padding: 4px 8px;
+        min-width: 2rem;
+
+        img {
+          height: 12px;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .meeting-menu {
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  color: #333333;
+
+  .mat-mdc-menu-item {
+    min-height: 35px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+
+    .mdc-list-item__primary-text {
+      font-size: 0.85rem !important;
+    }
+  }
+}

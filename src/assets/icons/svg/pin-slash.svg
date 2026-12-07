@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 24 24"
+   fill="none"
+   version="1.1"
+   id="svg2"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <path
+     id="path3"
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:currentColor;stroke-width:1.25829;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+     d="M 4.3705021,3.4183409 3.3052046,4.4837124 19.629349,20.807931 20.694795,19.74256 11.69377,10.741609 Z M 8.3392138,3.1919218 V 4.869679 l 1.6776832,0.8388787 v 1.224698 l 1.677684,1.6777574 V 4.869679 h 1.677757 v 5.419018 L 17.566657,14.4839 V 12.419439 L 15.050096,9.9028773 V 5.7085577 L 16.727779,4.869679 V 3.1919218 Z m 1.6776832,5.8720769 v 7.372e-4 l 1.605208,1.6052081 3.69e-4,-3.68e-4 z M 9.3705966,10.549178 7.5003351,12.419439 v 2.516562 h 4.1942459 v 3.355515 l 0.838878,2.516562 0.838879,-2.516562 V 14.936001 H 13.75742 L 12.079736,13.258318 H 9.1780187 v -0.144286 l 1.3787163,-1.378716 z m 4.8398824,2.70914 1.677684,1.677683 h 8.11e-4 l -1.677757,-1.677683 z" />
+</svg>

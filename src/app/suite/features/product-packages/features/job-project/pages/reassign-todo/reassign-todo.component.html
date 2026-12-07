@@ -1,0 +1,49 @@
+<div class="top">
+    <div class="flex-el">
+        <div class="img-circle"><img [src]="iconBaseUrl + 'user-add.svg'  " width="20" alt=""></div>
+        <div>
+            <div class="topic">Reassign Todo Members</div>
+            <div class="det">Select and Reassign your todo to members</div>
+        </div>
+    </div>
+    <div (click)="close()" class="close-icon"><mat-icon>close</mat-icon></div>
+</div>
+
+<div style="padding: 20px;" class="flex-el">
+    <app-searchbox (exportSearchTerm)="searchUser($event)"></app-searchbox>
+    <div class="filter"><mat-icon class="material-symbols-outlined">instant_mix</mat-icon></div>
+</div>
+
+<mat-divider style="border-color: #CACACA;"></mat-divider>
+
+<div class="list-wrap">
+    <app-modal-loading *ngIf="listLoading"></app-modal-loading>
+
+    <div class="list" *ngFor="let user of userTeamMembers; let i = index" (click)="select(user)">
+        <div class="flex-el">
+            <div *ngIf="user.photoURL"><img [src]="user.photoURL" 
+                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                class="img-circle" alt=""></div>
+            <div *ngIf="!user.photoURL" class="img-circle txt" [ngStyle]="{'background-color': colors ? colors[i] : '#07C0EA'}" id="txt">{{user.avatarText}}</div>
+            <div>
+                <div class="topic">{{user.name}}</div>
+                <div class="det">{{user.email}}</div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <div class="assigned" *ngIf="user.assigned">Assigned</div>
+            <div *ngIf="!user.selected"><mat-icon>radio_button_unchecked</mat-icon></div>
+            <div *ngIf="user.selected"><mat-icon style="color: #07C0EA;">check_circle</mat-icon></div>
+        </div>
+    </div>
+</div>
+
+<div class="zt-mt-1 zt-py-1 zt-px-1">
+    <button mat-flat-button color="primary" (click)="save()" class="mat-submit-btn" [disabled]="loading">
+        <div *ngIf="loading">
+            <mat-progress-spinner diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+        </div>
+        <span *ngIf="!loading">Save</span>
+    </button>
+</div>

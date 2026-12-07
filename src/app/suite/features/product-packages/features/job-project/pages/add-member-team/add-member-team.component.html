@@ -1,0 +1,45 @@
+<div class="top">
+    <div class="flex-el">
+        <div class="img-circle"><img [src]="iconBaseUrl + 'user-add.svg'  " width="20" alt=""></div>
+        <div>
+            <div class="topic">Add Team Members</div>
+            <div class="det">Choose the people who want to add to <b>{{data.team.name}}</b> Team</div>
+        </div>
+    </div>
+    <div (click)="close()" class="close-icon"><mat-icon>close</mat-icon></div>
+</div>
+
+<div style="padding: 20px;" class="flex-el">
+    <app-searchbox (exportSearchTerm)="searchUser($event)"></app-searchbox>
+    <div class="filter"><mat-icon class="material-symbols-outlined">instant_mix</mat-icon></div>
+</div>
+
+<mat-divider style="border-color: #CACACA;"></mat-divider>
+
+<div class="list-wrap">
+    <div class="list" *ngFor="let user of userTeamMembers; let i = index" (click)="select(user)"
+        [ngStyle]="{'pointer-events': user.disabled ? 'none' : 'unset'}">
+        <div class="flex-el">
+            <div *ngIf="user.photoURL"><img [src]="user.photoURL"
+                    onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';" class="img-circle" alt=""></div>
+            <div *ngIf="!user.photoURL" class="img-circle txt"
+                [ngStyle]="{'background-color': colors ? colors[i] : '#07C0EA'}" id="txt">{{user.avatarText}}</div>
+            <div>
+                <div class="topic">{{user.name}}</div>
+                <div class="det">{{user.email}}</div>
+            </div>
+        </div>
+
+        <div *ngIf="!user.disabled">
+            <div *ngIf="!user.selected"><mat-icon>radio_button_unchecked</mat-icon></div>
+            <div *ngIf="user.selected"><mat-icon style="color: #07C0EA;">check_circle</mat-icon></div>
+        </div>
+
+        <div *ngIf="user.disabled" class="mem-txt">Already a member</div>
+    </div>
+</div>
+
+<div class="zt-mt-1 zt-py-1 zt-px-1">
+    <button mat-flat-button color="primary" (click)="save()" [disabled]="saveLoading"
+        class="mat-submit-btn">Save</button>
+</div>

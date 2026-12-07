@@ -1,0 +1,19 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven">
+  <div
+    class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400"
+  >
+    <ng-container *ngIf="config.label">
+      <label [class.gray-label]="isGrouped">{{ config.label }}</label>
+    </ng-container>
+
+    <textarea
+      class="form-element"
+      [rows]="rows"
+      [attr.placeholder]="config.placeholder"
+      [value]="config.value"
+      (blur)="exportValue()"
+      [formControl]="myInput"
+      appFirstLetterCapitalize
+    ></textarea>
+  </div>
+</div>

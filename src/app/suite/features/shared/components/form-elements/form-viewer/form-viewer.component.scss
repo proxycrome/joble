@@ -1,0 +1,26 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+
+  .label {
+    font-size: 0.75rem;
+    padding: 5px 0;
+  }
+}
+
+::ng-deep app-form-viewer {
+  .mat-mdc-radio-button.mat-accent {
+    --mat-radio-checked-ripple-color: #07c0ea;
+    --mdc-radio-selected-icon-color: #07c0ea;
+  }
+
+  .mdc-radio:hover {
+    --mdc-radio-selected-hover-icon-color: #07c0ea;
+    --mdc-radio-selected-hover-icon-color: #07c0ea;
+  }
+
+  label {
+    font-size: 0.75rem;
+  }
+}

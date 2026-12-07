@@ -1,0 +1,61 @@
+<div class="cover">
+    <div>
+        <div class="title">Filter</div>
+        <div>
+            <ng-container *ngFor="let filter of filterMenu">
+                <div style="position: relative;">
+                    <div class="menus"
+                        (click)="menuSelected == filter.type ? menuSelected = '' :menuSelected = filter.type">
+                        <div class="menu">
+                            <div style="font-weight: 500;">{{filter.name}}</div>
+                            <div class="selected">{{filter.selected}}</div>
+                        </div>
+                        <div><mat-icon>keyboard_arrow_right</mat-icon></div>
+                    </div>
+
+                    <div class="submenu" *ngIf="menuSelected == filter.type">
+                        <ng-container [ngSwitch]="filter.type">
+                            <ng-container *ngSwitchCase="DATE.type">
+                                <div class="filter-title">{{DATE.name}}</div>
+                                <div style="margin-top: 10px; overflow: auto;">
+                                    <ng-container *ngFor="let opt of DATE.options">
+                                        <div class="option" (click)="filter.selected = opt">
+                                            <div>{{opt}}</div>
+                                            <div
+                                                [ngStyle]="{'visibility': opt == filter.selected ? 'visible' : 'hidden'}">
+                                                <mat-icon color="primary" class="text-lg">check</mat-icon>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </ng-container>
+
+                            <ng-container *ngSwitchCase="ACTIVITY.type">
+                                <div class="filter-title">{{ACTIVITY.name}}</div>
+                                <div style="margin-top: 10px; overflow: auto;">
+                                    <ng-container *ngFor="let opt of ACTIVITY.options">
+                                        <div (click)="selectActivity(opt)" class="option">
+                                            <div class="menu">
+                                                <div><img [src]="'assets/icons/log-icons/'+ opt.icon + '.svg'" alt="">
+                                                </div>
+                                                <div>{{opt.name}}</div>
+                                            </div>
+                                            <div>
+                                                <mat-checkbox color="primary" [checked]="opt.selected"></mat-checkbox>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </ng-container>
+                        </ng-container>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="w-full">
+        <button mat-flat-button color="primary" class="mat-submit-btn zt-mt-1" (click)="applyFilter()">Apply
+            Filter</button>
+    </div>
+</div>

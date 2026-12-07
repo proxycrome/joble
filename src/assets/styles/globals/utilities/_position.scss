@@ -1,0 +1,51 @@
+@each $breakpoint in map-keys($grid-breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+        .zt-p#{$infix}-fixed {
+            position: fixed !important;
+        }
+        .zt-p#{$infix}-relative {
+            position: relative !important;
+        }
+        .zt-p#{$infix}-absolute {
+            position: absolute !important;
+        }
+        .zt-p#{$infix}-static {
+            position: static !important;
+        }
+        .zt-p#{$infix}-sticky {
+            position: sticky !important;
+        }
+        .zt-p#{$infix}-inherit {
+            position: inherit !important;
+        }
+    }
+}
+
+.zt-p-relative {
+  position: relative;
+}
+
+@for $i from 0 through 50 {
+    .zt-top-#{$i} {
+        top: #{$i}px;
+    }
+}
+
+@for $i from 0 through 50 {
+    .zt-bottom-#{$i} {
+        bottom: #{$i}px;
+    }
+}
+
+@for $i from 0 through 50 {
+    .zt-right-#{$i} {
+        right: #{$i}px;
+    }
+}
+
+@for $i from 0 through 50 {
+    .zt-left-#{$i} {
+        left: #{$i}px;
+    }
+}

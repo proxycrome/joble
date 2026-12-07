@@ -1,0 +1,22 @@
+<div class="outreach-card">
+  <div class="outreach-card-body">
+    <div class="header zt-d-flex zt-gap-10 align-items-center">
+      <button type="button" class="zt-btn zt-btn-primary" (click)="onGoBack()">
+        <app-svg-icon [icon]="'arrow-dash-left'" [size]="20"></app-svg-icon>
+      </button>
+      <p class="title">Automate Outreach</p>
+    </div>
+
+    <div class="zt-d-flex flex-column zt-gap-10 zt-p-1">
+      <ng-container *ngFor="let action of actions">
+        <button
+          class="zt-btn action-btn"
+          type="button"
+          (click)="onSelect(action.view)"
+        >
+          {{ action.title }}
+        </button>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="zt-d-flex flex-column">
+  <form-select-search
+    [config]="{ options: timezones, value: selectedTimezone }"
+    (fieldValue)="setTimezone($event)"
+  ></form-select-search>
+
+  <ng-container *ngFor="let schedule of schedules">
+    <app-time-schedule
+      [id]="schedule.id"
+      [start]="schedule.start"
+      [end]="schedule.end"
+      [weekDay]="schedule.weekDay"
+      (timeChanged)="timeChanged($event)"
+      [enabled]="schedule.available"
+    ></app-time-schedule>
+  </ng-container>
+
+  <div class="p-2 zt-t-right">
+    <button class="zt-btn zt-btn-primary" type="button" (click)="save()">
+      Save Changes
+    </button>
+  </div>
+</div>

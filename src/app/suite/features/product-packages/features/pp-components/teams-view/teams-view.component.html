@@ -1,0 +1,67 @@
+<div class="teams-view-wrap zt-px-3 zt-py-1 zt-d-flex zt-column-gap-20">
+    <div class="flex-1 zt-row-gap-15 zt-d-grid">
+        <div *ngFor="let team of teams; let i=index" class="team-card zt-max-h-150 zt-d-flex justify-content-between align-items-center" [routerLink]="'/suite/pkg/project/team/' + $any(team.Team)?.Id +'/'+ $any(team.Team)?.Name"  [ngStyle]="{'background':bg_colors[i % bg_colors.length]}">
+            <div class="team-details zt-d-grid zt-row-gap-8">
+                <div class="team-name zt-fs-16 zt-fw-400">{{$any(team.Team)?.Name}}</div>
+                <!-- <div class="team-stat zt-fs-13 zt-fw-200">{{team.AdminCount}} Admin, {{team.TeamMemberCount}} Team members</div> -->
+                <div class="team-stat zt-fs-13 zt-fw-200"> {{team.Members.length}} Team members</div>
+                <div class="createdAt zt-fs-13 zt-fw-200">Created on {{$any(team.Team)?.CreatedAt | date }}</div>
+            </div>
+            <div class="team-members">
+                <stacked-avatars-two 
+                    [padding]=2 
+                    [height]=34 
+                    [width]=34
+                    [imagesAndIds]="teamsTransform[i]?.Members || []" 
+                    [fontSize]="12">
+                </stacked-avatars-two>
+            </div>
+            <div class="arrow zt-d-flex align-items-center">
+                <img class="zt-w-20" [src]="iconBaseUrl + 'go-back.png'" alt="">
+            </div>
+        </div>
+
+        <div *ngIf="!teams.length">
+            Create Teams to view Team members
+        </div>
+    </div>
+
+    <div class="" style="max-width: 40%;">
+        <div class="pending-invites">
+            <div class="zt-d-flex justify-content-between align-items-center zt-gap-20">
+                <span>Pending invites ({{avatars2?.length || 0}})</span>
+                <!-- <div class="new-invite" routerLink="/suite/pkg/project/team/members/invite">+ Invite New</div> -->
+            </div>
+
+            <div class="invitees zt-d-flex flex-wrap justify-content-start zt-mt-1 zt-gap-5">
+                <div class="invitee " *ngFor="let invitee of avatars2; let i = index">
+                    <div class="inv">{{i+1}} {{invitee?.Email}}</div>
+                    <!-- <initials-widget [fullname]="invitee.Email || ''"></initials-widget> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="zt-d-block zt-h-20"></div>
+
+        <div class="pending-invites team-chart">
+            <div class="zt-fs-16">Team Composition</div>
+
+            <div class="zt-d-flex zt-gap-20 align-items-center zt-mt-1">
+                <!-- <team-doughnut-chart></team-doughnut-chart> -->
+                <team-doughnut-chart-two class="bar-chart zt-p-absolute" [data]="data"
+                (dataPointHover)="onDataPointHovered($event)" [colorsArr]="chartColors"></team-doughnut-chart-two>
+    
+                <div class="legend-wrap">
+                    <div class="legend zt-d-flex align-items-center zt-column-gap-10 zt-row-gap-30" *ngFor="let team of teams; let i=index">
+                        <div class="indicator" [ngStyle]="{'background':chartColors[i % chartColors.length]}"></div>
+                        <div class="team-name zt-fs-14">{{$any(team.Team)?.Name}}</div>
+                        <div class="member-count zt-fs-22 zt-fw-400">{{team.Members.length}}</div>
+                    </div>
+                    <div *ngIf="!teams.length">
+                        Create Teams to show composition
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

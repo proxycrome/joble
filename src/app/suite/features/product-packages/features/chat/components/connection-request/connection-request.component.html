@@ -1,0 +1,170 @@
+<div class="container">
+  <div class="header">
+    <div class="page-title-container">
+      <span class="page-title">All Contacts</span>
+    </div>
+  </div>
+
+  <div *ngIf="memberDB.length > 0">
+    <div class="menu zt-d-flex m-4" style="margin-bottom: 10px">
+      <app-searchbox
+        [placeHolder]="'Search For Team Members'"
+        [borderRadius]="'5px'"
+        [curvedBorder]="true"
+        (exportSearchTerm)="searchMembers($event)"
+      ></app-searchbox>
+
+      <button class="zt-btn filter-btn" [matMenuTriggerFor]="filterMenu">
+        <div class="zt-d-flex flex-nowrap align-items-center">
+          <span>Filter&nbsp;By</span>
+          <img [src]="iconBase + 'chevron_down.svg'" />
+        </div>
+      </button>
+
+      <mat-menu #filterMenu="matMenu" class="filter-menu" xPosition="before">
+        <p class="filter-caption">Filter By</p>
+
+        <ng-container *ngFor="let option of filterOptions">
+          <button
+            mat-menu-item
+            [ngClass]="{ active: selectedFilter === option }"
+            (click)="filter(option)"
+          >
+            <div class="zt-d-flex align-items-center menu-item-content">
+              <span class="active-check">
+                <img
+                  alt=""
+                  [src]="iconBase + 'check-black.svg'"
+                  *ngIf="selectedFilter === option"
+                />
+              </span>
+              <span>{{ option | titlecase }}</span>
+            </div>
+          </button>
+        </ng-container>
+      </mat-menu>
+    </div>
+  </div>
+
+  <div class="members-pane">
+    <div class="loading-pane" *ngIf="memberDB.length === 0">
+      <img src="{{ imageAssets }}/team-discussing.png" />
+      <p>Team members will show up here</p>
+    </div>
+
+    <ng-container *ngIf="teamMembers.length > 0">
+      <div class="zt-row member-header">
+        <div class="zt-col-5">
+          <p class="mb-0">CONTACT</p>
+        </div>
+        <div class="zt-col-3">
+          <p class="mb-0">ROLE</p>
+        </div>
+        <div class="zt-col-3">
+          <p class="mb-0">PHONE NUMBER</p>
+        </div>
+      </div>
+    </ng-container>
+
+    <label
+      [for]="'user-' + member.Id"
+      *ngFor="let member of teamMembers"
+      class="user-card"
+    >
+      <div class="zt-row align-items-center">
+        <div class="zt-col-5 pl-0">
+          <div class="zt-d-flex align-items-center gap-2">
+            <app-avatar
+              [user]="{
+                username: member.FirstName + ' ' + member.LastName,
+                profilePictureUrl: member.ProfilePictureUrl
+              }"
+              [filled]="true"
+              [size]="36"
+            ></app-avatar>
+
+            <span class="member-name">
+              {{ member.FirstName }} {{ member.LastName }}
+            </span>
+          </div>
+        </div>
+        <div class="zt-col-3">
+          <span class="member-role">{{ member.Designation || 'NA' }}</span>
+        </div>
+        <div class="zt-col-3">
+          <span class="member-role">{{ member.PhoneNumber }}</span>
+        </div>
+        <div class="zt-col-1 pr-0">
+          <div class="zt-d-flex justify-content-end">
+            <input
+              [id]="'user-' + member.Id"
+              type="checkbox"
+              (click)="addRemoveMember(member)"
+              [value]="member"
+              [checked]="selected[member.Id]"
+              name="selectedUser"
+              class="zt-input-check"
+            />
+          </div>
+        </div>
+      </div>
+    </label>
+  </div>
+
+  <div class="zt-d-flex justify-content-between align-item-center gap-2">
+    <div class="slider-pane">
+      <app-slider
+        [slideToShow]="'3'"
+        [slideReveal]="true"
+        [mobileShowTwoSlide]="true"
+        [showNav]="true"
+      >
+        <ng-container *ngFor="let member of selectedMembers">
+          <app-slide>
+            <div class="selected-user">
+              <div class="zt-d-flex align-items-center gap-2 username-pane">
+                <app-avatar
+                  [filled]="true"
+                  [user]="{
+                    username: member.FirstName + ' ' + member.LastName,
+                    profilePictureUrl: member.ProfilePictureUrl
+                  }"
+                  [size]="25"
+                ></app-avatar>
+                <p class="mb-0 zt-t-truncate">
+                  {{ member.FirstName }}
+                </p>
+              </div>
+
+              <mat-icon (click)="addRemoveMember(member)">close</mat-icon>
+            </div>
+          </app-slide>
+        </ng-container>
+      </app-slider>
+    </div>
+
+    <div class="zt-d-flex justify-content-between align-item-center gap-2">
+      <button
+        class="submit-btn btn-light"
+        mat-button
+        type="button"
+        (click)="close()"
+      >
+        Cancel
+      </button>
+
+      <button
+        *ngIf="!isProcessing"
+        class="submit-btn"
+        mat-button
+        type="button"
+        (click)="sendRequest()"
+      >
+        Start Chat
+      </button>
+      <div *ngIf="isProcessing">
+        <mat-spinner diameter="20" strokeWidth="3"></mat-spinner>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+//
+
+.pkgs-tray {
+    right: -20px;
+    top: 20px;
+    background: white;
+    padding: 30px;
+    box-shadow: 0px 2px 10px rgb(0 140 254 / 8%);
+    border-radius: 10px;
+    border: 1px solid #f8f9fa;
+    z-index: 20;
+    gap: 30px;
+
+    .tray-row {
+        column-gap: 30px;
+        justify-content: space-between;
+    }
+
+    .pkg-single {
+        min-width: 80px;
+        text-align: center;
+        cursor: pointer;
+
+        .pkg-img {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 10px;
+
+            img {
+                max-height: 30px;
+                min-height: 30px;
+            }
+
+        }
+
+        .zt-blue {
+            color: var(--blue);
+        }
+
+        .pkg-action {
+            font-weight: 600;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+    }
+}

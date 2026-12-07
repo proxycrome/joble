@@ -1,0 +1,18 @@
+<ng-container *ngIf="isMinimised && session">
+  <div class="mini-call-card">
+    <div class="avatar-wrapper">
+      <app-ai-avatar></app-ai-avatar>
+      <button class="zt-btn mic-btn" type="button" (click)="toggleMute()">
+        <app-svg-icon [icon]="micIcon" [size]="15"></app-svg-icon>
+      </button>
+    </div>
+
+    <button class="zt-btn end-call-btn" type="button" (click)="hangUp()">
+      <app-svg-icon [icon]="'phone-down'" [size]="20"></app-svg-icon>
+    </button>
+
+    <button class="zt-btn maximize-call-btn" type="button" (click)="restore()">
+      <app-svg-icon [icon]="'expand'" [size]="20"></app-svg-icon>
+    </button>
+  </div>
+</ng-container>

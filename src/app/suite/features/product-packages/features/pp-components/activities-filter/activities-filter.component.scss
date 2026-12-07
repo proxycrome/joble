@@ -1,0 +1,41 @@
+
+.activities-filter-wrap{
+    border: 1px solid #F2F2F2;
+    padding: 6px 16px;
+
+   select, input[type=date], .select  {
+        font-size: 14px;
+        font-family: inherit;
+        font-weight: 300 !important;
+        padding:2px;
+        border:none;
+        background-repeat: no-repeat;
+        background-position: right;
+        background-size: 20px;
+        -webkit-appearance: none;
+        outline: none;
+        color: #5b5b5b;
+
+        option {
+            font-weight: 300 !important;
+        }
+      }
+    
+      input[type=date] {
+        outline: none;
+        outline-style: none;
+        border: none;
+        font-size: 14px;
+        font-weight: 400 !important;
+    }
+
+    input[type="date"]::-webkit-inner-spin-button,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        opacity: 0;;
+        -webkit-appearance: none;
+    }
+
+    .date-label {
+        background: white;
+    }
+}

@@ -1,0 +1,9 @@
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="AiPhoneViews.Main">
+    <app-dial-pad
+      [callData]="callData"
+      (goBack)="onGoBack()"
+      (call)="initiateCall($event)"
+    ></app-dial-pad>
+  </ng-container>
+</ng-container>

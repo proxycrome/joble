@@ -1,0 +1,87 @@
+$spacing: 10px;
+$grey: #e0e9f4;
+$grey-light: #fafafa;
+
+.chat-menubar-card {
+  border: 1px solid #e3e3e3;
+  border-radius: 20px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+
+  > .card-body {
+    flex: 1 1;
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing;
+    padding: $spacing;
+
+    > .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .back-btn {
+        background-color: #ffffff;
+        border: 0;
+
+        img {
+          --size: 15px;
+          width: var(--size);
+          height: var(--size);
+        }
+      }
+
+      .icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .title {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: -webkit-box;
+        line-clamp: 1;
+        height: 1.3rem;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    > .menu {
+      display: flex;
+      gap: $spacing;
+
+      button {
+        --size: 35px;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        border: 1px solid $grey-light;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+        transition: all 0.3s ease-in-out;
+
+        &:not(.active):hover {
+          background-color: $grey;
+        }
+
+        &.active {
+          border-color: #8de8fd;
+          background-color: #f5fdff;
+        }
+
+        img {
+          --size: 20px;
+          width: var(--size);
+          height: var(--size);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<div class="popover-options-wrap">
+    <!-- <div class="zt-p-relative" (clickOutside)="showOptions = false"> -->
+    <div class="zt-p-relative">
+
+        <!-- <div class="multi-select-options zt-p-absolut" *ngIf="showOptions" (click)="$event.stopPropagation()"> -->
+        <div class="multi-select-options zt-p-absolut" (click)="$event.stopPropagation()">
+            <div class="multi-select-option" 
+                *ngFor="let option of options; 
+                let i=index;
+                trackBy: trackByMethod" 
+                (click)="exportSelection(option, i); selectAll = false">
+                {{option.name}}
+
+                <i class="ri-checkbox-blank-line cursor-pointer" 
+                    *ngIf="!selectedOptions.includes(option.id)">
+                </i>
+                <i *ngIf="selectedOptions.includes(option.id)" class="ri-checkbox-line cursor-pointer"></i>
+            </div>
+
+            <div class="multi-select-option" style="border-top: 1px solid #eee;" (click)="togglesSelectAll();">
+                Select All
+                <i class="ri-checkbox-blank-line cursor-pointer" *ngIf="!selectAll; else selected"></i>
+                <ng-template #selected>
+                    <i class="ri-checkbox-line cursor-pointer"></i>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

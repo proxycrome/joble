@@ -1,0 +1,16 @@
+<div class="initials-wrap">
+    <div class="initials" 
+        [matTooltip]="showTip ? fullname : ''"
+        [matTooltipShowDelay]="tooltipShowDelay"
+        [ngStyle]="{
+            'background-color' : bgColor, 
+            'color': 'white',
+            'text-transform': 'capitalize',
+            'width': width + 'px',
+            'height': height + 'px',
+            'font-size': fontSize + 'px'
+        }">
+        {{fullname.split(' ')[0].split('')[0]}} 
+        <span *ngIf="fullname.split(' ').length > 1">{{fullname.split(' ')[1].split('')[0]}}</span> 
+    </div>
+</div>

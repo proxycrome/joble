@@ -1,0 +1,145 @@
+<div class="add-members-wrap" (click)="closeDialog()">
+    <div class="members-dialog zt-p-1" (click)="$event.stopPropagation()">
+
+        <section class="header zt-py-05 zt-px-05">
+            <div class="info zt-d-flex justify-content-between">
+                <div class="zt-d-flex zt-column-gap-10">
+                    <div class="avatar">
+                        <!-- <img [src]="iconBaseUrl + 'user-add.png'" alt=""> -->
+                        <svg width="50" height="50" viewBox="0 0 55 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="27.25" cy="27" r="27" fill="#CCE8FF" />
+                            <path
+                                d="M29.5163 19.5084C28.8163 18.9751 27.9497 18.6667 26.9997 18.6667C24.6997 18.6667 22.833 20.5334 22.833 22.8334C22.833 25.1334 24.6997 27.0001 26.9997 27.0001C29.2997 27.0001 31.1663 25.1334 31.1663 22.8334"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M19.8418 35.3333C19.8418 32.1083 23.0501 29.5 27.0001 29.5C27.8001 29.5 28.5751 29.6083 29.3001 29.8083"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M35.3337 32.0001C35.3337 32.2667 35.3003 32.5251 35.2337 32.7751C35.1587 33.1084 35.0253 33.4334 34.8503 33.7167C34.2753 34.6834 33.217 35.3334 32.0003 35.3334C31.142 35.3334 30.367 35.0084 29.7837 34.4751C29.5337 34.2584 29.317 34.0001 29.1503 33.7167C28.842 33.2167 28.667 32.6251 28.667 32.0001C28.667 31.1001 29.0253 30.2751 29.6087 29.6751C30.217 29.0501 31.067 28.6667 32.0003 28.6667C32.9837 28.6667 33.8753 29.0918 34.4753 29.7751C35.0087 30.3668 35.3337 31.1501 35.3337 32.0001Z"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M33.2411 31.9832H30.7578" stroke="#07C0EA" stroke-width="1.125"
+                                stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M31.999 30.7666V33.2583" stroke="#07C0EA" stroke-width="1.125"
+                                stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="zt-pr-05">
+
+                        <ng-container *ngIf="this.invokedBy !== 'add-todo'; else assignTodo">
+                            <div class="zt-fs-18">{{teams.length ? 'Add Teams' : 'Add Team members'}}</div>
+                            <div class="zt-fs-12">Choose the people who will collaborate with you on this project</div>
+                        </ng-container>
+
+                        <ng-template #assignTodo>
+                            <div class="zt-fs-18">Assign To-Do</div>
+                            <div class="zt-fs-12">Choose a team member or invite someone to assign this to-do</div>
+                        </ng-template>
+
+                    </div>
+                </div>
+                <div class="close zt-d-flex justify-content-center align-items-center cursor-pointer"
+                    (click)="closeDialog()">
+                    <i class="ri-close-line zt-fs-18"></i>
+                </div>
+            </div>
+            <div class="search zt-mt-1 zt-mb-05">
+                <app-searchbox (exportSearchTerm)="searchUsers($event)"
+                    placeHolder="Search for people..."></app-searchbox>
+            </div>
+        </section>
+        <section class="search-result" *ngIf="teams.length">
+            <div class="result-list zt-my-1 zt-min-h-200">
+                <ng-container *ngIf="teams">
+                    <div *ngIf="!teams.length"
+                        class="zt-d-flex justify-content-center align-items-center zt-h-200 zt-py-05 zt-px-1 zt-mb-1">
+                        No Team matches your search
+                    </div>
+
+                    <div class="result-item zt-d-flex zt-column-gap-20 zt-py-05 zt-px-1 zt-mb-1"
+                        *ngFor="let team of teams">
+                        <div class="user-avatar">
+                            <!-- <img [src]="imageBaseUrl + 'avatar-2.jpg'" alt=""> -->
+                            <initials-widget [fullname]="team?.Team.Name|| ''" [width]="40" [height]="40"
+                                [fontSize]="14"></initials-widget>
+                        </div>
+                        <div class="user-details zt-fs-13 zt-d-grid">
+                            <div>{{ team?.Team.Name }}</div>
+                            <div>{{ team?.Members.length}} member(s)</div>
+                        </div>
+                        <div class="user-selection zt-d-flex justify-content-center align-items-center"
+                            *ngIf="team?.Team.Id">
+                            <span class="radio-btn cursor-pointer" [class.selected]="selectedTeams.includes(team)"
+                                (click)="toggleteam(team)">
+                                <i class="ri-check-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </section>
+
+        <section class="search-result" *ngIf="allUsers.length">
+            <div class="result-list zt-my-1 zt-min-h-200">
+                <ng-container>
+                    <div *ngIf="!cachedUsers.length"
+                        class="zt-d-flex justify-content-center align-items-center zt-h-200 zt-py-05 zt-px-1 zt-mb-1">
+                        No User Name or Email matches your search
+                    </div>
+
+                    <div class="result-item zt-d-flex zt-column-gap-20 zt-py-05 zt-px-1 zt-mb-1"
+                        *ngFor="let tenantUser of cachedUsers">
+                        <div class="user-avatar">
+                            <div *ngIf="tenantUser.ProfilePictureUrl">
+                                <img [src]="tenantUser.ProfilePictureUrl"
+                                    onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';" class="img-circle"
+                                    alt="">
+                            </div>
+
+                            <ng-container *ngIf="!tenantUser.ProfilePictureUrl">
+                                <initials-widget [fullname]="tenantUser?.FirstName + ' ' + tenantUser?.LastName || ''"
+                                    [width]="40" [height]="40" [fontSize]="14"></initials-widget>
+                            </ng-container>
+                        </div>
+                        <div class="user-details zt-fs-13 zt-d-grid">
+                            <div>{{ tenantUser?.FirstName }} {{ tenantUser?.LastName }}</div>
+                            <div>{{ tenantUser?.Email}} <span *ngIf="tenantUser?.PhoneNumber"
+                                    class="user-company">{{tenantUser?.PhoneNumber}}</span></div>
+                        </div>
+                        <div class="user-selection zt-d-flex justify-content-center align-items-center"
+                            *ngIf="tenantUser?.Id">
+                            <span class="radio-btn cursor-pointer"
+                                [class.selected]="selectedTenantUsers.includes(tenantUser)"
+                                (click)="toggleSelection(tenantUser)">
+                                <i class="ri-check-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </section>
+
+        <section class="action-btn zt-mt-2">
+            <div class="save-btn cursor-pointer zt-t-center zt-p-05 zt-mb-1" (click)="onSubmit()">Save</div>
+            <div class="invite-btn cursor-pointer zt-t-center zt-p-05" (click)="inviteMembers()"
+                *ngIf="!selectedUserToAvatar?.length">
+                Invite External Team Members
+            </div>
+        </section>
+
+        <!-- <section  class="zt-d-flex zt-my-05 justify-content-end">
+            <stacked-avatars [padding]=1 [height]=30 [width]=30 [imagesAndIds]="selectedUserToAvatar" [fontSize]="12"></stacked-avatars>
+       </section> -->
+
+        <section class="zt-d-flex zt-my-05 justify-content-end">
+            <!-- <stacked-avatars [padding]=1 [height]=30 [width]=30 [imagesAndIds]="selectedUserToAvatar" [fontSize]="12"></stacked-avatars> -->
+            <stacked-avatars-two *ngIf="teams.length" [padding]=1 [height]=30 [width]=30
+                [imagesAndIds]="selectedTeamsAvatar" [fontSize]="12">
+            </stacked-avatars-two>
+
+            <stacked-avatars-two *ngIf="!teams.length" [padding]=1 [height]=30 [width]=30
+                [imagesAndIds]="selectedUserToAvatar" [fontSize]="12">
+            </stacked-avatars-two>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="activity-panel">
+  <!-- Header -->
+  <div class="activity-panel-header justify-content-between">
+    <div class="zt-d-flex gap-2">
+      <div class="zt-d-flex align-items-center gap-2">
+        <app-avatar
+          [user]="senderProfile!"
+          [filled]="true"
+          [size]="35"
+        ></app-avatar>
+        <span class="profile-title">{{ senderProfile.username }}</span>
+      </div>
+
+      <div class="zt-d-flex align-items-center gap-1 action-text">
+        <span>mentioned you</span>
+        <ng-container *ngIf="isCircle">
+          <span>in</span>
+          <button type="button" class="zt-btn cta-btn" (click)="goto()">
+            <div class="btn-content">
+              <span>{{ chatName }}</span>
+            </div>
+          </button>
+          <span>{{ labelText }}</span>
+        </ng-container>
+      </div>
+    </div>
+
+    <div>
+      <button class="zt-btn btn-outline" (click)="goto()">View</button>
+    </div>
+  </div>
+  <!-- Header -->
+
+  <!-- Body -->
+  <div class="activity-panel-body">
+    <app-avatar
+      [user]="senderProfile!"
+      [filled]="true"
+      [size]="25"
+    ></app-avatar>
+
+    <div
+      class="zt-d-flex flex-column zt-w-per-100"
+    >
+      <div>
+        <!-- Header -->
+        <div class="content-header zt-d-flex align-items-center">
+          <div class="zt-d-flex align-items-center gap-2">
+            <span class="title-text">{{ senderProfile.username }}</span>
+            <span class="time-text">
+              {{ activity.createdAt | timeFromNow }}
+            </span>
+          </div>
+        </div>
+        <!-- Header -->
+
+        <!-- Body -->
+        <div class="content-body">
+          <div [innerHTML]="text | safe : 'html'"></div>
+        </div>
+        <!-- Body -->
+      </div>
+
+      <!-- Reaction Pane -->
+      <div *ngIf="groupedReactions.length > 0" class="reaction-pane">
+        <ng-container *ngFor="let reaction of groupedReactions">
+          <app-reaction
+            [reaction]="reaction"
+            [message]="activity.message"
+            [activityId]="activity.id"
+          ></app-reaction>
+        </ng-container>
+        <app-emoji-picker (select)="handleEmojiSelection($event)">
+          <div class="add-reactions-container">
+            <img [src]="iconBaseUrl + 'emoji-happy.svg'" />
+          </div>
+        </app-emoji-picker>
+      </div>
+      <!-- Reaction Pane -->
+    </div>
+  </div>
+  <!-- Body -->
+</div>

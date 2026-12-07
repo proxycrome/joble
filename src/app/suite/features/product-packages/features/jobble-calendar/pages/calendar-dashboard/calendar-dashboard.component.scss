@@ -1,0 +1,214 @@
+:host {
+  .action-card-wrapper {
+    @media screen and (min-width: 986px) {
+      // max-width: 49.5rem;
+      margin: 4rem auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+
+      .action-card {
+        margin-left: 0;
+        margin-right: 0;
+        min-width: 23.75rem;
+        padding: 0.75rem 2rem;
+      }
+    }
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .action-button {
+    padding: 0.75rem 1rem;
+    color: #001c33;
+    font-size: 12px;
+    display: inline-block;
+    font-weight: 500;
+    border: 1px solid #001c33;
+    border-radius: 70px;
+    background: #fff;
+    cursor: pointer;
+
+    &.primary {
+      background: #07C0EA;
+      color: #ffffff;
+      border: none;
+    }
+
+    .icon {
+      margin-right: 0.625rem;
+      width: 18px;
+      height: 18px;
+
+      &.reverse {
+        margin-left: 0.625rem;
+        margin-right: 0;
+      }
+    }
+
+    &.hidden {
+      visibility: hidden;
+    }
+  }
+
+  .action-card {
+    background: #ffffff;
+    /* Colour/White Neutral/60 */
+
+    border: 1px solid #f2f2f2;
+    /* web card shadow */
+
+    box-shadow: 0rem 0.25rem 0.25rem rgba(0, 0, 0, 0.05),
+      0rem 0.125rem 0.625rem rgba(0, 140, 254, 0.1);
+    border-radius: 0.75rem;
+    // margin: 1.375rem auto;
+    max-width: 23.75rem;
+    height: 27rem;
+    padding: 1rem 3.5rem 5.25rem;
+
+    .action-title {
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -1px;
+    }
+
+    .action-button {
+      padding: 0.75rem 2rem;
+      color: #001c33;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid #001c33;
+      border-radius: 0.5rem;
+      background: #fff;
+
+      .icon {
+        margin-right: 0.625rem;
+      }
+    }
+  }
+
+  .nav-wrapper {
+    display: flex;
+    // flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.5rem 0;
+
+    nav {
+      --mdc-tab-indicator-active-indicator-color: #2B9FFE;
+      margin-right: 1rem;
+    }
+  }
+}
+
+::ng-deep {
+  .nav-wrapper {
+    .mat-mdc-tab-link .mdc-tab__text-label {
+      color: #000;
+    }
+
+    .mat-mdc-tab-link:not(.mat-mdc-tab-disabled).mdc-tab--active
+      .mdc-tab__text-label {
+      color: var(--mdc-tab-indicator-active-indicator-color);
+    }
+  }
+}
+
+:host {
+  .btn-select-view {
+    $dimension: 2.5rem;
+    height: $dimension;
+    background: #fff;
+    padding: 0.325rem 0.875rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+  }
+
+  ::ng-deep .mat-mdc-tab-links {
+    width: 30% !important;
+  }
+}
+
+.ai-wrapper {
+  width: 100%;
+  max-width: 623px;
+  border-radius: 20px;
+
+  border: 1px solid #f2f2f2;
+  /* web card shadow */
+
+  box-shadow: 0rem 0.25rem 0.25rem rgba(0, 0, 0, 0.05),
+    0rem 0.125rem 0.625rem rgba(0, 140, 254, 0.1);
+}
+
+@media screen and (max-width: 700px) {
+  .nav-wrapper {
+    flex-direction: column;
+    row-gap: 1.5rem;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+}
+
+.team-action-button {
+  color: #001c33;
+  font-size: 12px;
+  display: inline-block;
+  font-weight: 500;
+  border: 1px solid #001c33;
+  border-radius: 70px;
+  background: #fff;
+
+  .team-button {
+    background: #cacaca;
+    border-radius: 70px 0px 0px 70px;
+    flex: 1 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3em;
+
+    img {
+      height: 20px;
+      width: 20px;
+    }
+  }
+}
+
+.selected-team-members {
+  padding: 5px;
+  .selected-team-member {
+    margin-right: 0.5rem;
+  }
+}
+
+.meet-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #07C0EA;
+  border: none;
+  cursor: pointer;
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.calender-wrapper {
+  height: 63vh;
+  border: 1px solid #f2f2f2;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0rem 0.55rem 0.55rem rgba(0, 0, 0, 0.05),
+      0rem 0.55rem 0.55rem rgba(0, 140, 254, 0.1);
+}

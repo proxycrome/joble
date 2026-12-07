@@ -1,0 +1,46 @@
+<div class="zt-d-flex align-items-end">
+  <div (click)="open()" role="button" class="zt-d-flex">
+    <input
+      #timeInput
+      class="time-picker_input"
+      tabindex="0"
+      [formControl]="timeControl"
+      [ngClass]="{ error: timeControl.errors && timeControl.touched }"
+      [maxlength]="7"
+      (blur)="onBlur()"
+      (keydown)="onEnterKey($event)"
+    />
+    <ng-content select></ng-content>
+  </div>
+  <button
+    type="button"
+    class="zt-btn time-picker-trigger"
+    [matMenuTriggerFor]="timePicker"
+  ></button>
+</div>
+
+<mat-menu
+  #timePicker="matMenu"
+  [hasBackdrop]="true"
+  class="time-picker-menu"
+  [xPosition]="'before'"
+>
+  <ng-template matMenuContent>
+    <div
+      class="time-picker-pane"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+    >
+      <ng-container *ngFor="let time of timeSlots">
+        <div
+          class="time"
+          (click)="selectTime(time)"
+          [id]="getID(time)"
+          [ngClass]="{ active: isActive(time) }"
+        >
+          {{ time | date : 'h:mm a' }}
+        </div>
+      </ng-container>
+    </div>
+  </ng-template>
+</mat-menu>

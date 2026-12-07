@@ -1,0 +1,132 @@
+<div class="zt-d-flex align-items-center justify-content-between">
+    <div><img style="width: 7em;" [src]="iconBaseUrl + 'logos/joble.png'  " alt=""></div>
+    <div class="cancel cursor-pointer make-red" (click)="close()"><mat-icon class="make-red">logout</mat-icon> Logout
+    </div>
+</div>
+<div class="banner">
+    <div>Admin requires you to setup your 2FA before proceeding, please select one of the option below to continue.</div>
+</div>
+<ng-container>
+    <div *ngIf="isTwoFact">
+        <ng-container *ngIf="faloading">
+            <div class="search-loader">
+                <img src="assets/loader/search-loader.gif" width="80" height="80" alt="loader" />
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="step == 1 && !faloading">
+            <div class="banner-two" (click)="setup2fa(2)" *ngIf="[2, 7, 8, 4].includes(companytwofa)">
+                <div>Set Up Authenticator App</div>
+                <div class="zt-d-flex align-items-center">
+                    <div class="enabled" *ngIf="[2, 7, 8, 4].includes(option)">enabled</div>
+                    <div><mat-icon>chevron_right</mat-icon></div>
+                </div>
+            </div>
+
+            <div class="banner-two" (click)="setup2fa(3)" *ngIf="[3, 6, 8, 4].includes(companytwofa)">
+                <div>Set Up Email Authentication</div>
+                <div class="zt-d-flex align-items-center">
+                    <div class="enabled" *ngIf="[3, 6, 8, 4].includes(option)">enabled</div>
+                    <div><mat-icon>chevron_right</mat-icon></div>
+                </div>
+            </div>
+
+            <div class="banner-two" (click)="setup2fa(1)" *ngIf="[1, 6, 7, 4].includes(companytwofa)">
+                <div>Set Up SMS Authentication</div>
+                <div class="zt-d-flex align-items-center">
+                    <div class="enabled" *ngIf="[1, 6, 7, 4].includes(option)">enabled</div>
+                    <div><mat-icon>chevron_right</mat-icon></div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="step == 2 && !faloading">
+            <div>
+                <div style="font-weight: 500;">TOTP Code</div>
+                <div style="font-size: 13px; padding: 20px 0;">Enter the 6-digit code from your app</div>
+            </div>
+            <div class="label">
+                <div>TOTP code</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <input type="text" matInput placeholder="Enter code" [(ngModel)]="totp">
+                    <div matSuffix *ngIf="totp.length > 5">
+                        <button class="send-btn" mat-flat-button [disabled]="otpLoading" (click)="enabletotp()">
+                            <div class="center" *ngIf="otpLoading">
+                                <mat-progress-spinner diameter="18" color="accent"
+                                    mode="indeterminate"></mat-progress-spinner>
+                            </div>
+                            <span *ngIf="!otpLoading">Verify</span>
+                        </button>
+                    </div>
+                </mat-form-field>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="twoFAtype == 'App' && authenticatorApp && !faloading && step == 0">
+            <div style="font-weight: 500;">Change Authenticator App</div>
+            <div style="font-size: 12px; line-height: 2; margin-top: 10px; white-space: pre-wrap;">
+                {{authenticatorApp.SetupInstructions}}</div>
+            <div style="margin: 20px 0;"><img [src]="authenticatorApp.QrCodeImageUrl" alt=""></div>
+            <div class="banner">
+                <div>
+                    Can't Scan? Use the manual key <b>{{authenticatorApp.ManualEntryKey}}
+                    </b> <mat-icon style="font-size: 16px;">content_copy</mat-icon>
+                </div>
+            </div>
+            <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="step = 2">
+                <span>Next</span>
+            </button>
+        </ng-container>
+
+        <ng-container *ngIf="(twoFAtype == 'SMS' || twoFAtype == 'Email') && !faloading && step == 0">
+            <div style="font-weight: 500;">{{twoFAtype}} setup</div>
+            <div style="font-size: 12px; line-height: 2; margin-top: 10px;">Enter the 4-digit code sent to
+                your {{twoFAtype == 'SMS' ? 'phone number' : 'Email'}}</div>
+
+            <div class="label">
+                <div>Verification code</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <input type="text" matInput placeholder="Enter code" [(ngModel)]="smsotp">
+                </mat-form-field>
+            </div>
+            <div class="banner">
+                <div class="zt-d-flex align-items-center" style="gap: 20px;">
+                    <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500 make-blue">Resend in</div>
+                    <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="!timerComplete">
+                        {{timer}}</div>
+                    <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-600 make-blue cursor-pointer"
+                        *ngIf="timerComplete" (click)="sendAgain()">Resend</div>
+                </div>
+            </div>
+            <div *ngIf="otpError" class="zt-fs-12 make-red">{{otpError}}</div>
+            <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="verifyCode()"
+                [disabled]="otpLoading || smsotp.length < 4">
+                <div *ngIf="otpLoading">
+                    <mat-progress-spinner diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+                </div>
+                <span *ngIf="!otpLoading">Verify</span>
+            </button>
+        </ng-container>
+    </div>
+</ng-container>
+
+<div class="popup-cover" *ngIf="authsucess">
+    <div class="popup-edit">
+        <div class="popup-top">
+            <div><img src="assets/images/auth-success.png" alt=""></div>
+            <div class="close" (click)="authsucess = false"><mat-icon>close</mat-icon></div>
+        </div>
+
+        <div style="padding: 20px 0; font-size: 16px; font-weight: 500;">Two-Factor Authentication Set Up Successful
+        </div>
+
+        <div style="font-size: 13px; line-height: 2; color: #303030;">
+            You have successfully enabled both an Authenticator App and SMS verification for your account. Going
+            forward, you will be asked to verify your identity using one of these methods during login or sensitive
+            account actions.
+        </div>
+        <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="success()">
+            <span>OK</span>
+        </button>
+    </div>
+</div>

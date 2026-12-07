@@ -1,0 +1,45 @@
+<div class="sprint-card cursor-pointer">
+    <div class="section1 zt-d-flex justify-content-between">
+        <span class="status-pill"
+            [class.green]="isGreenStatus(Sprint.Status)"
+            [class.amber]="Sprint.Status == 'In Progress'"
+            [class.red]="Sprint.Status == 'Overdue'">
+            {{getStatusText(Sprint.Status)}}
+        </span>
+
+        <div class="zt-d-flex align-items-center" (click)="$event.stopPropagation()">
+            <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24" [width]="24" name="Sprints" [id]="Sprint.Id"></three-dots>
+        </div>
+    </div>
+    <div class="section2 zt-mt-1 zt-pt-05">
+        <div class="card-title zt-fs-16 zt-fw-400 zt-t-capitalize wrap" >
+            {{Sprint.Name}} <ng-container *ngIf="Sprint?.SprintId">(#{{Sprint.SprintId}})</ng-container>
+        </div>
+        <div class="card-text zt-fs-12 zt-mt-05 wrap">
+            {{Sprint.Summary}}
+        </div>
+    </div>
+    <div class="section3 zt-mt-1">
+        <div class="zt-d-flex justify-content-between zt-fs-11 zt-fw-200">
+            <span>Progress</span>
+            <span>{{Sprint.PercentageCompleted}}</span>
+        </div>
+
+        <div class="progress-bar" [ngClass]="getProgressClass()">
+            <div class="progress" [ngStyle]="{'width': getProgressWidth()}"></div>
+        </div>
+    </div>
+    <div class="section4 zt-mt-1 zt-d-flex justify-content-between">
+        <div>
+            <div class="calendar zt-d-flex align-items-end zt-column-gap-5">
+                <img class="zt-w-22" [src]="iconBaseUrl + 'calendar.png'" alt="">
+                <span class="zt-fs-12">{{timeDiff(Sprint.EndDate)}}</span>
+            </div>
+            <small>{{Sprint.EndDate | date : 'medium'}}</small>
+        </div>
+
+        <div class="">
+            <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="avatars" [fontSize]="12"></stacked-avatars>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+<div class="set-project-rate" (click)="closeDialog()">
+    <div class="members-dialog zt-p-1" (click)="$event.stopPropagation()">
+
+        <section class="header zt-py-05 zt-px-05">
+            <div class="info zt-d-flex justify-content-between">
+                <div class="zt-d-flex zt-column-gap-10">
+                    <div class="avatar">
+                        <!-- <img [src]="iconBaseUrl + 'user-add.png'" alt=""> -->
+                        <svg width="50" height="50" viewBox="0 0 55 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="27.25" cy="27" r="27" fill="#CCE8FF" />
+                            <path
+                                d="M29.5163 19.5084C28.8163 18.9751 27.9497 18.6667 26.9997 18.6667C24.6997 18.6667 22.833 20.5334 22.833 22.8334C22.833 25.1334 24.6997 27.0001 26.9997 27.0001C29.2997 27.0001 31.1663 25.1334 31.1663 22.8334"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M19.8418 35.3333C19.8418 32.1083 23.0501 29.5 27.0001 29.5C27.8001 29.5 28.5751 29.6083 29.3001 29.8083"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M35.3337 32.0001C35.3337 32.2667 35.3003 32.5251 35.2337 32.7751C35.1587 33.1084 35.0253 33.4334 34.8503 33.7167C34.2753 34.6834 33.217 35.3334 32.0003 35.3334C31.142 35.3334 30.367 35.0084 29.7837 34.4751C29.5337 34.2584 29.317 34.0001 29.1503 33.7167C28.842 33.2167 28.667 32.6251 28.667 32.0001C28.667 31.1001 29.0253 30.2751 29.6087 29.6751C30.217 29.0501 31.067 28.6667 32.0003 28.6667C32.9837 28.6667 33.8753 29.0918 34.4753 29.7751C35.0087 30.3668 35.3337 31.1501 35.3337 32.0001Z"
+                                stroke="#07C0EA" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M33.2411 31.9832H30.7578" stroke="#07C0EA" stroke-width="1.125"
+                                stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M31.999 30.7666V33.2583" stroke="#07C0EA" stroke-width="1.125"
+                                stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="zt-pr-05">
+                        <div class="zt-fs-18">Set Project Rate</div>
+                        <div class="zt-fs-12">Set project rate for specific team members</div>
+                    </div>
+                </div>
+                <div class="close zt-d-flex justify-content-center align-items-center cursor-pointer"
+                    (click)="closeDialog()">
+                    <i class="ri-close-line zt-fs-18"></i>
+                </div>
+            </div>
+            <div class="search zt-mt-1 zt-mb-05">
+                <app-searchbox (exportSearchTerm)="searchUsers($event)"
+                    placeHolder="Search for people..."></app-searchbox>
+            </div>
+        </section>
+        <section class="search-result">
+            <div class="result-list zt-my-1 zt-min-h-200">
+                <ng-container *ngIf="cachedUsers">
+                    <div class="result-item zt-d-flex zt-column-gap-20 zt-py-05 zt-px-1 zt-mb-1"
+                        *ngFor="let tenantUser of cachedUsers">
+                        <div class="user-avatar">
+                            <initials-widget [fullname]="tenantUser?.FirstName + ' ' + tenantUser?.LastName || ''"
+                                [width]="40" [height]="40" [fontSize]="14"></initials-widget>
+                        </div>
+                        <div class="user-details zt-fs-13 zt-d-grid">
+                            <div>{{ tenantUser?.FirstName }} {{ tenantUser?.LastName }}</div>
+                            <div>{{ tenantUser?.Email}} <span *ngIf="tenantUser?.AmountPerHour"
+                                    class="user-company">{{tenantUser?.Currency | uppercase}} {{tenantUser?.AmountPerHour | number}}</span></div>
+                        </div>
+                        <div class="user-selection zt-d-flex justify-content-center align-items-center"
+                            *ngIf="tenantUser?.Id">
+                            <span class="radio-btn cursor-pointer"
+                                [class.selected]="selectedTenantUsers.includes(tenantUser)"
+                                (click)="toggleSelection(tenantUser)">
+                                <i class="ri-check-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                </ng-container>
+
+            </div>
+        </section>
+
+        <section class="action-btn zt-mt-2 zt-px-05" *ngIf="selectedProject">
+
+            <div class="zt-d-flex align-items-center justify-content-end">
+                <stacked-avatars-two [padding]=1 [height]=30 [width]=30 [imagesAndIds]="selectedUserToAvatar"
+                    [fontSize]="12">
+                </stacked-avatars-two>
+            </div>
+            <div style="width: 100%;">
+                <!-- <input type="number" placeholder="Enter Hourly Rate" > -->
+                <form-amount-only-input
+                    [ngStyle]="{'pointer-events': selectedUserToAvatar.length ? 'auto' : 'none', 'filter': !selectedUserToAvatar.length ? 'grayscale(1)' : 'none'}"
+                    [config]="{label: 'Enter Hourly Rate', placeholder: 'Enter Hourly Rate', valueType: 'number', value: 0 }"
+                    (fieldValue)="amount = $event" (currencyName)="currencyType = $event">
+                </form-amount-only-input>
+            </div>
+            <!-- <div class="zt-d-flex align-items-center justify-content-between zt-mb-1">
+                <div class="zt-d-flex align-items-center zt-gap-10 ">
+                    <svg width="50" height="50" viewBox="0 0 55 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="27.25" cy="27" r="27" fill="#F2DAF7"/>
+                        <path d="M17 23.5C17 20 19 18.5 22 18.5H32C35 18.5 37 20 37 23.5V30.5C37 34 35 35.5 32 35.5H22C19 35.5 17 34 17 30.5V27.53" stroke="#BC48D9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M30 27C30 25.34 28.66 24 27 24C25.34 24 24 25.34 24 27C24 28.66 25.34 30 27 30" stroke="#BC48D9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M34 22H31" stroke="#BC48D9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M23 32H20" stroke="#BC48D9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div> -->
+            <div>
+                <form-amount-only-input
+                    [ngStyle]="{'pointer-events': isBillable ? 'auto' : 'none', 'filter': !isBillable ? 'grayscale(1)' : 'none'}"
+                    [config]="{label: 'Expected Project Value', placeholder: '', valueType: 'number', value: selectedProject?.ExpectedProjectValue }"
+                    (fieldValue)="amount = $event" (currencyName)="currencyType = $event">
+                </form-amount-only-input>
+
+                <div class="biilable-wrap zt-d-flex justify-content-between">
+                    <div class="zt-fs-15 zt-mb-1 zt-fw-400">Billable</div>
+                    <app-switch (switchStateEmitter)="isBillable = $event" [switchState]="isBillable"
+                        color="#4F4D8A"></app-switch>
+                </div>
+
+                <div class="save-btn cursor-pointer zt-t-center zt-p-05 zt-mb-1 zt-min-w-420" (click)="onSubmit()">Save
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

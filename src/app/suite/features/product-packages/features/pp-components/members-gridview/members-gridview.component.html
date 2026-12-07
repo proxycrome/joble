@@ -1,0 +1,28 @@
+<div class="members-gridview-wrap zt-px-3 zt-py-1">
+    <div class="member-grid-card zt-p-relative" *ngFor="let member of teamMembers">
+        <div class="member-type zt-p-absolute">
+            <div *ngIf="member?.memberType == 'admin'" class="admin">Admin</div>
+            <div *ngIf="member?.memberType == 'lead'" class="lead">Team Lead</div>
+            <div *ngIf="member?.memberType == 'external'" class="external">External</div>
+        </div>
+
+        <div class="zt-mt-05">
+            <user-profile-avatar-two 
+                [imgUrl]="member?.ProfilePictureUrl" 
+                [name]="member?.FirstName + ' ' + member?.LastName" 
+                [padding]="1" 
+                [height]="80" 
+                [width]="80" 
+                [fontSize]="26">
+            </user-profile-avatar-two>
+        </div>
+
+        <div class="member-name zt-fs-16 zt-fw-400">{{ member?.FirstName }} {{ member?.LastName }}</div>
+        <div class="member-email zt-fs-12">{{member?.Email}}</div>
+
+        <div class="action-btn chat-btn zt-d-flex cursor-pointer align-items-center zt-column-gap-10" (click)="gotochat(member)">
+            <img class="zt-w-18" [src]="iconBaseUrl + 'message.png'" alt="">
+            <span>Chat</span>
+        </div>
+    </div>
+</div>

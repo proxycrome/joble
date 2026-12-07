@@ -1,0 +1,41 @@
+.date_picker-container {
+    position: absolute;
+    left: 0;
+    top: 0rem;
+}
+
+
+.my_date-picker {
+    width: 90%;
+    height: 100% !important;
+    opacity: 0;
+}
+
+::ng-deep .daterangepicker {
+    position: absolute !important;
+    width: auto !important;
+    z-index: 3001 !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+    box-shadow: 0 2px 4px #00000029, 0 2px 8px #0000001f !important;
+    background: #fff !important;
+    border-radius: 10px !important;
+    margin-top: 20px !important;
+}
+
+ul, li, button{
+    font-family: 'Inter' !important;
+}
+
+::ng-deep .daterangepicker .ranges ul li button {
+    font-family: 'Inter';
+}
+
+::ng-deep .daterangepicker .ranges {
+    background: #ededed;
+    padding: 10px;
+}
+
+::ng-deep .card-body {
+    padding: 0 !important;
+}

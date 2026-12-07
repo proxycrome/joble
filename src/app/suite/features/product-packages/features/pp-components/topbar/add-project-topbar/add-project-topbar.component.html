@@ -1,0 +1,69 @@
+<div class="add-project-topbar-wrap">
+    <div class="topar-panel zt-d-flex zt-box-shadow-6 zt-m-1 zt-mt-2 zt-p-05 align-items-center zt-p-relative">
+
+        <div class="searchbox zt-w-per-50">
+            <app-searchbox (exportSearchTerm)="globalSearch($event)" placeHolder="Search for projects, to-dos..." [hasBorder]="topBar_hasBorder">
+            </app-searchbox>
+        </div>
+
+        <div class="zt-d-flex move-left align-items-center">
+            <div class="project-select">
+                <select-two 
+                    addNew="Project" 
+                    title="Recent Projects" 
+                    [options]="projects" 
+                    optionKey="Name"
+                    (requestAdd)="goToAdd($event)"
+                    (requestDetails)="goToDetails($event)">
+                </select-two>    
+            </div>
+
+            <div class="project-select">
+                <select-two 
+                    title="Recent Sprints" 
+                    [options]="sprints" 
+                    optionKey="Name"
+                    (click)="goToDetails($event)"
+                    (requestDetails)="goToDetails($event)">
+                </select-two>      
+            </div>
+
+            <div class="project-select">
+                <select-two 
+                    [addNew]="'Team'" 
+                    [title]="'My Team'" 
+                    [viewAll]="'Team Members'"
+                    [options]="teams" 
+                    (requestInvitation)="inviteTeamMember($event)"
+                    (requestViewAll)="goToViewAll($event)">
+            </select-two>  
+            </div>
+    
+            <div class="report-btn cursor-pointer" (click)="goToReport('SprintReports')">
+                <div> Reports </div>        
+            </div>
+    
+            <app-generic></app-generic>
+        </div>
+
+        <div *ngIf="searchTerm" class="search-results-panel zt-d-flex zt-box-shadow-4 zt-p-absolute" (clickOutside)="resetSearch()">
+    
+            <div class="result-col" *ngFor="let result of searchResult | keyvalue">
+                <div class="result-col-title">{{result.key}}</div>
+                <div class="result-col-body" *ngIf="$any(result).value.length; else noResult">
+                    <div class="result-link" *ngFor="let link of $any(result).value">
+                        <span *ngIf="result.key === 'Projects'" (click)="searchNavigator(result.key, link.ProjectId)">{{link.Name}}</span>
+                        <span *ngIf="result.key === 'Sprints'" (click)="searchNavigator(result.key, link.Id)">{{link.Name}}</span>
+                        <span *ngIf="result.key === 'Todos'" (click)="searchNavigator(result.key, link.SprintProjectId)">(#{{link.TodoName}}) {{link.TodoSummary}}</span>
+                    </div>
+                </div>
+                <ng-template #noResult>
+                    <div class="result-col-body empty">
+                        No result
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+
+</div>

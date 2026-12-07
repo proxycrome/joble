@@ -1,0 +1,62 @@
+<div class="submenu-tray zt-h-100vh" [ngClass]="(isMenuOpen && selectedMenu?.hasChildren) ? openedClasses : closedClasses">
+    <div class="submenu-wrap zt-d-flex justify-content-center">
+
+        <div class="submenu zt-txn-05 zt-w-per-90 zt-mt-2 zt-box-shadow-5" [ngClass]="(isMenuOpen && selectedMenu?.hasChildren) ? openedClasses : closedClasses">
+            <div class="submenu-title zt-p-1 zt-d-flex justify-content-between align-items-center">
+
+                <span class="zt-d-flex">
+                    <img class="zt-h-20 zt-w-20" [src]="iconBaseUrl + selectedMenu?.icon" alt="">
+                </span>
+
+                <span class="zt-fw-bold">{{selectedMenu?.alias}}</span>
+
+                <span class="zt-d-flex">
+                    <img class="zt-h-12 zt-w-auto cursor-pointer" 
+                    [src]="iconBaseUrl + 'direaction-left.png'" alt="" (click)="closeMenu()">
+                </span>
+            </div>
+
+            <div class="submenu-body zt-min-h-500">
+                <ul class="navlist zt-d-block zt-unstyle zt-m-0">
+    
+                    <!-- Upper Section Nav Items -->
+                    <ng-container *ngFor="let submenu of selectedMenu?.children">
+                        <li [id]="submenu.name" 
+                            class="nav-item zt-p-relative zt-py-033" 
+                            (click)="navigateTo(submenu)">
+    
+                            <a (click)="selectSubmenu(submenu)" 
+                                class="nav-link zt-d-flex zt-fs-18 zt-my-0 zt-mx-auto 
+                                align-items-center zt-py-1 zt-px-2">
+    
+                                <span class="nav-title zt-fs-15">{{submenu.name}}</span>
+                                <img *ngIf="submenu.hasChildren" class="zt-h-18 zt-p-absolute zt-right-30" [src]="iconBaseUrl + 'arrow-right.png'" alt="">
+                            </a>
+                        </li>
+
+                        <!-- Children of Submenu -->
+                        <ng-container *ngIf="submenu.hasChildren">
+                            <ng-container *ngFor="let sub_submenu of submenu?.children">
+
+                                <li [id]="sub_submenu.name" 
+                                    class="nav-item sub_submenu zt-p-relative zt-py-033" 
+                                    (click)="navigateTo(sub_submenu)">
+            
+                                    <a (click)="selectSubmenu(sub_submenu)" 
+                                        class="nav-link zt-d-flex zt-fs-18 zt-my-0 zt-mx-auto 
+                                        align-items-center zt-py-05 zt-px-2">
+            
+                                        <span class="nav-title zt-fs-15 zt-ml-1">{{sub_submenu.name}}</span>
+                                    </a>
+                                </li>
+
+                            </ng-container>
+                        </ng-container>
+    
+                    </ng-container>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>

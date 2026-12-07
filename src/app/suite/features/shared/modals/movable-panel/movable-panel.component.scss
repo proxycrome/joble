@@ -1,0 +1,38 @@
+
+#movablePanel {
+    position: absolute;
+    z-index: 9999;
+    /* background-color: var(--blue); */
+    /* color: var(--white); */
+    /* text-align: center; */
+    top: 55%;
+    left: 30px;
+    /* border-radius: 200px; */
+    /* padding: 0 20px; */
+    /* border: 1px solid white; */
+    cursor: move;
+}
+
+.moving{
+    box-shadow: 0 0 2px 1px red;
+    border-radius: 12px;
+}
+
+.not-moving{
+    box-shadow: none;
+}
+
+#movablePanelhandle {
+    padding: 10px;
+    cursor: move;
+    z-index: 10;
+    background-color: #2196F3;
+    color: #fff;
+}
+
+#div1 {
+    width: 350px;
+    height: 70px;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+}

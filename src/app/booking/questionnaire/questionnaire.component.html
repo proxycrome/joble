@@ -1,0 +1,233 @@
+<div style="padding: 20px">
+  <div class="zt-d-flex">
+    <div
+      class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center mr-3"
+      (click)="goBack()"
+    >
+      <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+    </div>
+    <div class="title">{{ data.MeetingName }}</div>
+  </div>
+
+  <div class="grid">
+    <div class="sub-txt"><b>DATE: </b> {{ date | date : 'fullDate' }}</div>
+    <div class="sub-txt"><b>DURATION: </b> {{ data.MeetingDuration }} Mins</div>
+    <div class="sub-txt"><b>TIME: </b> {{ time }}</div>
+    <div class="sub-txt"><b>LOCATION: </b> {{ data.Location }}</div>
+  </div>
+
+  <div class="txt">Additional Details</div>
+
+  <div class="form" [formGroup]="questionForm">
+    <div *ngIf="data.ExternalMeetingQuestion.AskFullName">
+      <div class="label">
+        Your Name
+        <small class="zt-t-muted" *ngIf="!questions.FullNameRequired">
+          (optional)
+        </small>
+      </div>
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <input
+          type="text"
+          matInput
+          placeholder="Enter Name"
+          formControlName="name"
+          appFirstLetterCapitalize
+        />
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="data.ExternalMeetingQuestion.AskEmail">
+      <div class="label">
+        Your Email
+        <small class="zt-t-muted" *ngIf="!questions.EmailRequired">
+          (optional)
+        </small>
+      </div>
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <input
+          type="email"
+          matInput
+          placeholder="Enter Email"
+          (keyup)="checkEmail()"
+          formControlName="email"
+        />
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="data.ExternalMeetingQuestion.AskLocation">
+      <div class="label">
+        Your Phone Number
+        <small class="zt-t-muted" *ngIf="!questions.LocationRequired">
+          (optional)
+        </small>
+      </div>
+      <!-- <mat-form-field class="custom-form-outline" appearance="outline">
+        <input
+          type="text"
+          matInput
+          placeholder="Enter Phone Number"
+          formControlName="location"
+        />
+      </mat-form-field> -->
+      <app-form-tel-input formControlName="location"></app-form-tel-input>
+    </div>
+
+    <!-- Custom Questions -->
+    <div [formGroup]="customForm">
+      <div formArrayName="questions">
+        <div
+          *ngFor="
+            let questionGroup of questionsFormArray.controls;
+            let i = index
+          "
+          [formGroupName]="i"
+        >
+          <app-form-viewer
+            [inputGroup]="questionGroup"
+            [config]="data.CustomQuestion[i]"
+          ></app-form-viewer>
+        </div>
+      </div>
+    </div>
+    <!-- Custom Questions -->
+
+    <div *ngIf="data.ExternalMeetingQuestion.AddGuests">
+      <div class="label">Add Guests (Add a comma after every email)</div>
+      <!-- <mat-form-field class="custom-form-outline" appearance="outline">
+                <input type="text" matInput placeholder="Enter Guests" formControlName="guests">
+            </mat-form-field> -->
+      <mat-form-field
+        appearance="outline"
+        appearance="outline"
+        style="width: 100%"
+      >
+        <mat-chip-grid #chipGrid aria-label="Enter Tag">
+          <ng-container *ngFor="let guest of guests">
+            <mat-chip-row
+              (removed)="remove(guest)"
+              [editable]="true"
+              (edited)="edit(guest, $event)"
+              [aria-description]="'press enter to edit ' + guest"
+            >
+              {{ guest }}
+              <button matChipRemove [attr.aria-label]="'remove ' + guest">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+          </ng-container>
+          <input
+            [placeholder]="isMaxGuestEmail ? '' : 'Enter Guests'"
+            [matChipInputFor]="chipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+            (matChipInputTokenEnd)="add($event)"
+            [readOnly]="isMaxGuestEmail"
+          />
+        </mat-chip-grid>
+      </mat-form-field>
+
+      <div class="hint" *ngIf="erroremail">{{ erroremail }}</div>
+    </div>
+
+    <div *ngIf="data.ExternalMeetingQuestion.AdditionalInfo">
+      <div class="label">Add other information you would like to add</div>
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <textarea
+          rows="4  "
+          matInput
+          placeholder="Enter Information"
+          formControlName="information"
+        ></textarea>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="zt-mt-1 zt-d-flex"
+      style="justify-content: flex-end"
+      *ngIf="!data.CustomQuestion?.length"
+    >
+      <div>
+        <button
+          mat-flat-button
+          color="primary"
+          class="mat-submit-btn"
+          [disabled]="questionForm.invalid || saveLoading"
+          (click)="onSubmit()"
+        >
+          <span *ngIf="!saveLoading">Schedule Meeting</span>
+          <mat-progress-spinner
+            *ngIf="saveLoading"
+            diameter="18"
+            color="accent"
+            mode="indeterminate"
+          ></mat-progress-spinner>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="data.CustomQuestion?.length > 0">
+    <form [formGroup]="customForm">
+      <div formArrayName="questions">
+        <div
+          *ngFor="let question of questionsFormArray.controls; let i = index"
+          [formGroupName]="i"
+        >
+          <div *ngIf="question.value.QuestionType == '1'" class="zt-mb-1">
+            <label class="label">{{ question.value.question }}</label
+            ><br />
+            <div formArrayName="options">
+              <!-- <div *ngFor="let option of question.get('options').controls; let j = index"> -->
+              <div *ngFor="let option of checkOptionControls; let j = index">
+                <input type="checkbox" [formControlName]="j" />
+                {{ question.value.options[j] }}
+              </div>
+            </div>
+          </div>
+          <div *ngIf="question.value.type == '0'" class="zt-mb-1">
+            <label class="label">{{ question.value.question }}</label>
+            <select formControlName="answer" class="form-select">
+              <option
+                *ngFor="let option of question.value.options"
+                [value]="option"
+              >
+                {{ option }}
+              </option>
+            </select>
+          </div>
+          <div *ngIf="question.value.type == '4'" class="zt-mb-1">
+            <label class="label">{{ question.value.question }}</label>
+            <mat-form-field class="custom-form-outline" appearance="outline">
+              <input
+                type="text"
+                matInput
+                placeholder="Enter Name"
+                formControlName="answer"
+              />
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="zt-mt-1 zt-d-flex" style="justify-content: flex-end">
+        <div>
+          <button
+            mat-flat-button
+            color="primary"
+            class="mat-submit-btn"
+            [disabled]="questionForm.invalid || saveLoading"
+            (click)="onSubmit()"
+          >
+            <span *ngIf="!saveLoading">Schedule Meeting</span>
+            <mat-progress-spinner
+              *ngIf="saveLoading"
+              diameter="18"
+              color="accent"
+              mode="indeterminate"
+            ></mat-progress-spinner>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

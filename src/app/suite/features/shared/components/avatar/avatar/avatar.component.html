@@ -1,0 +1,79 @@
+<div
+  class="avatar-container"
+  [style.background]="filled ? 'transparent' : backgroundColor"
+  [style.display]="'flex'"
+  [style.alignItems]="'center'"
+  [style.justifyContent]="'center'"
+  [style.borderRadius]="'50%'"
+  [style.userSelect]="'none'"
+  [style.position]="'relative'"
+  [ngStyle]="{ width: size + 'px', height: size + 'px' }"
+  (click)="onSelect()"
+  role="button"
+  [class.avatar-shadow]="showShadow"
+>
+  <div
+    class="avatar-pane"
+    [ngStyle]="{
+      width: innerSize + 'px',
+      height: innerSize + 'px'
+    }"
+    [style.background]="filled ? 'transparent' : innerBackground"
+    [style.borderRadius]="'50%'"
+    [style.position]="'relative'"
+  >
+    <ng-container *ngIf="user && user.profilePictureUrl; else initialsBlock">
+      <img
+        [style.width.%]="100"
+        [style.height.%]="100"
+        [style.objectFit]="'cover'"
+        [style.objectPosition]="'center'"
+        [style.borderRadius]="'50%'"
+        [src]="user.profilePictureUrl"
+        class="avatar"
+        (error)="user.showInitial = true"
+        *ngIf="!user.showInitial"
+        alt=""
+      />
+
+      <ng-container *ngIf="user.showInitial">
+        <ng-container *ngTemplateOutlet="initialsBlock"></ng-container>
+      </ng-container>
+    </ng-container>
+
+    <ng-template #initialsBlock>
+      <span
+        [style.fontSize]="fontSize + 'px'"
+        [style.display]="'flex'"
+        [style.alignItems]="'center'"
+        [style.justifyContent]="'center'"
+        [style.borderRadius]="'50%'"
+        [style.width.%]="100"
+        [style.height.%]="100"
+        [style.backgroundColor]="'#007bff'"
+        [style.color]="'#fff'"
+        [style.fontWeight]="400"
+        aria-hidden="true"
+      >
+        {{ initial | uppercase }}
+      </span>
+    </ng-template>
+  </div>
+
+  <!-- Status -->
+  <span
+    class="status"
+    *ngIf="showStatus && status.name !== USER_STATUSES.UNKNOWN"
+    [style.width]="statusSize + 'px'"
+    [style.height]="statusSize + 'px'"
+    [style.backgroundColor]="status.color"
+    [style.width.px]="8"
+    [style.height.px]="8"
+    [style.borderRadius]="'50%'"
+    [style.bottom]="'15%'"
+    [style.right]="'15%'"
+    [style.transform]="'translate(50%, 50%)'"
+    [style.position]="'absolute'"
+  ></span>
+  <!-- Status -->
+</div>

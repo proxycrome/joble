@@ -1,0 +1,134 @@
+:host {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  box-sizing: border-box;
+
+  * {
+    word-break: break-word;
+  }
+
+  .icon-pane {
+    --pane-size: 1.5em;
+    width: var(--pane-size);
+    height: var(--pane-size);
+    background-color: #07c0ea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: 0;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  header {
+    margin-bottom: 2rem;
+
+    .title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    &.strike-through {
+      span {
+        text-decoration: line-through;
+      }
+    }
+  }
+
+  .info-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #07c0ea;
+    border-radius: 50px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 2rem;
+
+    .info-card {
+      background-color: #ffffff;
+      border-radius: 40px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-pane {
+      .link-label {
+        word-break: keep-all;
+      }
+    }
+
+    .copy-control {
+      border: 1px solid #cacaca;
+      border-radius: 30px;
+      padding: 0.45rem 0.75rem;
+      width: 100%;
+
+      p {
+        display: -webkit-box;
+        display: -moz-box;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        -webkit-box-orient: vertical;
+        -moz-box-orient: vertical;
+        box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .zt-btn {
+        border-radius: 20px;
+        padding: 5px 10px;
+        width: 6.5em;
+
+        span {
+          word-break: keep-all;
+        }
+      }
+    }
+  }
+
+  .promotion-card {
+    background-color: #e1f7fc;
+    border-radius: 20px;
+    padding: 1rem;
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+
+      span {
+        color: #07c0ea;
+      }
+    }
+
+    .zt-btn {
+      border-radius: 30px;
+    }
+
+    a {
+      font-weight: 500;
+
+      &:visited,
+      &:link,
+      &:hover,
+      &:active {
+        color: #07c0ea;
+      }
+    }
+
+    img {
+      max-width: 15em;
+      width: auto;
+      height: auto;
+    }
+  }
+}

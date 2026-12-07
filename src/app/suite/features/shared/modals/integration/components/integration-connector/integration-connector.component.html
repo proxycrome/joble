@@ -1,0 +1,72 @@
+<div class="dialog-body">
+  <header>
+    <div class="zt-d-flex justify-content-center zt-p-relative">
+      <div>
+        <app-avatar-stack
+          [teamMembers]="appProfiles"
+          [shapeSize]="70"
+          [showShadow]="true"
+        ></app-avatar-stack>
+      </div>
+      <div>
+        <button class="zt-btn zt-btn-close" (click)="close()">
+          <img [src]="iconBaseUrl + 'close-dark.svg'" />
+        </button>
+      </div>
+    </div>
+    <p class="mb-0 title">Connect {{ data.title }} into Workspace</p>
+    <div class="avatar-badge">
+      <app-avatar
+        [user]="profile ?? {}"
+        [filled]="true"
+        [size]="30"
+      ></app-avatar>
+      <span>{{ profile?.username }}</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <ng-container *ngIf="views.isMain">
+    <div class="form-control-field mb-4">
+      <label for="email">{{ data.title }} Email</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+
+    <div class="form-control-field mb-4">
+      <label for="password">{{ data.title }} Password</label>
+      <input type="password" id="password" />
+    </div>
+
+    <div class="mb-4">
+      <button type="button" class="zt-btn zt-btn-primary" (click)="review()">
+        Connect
+      </button>
+    </div>
+  </ng-container>
+  <!-- Main -->
+
+  <!-- Review -->
+  <ng-container *ngIf="views.isReview">
+    <p class="fw-bold">Allow {{ data.title }} to:</p>
+    <ul>
+      <ng-container *ngFor="let option of accessList">
+        <li>
+          <img [src]="iconBaseUrl + 'checkmark-black.svg'" alt="" />
+          <span>{{ option }}</span>
+        </li>
+      </ng-container>
+    </ul>
+
+    <div class="mb-4">
+      <button type="button" class="zt-btn zt-btn-primary">Connect</button>
+    </div>
+  </ng-container>
+  <!-- Review -->
+</div>
+
+<div class="dialog-footer">
+  <p class="mb-0 foot-note">
+    You can disconnect and disable this app any time from the Integrations page
+    in settings. Do not allow access to any apps that you don't trust.
+  </p>
+</div>

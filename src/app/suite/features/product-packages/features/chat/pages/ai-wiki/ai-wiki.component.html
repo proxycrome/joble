@@ -1,0 +1,133 @@
+<div class="panel-container">
+  <div class="panel">
+    <div class="panel-header">
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-d-flex align-items-center">
+          <!-- Avatar -->
+          <div class="avatar-pane">
+            <app-ai-wiki-avatar></app-ai-wiki-avatar>
+          </div>
+          <!-- Avatar -->
+
+          <!-- Chat Name -->
+          <div class="title-pane">
+            <p class="title zt-t-truncate">{{ name }}</p>
+            <span class="badge" *ngIf="hasWikiAccess">
+              {{ role | titlecase }}
+            </span>
+          </div>
+          <!-- Chat Name -->
+        </div>
+      </div>
+
+      <div class="zt-d-flex align-items-center cta-pane" *ngIf="hasWikiAccess">
+        <app-upload-menu (select)="onUploadDocument($event)">
+          <button type="button" class="zt-btn zt-btn-primary cta-btn">
+            <img [src]="iconAssets + 'add-white.svg'" />
+            <span class="zt-t-truncate"> Add Document </span>
+          </button>
+        </app-upload-menu>
+
+        <div>
+          <button
+            type="button"
+            class="zt-btn zt-btn-outline-light"
+            [ngClass]="{ collapsed: isSidebarOpen }"
+            (click)="toggleSidebar()"
+          >
+            <ng-container *ngIf="!isSidebarOpen">
+              <img [src]="iconAssets + 'profile-circle-black.svg'" />
+              Role&nbsp;Access
+            </ng-container>
+            <ng-container *ngIf="isSidebarOpen">
+              <img [src]="iconAssets + 'close-dark.svg'" />
+            </ng-container>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body" #scrollPane>
+      <ng-container *ngIf="hasWikiAccess; else noWikiAccess">
+        <!-- Empty State -->
+        <div *ngIf="!hasFiles" class="empty-chat-container">
+          <app-chat-empty-state
+            message="No documents found in this wiki."
+            [icon]="imageAssets + 'document.gif'"
+          ></app-chat-empty-state>
+        </div>
+        <!-- Empty State -->
+
+        <!-- Messages -->
+        <ng-container *ngIf="hasFiles">
+          <ng-container
+            *ngFor="let file of batchFiles; trackBy: trackByBatchId"
+          >
+            <ng-container *ngIf="file.UploadedById === currentUser()?.Id || isCurrentUserAdmin()">
+              <app-chat-document-message
+                [batch]="file"
+              ></app-chat-document-message>
+            </ng-container>
+            <ng-container *ngIf="file.UploadedById !== currentUser()?.Id && !isCurrentUserAdmin()">
+              <app-log-message [batch]="file"></app-log-message>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+        <!-- Messages -->
+      </ng-container>
+
+      <ng-template #noWikiAccess>
+        <div class="empty-chat-container">
+          <app-chat-empty-state
+            message="You don't have access to Wikis"
+            [icon]="imageAssets + 'document.gif'"
+          ></app-chat-empty-state>
+        </div>
+      </ng-template>
+    </div>
+    <div class="panel-footer" *ngIf="hasWikiAccess">
+      <app-editor-v2
+        [actionMenuTemplate]="actionMenuTemplate"
+        [teamMembersMap]="teamMembers"
+        [chat]="chat"
+        [selectedMessage]="selectedMessage"
+        [canShow]="canShow"
+        [isMobile]="true"
+        [showSchedule]="false"
+        [showRecorder]="false"
+        [showUpload]="false"
+        [showAddLink]="false"
+        [inputControl]="inputControl"
+        [resetEditor$]="resetEditor$"
+        (emitCancel)="cancelReply($event)"
+        (emitSend)="onSendMessage($event)"
+        (emitMentions)="setMentions($event)"
+      ></app-editor-v2>
+    </div>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #actionMenuTemplate>
+  <div class="zt-d-flex zt-gap-15 align-items-center wiki-action-menu-pane">
+    <button
+      type="button"
+      class="zt-btn"
+      (click)="openDepartmentAccess()"
+      *ngIf="activeSidebarTab !== WikiSidebar.DepartmentAccess"
+    >
+      Department Access
+    </button>
+
+    <ng-container *ngIf="processing; else postButton">
+      <mat-spinner [diameter]="22" [mode]="'indeterminate'"></mat-spinner>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #postButton>
+  <button type="button" class="zt-btn zt-btn-primary" (click)="publish()">
+    Post
+  </button>
+</ng-template>
+
+<!-- Teamplates -->

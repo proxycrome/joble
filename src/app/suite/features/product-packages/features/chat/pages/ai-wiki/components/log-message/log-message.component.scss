@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+
+  .log-message {
+    box-shadow: -6px 6px 6px 0px #ebebeb;
+    width: max-content;
+    max-width: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 60px;
+    padding: 1rem;
+    gap: 10px;
+
+    .log-content {
+      font-size: 0.75rem;
+      background-color: #f7f7f7;
+      color: #555770;
+      border-radius: 8px;
+      padding: 0.5rem;
+
+      .tag {
+        color: #ac5dd9;
+      }
+    }
+  }
+}

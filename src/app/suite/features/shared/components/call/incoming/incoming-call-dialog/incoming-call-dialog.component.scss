@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+}
+
+html {
+  overflow: hidden !important;
+}
+
+.incoming-call-dialog {
+  &.expanded {
+    margin-top: 0 !important;
+  }
+
+  max-width: 100vw !important;
+  .mat-mdc-dialog-container {
+    .mdc-dialog__surface {
+      background-color: transparent;
+      box-shadow: none;
+      border-radius: 0px !important;
+    }
+  }
+}

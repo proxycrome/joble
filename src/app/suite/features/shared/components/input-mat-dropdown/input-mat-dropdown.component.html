@@ -1,0 +1,104 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven">
+  <div
+    class="dynamic-field zt-d-grid align-items-center zt-fw-400 zt-pr-0"
+    [class.zt-mb-0]="noBottomMargin"
+    [class.zt-row-gap-10]="!noBottomMargin"
+    (clickOutside)="closeOnly()"
+  >
+    <!-- <div class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0 " (clickOutside)="closeOnly()"> -->
+
+    <ng-container *ngIf="config.label">
+      <label
+        [class.text-right]="config.labelTextRight"
+        [class.gray-label]="isGrouped"
+        >{{ config.label }}</label
+      >
+    </ng-container>
+
+    <input
+      class="form-element zt-d-block cursor-pointer"
+      [type]="config.valueType"
+      [attr.placeholder]="config.placeholder"
+      [ngStyle]="{
+        'background-image': 'url(' + iconBaseUrl + 'chevron_down_small.png)'
+      }"
+      [class.small]="small"
+      [formControl]="inputControl"
+      (click)="toggleSelect()"
+      (blur)="validateUserEntry($event)"
+      (keyup)="filterOptions($event)"
+      [style.width]="config.width"
+    />
+
+    <div class="zt-p-relative">
+      <div
+        class="triangle zt-box-shadow-4"
+        [class.open-select]="showOptions"
+      ></div>
+
+      <div
+        class="select-options zt-box-shadow-4 zt-fs-16 zt-p-absolute zt-w-per-100"
+        [class.open-select]="showOptions"
+        [style.z-index]="config.z_index"
+      >
+        <ng-container *ngIf="options?.length">
+          <ng-container *ngFor="let option of options">
+            <div
+              class="select-option zt-py-05 zt-px-1"
+              [title]="option.value"
+              [ngClass]="option?.value == selectedOption ? 'selected' : ''"
+              (click)="selectedOption = option.value; updateSelectValue()"
+            >
+              {{ option.value }}
+            </div>
+          </ng-container>
+
+          <!-- The add new option -->
+          <div
+            class="select-option zt-py-05 zt-px-1 zt-d-flex justify-content-between align-items-center"
+            *ngIf="canAdd"
+            (click)="doAdd()"
+          >
+            <span>Add New</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M12 18V6"
+                stroke="#292D32"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M16 12H18"
+                stroke="#292D32"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 12H11.66"
+                stroke="#292D32"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 18V6"
+                stroke="#292D32"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

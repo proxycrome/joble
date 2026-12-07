@@ -1,0 +1,14 @@
+<div class="link-uploader">
+  <div>
+    <img [src]="imageAssets + 'linked-document.gif'" alt="" />
+    <p class="title-lg">Upload Document via URL</p>
+    <div class="subtitle">
+      Insert a URL to a PDF, a document file, or an excel file and upload it on
+      Britney Wiki
+    </div>
+  </div>
+
+  <form-input
+    [config]="{ placeholder: 'https://www.example.com' }"
+  ></form-input>
+</div>

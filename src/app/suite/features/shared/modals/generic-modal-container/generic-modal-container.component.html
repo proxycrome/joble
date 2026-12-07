@@ -1,0 +1,22 @@
+<div class="generic-modal-container-wrap zt-p-relative">
+    <div class="close-btn zt-p-absolute" (click)="close()" *ngIf="data.closeBtn">
+        <i class="ri-close-line zt-d-block zt-fs-22"></i>
+    </div>
+    <div class="content-area zt-p-relative">
+        <div *ngIf="data.switch == 'log-settings'">
+            <log-settings></log-settings>
+        </div>
+        <div *ngIf="data.switch == 'log-share'">
+            <log-share [filter]="data"></log-share>
+        </div>
+        <div *ngIf="data.switch == 'add-trigger'">
+            <add-trigger-page (closePage)="close($event)"></add-trigger-page>
+        </div>
+        <div *ngIf="data.switch == 'notifications'">
+            <app-notification-dialog [nextUrl]="data.data"></app-notification-dialog>
+        </div>
+        <div *ngIf="data.switch == 'workspace-otp'">
+            <app-workspace-otp [workspace]="data.data"></app-workspace-otp>
+        </div>
+    </div>
+</div>

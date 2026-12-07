@@ -1,0 +1,23 @@
+<button
+  class="zt-btn zt-btn-primary menu-btn-circle"
+  type="button"
+  [matMenuTriggerFor]="menu"
+>
+  <app-svg-icon [icon]="'plus'" [size]="15"></app-svg-icon>
+</button>
+
+<mat-menu #menu="matMenu" xPosition="before" class="contact-menu">
+  <button class="zt-btn menu-btn" mat-menu-item (click)="select.emit('add')">
+    <span class="icon">
+      <app-svg-icon [icon]="'plus'" [size]="15"></app-svg-icon>
+    </span>
+    <span>Add Contact</span>
+  </button>
+
+  <button class="zt-btn menu-btn" mat-menu-item (click)="select.emit('import')">
+    <span class="icon">
+      <app-svg-icon [icon]="'export'" [size]="15"></app-svg-icon>
+    </span>
+    <span>Import Contacts</span>
+  </button>
+</mat-menu>

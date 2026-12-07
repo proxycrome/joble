@@ -1,0 +1,120 @@
+.score {
+  color: #000;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140.5%; /* 56.2px */
+  letter-spacing: -0.4px;
+}
+
+.page-wrapper {
+  padding: 0 3rem;
+
+  .btn {
+    border-radius: 8px;
+    padding: 10px 16px;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    font-size: 12.846px;
+    cursor: pointer;
+    user-select: none;
+
+    &.outline-btn {
+      border: 1px solid var(--blue);
+      color: var(--blue);
+    }
+    &.normal-btn {
+      background: var(--blue);
+      color: white;
+      border: 1px solid var(--blue);
+    }
+  }
+
+  .tab-container {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--Gray-200, #eaecf0);
+    width: 100%;
+
+    .tab-list {
+      min-width: 100px;
+      padding: 4px 12px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+
+      &.active {
+        border-bottom: 1px solid #000;
+      }
+    }
+  }
+
+  .efficiency-containing {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--Gray-200, #eaecf0);
+    box-shadow: 0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+      0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+
+    .efficiency-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--Gray-200, #eaecf0);
+    }
+  }
+
+  .skills-performance-wrapper {
+    padding: 20px 24px;
+  }
+
+  .performance-wrapper {
+    width: 100%;
+    display: flex;
+
+    .performance {
+      width: 50%;
+      border-radius: 20px;
+      border: 1px solid #e0e9f4;
+      padding: 20px;
+      height: auto;
+      align-self: self-start;
+
+      .compare-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+
+        span {
+          --bg-color: #f5fbff;
+          --color: #000000;
+
+          min-width: 60px;
+          padding: 8px 10px;
+          font-size: 0.7rem;
+          background-color: var(--bg-color);
+          color: var(--color);
+          border-radius: 20px;
+          cursor: pointer;
+          user-select: none;
+
+          &.active {
+            --bg-color: #2b9ffe;
+            --color: #ffffff;
+          }
+        }
+      }
+    }
+  }
+}
+
+.text-18 {
+  font-size: 18px;
+}
+
+.text-14 {
+  font-size: 14px;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}

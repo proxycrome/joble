@@ -1,0 +1,189 @@
+.panel-container {
+  width: 100%;
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    height: 98vh;
+    width: 100%;
+    overflow: hidden;
+
+    .panel-header {
+      width: 100%;
+      border-bottom: 1px solid #e0e9f4;
+      padding: 1.2rem;
+
+      .panel-title {
+        align-items: flex-start;
+        border-left: 3px solid #6a2e66;
+        display: flex;
+        flex-direction: column;
+        padding-left: 0.5rem;
+
+        p {
+          font-size: 1rem;
+          font-weight: 500;
+          line-height: 1;
+          margin-bottom: 0;
+        }
+
+        .select-option-pane {
+          position: relative;
+
+          .date-picker-input {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            visibility: hidden;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+          }
+        }
+      }
+
+      .zt-close-btn {
+        align-items: center;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: center;
+        padding: 0px !important;
+      }
+    }
+
+    .panel-body {
+      flex: 1 1;
+      padding: 1rem 0.5rem;
+      height: 100%;
+      max-height: 100%;
+      width: 100%;
+      overflow: auto;
+
+      .panel-content {
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 0 0.5rem 2rem 0.5rem;
+      }
+    }
+  }
+}
+
+::ng-deep .panel-title {
+  .dynamic-field {
+    margin-bottom: 0 !important;
+    input {
+      padding: 8px 10px !important;
+      width: 50%;
+    }
+  }
+}
+
+::ng-deep .panel-body {
+  --base-color: transparent;
+  .cal-time {
+    font-weight: 400 !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+  }
+
+  .cal-day-column {
+    overflow: hidden;
+  }
+
+  .cal-scheduler-time.unselectable {
+    display: none;
+  }
+
+  mwl-calendar-month-cell {
+    max-width: calc((100% / 7) - 1px);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .schedule-view,
+  .cal-event,
+  .cal-week-view .cal-time-events .cal-event-container {
+    background: var(--base-color);
+    border-radius: 4px;
+    border: 0; //0.5px solid #d8edff;
+    color: #fff;
+    width: 100%;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    &:hover {
+      z-index: 10;
+    }
+  }
+
+  calendar-scheduler-event {
+    display: flex;
+    width: 100%;
+  }
+
+  mwl-calendar-week-view-event {
+    height: 100%;
+    display: flex;
+  }
+
+  .cal-scheduler-view
+    .cal-scheduler
+    .cal-scheduler-cols
+    .cal-scheduler-col
+    .cal-scheduler-hour
+    .cal-scheduler-hour-segments
+    :not(:last-child)
+    .cal-scheduler-hour-segment {
+    border-color: #cacaca;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .cal-current-time-marker {
+    &::before {
+      border-radius: 50%;
+      content: '';
+      display: block;
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #ea4334;
+      height: 16px;
+      width: 16px;
+    }
+  }
+
+  .cal-hour *:nth-child(2) {
+    .cal-time {
+      display: none !important;
+    }
+  }
+
+  .cal-hour:not(.cal-hour-odd),
+  .cal-hour-odd *:first-child {
+    .cal-hour-segment {
+      border: 0 !important;
+    }
+  }
+
+  .cal-hour-odd {
+    .cal-time {
+      display: none !important;
+    }
+  }
+
+  .cal-hour {
+    .cal-hour-segment:hover {
+      background-color: #fafafa !important;
+    }
+  }
+}

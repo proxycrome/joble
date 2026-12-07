@@ -1,0 +1,10 @@
+<div class="chat-ai-feed-card">
+  <app-chat-item-bot [ngClass]="{ active: isAssistant }"></app-chat-item-bot>
+  <app-chat-item-ai-wiki
+    [ngClass]="{ active: isWiki }"
+    *ngIf="hasWikiAccess"
+  ></app-chat-item-ai-wiki>
+  <app-chat-item-activity
+    [ngClass]="{ active: isActivities }"
+  ></app-chat-item-activity>
+</div>

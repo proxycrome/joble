@@ -1,0 +1,15 @@
+<div
+  #pinContainer
+  class="pinned-container"
+  [attr.data-message-id]="message.id"
+  *ngIf="message.isPinned"
+  (click)="unpinMessage(message.id!, message.chatId)"
+>
+  <span class="pint-text zt-t-truncate">
+    {{ pinnedByName | titlecase }} pinned this message
+  </span>
+
+  <div class="pin-icon-wrapper" role="button">
+    <img src="assets/icons/pin-off-white.svg" alt="" />
+  </div>
+</div>

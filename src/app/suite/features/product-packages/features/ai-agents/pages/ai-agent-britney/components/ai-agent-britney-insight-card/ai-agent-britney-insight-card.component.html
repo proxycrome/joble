@@ -1,0 +1,32 @@
+<ul class="insight-list">
+  <li>
+    <app-ai-avatar></app-ai-avatar>
+    <div class="zt-d-flex flex-column">
+      <p class="title-lg">Britney Learning Insights</p>
+      <p class="subtitle">Shows AI improvements over time</p>
+    </div>
+  </li>
+  <ng-container *ngFor="let item of insights">
+    <li>
+      <span>
+        <span class="icon" [ngClass]="'icon-' + item.color">
+          <app-svg-icon [icon]="item.icon"></app-svg-icon>
+        </span>
+      </span>
+
+      <div class="zt-d-flex flex-column zt-w-per-100">
+        <p class="title">{{ item.title }}</p>
+        <p class="subtitle">
+          {{ item.description }}
+        </p>
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <mat-progress-bar
+            [value]="item.percent"
+            [ngClass]="'progress-bar-' + item.color"
+          ></mat-progress-bar>
+          <span>{{ item.percent }}%</span>
+        </div>
+      </div>
+    </li>
+  </ng-container>
+</ul>

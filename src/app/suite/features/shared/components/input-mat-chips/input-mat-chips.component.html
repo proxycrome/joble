@@ -1,0 +1,19 @@
+<div class="chip-wrapper">
+  <mat-chip-grid #chipGrid aria-label="Selected Members"> </mat-chip-grid>
+  <input
+    placeholder="Click here"
+    #inputField
+    [formControl]="inputControl"
+    [matChipInputFor]="chipGrid"
+    [matAutocomplete]="auto"
+    (click)="resetForm()"
+    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+    (matChipInputTokenEnd)="add($event)"
+    class="input-field"
+  />
+  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+    <mat-option *ngFor="let option of options" [value]="option?.id">
+      {{ option?.value + ' (' + option?.id + ')' }}
+    </mat-option>
+  </mat-autocomplete>
+</div>

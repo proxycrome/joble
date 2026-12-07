@@ -1,0 +1,53 @@
+<div class="zt-d-flex flex-column w-full zt-p-1">
+  <div class="zt-d-flex justify-content-between zt-mb-033">
+    <img
+      src="assets/images/job-calendar/amico.svg"
+      alt=""
+      srcset=""
+      width="113"
+      height="110.74"
+    />
+    <div>
+      <div (click)="close()" routerLink="/suite/pkg/calendar/dashboard" style="cursor: pointer">
+        <mat-icon>close</mat-icon>
+      </div>
+    </div>
+  </div>
+  <div class="" *ngIf="!isExternal">
+    <p class="title zt-mb-1 zt-pb-0">
+      Meeting {{ data.operation || 'created' }}!
+    </p>
+    <span
+      >Your meeting has been {{ data.operation.toLowerCase() || 'created' }}.
+      Attendees have been sent notifications of the event. Here is your event
+      link</span
+    >
+  </div>
+  <div class="" *ngIf="isExternal">
+    <p class="title zt-mb-1 zt-pb-0">
+      External Meeting {{ data.operation || 'created' }}!
+    </p>
+    <span
+      >Your meeting has been
+      {{ data.operation.toLowerCase() || 'created' }}</span
+    >
+  </div>
+  <div class="zt-my-1 input-body">
+    <label for="meeting-id"
+      >{{ isExternal ? 'Booking' : 'Meeting' }} link</label
+    >
+    <div class="input-container">
+      <p class="cursor-pointer" (click)="gotoMeeting()">{{
+        updateLink
+      }}</p>
+      <span class="share" (click)="shareMeeting()">Share</span>
+    </div>
+  </div>
+  <div class="zt-d-flex justify-content-end footer" *ngIf="!isExternal">
+    <button class="btn-share" (click)="gotoMeeting()">Start Meeting</button>
+
+    <button class="btn-copy" (click)="close(); openLink('/suite/pkg/calendar/dashboard')">
+      Back to Calendar
+    </button>
+  </div>
+</div>

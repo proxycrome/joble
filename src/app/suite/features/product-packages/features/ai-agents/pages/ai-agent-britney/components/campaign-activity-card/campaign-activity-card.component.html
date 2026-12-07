@@ -1,0 +1,27 @@
+<div class="activity-card">
+  <app-collapse [isCollapsed]="isCollapsed">
+    <div
+      class="activity-card-header zt-d-flex align-items-center justify-content-between"
+      collapse-header
+    >
+      <p>{{ campaignActivity.Name }}</p>
+
+      <div class="zt-d-flex align-items-center">
+        <p>150/150</p>
+        <button type="button" class="zt-btn">
+          <app-svg-icon [icon]="'chevron-down'"></app-svg-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="activity-card-body" collapse-body>
+      <div class="zt-d-flex flex-column zt-gap-10">
+        <ng-container *ngFor="let activity of campaignActivity.Activities">
+          <app-call-activity-card
+            [activity]="activity"
+          ></app-call-activity-card>
+        </ng-container>
+      </div>
+    </div>
+  </app-collapse>
+</div>

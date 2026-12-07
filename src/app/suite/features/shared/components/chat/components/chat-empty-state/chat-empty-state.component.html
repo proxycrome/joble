@@ -1,0 +1,21 @@
+<!-- Empty State -->
+<div class="empty-chat-container">
+  <ng-container *ngIf="showAlert">
+    <div class="alert-card">
+      <img src="assets/icons/lock-black.svg" alt="" />
+      <p>All messages are encrypted</p>
+    </div>
+  </ng-container>
+
+  <div class="empty-chat-content">
+    <div class="chat-placeholder">
+      <div class="image-pane">
+        <img [src]="icon" alt="" [width]="iconWidth" />
+      </div>
+      <span class="empty-chat" [style.fontSize.px]="fontSize">
+        {{ message }}
+      </span>
+    </div>
+  </div>
+</div>
+<!-- Empty State -->

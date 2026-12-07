@@ -1,0 +1,14 @@
+.emoji-picker-menu {
+  max-width: max-content !important;
+  border-radius: 10px;
+
+  .mat-mdc-menu-content {
+    background-color: #ffffff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .emoji-mart-scroll {
+    height: 230px;
+  }
+}

@@ -1,0 +1,273 @@
+// solid Colors
+$sky-blue: rgb(115, 103, 240) !default;
+$blue: #07C0EA !default;
+$blue-2: #4996fc !default;
+$indigo: #6610f2 !default;
+$purple: #663399 !default;
+// $purple-light: #7566b5 !default;
+$pink: #e83e8c !default;
+$pale-pink: #F6D9D6 !default;
+$red: #d22346 !default;
+$orange: #e97d23 !default;
+$yellow: #ffc107 !default;
+$green: #4caf50 !default;
+$teal: #20c997 !default;
+$cyan: #9c27b0 !default;
+$white: #ffffff !default;
+$lotion: #FCFCFC !default;
+$black: #000000 !default;
+$icon-gray: #878a92 !default;
+$gray-blue-100: #BDD4F1 !default;
+$gray-bg-200: rgba(212, 222, 242, 0.2) !default;
+$gray-field-border: #CACACA !default;
+$gray-text-color: #A1A1A1 !default;
+$gray-label-color: #797979 !default;
+$red-field-border: rgb(203, 50, 50) !default;
+$solid-colors: (
+  "sky-blue": rgb(115, 103, 240),
+  "blue": #07C0EA,
+  "blue-2": #4996fc,
+  "brown": #4e3634,
+  "teal": #20c997,
+  "green": #27ae60,
+  "midnight-blue": #0c0c3c,
+  "indigo": #3f51b5,
+  "indigo-light": #7d71d3,
+  "indigo-deep": #5252d4,
+  "indigo-ocean": #8a2be2,
+  "dark-purple": #322740,
+  "purple": #663399,
+  "pink": #cb3066,
+  "pink-light": #ff1493,
+  "red": #E63046,
+  "red-deep": #f84443,
+  "red-extra": #eb1536,
+  "red-light": #ff6f61,
+  "gray": #2d2d33,
+  "light-black": #241f3d,
+  "slate-gray": #405365,
+  "orange": #ff8a00,
+  "flesh": #FDEAD3,
+  "icon-gray": #878a92,
+  "app-btn-blue": #07C0EA,
+  "app-btn-blue-2": #4996fc,
+  "app-menu-purple": #7D3091,
+  "app-menu-purple-light":#EEF3FC,
+  "app-status-teal": #AFD9C1,
+  "app-status-amber": #F79521,
+  "app-status-red": #D44333,
+  "app-graph-red": #F94144,
+  "app-graph-blue": #07C0EA,
+  "app-graph-amber": #F79521,
+  "app-progress-bg": #3F1848,
+  "app-switch-bg": #7270A2,
+  "app-avatar-bg": #D3DBEE,
+);
+// Gradient colors
+$gradient-colors: (
+  gradient-red: (
+    "start-color": #FD0B39,
+    "end-color": #E63046
+  ),
+  gradient-purple-indigo: (
+    "start-color": #663399,
+    "end-color": #33214b
+  ),
+  gradient-blue-red: (
+    "start-color": rgb(193, 15, 65),
+    "end-color": rgb(35, 59, 136)
+  ),
+  gradient-red-orange: (
+    "start-color": #ff8a00,
+    "end-color": #da1b60
+  ),
+  gradient-black-blue: (
+    "start-color": #004e92,
+    "end-color": #000428
+  ),
+  gradient-black-gray: (
+    "start-color": #404040,
+    "end-color": #000000
+  ),
+  gradient-steel-gray: (
+    "start-color": #616d86,
+    "end-color": #1f1c2c
+  ),
+  gradient-grade-gray: (
+    "start-color": #bdc3c7,
+    "end-color": #2c3e50
+  ),
+  gradient-cristal-clear: (
+    "start-color": #159957,
+    "end-color": #155799
+  ),
+  gradient-cool-blue: (
+    "start-color": #2193b0,
+    "end-color": #6dd5ed
+  ),
+  gradient-moonlight-asteriod: (
+    "start-color": #0f2027,
+    "end-color": #203a43
+  ),
+  gradient-hervey: (
+    "start-color": #1f4037,
+    "end-color": #99f2c8
+  ),
+  gradient-altra-violet: (
+    "start-color": #654ea3,
+    "end-color": #eaafc8
+  ),
+  gradient-slight-ocean: (
+    "start-color": #a8c0ff,
+    "end-color": #3f2b96
+  ),
+  gradient-red-sunset: (
+    "start-color": #6c5b7b,
+    "end-color": #c06c84
+  ),
+  gradient-quepal: (
+    "start-color": #11998e,
+    "end-color": #38ef7d
+  ),
+  gradient-lawrencium: (
+    "start-color": #302b63,
+    "end-color": #24243e
+  ),
+  gradient-meridian: (
+    "start-color": #283c86,
+    "end-color": #45a247
+  )
+);
+$transpaprent-gradient-colors: (
+  gradient-purple-indigo: (
+    "start-color": #663399c7,
+    "end-color": #33214bb9
+  ),
+  gradient-blue-red: (
+    "start-color": rgba(193, 15, 65, 0.712),
+    "end-color": rgba(35, 58, 136, 0.753)
+  ),
+  gradient-black-blue: (
+    "start-color": #004e92,
+    "end-color": #000428
+  ),
+  gradient-black-gray: (
+    "start-color": #404040,
+    "end-color": #000000
+  ),
+  gradient-steel-gray: (
+    "start-color": #616d86,
+    "end-color": #1f1c2c
+  )
+);
+
+$font-family-heading: "Nunito",
+sans-serif;
+$font-family-base: "Nunito",
+sans-serif;
+$font-size-base: 0.813rem;
+$body-color: $black;
+// THEME COLOR VARIABLES
+$indigo: map-get($solid-colors, "indigo") !default;
+$pink: map-get($solid-colors, "pink") !default;
+$red: map-get($solid-colors, "red") !default;
+$orange: map-get($solid-colors, "orange") !default;
+$yellow: map-get($solid-colors, "yellow") !default;
+$green: map-get($solid-colors, "green") !default;
+$teal: map-get($solid-colors, "teal") !default;
+$cyan: map-get($solid-colors, "cyan") !default;
+$icon-gray: map-get($solid-colors, "icon-gray") !default;
+
+$purple: map-get($solid-colors, "app-menu-purple") !default;
+$purple-light: map-get($solid-colors, "app-menu-purple-light") !default;
+$blue: map-get($solid-colors, "app-btn-blue") !default;
+$blue-2: map-get($solid-colors, "app-btn-blue-2") !default;
+$teal-status: map-get($solid-colors, "app-status-teal") !default;
+$amber-status: map-get($solid-colors, "app-status-amber") !default;
+$red-status: map-get($solid-colors, "app-status-red") !default;
+$red-graph: map-get($solid-colors, "app-graph-red") !default;
+$blue-graph: map-get($solid-colors, "app-graph-blue") !default;
+$amber-graph: map-get($solid-colors, "app-graph-amber") !default;
+$progress-bg-color: map-get($solid-colors, "app-progress-bg") !default;
+$switch-bg-color: map-get($solid-colors, "app-switch-bg") !default;
+$avatar-bg-color: map-get($solid-colors, "app-avatar-bg") !default;
+$primary-gray-100: $gray-blue-100;
+$is-even-bg-color: $purple-light !default;
+
+$primary-base: $blue;
+$secondary-base: $blue-2;
+$white: #fff !default;
+$gray-100: #f8f9fa !default;
+$gray-200: #eee !default;
+$gray-300: #dee2e6 !default;
+$gray-400: #ced4da !default;
+$gray-500: #bbb !default;
+$gray-600: lighten(desaturate($primary-base, 40), 4%) !default;
+$gray-700: darken(desaturate($primary-base, 40), 0%) !default;
+$gray-800: darken(desaturate($primary-base, 40), 8%) !default;
+$gray-900: darken(desaturate($primary-base, 40), 12%) !default;
+$primary: $primary-base !default;
+$secondary: $gray-800 !default;
+$success: $green !default;
+$info: $blue !default;
+$warning: $yellow !default;
+$danger: $red !default;
+$light: $gray-500 !default;
+$dark: $gray-900 !default;
+$background: $white !default;
+$foreground: $gray-900 !default;
+$heading: darken($foreground, 8%);
+$colors: ( "purple": $purple, "pink": $pink, "red": $red, "orange": $orange, "yellow": $yellow, "green": $green, "teal": $teal, "cyan": $cyan, "white": $white, "gray": $gray-600, "gray-dark": $gray-800) !default;
+// LAYOUT VARS
+$topbar-height: 80px;
+$topbar-height-mobile: 70px;
+$sidebar-left-width: 120px;
+$sidebar-left-width-mobile: 90px;
+$sidebar-left-secondary-width: 220px;
+$sidebar-left-secondary-width-mobile: 190px;
+$side-clearance: 20px;
+$body-text-color: #333;
+$main-gradient: linear-gradient( -29deg, rgb(193, 15, 65) 0, rgb(35, 59, 136) 100%);
+$transparent-gradient: linear-gradient( -29deg, rgba(193, 15, 65, 0.8) 0, rgb(35, 59, 136) 100%);
+$extra-transparent-gradient: linear-gradient( -29deg, rgba(193, 15, 65, 0.8) 0, rgba(35, 59, 136, 0.8) 100%);
+// SOCIAL MEDIA COLORS
+$facebook: rgb(55, 101, 201);
+$google: rgb(236, 65, 44);
+$twitter: rgb(3, 159, 245);
+$instagram: rgb(193, 53, 132);
+$linkedin: rgb(0, 119, 181);
+$dribble: #ea4c89;
+$youtube: #c4302b;
+// FONT & TEXT VARIABLES
+$font-weight-lighter: lighter !default;
+$font-weight-light: 300 !default;
+$font-weight-normal: 400 !default;
+$font-weight-bold: 700 !default;
+$font-weight-bolder: bolder !default;
+$font-weight-base: $font-weight-normal !default;
+$line-height-base: 1.5 !default;
+$line-height-sm: 1.25 !default;
+$line-height-lg: 2 !default;
+$h1-font-size: $font-size-base * 2.5 !default;
+$h2-font-size: $font-size-base * 2 !default;
+$h3-font-size: $font-size-base * 1.75 !default;
+$h4-font-size: $font-size-base * 1.5 !default;
+$h5-font-size: $font-size-base * 1.25 !default;
+$h6-font-size: $font-size-base !default;
+$text-muted: $gray-500;
+// BORDER VARIABLES
+$border-width: 1px !default;
+$border-color: $gray-300 !default;
+$border-radius: .25rem !default;
+$border-radius-sm: .2rem !default;
+$border-radius-lg: .3rem !default;
+$border-widths: ( 0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px, 5: 5px) !default;
+$rounded-pill: 50rem !default;
+// OVERFLOW VARIABLES
+$overflows: ( "scroll": scroll, "hidden": hidden, "auto": auto, "inherit": inherit, "initial": initial );
+// BREAKPOINTS & CONTAINERS
+$grid-breakpoints: ( xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px) !default;
+$container-max-widths: ( sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px) !default;
+// TOOLTIP POSITIONS
+$tooltip-positions: ( "top": "top", "right": "right", "left": "left", "bottom": "bottom") !default;
+

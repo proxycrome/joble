@@ -1,0 +1,44 @@
+<div class="select-wrap zt-d-flex align-items-center zt-h-per-100">
+  <div class="zt-p-relative" (clickOutside)="closeStatusMenu()">
+    <div
+      class="select-active-item zt-d-flex align-items-center zt-p-relative zt-of-hidden"
+      [ngStyle]="{ width: width }"
+      (click)="openStatusMenu()"
+      [title]="selectedStatus.displayName"
+    >
+      <div class="indicator">
+        <span [ngStyle]="{ 'background-color': selectedStatus.color }"></span>
+      </div>
+      <div class="active-item zt-fs-14" style="width: fit-content">
+        {{ selectedStatus.displayName | reduceText : '7' }}
+      </div>
+      <div class="chevron-down zt-d-flex align-items-end">
+        <img [src]="iconBaseUrl + 'arrow-right.png'" alt="" />
+      </div>
+    </div>
+
+    <div class="select-list" *ngIf="openStatusList">
+      <div
+        *ngFor="let status of statusList"
+        class="select-item"
+        (click)="selectStatusOption(status)"
+      >
+        <div class="zt-d-flex align-items-center justify-content-between gap-2">
+          <div class="zt-d-flex align-items-center gap-2">
+            <span
+              class="status-orb"
+              [style.backgroundColor]="status.color"
+            ></span>
+            <span>{{ status?.displayName }}</span>
+          </div>
+
+          <img
+            [src]="iconBaseUrl + 'check-green.svg'"
+            alt=""
+            *ngIf="selectedStatus && status.name === selectedStatus.name"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+.chip-wrapper{
+    border: 0.785px solid #CACACA;
+    border-radius: 11.011px;
+    padding: 15px;
+    // display: none !important;
+
+    ::ng-deep{
+        input::-ms-input-placeholder, input::placeholder{
+            color: #090817;
+        }
+
+        .mdc-evolution-chip-set__chips{
+            max-height: 100px;
+            overflow: auto;
+        }
+    }
+
+    .input-field{
+        font-size: 12.553px;
+        color: var(--gray-label-color);
+        font-family: var(--poppins);
+        border: none;
+        width: 100%;
+        &:focus{
+            color: var(--black);
+        }
+        &:focus-visible{
+            border: none;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    
+}

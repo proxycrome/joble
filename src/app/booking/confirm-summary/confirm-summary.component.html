@@ -1,0 +1,26 @@
+<div>
+    <div class="title" *ngIf="type == 'new' ">Meeting Confirmed</div>
+    <div class="title" *ngIf="type == 'reschedule' ">Meeting Rescheduled</div>
+
+    <div class="txt">{{data.MeetingName}}</div>
+
+    <div class="sub-txt"><b>DATE: </b> {{date | date : 'fullDate'}}</div>
+    <div class="sub-txt"><b>TIME: </b> {{time}}</div>
+    <div class="sub-txt"><b>DURATION: </b> {{data.MeetingDuration}} Mins</div>
+    <div class="sub-txt"><b>LOCATION: </b> {{data.Location}}</div>
+    <div class="sub-txt"><b>TIMEZONE: </b> {{timezone.name}}</div>
+    <div class="sub-txt"><b>ATTENDEES: </b> {{guests.join(',')}}</div>
+
+    <div>
+        <div class="txt" style="text-align: center;">Meeting Link</div>
+        <div class="field">
+            <a [href]="data.MeetingLink" target="_blank">{{data.MeetingLink}}</a>
+            <div class="but"  [cdkCopyToClipboard]="data.MeetingLink" (cdkCopyToClipboardCopied)="copy($event)">
+                <span *ngIf="!copied"><img src="assets/icons/copy.svg" width="20" style="margin-right: 5px;"> Copy</span>
+                <span *ngIf="copied">Copied...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="txt" style="text-align: center;">Meeting details have been sent to your email</div>
+</div> 

@@ -1,0 +1,117 @@
+* {
+  color: rgb(76, 76, 76);
+}
+
+mat-card {
+  height: 100%;
+  background-color: white;
+  color: rgb(76, 76, 76);
+}
+
+.file-viewer-container {
+  border: 1px solid #00000080;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 100%;
+  width: 100%;
+  height: 62px;
+  padding: 5px;
+  gap: 8px;
+  position: relative;
+  margin: 0 0.15rem;
+  overflow: hidden;
+}
+
+.mat-progress__bar-fill::after {
+  background-color: #aff0fe;
+}
+
+mat-progress-bar {
+  background-color: #aff0fe;
+}
+
+.mdc-linear-progress__bar-inner {
+  border-color: #aff0fe;
+}
+
+.file-name {
+  font-family: 'Rubik';
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #000000;
+  align-self: center;
+}
+
+.audio-recorder-wrapper {
+  display: flex;
+  align-items: flex-start;
+}
+
+.cancel-icon-btn {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  text-align: center;
+  background: #fcfcfc;
+  cursor: pointer;
+  position: absolute;
+  right: 0px;
+  top: 0px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-icon {
+  max-width: 0.75rem;
+}
+
+.cancel-icon-btn :hover {
+  background-color: white;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  margin: 0 0.15rem;
+  gap: 8px;
+}
+
+.progress-container span {
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+audio {
+  max-width: 100%;
+}
+
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.file-preview,
+.file-preview-audio {
+  height: 52px;
+  width: 5rem;
+  max-width: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.file-preview-audio {
+  max-width: 100%;
+  width: 10em;
+}

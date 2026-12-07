@@ -1,0 +1,50 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven" >
+    <div class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0" (clickOutside)="closeOnly()">
+
+        <ng-container *ngIf="config.label">
+            <label [class.text-right]="config.labelTextRight" [class.gray-label]="isGrouped">{{ config.label }}</label>
+        </ng-container>
+
+        <div class="form-element zt-d-flex zt-gap-1"
+        (click)="toggleSelect()">
+              <span class="zt-fs-14 zt-mr-05 tag-label">Tags:</span>
+             <span class="tag zt-p-relative cursor-pointer" *ngFor="let tag of selectedTags" (click)="removeTag(tag)">
+                <span class="tag-dot zt-p-absolute"></span>
+                {{tag?.value}}
+            </span>
+        </div>
+
+        <div class="zt-p-relative">
+            <div class="triangle zt-box-shadow-4 " [class.open]="showOptions"></div>
+
+            <div class="select-options zt-box-shadow-4 zt-fs-16 zt-p-absolute zt-w-per-100"
+            [class.open]="showOptions"
+            [style.z-index]="config.z_index">
+
+                <div class="zt-d-flex">
+                    <input class="form-element tag-search zt-d-block zt-m-05"
+                    [ngClass]="showAddBtn ? 'zt-w-per-90' : 'zt-w-per-100'"
+                    [type]="config.valueType"
+                    [attr.placeholder]="config.placeholder"
+                    (input)="searchTags($any($event.target).value)">
+
+                   <!-- <div class="tag-btn cursor-pointer" (click)="$event.stopPropagation()" -->
+                   <!-- <div class="tag-btn cursor-pointer"
+                        *ngIf="(!copyOptions.length || !isInList(cachedSearchTerm)) && cachedSearchTerm.length > 2"
+                        (click)="saveThisTag()">Save Tag
+                    </div> -->
+                   <div *ngIf="showAddBtn" class="tag-btn cursor-pointer" (click)="saveThisTag()">Save Tag</div>
+                </div>
+
+                <ng-container *ngFor="let option of copyOptions | slice:0:5">
+                    <div class="select-option zt-py-05 zt-px-1 zt-t-capitalize"
+                        [ngClass]="isSelectedAlready(option) ? 'selected' : ''"
+                        (click)="addTag(option)">
+                        {{ $any(option)?.value }}
+                    </div>
+                </ng-container>
+
+            </div>
+        </div>
+    </div>
+</div>

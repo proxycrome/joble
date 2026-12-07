@@ -1,0 +1,34 @@
+<div class="main-container">
+  <div class="content-header">
+    <div class="title-container">
+      <img class="title-img" src="assets/icons/pinned-bg.png" alt="" />
+      <span class="title-text">Pinned Messages</span>
+    </div>
+    <span class="title-subtext">{{ subtitleText }}</span>
+  </div>
+  <div class="content-body">
+    <div class="content-card" *ngFor="let item of pinnedMessages">
+      <div (click)="onMessageClicked(item.id)" class="content-sub">
+        <div class="pin-header zt-d-flex align-items-center">
+          <app-avatar
+            [user]="getProfile(item.sender.jobProUserId)"
+            [size]="40"
+            [filled]="true"
+          ></app-avatar>
+
+          <span class="pinned-user">
+            {{ getProfile(item.sender.jobProUserId).username }}
+          </span>
+        </div>
+
+        <div class="card-content">
+          <p class="pinned-message" [innerHTML]="getText(item)"></p>
+        </div>
+      </div>
+
+      <button class="pin-btn" (click)="unpinMessage(item.id, item.chatId)">
+        <img src="assets/icons/pinned-purple.png" alt="" />
+      </button>
+    </div>
+  </div>
+</div>

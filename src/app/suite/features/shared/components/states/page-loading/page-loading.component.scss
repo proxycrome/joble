@@ -1,0 +1,33 @@
+.loader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    background-color: white;
+  }
+
+  .log{
+    width: 150px;
+    animation: fadeOut ease 3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+
+  .txt{
+    font-size: 12px;
+    padding-top: 20px;
+  }
+
+  @keyframes fadeOut {
+  0% {
+      opacity:1;
+  }
+  50% {
+      opacity:0.2;
+  }
+  100% {
+      opacity: 1;
+  }
+}

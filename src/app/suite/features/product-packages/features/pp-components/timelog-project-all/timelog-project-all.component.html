@@ -1,0 +1,129 @@
+<div class="timelog-project-all-wrap">
+    <div class="table-controls zt-d-flex align-items-center justify-content-between">
+        <div class="date-wrap zt-d-flex align-items-center">
+            <graph-date [config]="{ labelTextRight: true, placeholder: 'Select date range' }"></graph-date>
+            <img [src]="iconBaseUrl + 'chevron_down_small.png'"/>
+            <img [src]="iconBaseUrl + 'chevron_down_small.png'"/>
+        </div>
+
+        <div class="table-btns zt-d-flex align-items-center zt-gap-10">
+            
+            <div [ngSwitch]="selectdProject">
+                <div *ngSwitchCase="false" class="zt-d-flex align-items-center zt-gap-10"> 
+                    <!-- <form-button btnText="+ Add Entry" [solidBlue]="true" routerLink="/suite/pkg/project/timesheet/log/add"></form-button> -->
+                    <form-button btnText="View Dashboard" [solidBlue]="false" routerLink="/suite/pkg/project/timesheet/dashboard"></form-button>
+                    <!-- <form-button class="make-purple" btnText="Download Timesheet Report"></form-button> -->
+                </div>
+                
+                <div *ngSwitchCase="true" class="zt-d-flex align-items-center zt-gap-10">
+                    <form-button class="make-green" btnText="Lock All"></form-button>
+                    <form-button class="make-red" btnText="Archive All"></form-button>
+                </div>
+            </div>
+        
+            <!-- <div class="select-btn cursor-pointer" (click)="toggleSelectAll()">{{!selectdProject ? 'Select All' : 'Deselect All'}}</div> -->
+        </div>
+    </div>
+
+
+    
+
+    <div class="zt-table empty zt-mt-2 zt-of-x-auto">
+
+        <div class="zt-t-center" *ngIf="!allTimesheetEntries.length; else show">
+            <div>Todos will display here</div>
+            <div class="message401">No Project has been selected yet.</div>
+        </div>
+
+        <ng-template #show>
+            <ng-container *ngIf="allTimesheetEntries.length; else noTimeSheetData">
+                <div class="table-header">
+                    <div class="table-cell zt-d-flex align-items-center"></div>
+                    <div class="table-cell">
+                        <div class="key">Project Name</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Started out</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Deadline</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Assigned to</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Project Status</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Project Value</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Time Spent</div>
+                    </div>
+                    <div class="table-cell zt-d-flex align-items-center"></div>
+                </div>
+    
+                <div class="table-row" *ngFor="let entry of allTimesheetEntries;">
+                    <div class="table-cell zt-d-flex align-items-center" (click)="toggleSelect()">
+                        <i class="ri-checkbox-blank-line cursor-pointer" *ngIf="!selectdProject; else selected"></i>
+                        <ng-template #selected>
+                            <i class="ri-checkbox-line cursor-pointer"></i>
+                        </ng-template>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Project Name</div> -->
+                        <div class="value">{{ entry?.ProjectName }}</div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Started out</div> -->
+                        <div class="value">{{ entry?.StartDate | date }}</div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Deadline</div> -->
+                        <div class="value">{{ entry?.EndDate | date }}</div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Assigned to</div> -->
+                        <div class="value">{{ entry?.AssignedTo[0] || 'No one' }}</div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Project Status</div> -->
+                        <div class="value">
+                            <span class="status-pill"
+                            [class.green]="entry?.TodoStatus == 'Completed'"
+                            [class.amber]="entry?.TodoStatus == 'InProgress'"
+                            [class.red]="entry?.TodoStatus == 'OverDue'"
+                            >{{entry?.TodoStatus || 'No Status'}}</span>
+                        </div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Project Value</div> -->
+                        <div class="value money-input">
+                            <span [class.isBillable]="entry?.IsBillable">$</span><input type="number" [value]="entry?.TodoValue">
+                        </div>
+                    </div>
+                    <div class="table-cell">
+                        <!-- <div class="key">Time Spent</div> -->
+                        <div class="value">{{ entry?.RegisteredHours }}</div>
+                    </div>
+                    <div class="table-cell zt-d-flex align-items-center">
+                        <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24" [width]="24" name="Projects" [id]="'testId'"></three-dots>
+                    </div>
+                </div>
+            
+                <div class="table-pagination zt-d-flex justify-content-start">
+                    <table-pagination-two 
+                        [totalResults]="50" 
+                        [pageNumber]="1" 
+                        [pageSize]="10" 
+                        (exportPageNumber)="updatePageNumber($event)">
+                    </table-pagination-two>
+                </div>
+    
+            </ng-container>
+            <ng-template #noTimeSheetData>
+                <div class="zt-d-flex justify-content-center align-items-center zt-h-100 zt-w-per-100">No to-dos found in timesheet!</div>
+            </ng-template>
+        </ng-template>
+    </div>
+</div>

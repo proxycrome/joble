@@ -1,0 +1,27 @@
+<div class="table-pagination-wrap zt-d-flex justify-content-between zt-column-gap-20 zt-fs-13">
+
+    <div class="prev zt-d-flex align-items-center zt-fw-600 zt-column-gap-10 cursor-pointer" (click)="updateTable('prev')">
+        <i class="ri-arrow-left-s-line"></i> Prev</div>
+
+    <div class="pages zt-d-flex justify-content-between align-items-center zt-column-gap-10">
+        <div class="selected-page cursor-pointer">
+            <select [formControl]="selectControl" (change)="updateTable('select')">
+
+                <ng-container *ngIf="totalArr.length; else onlyOnePage">
+                    <option *ngFor="let item of totalArr; let i= index" [value]="i + 1">{{i + 1}}</option>
+                </ng-container>
+
+                <ng-template #onlyOnePage>
+                    <option value="1" selected>1</option>
+                </ng-template>
+
+            </select>
+        </div>
+        <span>of</span>
+        <div class="total-pages">{{totalArr.length}}</div>
+    </div>
+
+    <div class="next zt-d-flex align-items-center zt-fw-600 zt-column-gap-10 cursor-pointer" (click)="updateTable('next')">
+        Next <i class="ri-arrow-right-s-line"></i></div>
+
+</div>

@@ -1,0 +1,7 @@
+<div class="form-checkbox" (click)="onClick()">
+  <div class="checkbox" [ngClass]="{ checked: checked }">
+    <input type="checkbox" [checked]="checked" />
+  </div>
+
+  <ng-content></ng-content>
+</div>

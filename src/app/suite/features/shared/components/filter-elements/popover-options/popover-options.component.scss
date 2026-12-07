@@ -1,0 +1,52 @@
+
+
+//
+
+:host {
+    position: absolute;
+}
+#entries {
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 300 !important;
+    padding: 2px;
+    border: none;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 20px;
+    -webkit-appearance: none;
+    outline: none;
+    color: #5b5b5b;
+    margin-right: 24px;
+
+    img {
+        width: 20px;
+        top: 10%;
+        right: -24px
+    }
+}
+
+.multi-select-options {
+    box-shadow: 0px 1px 10px 0px #07C0EA24;
+    min-width: 110%;
+    z-index: 1000000;
+    background: white;
+    border-radius: 6px;
+    padding: 6px 0px;
+    border: 1px solid #eee;
+    
+    .multi-select-option {
+        padding: 4px 10px;
+        display: flex;
+        justify-content: space-between;
+
+        i {
+            font-size: 16px;
+            color: var(--blue);
+        }
+
+        &:hover {
+            background-color: #F2F2F2;
+        }
+    }
+}

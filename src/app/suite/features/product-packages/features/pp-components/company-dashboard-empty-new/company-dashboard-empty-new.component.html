@@ -1,0 +1,82 @@
+<div class="empty_dashboard" [ngClass]="{ 'empty_dashboard-float': isFloatingChartOpen }">
+  <div class="dashboard_container">
+      
+      <div class="">
+          <span class="dashboard_header" [ngClass]="{ 'dashboard_header-float': isFloatingChartOpen }">Dashboard</span>
+      </div>
+
+      <div class="dashboard_grid d-flex">
+        <div class="dashboard_grid-container">
+          <div class="dashboard_grid-details profile_container zt-mb-1 align-items-center align-content-center" [ngClass]="{ 'profile_container-float': isFloatingChartOpen }">
+            <div class="user">
+              <div>
+                <img src="assets/icons/empty_avatar.png" class="empty_avatar" *ngIf="showFallbackImage || currentUser?.ProfilePictureUrl == null" [ngClass]="{ 'empty_avatar-float': isFloatingChartOpen }">
+                <img [src]="currentUser.ProfilePictureUrl" class="profile_picture" (error)="onImageError()" *ngIf="!showFallbackImage" [ngClass]="{ 'profile_picture-float': isFloatingChartOpen }">
+                <div class="user_name" [ngClass]="{ 'user_name-float': isFloatingChartOpen }">{{ currentUser.FirstName }} {{ currentUser.LastName }}</div>
+                <div class="user_role" [ngClass]="{ 'user_role-float': isFloatingChartOpen }">{{currentUser.EmployeeRole}}</div>
+                <!-- <div class="user_team" [ngClass]="{ 'user_team-float': isFloatingChartOpen }"><span>Administration Team</span></div> -->
+              </div>
+            </div>
+          </div>
+          <div class="dashboard_grid-details profile_container responsive_height" [ngClass]="{ 'profile_container-float': isFloatingChartOpen }">
+            <div class="traits" [ngClass]="{ 'traits-float': isFloatingChartOpen }">
+              <div class="traits_header" [ngClass]="{ 'traits_header-float': isFloatingChartOpen }">Personality Traits</div>
+              <div *ngIf="!personalityTestResult">
+                <div class="traits_icon" [ngClass]="{ 'traits_icon-float': isFloatingChartOpen }"><img src="assets/icons/personality_icon.png" alt=""></div>
+                <div class="traits_status" [ngClass]="{ 'traits_status-float': isFloatingChartOpen }">Your personality traits are unknown</div>
+                <div class="traits_btn" [ngClass]="{ 'traits_btn-float': isFloatingChartOpen }" (click)="goToPersonalityTest()"><button>TAKE PERSONALITY TEST</button></div>
+              </div>
+              <div *ngIf="personalityTestResult">
+                <div class="trait_result-container">
+                  <span class="trait_result zt-t-rubik">Your Animal Traits</span>
+                  <span><img [src]="personalityTestResult.animalTestResult.animalImg" class="trait_img"></span>
+                </div>
+                <div class="trait_result-container">
+                  <span class="trait_result zt-t-rubik">Your Rainbow</span>
+                  <div class="rainbow">
+                    <div class="arc dominance"></div>
+                    <div class="arc conscientiousness"></div>
+                    <div class="arc influence"></div>
+                    <div class="arc steadiness"></div>
+                  </div>
+                  
+                  <!-- <span><img [src]="personalityTestResult.animalTestResult.animalImg" class="trait_img"></span> -->
+                </div>
+                <div class="trait_result-container">
+                  <span class="trait_result zt-t-rubik">Your Element</span>
+                  <span><img [src]="personalityTestResult.oceanTestResult.elementImg" class="trait_img"></span>
+                </div>
+                <div class="traits_btn" [ngClass]="{ 'traits_btn-float': isFloatingChartOpen }" (click)="goToPersonalityTest()"><button>RETAKE PERSONALITY TEST</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard_grid-container">
+          <div class="dashboard_grid-details dashboard_gif grid_height responsive_grid-height" [ngClass]="{ 'dashboard_gif-float': isFloatingChartOpen, 'grid_height-float': isFloatingChartOpen }">
+            <div class="gif_container" [ngClass]="{ 'gif_container-float': isFloatingChartOpen }">
+              <img src="assets/images/Animation.gif" alt="">
+              <div class="no_data" [ngClass]="{ 'no_data-float': isFloatingChartOpen }">No Data Available</div>
+              <div class="speed" [ngClass]="{ 'speed-float': isFloatingChartOpen }">Your speed insights will show here</div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard_grid-container">
+          <div class="dashboard_grid-details grid_height responsive_grid-height" [ngClass]="{ 'grid_height-float': isFloatingChartOpen }">
+            <div class="dashboard_productivity" [ngClass]="{ 'dashboard_productivity-float': isFloatingChartOpen }">
+              <div class="productivity_container">
+                <img src="assets/icons/AI_icon.png" class="productivity_avatar-icon" [ngClass]="{ 'productivity_avatar-icon-float': isFloatingChartOpen }">
+                <div class="no_data productivity_no-data" [ngClass]="{ 'productivity_no-data-float': isFloatingChartOpen }">No Data Available</div>
+                <div class="productivity_text" [ngClass]="{ 'productivity_text-float': isFloatingChartOpen }">Your productivity and collaboration insights will show up here</div>
+                <img src="assets/icons/clock_animation.gif" alt="" class="productivity_img" [ngClass]="{ 'productivity_img-float': isFloatingChartOpen }">
+                <div class="productivity_btn" [ngClass]="{ 'productivity_btn-float': isFloatingChartOpen }"><button (click)="openCreateProject()">CREATE PROJECT</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+<app-ai-onboarding></app-ai-onboarding>
+
+<router-outlet></router-outlet>

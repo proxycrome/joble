@@ -1,0 +1,94 @@
+<div class="container">
+  <div class="row setting-item">
+    <div class="row setting-item-first">
+      <img src="assets/icons/Vector.png" alt="" />
+      <span class="form-label">Make circle private</span>
+    </div>
+    <div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [disabled]="!canEdit"
+          [checked]="chat.isPrivate"
+          (change)="makeChatPrivate()"
+        />
+        <span class="slider round"></span>
+      </label>
+    </div>
+  </div>
+  <div class="row setting-item">
+    <div class="row setting-item-first">
+      <img src="assets/icons/alarm.png" alt="" class="setting-icon" />
+      <span class="form-label">Enable notifications</span>
+    </div>
+    <div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [disabled]="!canEdit"
+          [checked]="chat.allowNotifications"
+          (change)="allowNotifications()"
+        />
+        <span class="slider round"></span>
+      </label>
+    </div>
+  </div>
+  <div
+    class="row setting-item pointer"
+    [ngStyle]="{
+      cursor: !canEdit ? 'auto' : 'pointer'
+    }"
+  >
+    <div
+      class="row setting-item-first zt-w-per-100"
+      (click)="onArchive()"
+      style="cursor: pointer"
+      *ngIf="!isArchived"
+    >
+      <div
+        class="zt-d-flex align-items-center justify-content-between zt-w-per-100"
+      >
+        <div class="zt-d-flex align-items-center">
+          <img src="assets/icons/archive.png" alt="" class="setting-icon" />
+          <span
+            class="form-label archive"
+            [ngStyle]="{
+              color: !isOwner ? '#D4433380' : '#D44333'
+            }"
+          >
+            Archive
+          </span>
+        </div>
+
+        <mat-spinner [diameter]="23" *ngIf="processing"></mat-spinner>
+      </div>
+    </div>
+
+    <!-- UnArchive -->
+    <div
+      class="row setting-item-first zt-w-per-100"
+      (click)="unArchive()"
+      style="cursor: pointer"
+      *ngIf="isArchived"
+    >
+      <div
+        class="zt-d-flex align-items-center justify-content-between zt-w-per-100"
+      >
+        <div class="zt-d-flex align-items-center">
+          <img src="assets/icons/archive.png" alt="" class="setting-icon" />
+          <span
+            class="form-label archive"
+            [ngStyle]="{
+              color: !isOwner ? '#D4433380' : '#D44333'
+            }"
+          >
+            Remove from archive
+          </span>
+        </div>
+
+        <mat-spinner [diameter]="23" *ngIf="processing"></mat-spinner>
+      </div>
+    </div>
+    <!-- UnArchive -->
+  </div>
+</div>

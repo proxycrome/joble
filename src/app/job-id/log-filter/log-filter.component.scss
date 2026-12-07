@@ -1,0 +1,133 @@
+.cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 20px 0;
+}
+
+.menus {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+
+    &:hover {
+        background-color: #f2f2f2;
+    }
+}
+
+.menu {
+    // flex items-center gap-3
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selected {
+    background-color: #1AC3E9;
+    border-radius: 20px;
+    width: -moz-fit-content;
+    width: fit-content;
+    padding: 5px;
+    font-size: 8px;
+    color: white;
+    font-weight: 600;
+}
+
+.filter-title {
+    background-color: #f2f2f2;
+    padding: 12px 18px;
+    font-weight: 600;
+    border-radius: 24px 24px 0 0;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 15px;
+    padding: 8px 4px;
+    font-weight: 500;
+    border-radius: 12px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #f2f2f2;
+    }
+}
+
+.submenu {
+    width: 13em;
+    position: absolute;
+    left: -83%;
+    top: 30%;
+    background-color: white;
+    // height: 50vh;
+    border-radius: 16px;
+    padding-bottom: 10px;
+
+    &::before {
+        content: " ";
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 15px solid #f2f2f2;
+        position: absolute;
+        top: 10px;
+        right: -10px;
+    }
+}
+
+.submenu-two {
+    width: 20em;
+    position: absolute;
+    left: -110%;
+    top: 30%;
+    background-color: white;
+    max-height: 70vh;
+    min-height: 40vh;
+    border-radius: 16px;
+    padding-bottom: 10px;
+
+    &::before {
+        content: " ";
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 15px solid #f2f2f2;
+        position: absolute;
+        top: 10px;
+        right: -10px;
+    }
+}
+
+input {
+    padding: 10px;
+    background: #f2f2f2;
+    padding-left: 40px;
+    border-radius: 12px;
+    border: 1px solid #bdbdbd;
+    font-size: small;
+    color: #bdbdbd;
+    width: 100%;
+
+    &:focus-visible {
+        outline: none !important;
+    }
+
+    &::placeholder {
+        color: #bdbdbd;
+    }
+}

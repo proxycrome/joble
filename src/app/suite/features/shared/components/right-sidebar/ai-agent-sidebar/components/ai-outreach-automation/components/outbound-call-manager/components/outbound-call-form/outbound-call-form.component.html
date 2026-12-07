@@ -1,0 +1,166 @@
+<div class="form-card">
+  <div class="form-card-header">
+    <div class="zt-d-flex align-items-center zt-gap-10">
+      <button
+        type="button"
+        class="zt-btn zt-btn-primary menu-btn-circle"
+        (click)="onGoBack()"
+      >
+        <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+      </button>
+      <p class="title">AI Outbound Call</p>
+    </div>
+  </div>
+  <div class="form-card-body" [formGroup]="outboundForm">
+    <div class="zt-d-flex flex-column zt-gap-15">
+      <div class="zt-d-flex flex-column zt-gap-5">
+        <mat-form-field
+          class="custom-form-outline custom-outbound-form-select"
+          appearance="outline"
+        >
+          <mat-select
+            placeholder="Select from Group (500 max)"
+            formControlName="groupId"
+            #contactGroupSelect
+          >
+            <!-- <div class="dial-pad-dropdown-search">
+              <input autofocus #searchKey placeholder="Search..." />
+            </div> -->
+
+            <mat-option
+              [value]="group.Id"
+              *ngFor="let group of contactGroups()"
+              class="dial-pad-select-option"
+            >
+              {{ group.Name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="zt-d-flex flex-column zt-gap-5">
+        <p class="zt-t-small mb-0">Call as</p>
+        <mat-form-field
+          class="custom-form-outline custom-outbound-form-select"
+          appearance="outline"
+        >
+          <mat-select
+            placeholder="Call as"
+            panelClass="timezone-select"
+            formControlName="phoneNumber"
+          >
+            <!-- <div class="dial-pad-dropdown-search">
+              <input autofocus #searchKey placeholder="Search..." />
+            </div> -->
+
+            <mat-option
+              [value]="contact.PhoneNumber.Number"
+              *ngFor="let contact of contacts()"
+              class="dial-pad-select-option"
+            >
+              {{ contact.PhoneNumber.Number }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="zt-d-flex flex-column zt-gap-5">
+        <p class="zt-t-small mb-0">Expected Outcome</p>
+        <mat-form-field
+          class="custom-form-outline custom-outbound-form-select"
+          appearance="outline"
+        >
+          <mat-select
+            placeholder="Outcome"
+            panelClass="timezone-select"
+            formControlName="outcome"
+          >
+            <!-- <div class="dial-pad-dropdown-search">
+              <input autofocus #searchKey placeholder="Search..." />
+            </div> -->
+
+            <mat-option
+              [value]="item.value"
+              *ngFor="let item of outcomes"
+              class="dial-pad-select-option"
+            >
+              {{ item.title }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <ng-container
+        *ngIf="
+          outboundForm.controls.outcome.value !==
+          CampaignExpectedOutcome.GeneralAwareness
+        "
+      >
+        <div class="zt-d-flex flex-column zt-gap-5">
+          <p class="zt-t-small mb-0">External Meeting</p>
+
+          <div class="zt-d-flex flex-column">
+            <mat-form-field
+              class="custom-form-outline custom-outbound-form-select"
+              appearance="outline"
+            >
+              <mat-select
+                placeholder="Select External Meeting"
+                panelClass="custom-outbound-form-select"
+                formControlName="externalMeetingId"
+                [compareWith]="compare"
+              >
+                <div class="dial-pad-dropdown-search">
+                  <app-searchbox
+                    borderRadius="8px"
+                    borderColor="transparent"
+                    [curvedBorder]="true"
+                    placeHolder="Search..."
+                    (exportSearchTerm)="searchExternalMeetings($event)"
+                  ></app-searchbox>
+                </div>
+
+                <mat-option
+                  [value]="meeting.Id"
+                  *ngFor="let meeting of filteredExternalMeetings"
+                  class="dial-pad-select-option"
+                >
+                  {{ meeting.MeetingName }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <p
+              class="error"
+              *ngIf="
+                !filteredExternalMeetings.length &&
+                outboundForm.controls.outcome.value !== null
+              "
+            >
+              No external meeting available
+            </p>
+          </div>
+        </div>
+
+        <a
+          routerLink="/suite/pkg/calendar/create-external-meeting/one-on-one"
+          class="zt-btn zt-link"
+        >
+          Create External Meeting
+        </a>
+      </ng-container>
+    </div>
+  </div>
+  <div class="form-card-footer zt-d-flex flex-column">
+    <ng-container *ngIf="processing; else saveBtn">
+      <mat-spinner [diameter]="20" [mode]="'indeterminate'"></mat-spinner>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #saveBtn>
+  <button class="zt-btn zt-btn-primary" type="button" (click)="save()">
+    {{ btnText }}
+  </button>
+</ng-template>
+<!-- Templates -->

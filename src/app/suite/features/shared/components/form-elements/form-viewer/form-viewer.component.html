@@ -1,0 +1,42 @@
+<div [formGroup]="inputGroup">
+  <div class="label">{{ question | firstLetterCapitalize }}</div>
+  <ng-container [ngSwitch]="viewConfig.QuestionType">
+    <ng-container *ngSwitchCase="FormBuilderTypes.Paragraph">
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <input
+          type="text"
+          matInput
+          formControlName="Answer"
+          appFirstLetterCapitalize
+        />
+      </mat-form-field>
+    </ng-container>
+    <ng-container *ngSwitchCase="FormBuilderTypes.Radio">
+      <mat-radio-group formControlName="Answer">
+        <ng-container *ngFor="let option of options">
+          <mat-radio-button [value]="option.label">
+            {{ option.label }}
+          </mat-radio-button>
+        </ng-container>
+      </mat-radio-group>
+    </ng-container>
+    <ng-container *ngSwitchCase="FormBuilderTypes.Select">
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <mat-select formControlName="Answer">
+          <ng-container *ngFor="let option of options">
+            <mat-option [value]="option.label">{{ option.label }}</mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+    </ng-container>
+    <ng-container *ngSwitchCase="FormBuilderTypes.ShortText">
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <textarea
+          matInput
+          formControlName="Answer"
+          appFirstLetterCapitalize
+        ></textarea>
+      </mat-form-field>
+    </ng-container>
+  </ng-container>
+</div>

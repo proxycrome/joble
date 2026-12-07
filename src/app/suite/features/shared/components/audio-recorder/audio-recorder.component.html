@@ -1,0 +1,90 @@
+<div class="audio-recorder-pane">
+  <div class="record-pane">
+    <!-- Pause Recording -->
+    <span *ngIf="!isRecordPaused">
+      <button class="zt-btn play-btn" type="button" (click)="pauseRecord()">
+        <img [src]="iconAssets + 'pause-fill-grey.svg'" alt="Action: pause" />
+      </button>
+    </span>
+    <!-- Pause Recording -->
+
+    <!-- Play/Pause Record -->
+    <span *ngIf="isRecordPaused">
+      <button class="zt-btn play-btn" type="button" (click)="playPause()">
+        <img [src]="iconAssets + playIcon" alt="Action: play/pause" />
+      </button>
+    </span>
+    <!-- Play/Pause Record -->
+
+    <span>
+      <span class="record-indicator"></span>
+    </span>
+
+    <span>{{ recordedTime }}</span>
+
+    <!-- Record Wave -->
+    <div
+      #recordWave
+      class="audio-wave"
+      [ngClass]="isRecordPaused ? 'zt-d-none' : ''"
+    ></div>
+    <!-- Record Wave -->
+
+    <!-- Playback Wave -->
+    <div
+      #playerWave
+      class="audio-wave"
+      [ngClass]="!isRecordPaused ? 'zt-d-none' : ''"
+    ></div>
+    <!-- Playback Wave -->
+  </div>
+
+  <div class="action-pane">
+    <div *ngIf="isRecordPaused">
+      <button
+        class="zt-btn mic-btn"
+        type="button"
+        (click)="start()"
+        [matTooltip]="recordTooltip"
+        matTooltipPosition="above"
+      >
+        <span class="icon" [ngClass]="{ active: hasRecorded }">
+          <img
+            [src]="iconAssets + 'microphone-white.svg'"
+            alt="Action: send recording"
+          />
+        </span>
+      </button>
+    </div>
+
+    <span *ngIf="hasRecorded || isRecording">
+      <button
+        class="zt-btn"
+        type="button"
+        (click)="stop()"
+        [matTooltip]="'Stop recording'"
+        matTooltipPosition="above"
+      >
+        <img
+          [src]="iconAssets + 'checkmark-green.svg'"
+          alt="Action: cancel recording"
+        />
+      </button>
+    </span>
+
+    <span>
+      <button
+        class="zt-btn"
+        type="button"
+        (click)="cancel()"
+        [matTooltip]="'Cancel recording'"
+        matTooltipPosition="above"
+      >
+        <img
+          [src]="iconAssets + 'close-grey.svg'"
+          alt="Action: cancel recording"
+        />
+      </button>
+    </span>
+  </div>
+</div>

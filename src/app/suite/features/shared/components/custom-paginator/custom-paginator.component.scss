@@ -1,0 +1,40 @@
+
+
+.num-card{
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid #BDBDBD;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &.active{
+        border: 1px solid #1B1C1E;
+        color: #1B1C1E;
+    }
+
+    &.inactive{
+        border: 1px solid #BDBDBD;
+        color: #BDBDBD;
+    }
+}
+
+.pag-button{
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #BDBDBD;
+    font-size: 21px;
+    font-weight: 500;
+    cursor: pointer;
+    display: none;
+
+    &.enabled{
+        border: 1px solid #1B1C1E;
+        color: #1B1C1E;
+        display: flex;
+    }
+
+    &.disabled{
+        display: none;
+    }
+}

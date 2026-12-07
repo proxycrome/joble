@@ -1,0 +1,68 @@
+<!DOCTYPE HTML>
+<!-- <html xmlns="http://www.w3.org/1999/xhtml"> -->
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title></title>
+        <meta name="Description" content=""/>
+        <link rel="shortcut icon" href=""/>
+        <!-- [if IE]>
+        <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+        <![endif] -->
+        <script>
+            window.onmessage = function(e) {
+             console.log(e.data);
+            //    const SOURCE_ACL = environment.DATA_SOURCE_ACL;
+            //    const WILDCARD_SOURCE_ACL = environment.WILDCARD_DATA_SOURCE_ACL;
+
+            const self_urls = ["joble", "localhost:42332"];
+               const SOURCE_ACL = [
+                    'https://jobpro.app',
+                    'https://web.jobpro.app',
+                    'https://test.jobpro.app',
+                    'https://auth.jobpro.app',
+                    'http://localhost:4200',
+                    'http://localhost:42332',
+                ];
+
+                const WILDCARD_SOURCE_ACL = [
+                    'https://*.auth.jobpro.app',
+                    'https://*.id.jobpro.app',
+                    'https://*.pays.jobpro.app',
+                    'https://*.joble.jobpro.app',
+                    'https://*.crm.jobpro.app',
+                    'https://*.event.jobpro.app',
+                    'https://*.mingle.jobpro.app',
+                    'https://*.ems.jobpro.app',
+                ]
+
+                async function isURLAllowed(url) {
+                    for (var i = 0; i < WILDCARD_SOURCE_ACL.length; i++) {
+                        var wildcardPattern = WILDCARD_SOURCE_ACL[i]
+                        .replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')
+                        .replace(/\*/g, '.*');
+                        var regex = await new RegExp(wildcardPattern);
+
+                        if (regex.test(url)) return true; 
+                    }
+                    return false;
+                }
+                //  console.log('matchFound', !isURLAllowed(e.origin));
+                if (e.origin.includes(self_urls[0]) || e.origin.includes(self_urls[1])) return
+                if (!SOURCE_ACL.includes(e.origin) && !isURLAllowed(e.origin)) return;
+                if (!e['data']) return;
+                if (typeof e['data'] !== 'string') return;
+                
+                var payload = JSON.parse(e.data);
+                if (!payload['key']) return;
+                localStorage.clear()
+                console.log('Crossing domains!!', payload);
+                localStorage.setItem(payload.key, JSON.stringify(payload.data));
+            };
+        </script>
+    </head>
+    <body>
+        <!-- <pre></pre> -->
+        <iframe style="display: none" src="./index.html"></iframe>
+    </body>
+</html>

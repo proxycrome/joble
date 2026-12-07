@@ -1,0 +1,206 @@
+$baseColor: #bc48d9;
+
+.dialog-container {
+  width: 30em;
+  min-height: 13em;
+  overflow: auto;
+  background-color: #ffffff;
+  color: #000000 !important;
+  padding: 1rem;
+  font-family: 'Rubik';
+
+  .title-text {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #000000;
+  }
+
+  .message-title-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #000000;
+    font-family: 'Rubik';
+  }
+
+  .schedule-pane-header {
+    margin-bottom: 0.75rem;
+    padding: 0 0.5rem;
+
+    .subtitle-text {
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-bottom: 0;
+    }
+
+    .close-btn {
+      width: 2.3rem;
+      height: 2.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      border: 0 !important;
+      background-color: #ffffff;
+      cursor: pointer;
+
+      &:focus,
+      &:active {
+        border: 0 !important;
+        outline: 0;
+      }
+
+      mat-icon {
+        display: flex;
+      }
+    }
+  }
+
+  .schedule-pane-body {
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 0.5rem;
+  }
+
+  .schedule-pane-footer {
+    padding: 0 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .tab {
+    list-style: none;
+    margin: 0 0 1rem 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    border: 1px solid $baseColor;
+
+    .tab-item {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+
+      &:not(:first-child) {
+        border-left: 1px solid $baseColor;
+      }
+
+      button {
+        display: block;
+        font-size: 1rem;
+        border: 0;
+        background-color: #fff;
+        color: $baseColor;
+        padding: 0.65rem;
+        text-align: center;
+        width: 100%;
+        cursor: pointer;
+        transition: all;
+
+        &:focus,
+        &:active {
+          border: 0 !important;
+          outline: 0;
+        }
+
+        &.active {
+          background-color: #f2daf7;
+        }
+      }
+    }
+  }
+
+  .zt-form-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  .editor-pane {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .zt-btn-block {
+    display: block;
+    width: 100%;
+  }
+
+  .zt-btn-block + .zt-btn-block {
+    margin-top: 0.55rem;
+  }
+
+  .slide-toggle-pane {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .close-btn {
+    margin-bottom: 0.55rem;
+  }
+
+  .message-label,
+  .label {
+    display: inline-block;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+
+  .message-label {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+}
+
+::ng-deep .dialog-container {
+  form-datepicker,
+  form-timepicker {
+    .dynamic-field {
+      input {
+        width: 70% !important;
+      }
+    }
+  }
+
+  .dynamic-field {
+    margin-bottom: 1rem !important;
+
+    input {
+      padding: 15px !important;
+    }
+  }
+
+  .editor-pane {
+    .editor-box {
+      border-radius: 8px !important;
+      position: relative !important;
+      width: 100% !important;
+      z-index: 0 !important;
+
+      [contenteditable] {
+        width: 100% !important;
+      }
+    }
+  }
+
+  .error {
+    color: red;
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+
+  .zt-switch {
+    background-color: #a1a1a1;
+  }
+
+  .select-options {
+    z-index: 300;
+  }
+}

@@ -1,0 +1,147 @@
+<div class="edit-project-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="project-content">
+
+        <div class="edit-project-wrap zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-28">Edit Project</div>
+            </div>
+            <div class="form-container">
+                <div class="edit-project-form-wrap zt-pt-2 zt-fw-400 zt-d-grid zt-column-gap-40 zt-row-gap-10">
+                    <div class="desktop-left zt-p-2 zt-pb-3" style="box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);">
+                        <form-input [config]="{label: 'Project Name', placeholder: '', validation: [requireProjectName], valueType: 'text', value: projectData.Name}" 
+                        (fieldValue)="projectName = $event"></form-input>
+                
+                        <label class="zt-d-block zt-mb-033">Project Timeline</label>
+                
+                        <!-- <div class="group-fields zt-d-grid zt-column-gap-40">
+                            
+                            <form-datepicker [config]="{label: 'Start Date', placeholder: '', value: startDate }" 
+                            [isGrouped]="true"
+                            [myDateValue]="startDate"
+                            (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+                            
+                            <form-datepicker [config]="{label: 'Due Date', placeholder: '', labelTextRight: true, value: dueDate }" 
+                            [isGrouped]="true"
+                            [myDateValue]="dueDate"
+                            (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+                            
+                        </div> -->
+
+                        <div class="zt-d-flex align-items-center zt-w-per-100" style="justify-content: space-between;">
+                            <div class="entry-field mt-3">
+                                <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)"
+                                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event)">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!startDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+                                            style="margin-right: 1px;" />
+                                        <span *ngIf="startDate" class="todo_date">
+                                            {{startDate | date : 'd MMM y, h:mm a'}}
+                                        </span>
+                                    </div>
+                                    <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon" />
+                                </app-calendar-picker>
+                            </div>
+    
+                            <div class="entry-field mt-3">
+                                <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)"
+                                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event)" [activeSelection]="1">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!dueDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+                                            style="margin-right: 1px;" />
+                                        <span *ngIf="dueDate" class="todo_date">
+                                            {{dueDate | date : 'd MMM y, h:mm a'}}
+                                        </span>
+                                    </div>
+                                    <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon" />
+                                </app-calendar-picker>
+                            </div>
+                        </div>
+
+                        <form-input [config]="{label: 'Project Duration', value: projectDuration || projectData.Duration, valueType: 'text', disabled: true}" 
+                        (fieldValue)="projectDuration = $event"></form-input>
+
+                        <!-- <form-amount-input [config]="{label: 'Amount', placeholder: '', valueType: 'number', value: projectData.Amount}" 
+                        (fieldValue)="amount = $event"
+                        (interval)="billableInterval = $event"
+                        (currencyName)="currencyType = $event"
+                        ></form-amount-input> -->
+
+                        <form-amount-only-input [config]="{label: 'Expected Project Value', placeholder: '', valueType: 'number', value: amount || projectData.ExpectedProjectValue }"
+                            (fieldValue)="amount = $event"
+                            [currencySymbol]="projectData.CurrencySymbol"
+                            (currencyName)="currencyType = $event"
+                            [ngStyle]="{'filter': !isBillable ? 'grayscale(1)' : 'none', 'pointer-events': !isBillable ? 'none' : ''}">
+                        </form-amount-only-input>
+
+                        <form-rate-input [config]="{label: 'Project Rate (Universal)', placeholder: '', valueType: 'number', value: projectRate || projectData.AmountPerSelectedFrequency }"
+                            (fieldValue)="projectRate = $event"
+                            (interval)="billableInterval = $event"
+                            [amountFrequency]="projectData.AmountFrequency"
+                            (interval)="frequency = $event"
+                            [ngStyle]="{'filter': !isBillable ? 'grayscale(1)' : 'none', 'pointer-events': !isBillable ? 'none' : ''}">
+                        </form-rate-input>
+    
+                        <div class="biilable-wrap zt-d-flex justify-content-between">
+                            <div class="zt-fs-18 zt-mb-2">Billable</div>
+                            <app-switch (switchStateEmitter)="isBillable = $event" [switchState]="projectData.IsBillable"></app-switch>
+                        </div>
+                
+                        <!-- <form-select [config]="{label: 'Status', placeholder: '', value: status, options: [
+                                {name: 'Active', value: 'Active'}, 
+                                {name: 'Inactive', value: 'Inactive'},
+                                {name: 'Overdue', value: 'Overdue'}
+                            ]}" 
+                            (fieldValue)="status = $event">
+                        </form-select> -->
+    
+                        <div class="zt-mx-2">
+                            <form-button btnText="Update Project" (submit)="onSubmit()"></form-button>
+                        </div>
+                        
+                    </div>
+                
+                    <div class="desktop-right zt-d-grid justify-content-center align-items-top zt-mt-5">
+                        <div>
+                            <img class="zt-max-w-320" [src]="imgBaseUrl + 'team-discussing.png'" alt="">
+                            <form-button btnText="Back to Project" 
+                                [solidBlue]="true" 
+                                [routerLink]="'/suite/pkg/project/project-dashboard/'+projectId">
+                            </form-button>
+                        </div>
+                            
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <ng-template #createSuccessful>
+        <div class="edit-project-wrap" (click)="closeDialog()">
+            <div class="created-dialog zt-py-3 zt-px-4" (click)="$event.stopPropagation()">
+                <div class="d-img zt-d-flex justify-content-center">
+                    <img class="zt-max-w-350" [src]="imgBaseUrl + 'team-discussing.png'" alt="">
+                </div>
+                <div class="zt-mt-1">
+                    <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">Project Updated!</div>
+                    <div class="zt-t-center zt-fs-14 zt-pb-05">You can now create sprints for you and your team</div>
+                </div>
+                <div class="d-actions zt-d-grid zt-mt-1">
+                    <form-button btnText="View all Projects"  (submit)="nextStep('projects')"></form-button>
+                    <form-button btnText="Create Sprint" [solidBlue]="true" (submit)="nextStep('sprint')"></form-button>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+<router-outlet></router-outlet>

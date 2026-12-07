@@ -1,0 +1,58 @@
+// // 
+
+.add-todo-two-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    .addform-dialog {
+        background-color: var(--white);
+        border-radius: 8px;
+
+        .go-back {
+            border-radius: 4px;
+            border: 1px solid var(--gray-100);
+        }
+    
+    
+        .add-todo-two-form-wrap {
+            grid-template-columns: 1fr 1fr;
+    
+            .group-fields {
+                grid-template-columns: 1fr 1fr;
+            }
+    
+        }
+    }
+
+    .created-dialog {
+        background: white;
+        border-radius: 8px;
+
+        .d-actions {
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    }
+
+    .error{
+        color: var(--red-status);
+        font-size: 12px;
+        padding: 10px;
+        text-align: center;
+    }
+}
+
+::ng-deep .custom-popup-child {
+    .mat-mdc-dialog-container .mdc-dialog__surface {
+        background-color: white !important;
+        border-radius: 10px !important;
+        padding: 0px !important;
+    }
+}

@@ -1,0 +1,13 @@
+<div class="confirmation-modal-wrap">
+    <div class="d-mssge" *ngIf="data">
+        <p class="card-text zt-d-flex justify-content-center">
+            <span class="question zt-max-w-400 zt-d-block">{{data.question}}</span>
+        </p>
+    </div>
+    <div>
+        <div class="btn-outer" mat-dialog-actions>
+            <button class="takeAction one" [mat-dialog-close]='false'>NO</button>
+            <button class="takeAction two" [mat-dialog-close]="data">YES</button>
+        </div>
+    </div>
+</div>

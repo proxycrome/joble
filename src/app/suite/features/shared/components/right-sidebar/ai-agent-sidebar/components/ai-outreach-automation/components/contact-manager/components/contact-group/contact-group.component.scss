@@ -1,0 +1,64 @@
+.zt-btn {
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.contact-btn {
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  appearance: none;
+  padding: 5px;
+  cursor: pointer;
+  text-align: left;
+
+  button {
+    background-color: inherit;
+    border: 0;
+    padding: 0;
+    outline: 0;
+    text-align: left;
+  }
+
+  .icon-btn {
+    padding: 0;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: inherit;
+  }
+}
+
+.collapse-header {
+  width: 100%;
+  background-color: #f5fdff;
+  color: #07c0ea;
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+::ng-deep {
+  app-contact-group {
+    .icon {
+      transition: all 200ms ease-in-out;
+    }
+  }
+
+  [ariaexpanded='true'] {
+    .icon {
+      transform: rotate(180deg);
+    }
+  }
+}

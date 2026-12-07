@@ -1,0 +1,17 @@
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    .zt-d#{$infix}-none         { display: none !important; }
+    .zt-d#{$infix}-inline       { display: inline !important; }
+    .zt-d#{$infix}-inline-block { display: inline-block !important; }
+    .zt-d#{$infix}-block        { display: block !important; }
+    .zt-d#{$infix}-table        { display: table !important; }
+    .zt-d#{$infix}-table-row    { display: table-row !important; }
+    .zt-d#{$infix}-table-cell   { display: table-cell !important; }
+    .zt-d#{$infix}-flex         { display: flex !important; }
+    .zt-d#{$infix}-inline-flex  { display: inline-flex !important; }
+    .zt-d#{$infix}-grid  { display: grid !important; }
+    .zt-d#{$infix}-inline-grid  { display: inline-grid !important; }
+  }
+}

@@ -1,0 +1,10 @@
+<mat-form-field class="zt-w-per-100 custom-outline" appearance="outline">
+  <input
+    matInput
+    type="text"
+    [placeholder]="placeholder"
+    [formControl]="addressControl"
+    [class.error]="addressControl.touched && addressControl.errors"
+    #addressText
+  />
+</mat-form-field>

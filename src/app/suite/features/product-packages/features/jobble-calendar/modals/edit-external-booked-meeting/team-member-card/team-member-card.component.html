@@ -1,0 +1,16 @@
+<div class="card-content">
+  <button class="zt-btn zt-btn-close" (click)="onRemove()">
+    <img
+      alt=""
+      [src]="iconBaseUrl + 'close.svg'"
+      [style.width.px]="12"
+      [style.height.px]="12"
+      (click)="onRemove()"
+    />
+  </button>
+  <app-avatar [user]="profile" [size]="45" [filled]="true"></app-avatar>
+  <div class="zt-t-center">
+    <p class="title">{{ profile.username }}</p>
+    <p class="subtitle">{{ member.Designation }}</p>
+  </div>
+</div>

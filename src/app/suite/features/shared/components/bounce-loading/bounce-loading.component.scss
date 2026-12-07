@@ -1,0 +1,45 @@
+.loading {
+  align-items: center;
+  // background-color: #2b9ffe;
+  border-radius: 50%;
+  display: flex;
+  height: 2.2em;
+  justify-content: center;
+  width: 2.2em;
+  padding: 0;
+}
+
+.loading {
+  gap: 2px;
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    // background-color: #ffffff;
+    animation: bounce 1s infinite;
+
+    &:nth-child(1) {
+      animation-delay: 100ms;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 200ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 300ms;
+    }
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0x);
+  }
+  20% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

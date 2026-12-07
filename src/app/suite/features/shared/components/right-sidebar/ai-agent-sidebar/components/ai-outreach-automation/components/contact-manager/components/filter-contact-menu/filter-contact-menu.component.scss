@@ -1,0 +1,86 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .menu-btn-circle {
+    --btn-size: 30px;
+    width: var(--btn-size);
+    height: var(--btn-size);
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+::ng-deep .filter-menu {
+  --mat-menu-item-label-text-font: Inter, sans-serif;
+  --mat-menu-item-label-text-size: 13px;
+  --mat-menu-item-label-text-tracking: 0.03125em;
+  --mat-menu-item-label-text-line-height: 24px;
+  --mat-menu-item-label-text-weight: 400;
+
+  border-radius: 10px;
+  min-width: 200px;
+
+  .filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 15em;
+    overflow: auto;
+  }
+
+  .search-pane {
+    padding: 5px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    .zt-btn {
+      padding: 5px;
+      font-size: 0.75rem;
+    }
+  }
+
+  .mat-mdc-menu-item-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff;
+    color: #6d6d6d;
+    border-radius: 0 !important;
+
+    .menu-text {
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .icon {
+      --btn-size: 25px;
+      width: var(--btn-size);
+      height: var(--btn-size);
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #07c0ea;
+      color: #fff;
+    }
+
+    &.active {
+      background-color: #f5fdff;
+      color: #07c0ea;
+    }
+  }
+}

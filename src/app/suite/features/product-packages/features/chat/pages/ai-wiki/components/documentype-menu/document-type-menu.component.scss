@@ -1,0 +1,39 @@
+$grey: #c3d4e9;
+
+.doc-type-menu {
+  min-width: 10em;
+  background-color: #ffffff;
+  border-radius: 8px !important;
+  margin-top: 1px;
+
+  .menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      width: 100%;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid $grey;
+      }
+
+      button {
+        display: inline-block;
+        width: 100%;
+        padding: 5px 10px;
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
+        font-size: 12px;
+        border-radius: 60px;
+        padding: 8px 16px;
+      }
+    }
+  }
+
+  .title {
+    font-size: 0.75rem;
+    color: #303030;
+  }
+}

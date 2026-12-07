@@ -1,0 +1,199 @@
+<div class="zt-container">
+  <div class="zt-row zt-h-per-100">
+    <div
+      role="complementary"
+      class="zt-col-12 zt-mb-2 agent-main"
+      [class.zt-mb-lg-2]="isRightSibebarOpen"
+      [class.zt-col-lg-12]="isRightSibebarOpen"
+      [class.zt-col-lg-8]="!isRightSibebarOpen"
+      [class.zt-mb-lg-0]="!isRightSibebarOpen"
+    >
+      <div class="agent-main-header zt-d-flex zt-gap-20 align-items-center">
+        <button
+          class="zt-btn zt-d-flex align-items-center back-btn"
+          (click)="goBack()"
+        >
+          <app-svg-icon [icon]="'arrow-left'"></app-svg-icon>
+          <span>Back</span>
+        </button>
+
+        <div class="zt-d-flex zt-gap-15 align-items-center">
+          <app-ai-avatar
+            [size]="30"
+            [backgroundColor]="'#8C1AFF'"
+            [innerBackgroundColor]="'#fff'"
+          ></app-ai-avatar>
+
+          <div class="status-badge">Meeting scheduled</div>
+        </div>
+
+        <div class="audio-pane zt-d-flex align-items-center zt-gap-5">
+          <span class="icon">
+            <app-svg-icon [icon]="'play'"></app-svg-icon>
+          </span>
+          <span>04:32</span>
+        </div>
+
+        <div class="time-pane">Today, 02:30pm</div>
+      </div>
+      <div class="agent-main-body">
+        <!-- Ai -->
+        <div class="zt-d-flex zt-gap-5 mb-3">
+          <app-ai-avatar
+            [size]="45"
+            [backgroundColor]="'#8C1AFF'"
+            [innerBackgroundColor]="'#fff'"
+          ></app-ai-avatar>
+          <div>
+            <div class="message-box">
+              <p>
+                Hello, thank you for calling. This is Britney, Victors AI
+                assistant. How may I help you today?
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Ai -->
+
+        <!-- User -->
+        <div class="zt-d-flex zt-gap-5 justify-content-end mb-3">
+          <div>
+            <div class="message-box user">
+              <p>
+                Hello, thank you for calling. This is Britney, Victors AI
+                assistant. How may I help you today?
+              </p>
+            </div>
+          </div>
+
+          <app-svg-icon
+            [icon]="'user-circle'"
+            [size]="45"
+            [color]="'#008CFE'"
+          ></app-svg-icon>
+        </div>
+        <!-- User -->
+
+        <!-- AI Notification -->
+        <div class="zt-d-flex justify-content-center mb-3">
+          <div class="info-card zt-gap-10">
+            <app-ai-avatar
+              [size]="45"
+              [backgroundColor]="'#8C1AFF'"
+              [innerBackgroundColor]="'#fff'"
+            ></app-ai-avatar>
+
+            <div class="info-card-body">
+              <p>
+                Customer interested in seeing our office setup and team. Setting
+                up physical meeting for 11:00 AM Pacific time on Thursday, June
+                13th 2025
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- AI Notification -->
+
+        <!-- Feedback -->
+        <div class="zt-d-flex justify-content-center">
+          <div class="feedback-card">
+            <div class="feedback-card-body zt-d-flex zt-gap-10">
+              <div class="zt-d-flex flex-column">
+                <p class="title">Britney feedback</p>
+                <p class="subtitle">Give your feedback on this action</p>
+              </div>
+
+              <div>
+                <div class="zt-d-flex align-items-center action-group">
+                  <button class="zt-btn">
+                    <app-svg-icon [icon]="'dislike'"></app-svg-icon>
+                  </button>
+                  <button class="zt-btn">
+                    <app-svg-icon [icon]="'like'"></app-svg-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Feedback -->
+      </div>
+    </div>
+
+    <aside
+      role="complementary"
+      class="zt-col-12"
+      [class.zt-col-lg-12]="isRightSibebarOpen"
+      [class.zt-col-lg-4]="!isRightSibebarOpen"
+      [class.full-height]="isRightSibebarOpen"
+    >
+      <app-call-meeting-card></app-call-meeting-card>
+      <app-call-todo-card></app-call-todo-card>
+
+      <!-- Organizer -->
+      <div class="zt-d-flex flex-column zt-gap-10">
+        <div class="organizer-info-card">
+          <app-svg-icon [icon]="'user'"></app-svg-icon>
+          <span>Booked by {{ 'John smith' }}</span>
+        </div>
+
+        <div class="organizer-info-card">
+          <app-svg-icon [icon]="'envelope'"></app-svg-icon>
+          <span>{{ 'johnsmith@mail.com' }}</span>
+        </div>
+
+        <div class="organizer-info-card">
+          <app-svg-icon [icon]="'phone'"></app-svg-icon>
+          <span>{{ '+12345678890' }}</span>
+        </div>
+      </div>
+      <!-- Organizer -->
+
+      <!-- Meeting Actions -->
+      <div class="zt-d-flex align-items-center meeting-action zt-gap-10">
+        <button type="button" class="zt-btn zt-btn-primary">
+          Join Meeting
+        </button>
+        <button type="button" class="zt-btn zt-btn-light">
+          Reschedule Meeting
+        </button>
+      </div>
+      <!-- Meeting Actions -->
+
+      <!-- Meeting Responses -->
+      <div class="zt-d-flex zt-gap-10 algn-items-center">
+        <span class="meeting-badge meeting-badge-green">Yes: 0</span>
+        <span class="meeting-badge meeting-badge-danger">No: 0</span>
+        <span class="meeting-badge meeting-badge-light">Waiting: 0</span>
+      </div>
+      <!-- Meeting Responses -->
+
+      <!-- Awareness Info -->
+      <div class="zt-d-flex flex-column zt-gap-10">
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <app-svg-icon [icon]="'clock'"></app-svg-icon>
+          <span
+            >{{ '08-08-2025 11:00:00' | dateFormat : 'hh:mma' }}-{{
+              '08-08-2025 11:30:00' | dateFormat : 'hh:mma'
+            }}</span
+          >
+        </div>
+
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <app-svg-icon [icon]="'calendar'"></app-svg-icon>
+          <span>{{ '08-08-2025 11:00:00' | dateFormat : 'dddd do MMMM' }}</span>
+        </div>
+
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <span>
+            <app-svg-icon [icon]="'calendar-note'"></app-svg-icon>
+          </span>
+          <span>{{
+            'A meeting to acquaint Sarah with the company rules and protocols'
+          }}</span>
+        </div>
+      </div>
+      <!-- Awareness Info -->
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+:host {
+  width: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .icon-lg {
+    max-width: 20px;
+    max-height: 20px;
+  }
+
+  .icon-lg + * {
+    margin-left: 0.75rem;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 20px;
+
+    h1 {
+      color: #000000;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .label-text {
+      color: #515151;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .message-count {
+      color: #515151;
+      font-size: 12px;
+      margin-top: 0.33rem;
+    }
+
+    .unread-label {
+      display: inline-block;
+      font-weight: 500;
+      margin-right: 0.45rem;
+    }
+  }
+
+  .panel-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1;
+    max-height: calc(100vh - 10.75em);
+    overflow: auto;
+    padding: 1rem;
+
+    .icon {
+      width: auto;
+      height: 1.3rem;
+
+      & + * {
+        margin-left: 0.55rem;
+      }
+    }
+
+    .date-wrapper {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin: 15px 0;
+
+      span {
+        font-family: 'Inter';
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 18px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #332419;
+        width: auto;
+        min-width: 8rem;
+      }
+
+      .date-demarcation {
+        border: 1px solid #ece2e2;
+        width: 44%;
+      }
+    }
+  }
+}
+
+.back-btn {
+  background-color: #fff;
+  display: none;
+  margin-right: 0.85rem;
+  padding: 0;
+}
+
+@media screen and (max-width: 1000px) {
+  .panel-body {
+    height: calc(100vh - 18em);
+  }
+}
+
+@media (max-width: 992px) {
+  .back-btn {
+    display: inline-block;
+  }
+  .chat-panel-header {
+    padding: 0.5rem;
+  }
+}

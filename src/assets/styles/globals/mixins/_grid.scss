@@ -1,0 +1,41 @@
+$grid-columns: 12;
+
+@mixin make-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@mixin make-col($size: false, $columns: $grid-columns) {
+  @if $size {
+    flex: 0 0 auto;
+    width: percentage(calc($size / $columns));
+  }
+  @else {
+    flex: 1 1 0;
+    max-width: 100%;
+  }
+}
+
+@mixin make-grid-columns($columns: $grid-columns, $breakpoints: $grid-breakpoints) {
+
+  @each $breakpoint in map-keys($breakpoints) {
+    $infix: breakpoint-infix($breakpoint, $breakpoints);
+
+    @include media-breakpoint-up($breakpoint, $breakpoints) {
+
+      .zt-col#{$infix} {
+        flex: 1 0 0%;
+      }
+
+      @if $columns > 0 {
+        @for $i from 1 through $columns {
+          .zt-col#{$infix}-#{$i} {
+            @include make-col($i, $columns);
+            padding-left: 10px;
+            padding-right: 10px;
+          }
+        }
+      }
+    }
+  }
+}

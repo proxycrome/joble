@@ -1,0 +1,364 @@
+<div class="w-full">
+  <ng-container
+    *ngIf="
+      meetings.length || schedules || activeLink.id == 'calendar';
+      else emptyCalendar
+    "
+  >
+    <div class="w-full zt-px-2 zt-py-0">
+      <div class="zt-d-flex flex-column" *ngIf="activeLink.id !== 'calendar'">
+        <ng-container [ngTemplateOutlet]="horizontalCalendar"></ng-container>
+      </div>
+
+      <ng-container
+        *ngIf="activeLink.canBeCreated && activeLink.id === 'calendar'"
+      >
+        <div class="zt-d-flex justify-content-between align-items-center">
+          <div style="padding-left: 10px; border-left: 3px solid purple">
+            <app-calendar-view-selection
+              *ngIf="showViewSelection"
+              [view]="view"
+              [type]="type"
+              (selectedViewEmitter)="changeView($event)"
+            >
+            </app-calendar-view-selection>
+
+            <div class="zt-fs-30 zt-fw-600">
+              {{ current_date | date : "longDate" }}
+            </div>
+          </div>
+
+          <div class="zt-d-flex flex-column gap-2">
+            <div
+              class="zt-d-flex justify-content-end align-items-center zt-mb-1"
+            >
+              <div
+                class="team-action-button zt-mr-1"
+                *ngIf="subscribedTeamMembersProfile.length"
+              >
+                <div class="zt-d-flex flex-wrap">
+                  <div class="team-button" (click)="openTeamSide()">
+                    <img src="assets/icons/add.svg" alt="action icon" />
+                  </div>
+
+                  <div
+                    class="selected-team-members zt-d-flex flex-wrap flex-1 align-items-center"
+                  >
+                    <app-avatar-stack
+                      [teamMembers]="subscribedTeamMembersProfile"
+                      [size]="4"
+                    ></app-avatar-stack>
+                    <!-- <ng-container *ngFor="let member of selectedTeamMembers">
+                    <app-meeting-team-member-avatar
+                      class="selected-team-member"
+                      [teamMemberName]="
+                        member?.FirstName + '' + member?.LastName
+                      "
+                      [teamMemberImg]="member?.ProfilePictureUrl || ''"
+                      [teamMemberAvatarText]="
+                        (member?.FirstName + '' + member?.LastName).substr(0, 1)
+                      "
+                      [dimension]="28"
+                    ></app-meeting-team-member-avatar>
+                  </ng-container> -->
+                  </div>
+                </div>
+              </div>
+              <a
+                class="action-button zt-mr-1"
+                (click)="openTeamSide()"
+                *ngIf="!subscribedTeamMembersProfile?.length"
+              >
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="action icon"
+                  />
+                  <span class="zt-d-none zt-d-xl-block"
+                    >Add other calender</span
+                  >
+                  <span
+                    class="zt-d-block zt-d-xl-none"
+                    title="Add other calender"
+                    >Team</span
+                  >
+                </span>
+              </a>
+              <a
+                class="action-button primary"
+                routerLink="/suite/pkg/calendar/external-meeting"
+              >
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <span class="zt-d-none zt-d-xl-block">External Meeting</span>
+                  <span class="zt-d-block zt-d-xl-none" title="External Meeting"
+                    >External</span
+                  >
+                  <!-- <img
+                  class="icon reverse"
+                  src="assets/icons/chevron-right.svg"
+                  alt="action icon"
+                /> -->
+                </span>
+              </a>
+              <!-- <a
+                class="action-button zt-mr-1"
+                routerLink="/suite/pkg/calendar/new-meeting"
+              >
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="action icon"
+                  />
+                  <span class="zt-d-none zt-d-xl-block">Create Meeting</span>
+                  <span class="zt-d-block zt-d-xl-none" title="Create Meeting"
+                    >Meeting</span
+                  >
+                </span>
+              </a> -->
+              <!-- <a class="action-button">
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <img
+                    class="icon"
+                    src="assets/icons/copy.svg"
+                    alt="action icon"
+                  />
+                  <span class="zt-d-none zt-d-xl-block">Copy Calender Info</span>
+                  <span class="zt-d-block zt-d-xl-none" title="Copy Calender Info"
+                    >Copy</span
+                  >
+                </span>
+              </a> -->
+            </div>
+            <ng-container
+              *ngIf="activeLink.canBeCreated && activeLink.id === 'calendar'"
+            >
+              <div
+                class="toggles zt-d-flex align-items-center justify-content-end"
+              >
+                <div class="zt-d-flex zt-mr-2">
+                  <div class="zt-fs-12">To-dos</div>
+                  &nbsp;
+                  <app-switch
+                    (switchStateEmitter)="emit($event, 'todo')"
+                    [switchState]="true"
+                  ></app-switch>
+                </div>
+
+                <div class="zt-d-flex zt-mr-2">
+                  <div class="zt-fs-12">Internal Meetings</div>
+                  &nbsp;
+                  <app-switch
+                    (switchStateEmitter)="emit($event, 'meeting')"
+                    [switchState]="true"
+                  ></app-switch>
+                </div>
+
+                <div class="zt-d-flex zt-mr-2">
+                  <div class="zt-fs-12">Triggers</div>
+                  &nbsp;
+                  <app-switch
+                    (switchStateEmitter)="emit($event, 'trigger')"
+                    [switchState]="true"
+                  ></app-switch>
+                </div>
+
+                <div class="zt-d-flex">
+                  <div class="zt-fs-12">External Sessions</div>
+                  &nbsp;
+                  <app-switch
+                    (switchStateEmitter)="emit($event, 'external')"
+                    [switchState]="true"
+                  ></app-switch>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+
+      <div class="zt-d-flex flex-column">
+        <div class="nav-wrapper">
+          <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+            <a
+              mat-tab-link
+              *ngFor="let link of tabLinks"
+              [active]="activeLink == link"
+              (click)="selectedTab(link)"
+            >
+              {{ link.title | titlecase }}
+            </a>
+          </nav>
+
+          <ng-container
+            *ngIf="activeLink.canBeCreated && activeLink.id === 'calendar'"
+          >
+            <div class="zt-d-flex">
+              <a
+                class="meet-btn"
+                routerLink="/suite/pkg/calendar/new-meeting"
+                matTooltip="Create Meeting"
+              >
+                <span class="zt-d-flex align-items-center w-5 h-5">
+                  <img
+                    class="icon"
+                    src="assets/icons/svg/white-plus.svg"
+                    alt="action icon"
+                  />
+                  <!-- <span class="zt-d-none zt-d-xl-block">Create Meeting</span>
+                  <span class="zt-d-block zt-d-xl-none" title="Create Meeting"
+                    >Create</span
+                  > -->
+                </span>
+              </a>
+              <!-- <a
+                class="action-button"
+                routerLink="/suite/pkg/calendar/external-meeting"
+              >
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <span class="zt-d-none zt-d-xl-block">External Booking</span>
+                  <span class="zt-d-block zt-d-xl-none" title="External Booking"
+                    >External</span
+                  >
+                  <img
+                    class="icon reverse"
+                    src="assets/icons/chevron-right.svg"
+                    alt="action icon"
+                  />
+                </span>
+              </a> -->
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="activeLink.id === 'trigger'">
+            <div class="zt-d-flex">
+              <a
+                class="action-button zt-mr-1"
+                (click)="openCreateTriggerModal()"
+              >
+                <span class="zt-d-flex flex-wrap align-items-center">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="action icon"
+                  />
+                  <span class="zt-d-none zt-d-xl-block">Create Triggers</span>
+                  <span class="zt-d-block zt-d-xl-none" title="Create Triggers"
+                    >Create</span
+                  >
+                </span>
+              </a>
+            </div>
+          </ng-container>
+
+          <a
+            *ngIf="
+              activeLink.id != 'trigger' &&
+              activeLink.id != 'home' &&
+              activeLink.id != 'calendar'
+            "
+            class="action-button"
+            [class.hidden]="!activeLink.canBeCreated"
+            (click)="createAction()"
+          >
+            <span class="zt-d-flex flex-wrap align-items-center">
+              <img class="icon" src="assets/icons/add.svg" alt="action icon" />
+              <span>Create {{ activeLink.title | titlecase }}</span>
+            </span>
+          </a>
+        </div>
+
+        <mat-tab-nav-panel #tabPanel>
+          <ng-container [ngSwitch]="activeLink.id">
+            <ng-container *ngSwitchCase="'home'">
+              <app-user-meeting></app-user-meeting>
+            </ng-container>
+            <ng-container *ngSwitchCase="'todos'">
+              <!-- <app-todos-calendar-view></app-todos-calendar-view> -->
+            </ng-container>
+            <ng-container *ngSwitchCase="'schedule'">
+              <!-- <app-schedule-view></app-schedule-view> -->
+            </ng-container>
+            <ng-container *ngSwitchCase="'trigger'">
+              <app-trigger-calendar></app-trigger-calendar>
+            </ng-container>
+            <ng-container *ngSwitchCase="'calendar'">
+              <app-jobble-calendar-page
+                [display]="display"
+                [calendarStartDate]="calendarStartDate"
+                (dateChanged)="selectDate($event)"
+              ></app-jobble-calendar-page>
+            </ng-container>
+            <ng-container *ngSwitchDefault>Coming Soon</ng-container>
+          </ng-container>
+        </mat-tab-nav-panel>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #emptyCalendar>
+  <div class="zt-d-flex flex-column zt-px-2 zt-py-5">
+    <div class="zt-d-flex flex-column">
+      <ng-container [ngTemplateOutlet]="horizontalCalendar"></ng-container>
+    </div>
+    <div class="w-full">
+      <div class="action-card-wrapper">
+        <div *ngFor="let action of createListActions" class="action-card">
+          <div class="zt-d-flex flex-column h-full w-full">
+            <div
+              class="w-full zt-d-flex justify-content-center align-items-center"
+            >
+              <img
+                [src]="action.imgUrl"
+                [alt]="action.title"
+                height="202"
+                width="238"
+              />
+            </div>
+            <div class="text-center w-full zt-pt-1">
+              <p class="action-title">{{ action.title }}</p>
+              <a
+                class="action-button"
+                [routerLink]="action.link"
+                *ngIf="action.type == 'schedule'"
+              >
+                <span class="zt-d-flex flex-wrap">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="no schedule"
+                  />
+                  <span>{{ action.buttonTitle }}</span>
+                </span>
+              </a>
+              <a
+                class="action-button"
+                [routerLink]="action.link"
+                *ngIf="action.type == 'meeting'"
+              >
+                <span class="zt-d-flex flex-wrap">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="no schedule"
+                  />
+                  <span>{{ action.buttonTitle }}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #horizontalCalendar>
+  <app-horizontal-calendar
+    [showToday]="true"
+    [dateToday]="calendarStartDate"
+    (selectedDateEmitter)="selectDate($event)"
+  ></app-horizontal-calendar>
+</ng-template>

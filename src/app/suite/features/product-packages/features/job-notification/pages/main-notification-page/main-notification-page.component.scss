@@ -1,0 +1,47 @@
+// 
+
+.make-blue {
+    color: var(--blue);
+}
+
+.red{
+  background-color: #d22346 !important;
+}
+
+.today-marker, .other-days-marker {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100px;
+    align-items: center;
+
+
+    .marker {
+        background-color: #BC48D9;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px 20px;
+        border-radius: 50px;
+        
+        &.make-orange {
+            background-color: #F79521;
+          }
+    }
+    .line {
+      background-color: #BC48D9; 
+      height: 30px;
+      width: 1.5px;
+
+      &.make-orange {
+        background-color: #F79521;
+      }
+    }
+}
+
+.other-days-marker {
+    .marker, .line {
+        background-color: #F79521;
+    }
+}

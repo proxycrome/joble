@@ -1,0 +1,60 @@
+<div class="calendar-section">
+    <ng-container *ngIf="allCalender$ | async as events">
+        <app-calendar-view [eventsData]="events" [showDate]="goDate" [view]="view" type="personal" [isExternalCalendar]="true">
+            <ng-template calendarViewCustomCellTemplate let-context>
+                <ng-container *ngIf="context?.view == 'month' ">
+                    <ng-container *ngIf="context?.day as day">
+                        <div class="cal-cell-top custom-cell">
+                            <span class="cal-day-number">{{
+                                day.date | calendarDate : "monthViewDayNumber" : locale
+                                }}</span>
+                        </div>
+                        <ng-container *ngFor="let item of day?.events.slice(0, 3); let i = index">
+                            <ng-container *ngIf="item as event">
+                                <div class="zt-d-flex align-items-center trig-but" *ngIf="event.type == 'trigger' "
+                                    (click)="testing(event)" [matMenuTriggerFor]="menu">
+                                    <div class="dot" [class.red]="event.meta.Status == 'Overdue'"></div>
+                                    <div class="dot-title">{{event.title}}</div>
+                                </div>
+                            </ng-container>
+                        </ng-container>
+                        
+                    </ng-container>
+                </ng-container>
+                <mat-menu #menu="matMenu" class="custom-mat-menu" yPosition="above">
+                    <ng-container *ngIf="selectedEvent?.type == 'trigger' ">
+                        <div (click)="$event.stopPropagation()" class="menu-cover">
+                            <!-- <div class="trig-title">Project</div>
+                            <div class="sub-txt">{{selectedEvent.meta.ProjectName}}</div>
+                            <div class="">
+                                <div class="subtitle">Status</div>
+                                <div class="sub-txt">{{selectedEvent.meta.Status}}</div>
+                            </div> -->
+                            
+                            <div class="trig-title zt-mt-1">Trigger</div>
+                            <div class="sub-txt">{{selectedEvent.title}}</div>
+                            <div class="zt-d-flex justify-content-between">
+                                <div class="">
+                                    <div class="subtitle">Date</div>
+                                    <div class="sub-txt">{{selectedEvent.start | date : 'fullDate'}}</div>
+                                </div>
+                                <div class="">
+                                    <div class="subtitle">Time</div>
+                                    <div class="sub-txt">{{selectedEvent.start | date : 'shortTime'}}</div>
+                                </div>
+                            </div>
+                            <div class="">
+                                <div class="subtitle">Trigger Reason</div>
+                                <div class="sub-txt" *ngFor="let item of selectedEvent.meta.TriggerReasons">{{item}}</div>
+                            </div>
+
+                            <div class="trigger-details-footer zt-mt-2">
+                                <span (click)="deleteTrigger(selectedEvent)"><img src="{{ iconBaseUrl }}trash.svg" alt=""></span>
+                            </div>
+                        </div>
+                    </ng-container>
+                </mat-menu>
+            </ng-template>
+        </app-calendar-view>
+    </ng-container>
+</div>

@@ -1,0 +1,26 @@
+
+
+:host {
+    display: flex;
+}
+.picture-profile {
+    background-color: #CCE8FF;
+    border: 1px solid #CCE8FF;
+    height: 56px;
+    border-radius: 50%;
+    width: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    img {
+        max-height: 54px;
+    }
+    
+}
+svg {
+    position: absolute;
+    bottom: 2px;
+    right: -6px;
+}

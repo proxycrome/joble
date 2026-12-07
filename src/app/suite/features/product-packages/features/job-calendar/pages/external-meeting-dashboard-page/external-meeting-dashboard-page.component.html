@@ -1,0 +1,208 @@
+<div class="external-meeting-dashboard-wrap zt-my-2 poppins">
+  <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+    <div
+      class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+      (click)="goBack()"
+    >
+      <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+    </div>
+    <div class="zt-fs-24 zt-fw-500">External Bookings</div>
+  </div>
+
+  <div
+    class="report-filters zt-mx-3 zt-my-1 zt-d-flex justify-content-between align-items-center zt-pb-2 zt-gap-10"
+  >
+    <div class="tabs zt-d-flex">
+      <div
+        class="tab active cursor-pointer"
+        [class.selected]="selectedTab == 'Personal'"
+        (click)="selectedTab = 'Personal'"
+      >
+        Personal
+      </div>
+      <div
+        class="tab inactive cursor-pointer"
+        [class.selected]="selectedTab == 'Team'"
+        (click)="selectedTab = 'Team'"
+      >
+        Team
+      </div>
+    </div>
+
+    <div class="right-ctrls zt-d-flex align-items-center zt-gap-10">
+      <div
+        class="meeting-types zt-p-relative"
+        (clickOutside)="closeModal(false)"
+      >
+        <div
+          class="create-meeting zt-d-flex align-items-center cursor-pointer"
+          (click)="$event.stopPropagation(); showMeetingOptions = true"
+        >
+          <i class="ri-add-line"></i>
+          <span>Create New</span>
+        </div>
+        <div class="meeting-options zt-p-absolute" *ngIf="showMeetingOptions">
+          <div
+            class="meeting-option"
+            routerLink="/suite/pkg/calendar/create-external-meeting/one-on-one"
+          >
+            <img
+              class="zt-max-h-30 zt-mr-05"
+              [src]="iconBaseUrl + 'Run-Into-Women.svg'"
+              alt=""
+            />
+            <div class="option-txt">
+              <div class="option-title">One-on-One</div>
+              <div class="option-msg">
+                An invitee can pick a time to meet with you
+              </div>
+            </div>
+          </div>
+          <div
+            class="meeting-option"
+            routerLink="/suite/pkg/calendar/create-external-meeting/round-robin"
+          >
+            <img [src]="iconBaseUrl + 'User-Groups.svg'" alt="" />
+            <div class="option-txt">
+              <div class="option-title">Round Robin</div>
+              <div class="option-msg">
+                Multiple hosts meeting with hosts taking turns according to
+                arrangements and availability
+              </div>
+            </div>
+          </div>
+          <div
+            class="meeting-option"
+            routerLink="/suite/pkg/calendar/create-external-meeting/group"
+          >
+            <img [src]="imgBaseUrl + 'Meeting-Room.png'" alt="" />
+            <div class="option-txt">
+              <div class="option-title">Group</div>
+              <div class="option-msg">
+                Multiple invitees meeting you at the same or different times
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="view-all zt-d-flex align-items-center"
+        (click)="showMeetingListPage = !showMeetingListPage"
+      >
+        <div class="">View {{ showMeetingListPage ? 'Less' : 'All' }}</div>
+        <div class="chevron-down zt-d-flex align-items-end">
+          <img
+            [src]="iconBaseUrl + 'chevron_down_small.png'"
+            alt=""
+            [class.rotate180]="showMeetingListPage"
+          />
+        </div>
+      </div>
+
+      <!-- <a class="action-button">
+        <span class="zt-d-flex flex-wrap align-items-center">
+          <img class="icon" src="assets/icons/copy.svg" alt="action icon" />
+          <span>Copy Calender Info</span>
+        </span>
+      </a> -->
+    </div>
+  </div>
+
+  <ng-container *ngIf="selectedTab == 'Personal'">
+    <div
+      class="meeting-body"
+      *ngIf="!showMeetingListPage; else meetingListPage"
+    >
+      <div
+        class="recent-meetings zt-gap-30"
+        *ngIf="!externalMeetingsError; else showEmpty"
+      >
+        <ng-container *ngFor="let meeting of externalMeetings | slice : 0 : 4">
+          <external-meeting-card
+            [data]="meeting"
+            [isSelected]="false"
+            (refresh)="getExternalMeeting()"
+          ></external-meeting-card>
+        </ng-container>
+      </div>
+      <ng-template #showEmpty>
+        <ng-container [ngTemplateOutlet]="noExternalMeeting"></ng-container>
+      </ng-template>
+      <!-- <div *ngIf="externalMeetings.length == 0">No External meeting found.</div> -->
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="selectedTab == 'Team'">
+    <div
+      class="meeting-body"
+      *ngIf="!showMeetingListPage; else meetingListPage"
+    >
+      <div
+        class="recent-meetings zt-gap-30"
+        *ngIf="allExternalMeetings; else showEmpty"
+      >
+        <ng-container
+          *ngFor="let meeting of allExternalMeetings | slice : 0 : 4"
+        >
+          <external-meeting-card
+            [data]="meeting"
+            [isSelected]="false"
+            (refresh)="getExternalMeeting()"
+          ></external-meeting-card>
+        </ng-container>
+      </div>
+
+      <!-- <div *ngIf="allExternalMeetings.length == 0">No External meeting found.</div> -->
+      <ng-template #showEmpty>
+        <ng-container [ngTemplateOutlet]="noExternalMeeting"></ng-container>
+      </ng-template>
+    </div>
+  </ng-container>
+
+  <ng-template #meetingListPage>
+    <div class="meeting-body">
+      <div class="recent-meetings zt-gap-30">
+        <ng-container
+          *ngFor="
+            let meeting of selectedTab == 'Personal'
+              ? externalMeetings
+              : allExternalMeetings
+          "
+        >
+          <external-meeting-card
+            [data]="meeting"
+            [isSelected]="false"
+            (refresh)="getExternalMeeting()"
+          ></external-meeting-card>
+        </ng-container>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-container *ngIf="!showMeetingListPage && allExternalMeetings.length">
+    <app-external-calendar
+      [type]="selectedTab"
+      [meetings]="rawMeetings"
+    ></app-external-calendar>
+  </ng-container>
+</div>
+
+<ng-template #noExternalMeeting>
+  <div class="zt-t-center empty-meeting-container">
+    <div>
+      <img src="assets/images/no-external-meeting.gif" alt="" />
+    </div>
+    <p>You have no Booking</p>
+    <p>Create a new booking and and share with your audience</p>
+    <div class="zt-t-center create-meeting-footer-btn zt-mt-2">
+      <button
+        type="button"
+        class="zt-w-per-90 cursor-pointer btn-create-meeting"
+        (click)="$event.stopPropagation(); showMeetingOptions = true"
+      >
+        Create Booking
+      </button>
+    </div>
+  </div>
+</ng-template>

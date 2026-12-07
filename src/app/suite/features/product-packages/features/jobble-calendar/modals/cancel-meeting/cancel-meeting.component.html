@@ -1,0 +1,21 @@
+<div class="menu-cover zt-p-2">
+    <div class="zt-d-flex justify-content-between zt-mb-2">
+        <div>
+            <img class="info-icon" src="{{iconBaseUrl}}info.svg" alt="">
+        </div>
+        <div>
+            <div (click)="close()" style="cursor: pointer;"><mat-icon>close</mat-icon></div>
+        </div>
+    </div>
+    <div class="zt-mb-2">
+        <p class="question">Want to notify guests of cancellation by mail?</p>
+        <form-textarea [config]="{ label: '', placeholder: 'Add an optional message' }"
+            (fieldValue)="updateFormValue($event)" [rows]="4">
+        </form-textarea>
+    </div>
+
+    <div class="zt-d-flex justify-content-end footer">
+        <button class="btn-share" [mat-dialog-close]='false'>Dont send and delete</button>
+        <button class="btn-copy" [mat-dialog-close]="data">Send and delete</button>
+    </div>
+</div>

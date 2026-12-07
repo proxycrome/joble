@@ -1,0 +1,71 @@
+<div class="gallery-panel" #gallery>
+  <div class="gallery-panel-body">
+    <app-slider
+      [slideIndex]="selectedIndex"
+      [showLoading]="true"
+      [showNav]="false"
+      (slideEnd)="onSlideEnd($event)"
+    >
+      <ng-container *ngFor="let file of media; trackBy: trackByIndex">
+        <app-slide>
+          <ng-container
+            [ngTemplateOutlet]="mediaTemplate"
+            [ngTemplateOutletContext]="{ file: file, controls: true }"
+          ></ng-container>
+        </app-slide>
+      </ng-container>
+    </app-slider>
+  </div>
+  <div class="gallery-panel-footer">
+    <!-- Thumbnails -->
+    <app-slider
+      [slideIndex]="index"
+      [showLoading]="true"
+      [showNav]="false"
+      [ratio]="'16x9'"
+      [slideToShow]="thumbNailsToShow"
+      [slideReveal]="true"
+      [snapStart]="false"
+    >
+      <ng-container
+        *ngFor="let file of media; trackBy: trackByIndex; index as i"
+      >
+        <app-slide>
+          <div role="button" (click)="onSelect(i)">
+            <ng-container
+              [ngTemplateOutlet]="mediaTemplate"
+              [ngTemplateOutletContext]="{ file: file, active: i === index }"
+            ></ng-container>
+          </div>
+        </app-slide>
+      </ng-container>
+    </app-slider>
+    <!-- Thumbnails -->
+  </div>
+</div>
+
+<!-- Templates -->
+<!-- Media -->
+<ng-template
+  #mediaTemplate
+  let-file="file"
+  let-active="active"
+  let-controls="controls"
+>
+  <figure [ngClass]="{ active: active }" [attr.data-active]="active">
+    <ng-container *ngIf="isImage(file)">
+      <img
+        [src]="file.url"
+        [alt]="file.originalname"
+        loading="lazy"
+        draggable="false"
+      />
+    </ng-container>
+
+    <ng-container *ngIf="isVideo(file)">
+      <video [src]="file.url" draggable="false" [controls]="controls"></video>
+    </ng-container>
+  </figure>
+</ng-template>
+<!-- Media -->
+<!-- Templates -->

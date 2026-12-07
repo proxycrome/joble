@@ -1,0 +1,452 @@
+.email_setting {
+    padding: 1rem 2rem;
+    text-align: left;
+    // height: 40rem;
+    // overflow: auto;
+
+    .email_setting-header {
+        h1 {
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+
+    .email_setting-para {
+        color: #303030;
+        font-style: normal;
+        line-height: normal;
+        font-size: 14px;
+        font-weight: 300;
+    }
+
+    .no_email-workspace {
+        padding: 8rem 5rem;
+        text-align: center;
+        align-items: center;
+        align-content: center;
+
+        img {
+            width: 6rem;
+            height: 6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .avatar_noemail-workspace {
+            width: 6rem !important;
+            height: 6rem !important;
+            margin-bottom: 0.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .no_email-h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.3rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 2rem;
+        }
+
+        .no_email-para {
+            color: #333;
+            text-align: center;
+            font-size: 1rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .no_email-action {
+            width: 25.875rem;
+            padding: 0.7rem 0rem;
+            border: none;
+            border-radius: 5.76438rem;
+            background: #07C0EA;
+
+            color: #FFF;
+            font-size: 0.875rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            cursor: pointer;
+        }
+    }
+
+    .email_setting-form {
+
+        .email_setting-div {
+            display: flex;
+
+            .email_setting-label {
+                width: 30%;
+            }
+
+            .email_setting-input {
+                width: 70%;
+            }
+        }
+    }
+
+    .email_domain {
+        color: #667085 !important;
+    }
+}
+
+mat-form-field {
+    border: 0.1rem solid #D0D5DD !important;
+    height: 55px;
+    border-radius: 5px;
+}
+
+::placeholder {
+    color: #CACACA !important;
+}
+
+.setup_action {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+
+    .previous {
+        color: var(--Colour-Primary-Blue-60, var(--primary-color, #07C0EA));
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.875rem;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        padding: 0.8rem 0;
+        cursor: pointer;
+    }
+
+    .next {
+        display: flex;
+        width: 9.25rem;
+        justify-content: center;
+        align-items: center;
+
+        button {
+            color: var(--Colour-White-Neutral-100, #FFF);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.875rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            border: none;
+            border-radius: 6.25rem;
+            width: 100%;
+            padding: 0.5rem 0rem;
+            cursor: pointer;
+        }
+
+    }
+}
+
+.bg_primary-color {
+    background: var(--primary-color, #07C0EA);
+}
+
+.bg_grey-color {
+    background: #A1A1A1;
+}
+
+.email_setting-label {
+    font-size: 14px;
+    font-weight: 300;
+    // margin-right: 3rem;
+}
+
+.email_setting-mini-label {
+    font-size: 12px;
+    font-weight: 100;
+}
+
+.form_div {
+    height: 1.5rem;
+}
+
+.inline_save-btn {
+    // padding: 10px;
+//   cursor: pointer;
+//   text-align: center;
+//   border-radius: 10px;
+//   border: 1px solid transparent;
+
+  width: 100px;
+  height: 35px;
+}
+
+.email_settings-container {}
+
+.email_exists {
+  margin-top: 20px;
+  text-align: right;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-style: italic;
+  color: #EA3970;
+}
+
+
+.loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #07c0ea;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.loader:before,
+.loader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.loader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {transform: rotate(1turn)}
+}
+.speedbar_loader {
+  display: flex;
+  justify-content: center;
+}
+
+
+@media (max-width: 1450px) {
+    .email_setting {
+        padding: 1rem 2rem;
+        text-align: left;
+
+        .email_setting-header {
+            h1 {
+                font-size: 13px !important;
+                font-weight: 500;
+            }
+        }
+
+        .email_setting-para {
+            color: #303030;
+            font-style: normal;
+            line-height: normal;
+            font-size: 10px !important;
+            font-weight: 300;
+        }
+
+        .no_email-workspace {
+            padding: 5rem 5rem !important;
+            text-align: center;
+            align-items: center;
+            align-content: center;
+
+            img {
+                width: 4rem !important;
+                height: 4rem !important;
+                margin-bottom: 0.5rem;
+            }
+
+            .avatar_noemail-workspace {
+                width: 4rem !important;
+                height: 4rem !important;
+                margin-bottom: 0.5rem;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .no_email-h1 {
+                color: #333;
+                text-align: center;
+                font-size: 1rem !important;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 1.5rem !important;
+            }
+
+            .no_email-para {
+                color: #333;
+                text-align: center;
+                font-size: 0.8rem !important;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.5rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+
+            .no_email-action {
+                width: 25.875rem;
+                padding: 0.5rem 0rem !important;
+                border: none;
+                border-radius: 5.76438rem;
+                background: #07C0EA;
+
+                color: #FFF;
+                font-size: 0.7rem !important;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                cursor: pointer;
+            }
+        }
+
+        .email_setting-form {
+
+            .email_setting-div {
+                display: flex;
+
+                .email_setting-label {
+                    width: 30%;
+                }
+
+                .email_setting-input {
+                    width: 70%;
+                }
+            }
+        }
+
+        .email_domain {
+            color: #667085 !important;
+        }
+    }
+
+
+
+    .email_setting-label {
+        font-size: 12px !important;
+        font-weight: 300;
+        // margin-right: 3rem;
+    }
+
+    .email_setting-mini-label {
+        font-size: 10px !important;
+        font-weight: 100;
+    }
+
+    .email_settings-container {
+        height: 23rem !important;
+        overflow: auto !important;
+    }
+
+    .setup_action {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.8rem 1.6rem !important;
+
+        .previous {
+            color: var(--Colour-Primary-Blue-60, var(--primary-color, #07C0EA));
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem !important;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            padding: 0.7rem 0 !important;
+            cursor: pointer;
+        }
+
+        .next {
+            display: flex;
+            width: 7rem !important;
+            justify-content: center;
+            align-items: center;
+
+            button {
+                color: var(--Colour-White-Neutral-100, #FFF);
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.7rem !important;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+                border: none;
+                border-radius: 6.25rem;
+                // background: var(--primary-color, #07C0EA);
+                width: 100%;
+                padding: 0.4rem 0rem !important;
+                cursor: pointer;
+            }
+
+        }
+    }
+
+    .bg_primary-color {
+        background: var(--primary-color, #07C0EA);
+    }
+
+    .bg_grey-color {
+        background: #A1A1A1;
+    }
+}
+
+@media (max-width: 1285px) {}
+
+@media (max-width: 1025px) {
+
+
+    .email_settings-container {
+        height: 22rem !important;
+        overflow: auto !important;
+    }
+
+    .bg_primary-color {
+        background: var(--primary-color, #07C0EA);
+    }
+
+    .bg_grey-color {
+        background: #A1A1A1;
+    }
+}
+
+
+
+// toggle slider
+
+.mat-mdc-slide-toggle {
+    --mdc-switch-selected-focus-state-layer-color: #fff;
+    --mdc-switch-selected-handle-color: #fff;
+    --mdc-switch-selected-hover-state-layer-color: #fff;
+    --mdc-switch-selected-pressed-state-layer-color: #fff;
+    --mdc-switch-selected-focus-handle-color: #fff;
+    --mdc-switch-selected-hover-handle-color: #fff;
+    --mdc-switch-selected-pressed-handle-color: #fff;
+    --mdc-switch-selected-focus-track-color: #07C0EA;
+    --mdc-switch-selected-hover-track-color: #07C0EA;
+    --mdc-switch-selected-pressed-track-color: #07C0EA;
+    --mdc-switch-selected-track-color: #07C0EA;
+
+
+    // --mdc-switch-disabled-selected-handle-color: #fff;
+    // --mdc-switch-disabled-selected-icon-color: #fff;
+    // --mdc-switch-disabled-selected-track-color: #f5f5f5;
+    // --mdc-switch-disabled-unselected-handle-color: white;
+    // --mdc-switch-disabled-unselected-icon-color: white;
+    // --mdc-switch-disabled-unselected-track-color: #F5F5F3;
+    // -mdc-switch-handle-surface-color: var(--mdc-theme-surface, #fff);
+    // --mdc-switch-handle-elevation-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+    // --mdc-switch-handle-shadow-color: white;
+    // --mdc-switch-disabled-handle-elevation-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 0px 0px 0px 0px rgba(0, 0, 0, 0.14), 0px 0px 0px 0px rgba(0, 0, 0, 0.12);
+    --mdc-switch-selected-icon-color: #fff;
+
+
+    --mdc-switch-unselected-focus-handle-color: #9e9e9e;
+    --mdc-switch-unselected-focus-state-layer-color: #9e9e9e;
+    --mdc-switch-unselected-focus-track-color: #616161;
+    --mdc-switch-unselected-handle-color: #9e9e9e;
+    --mdc-switch-unselected-hover-handle-color: #9e9e9e;
+    --mdc-switch-unselected-hover-state-layer-color: #9e9e9e;
+    --mdc-switch-unselected-hover-track-color: #616161;
+    --mdc-switch-unselected-icon-color: #9e9e9e;
+    --mdc-switch-unselected-pressed-handle-color: #9e9e9e;
+    --mdc-switch-unselected-pressed-state-layer-color: #9e9e9e;
+    --mdc-switch-unselected-pressed-track-color: #616161;
+    --mdc-switch-unselected-track-color: #616161;
+}
+
+
+

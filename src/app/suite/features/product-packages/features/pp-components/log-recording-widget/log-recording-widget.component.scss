@@ -1,0 +1,21 @@
+//
+
+.log-recording-widget-wrap {
+    .make-blue {
+        color: var(--blue);
+    }
+
+    .make-grey {
+        color: #797979;
+    }
+
+    .make-dark {
+        color: #303030;
+    }
+
+    .make-link {
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

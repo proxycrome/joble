@@ -1,0 +1,42 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven" [style.width]="config.width">
+    <div class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0 " [class.zt-mb-0]="removeMargin">
+       
+        <ng-container *ngIf="config.label">
+            <label [class.text-right]="config.labelTextRight" [class.gray-label]="isGrouped">{{ config.label }}</label>
+        </ng-container>
+
+        <!-- <input class="form-element zt-d-block" 
+        [class.moveIconLeft]="iconLeft"
+        [type]="config.valueType" 
+        [attr.placeholder]="config.placeholder" 
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'calendar.png)'}"
+        #dp="bsDatepicker"
+        bsDatepicker [(bsValue)]="myDateValue"
+        [minDate]="config.minDate || today"
+        [maxDate]="config.maxDate || ''"
+        (onHidden)="exportValue($any(dp)._bsValue)"> -->
+
+        <input 
+        *ngIf="dateString"
+        class="form-element zt-d-block"
+        (click)="dateForm.click()"
+        [value]="dateString"
+        [attr.placeholder]="config.placeholder"
+        [style.width]="config.width"
+        >
+        
+        <input 
+        [class.zt-d-hide]="dateString"
+        [class.zt-d-block]="!dateString"
+        class="form-element"
+        #dateForm
+        (click)="picker.open()"
+        [value]="myDateValue"
+        [class.moveIconLeft]="iconLeft"
+        [attr.placeholder]="config.placeholder"
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'calendar.png)'}"
+        autocomplete="off" [min]="config.minDate || today" [max]="config.maxDate || ''"
+        (dateChange)="exportValue($event.value)" [matDatepicker]="picker" [style.width]="config.width">
+        <mat-datepicker class="my_date" #picker></mat-datepicker>
+    </div>
+</div>

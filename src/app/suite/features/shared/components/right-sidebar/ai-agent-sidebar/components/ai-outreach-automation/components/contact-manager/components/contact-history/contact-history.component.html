@@ -1,0 +1,53 @@
+<!-- Main -->
+<div
+  class="contact-card"
+  [hidden]="view !== HistoryViews.Main"
+  [class.zt-d-flex]="view === HistoryViews.Main"
+>
+  <div class="contact-card-header">
+    <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+      <div>
+        <button
+          type="button"
+          class="zt-btn zt-btn-primary menu-btn-circle"
+          (click)="onGoBack()"
+          data-testid="right-sidebar-contact-history-back-btn"
+        >
+          <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+        </button>
+      </div>
+
+      <div class="zt-d-flex justify-content-between zt-gap-5 zt-w-per-100">
+        <ng-container *ngFor="let item of tabs">
+          <button
+            type="button"
+            class="zt-btn tab-btn"
+            [class.active]="activeTab === item.tab"
+            (click)="setTab(item.tab)"
+            [attr.data-testid]="'right-sidebar-contact-history-tab-' + item.tab"
+          >
+            {{ item.title }}
+          </button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="contact-card-body">
+    <ng-container [ngSwitch]="activeTab">
+      <ng-container *ngSwitchCase="HistoryTabs.Call">
+        <app-call-history [contact]="contact"></app-call-history>
+      </ng-container>
+      <ng-container *ngSwitchCase="HistoryTabs.Sms">
+        <app-sms-history (selectSms)="onSelectSms($event)"></app-sms-history>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>
+<!-- Main -->
+
+<ng-container *ngIf="view === HistoryViews.Chat">
+  <app-contact-sms
+    [contact]="selectedContact"
+    (goBack)="backToMain()"
+  ></app-contact-sms>
+</ng-container>

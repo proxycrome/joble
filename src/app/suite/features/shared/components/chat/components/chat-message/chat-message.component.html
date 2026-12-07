@@ -1,0 +1,204 @@
+<div #messageContainer>
+  <ng-container *ngIf="!isEdit">
+    <!-- Message Container -->
+    <div class="chat-message-container">
+      <ng-container *ngIf="!isDeleted && !isCall">
+        <!-- Message Pane -->
+        <div
+          class="chat-message-pane"
+          [attr.data-message-id]="message.id"
+          [ngClass]="{ current: isCurrentUser }"
+        >
+          <!-- Other User -->
+          <ng-container *ngIf="!isCurrentUser" [ngTemplateOutlet]="avatar">
+          </ng-container>
+          <!-- Other User -->
+
+          <!-- Message Content -->
+          <div class="chat-message-card" [style.maxWidth]="maxWidth + 'px'">
+            <!-- Pinned -->
+            <ng-container *ngIf="message.isPinned">
+              <div
+                class="zt-d-flex align-items-center"
+                [ngClass]="{ 'justify-content-end': isCurrentUser }"
+              >
+                <app-pinned-message-log
+                  [message]="message"
+                  [chat]="chat!"
+                ></app-pinned-message-log>
+              </div>
+            </ng-container>
+            <!-- Pinned -->
+
+            <div class="chat-message-card-header">
+              <ng-container *ngIf="!isCurrentUser; else placeHolderSpan">
+                <span *ngIf="sender" class="chat-message-sender">{{
+                  sender.username
+                }}</span>
+              </ng-container>
+
+              <ng-template #placeHolderSpan>
+                <span></span>
+              </ng-template>
+
+              <div class="time-status-pane">
+                <span>{{ createdAt | timeFromNow }}</span>
+                <span class="divider-v"></span>
+                <span>{{ createdAt | date : 'h:mm a' }}</span>
+                <ng-container *ngIf="message.isEdited">
+                  <span class="divider-dot"></span>
+                  <span>Edited</span>
+                </ng-container>
+              </div>
+            </div>
+            <div
+              class="chat-message-card-body"
+              [style.backgroundColor]="chatBackgroundColor"
+            >
+              <!-- Menu -->
+              <ng-container *ngIf="isDelivered && showMenu">
+                <app-chat-menu
+                  [showRemove]="isCurrentUser"
+                  [showReact]="!isCurrentUser"
+                  [showEdit]="isCurrentUser"
+                  [useTrigger]="false"
+                  (pin)="pinMessage()"
+                  (react)="reactToMessage()"
+                  (reply)="replyMessage()"
+                  (remove)="deleteMessage()"
+                  (edit)="onEdit()"
+                ></app-chat-menu>
+              </ng-container>
+              <!-- Menu -->
+
+              <div class="message-content">
+                <!-- Replied Message -->
+                <ng-container *ngIf="message.parentId">
+                  <app-parent-message
+                    [messageId]="message.parentId"
+                  ></app-parent-message>
+                </ng-container>
+                <!-- Replied Message -->
+
+                <!-- Message Content -->
+                <span
+                  [ngClass]="{
+                    'emoji-text': isEmojiOnly
+                  }"
+                  [innerHTML]="text | safe : 'html'"
+                ></span>
+                <!-- Message Content -->
+
+                <!-- File Layout -->
+                <ng-container *ngIf="files.length > 0">
+                  <app-file-layout
+                    [files]="files"
+                    [color]="getTextColor()"
+                    [chatId]="this.message.chatId"
+                    [messageId]="this.message.id!"
+                  ></app-file-layout>
+                </ng-container>
+                <!-- File Layout -->
+              </div>
+            </div>
+          </div>
+          <!-- Message Content -->
+
+          <!-- Current User -->
+          <ng-container *ngIf="isCurrentUser" [ngTemplateOutlet]="avatar">
+          </ng-container>
+        </div>
+        <!-- Reactions -->
+        <ng-container *ngIf="showReactions">
+          <div
+            class="chat-message-reaction-pane"
+            [ngClass]="{ current: isCurrentUser }"
+          >
+            <ng-container *ngIf="hasReactions">
+              <ng-container *ngFor="let reaction of groupedReactions || []">
+                <app-reaction
+                  [reaction]="reaction"
+                  [message]="message"
+                ></app-reaction>
+              </ng-container>
+
+              <div
+                class="add-reaction-btn"
+                (click)="reactToMessage()"
+                matTooltip="Reaction"
+              >
+                <img [src]="iconAssets + 'emoji-happy.svg'" alt="" />
+              </div>
+            </ng-container>
+            <app-emoji-picker
+              (select)="handleEmojiSelection($event)"
+            ></app-emoji-picker>
+          </div>
+        </ng-container>
+        <!-- Reactions -->
+
+        <!-- Action -->
+        <div
+          class="chat-message-action-pane"
+          [ngClass]="{ current: isCurrentUser }"
+          *ngIf="!isSending && isNotDelivered && isTimeout"
+        >
+          <button
+            type="button"
+            class="zt-btn zt-btn-primary"
+            (click)="resendMessage()"
+          >
+            Retry
+          </button>
+
+          <button
+            type="button"
+            class="zt-btn zt-btn-danger"
+            (click)="removeMessage()"
+          >
+            Cancel
+          </button>
+        </div>
+        <!-- Action -->
+        <!-- Message Pane -->
+      </ng-container>
+
+      <!-- Call Log -->
+      <ng-container *ngIf="isCall">
+        <app-call-log [message]="message"></app-call-log>
+      </ng-container>
+      <!-- Call Log -->
+
+      <!-- Deleted -->
+      <ng-container *ngIf="isDeleted">
+        <app-chat-message-deleted
+          [message]="message"
+        ></app-chat-message-deleted>
+      </ng-container>
+      <!-- Deleted -->
+    </div>
+    <!-- Message Container -->
+  </ng-container>
+
+  <!-- Edit -->
+  <ng-container *ngIf="isEdit">
+    <app-edit-message-card
+      [message]="message"
+      (close)="toggleEdit(true)"
+    ></app-edit-message-card>
+  </ng-container>
+  <!-- Edit -->
+</div>
+
+<!-- TEMPLATES -->
+<!-- User Avatar Template -->
+<ng-template #avatar>
+  <app-avatar
+    [user]="sender"
+    [size]="35"
+    [filled]="true"
+    [showStatus]="!isCurrentUser"
+    (select)="viewProfile()"
+  ></app-avatar>
+</ng-template>
+<!-- User Avatar Template -->

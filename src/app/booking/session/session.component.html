@@ -1,0 +1,254 @@
+<ng-container *ngIf="!message && !pageLoading">
+  <app-layout style="position: absolute; z-index: -1"></app-layout>
+
+  <div class="cover">
+    <ng-container *ngIf="step == 1">
+      <div class="booking-body">
+        <div class="left-side" [ngClass]="{ contract: date }">
+          <ng-container
+            *ngIf="currentBooking.ExternalMeetingType == 'RoundRobin'"
+          >
+            <div class="profile-pic">
+              <div *ngIf="companyDetails.LogoUrl">
+                <img
+                  [src]="companyDetails.LogoUrl"
+                  onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                  class="img-circle lng"
+                  alt=""
+                />
+              </div>
+              <div
+                *ngIf="!companyDetails.LogoUrl"
+                class="img-circle txt"
+                id="txt"
+              >
+                {{ companyDetails.CompanyName[0] }}
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 20px">
+              <div class="txt">{{ companyDetails.CompanyName }}</div>
+              <div class="sub-txt">Team Calendar</div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="currentBooking.ExternalMeetingType != 'RoundRobin'"
+          >
+            <div class="profile-pic">
+              <div *ngIf="bookUser.ProfileUrl">
+                <img
+                  [src]="bookUser.ProfileUrl"
+                  onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                  class="img-circle"
+                  alt=""
+                />
+              </div>
+              <div *ngIf="!bookUser.ProfileUrl" class="img-circle txt" id="txt">
+                {{ getInitials(bookUser) }}
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 20px">
+              <div class="txt">
+                {{ bookUser.FirstName }} {{ bookUser.LastName }}
+              </div>
+              <div class="sub-txt">{{ bookUser.Role || 'Initiator' }}</div>
+            </div>
+          </ng-container>
+
+          <div class="txt zt-mb-2">{{ currentBooking.MeetingName }}</div>
+
+          <!-- <div class="sub-txt zt-mb-2">
+            <b>Note:</b> <br />
+            Please select a day and time that is convenient for you. Don’t
+            hesitate to reach out if you have any questions.
+          </div> -->
+
+          <div class="sub-txt zt-mb-2" *ngIf="currentBooking.Description">
+            <b>DESCRIPTION: </b> {{ currentBooking.Description }}
+          </div>
+          <div class="sub-txt zt-mb-2">
+            <b>DURATION: </b> {{ currentBooking.MeetingDuration }} Mins
+          </div>
+          <div class="sub-txt zt-mb-2">
+            <b>LOCATION: </b> {{ currentBooking.Location }}
+          </div>
+        </div>
+
+        <div class="right-side" [ngClass]="{ expand: date }">
+          <div class="select-date">
+            <div>
+              <div class="txt zt-mb-2" style="text-align: center">
+                Please select date and time
+              </div>
+
+              <div>
+                <!-- FIXME: Old Implementation -->
+                <!-- <input
+                  autocomplete="off"
+                  #keepOpen
+                  style="visibility: hidden"
+                  [max]="currentBooking.CanBookEndDate"
+                  [matDatepickerFilter]="myFilter"
+                  [min]="checkMinDate(currentBooking.CanBookStartDate)"
+                  [(ngModel)]="date"
+                  [matDatepicker]="picker"
+                  placeholder="Enter Date of Birth"
+                  (click)="picker.select(date)"
+                /> -->
+                <!-- <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle> -->
+                <!-- <mat-datepicker
+                  [opened]="true"
+                  (closed)="openCalendar(picker)"
+                  (click)="openCalendar(picker); $event.stopPropagation()"
+                  #picker
+                ></mat-datepicker> -->
+                <!-- FIXME: Old Implementation -->
+
+                <mat-card class="inline-calendar-card">
+                  <mat-calendar
+                    [(selected)]="date"
+                    [maxDate]="currentBooking.CanBookEndDate"
+                    [minDate]="checkMinDate(currentBooking.CanBookStartDate)"
+                    [dateFilter]="dateFilter"
+                    (selectedChange)="onSelectDate()"
+                  ></mat-calendar>
+                </mat-card>
+              </div>
+            </div>
+
+            <!-- <div class="sub-txt"><b>TIMEZONE:</b> {{localeValue}}</div> -->
+            <div class="zt-d-flex align-items-center zt-mt-1">
+              <div class="label">TIMEZONE:</div>
+              <div>
+                <mat-form-field
+                  class="custom-form-outline"
+                  appearance="outline"
+                >
+                  <mat-select
+                    placeholder="Select Time Zone"
+                    [(ngModel)]="timezone"
+                    panelClass="timezone-select"
+                    #timezoneSelect
+                  >
+                    <div class="dropdown-search">
+                      <input
+                        autofocus
+                        #searchKey
+                        placeholder="Search.."
+                        (keyup)="onKey(searchKey.value)"
+                      />
+                    </div>
+
+                    <mat-option
+                      [value]="time"
+                      *ngFor="let time of timeZoneList"
+                    >
+                      {{ time.id }} {{ time.name }} (GMT{{ time.value }})
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="date" class="time-slot-pane" id="time-slot-pane">
+            <div class="txt zt-mb-2 make-blue" style="text-align: center">
+              Select time on {{ date | date : 'fullDate' }}
+            </div>
+
+            <div class="zt-mx-1">
+              <ng-container *ngIf="!selectedTimeSlots.length">
+                <div class="label-text">All available time has been booked</div>
+              </ng-container>
+              <div class="time-slot">
+                <ng-container *ngFor="let tm of selectedTimeSlots">
+                  <div class="zt-d-flex" *ngIf="tm">
+                    <div>
+                      <div
+                        class="time-card"
+                        [ngStyle]="{
+                          'background-color': time == tm ? '#07c0ea' : '',
+                          color: time == tm ? '#fff' : '#000'
+                        }"
+                        (click)="time = tm"
+                      >
+                        {{ tm }}
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        *ngIf="time == tm"
+                        class="time-card"
+                        style="background-color: #07c0ea; color: #fff"
+                        (click)="confirm()"
+                      >
+                        Confirm
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="step == 2">
+      <div class="booking-body question">
+        <app-questionnaire
+          style="width: 100%"
+          [data]="currentBooking"
+          [date]="date"
+          [time]="time"
+          (next)="next($event); startExitCountDown()"
+          (back)="step = step - 1"
+          [timezone]="timezone"
+        ></app-questionnaire>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="step == 3">
+      <div class="booking-body question flex-column">
+        <app-confirm-summary
+          style="width: 100%"
+          [data]="currentBooking"
+          [date]="date"
+          [time]="time"
+          [guests]="guests"
+          [timezone]="timezone"
+        ></app-confirm-summary>
+
+        <div class="zt-d-flex justify-content-center zt-pt-1 zt-mx-auto">
+          <button
+            class="zt-btn zt-btn-primary exit-btn"
+            type="button"
+            (click)="exit()"
+          >
+            Exit
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="pageLoading">
+  <div class="pageloading" *ngIf="pageLoading">
+    <app-page-loading
+      [logo]="'joble.png'"
+      text="Getting Booking Details... Please wait."
+    ></app-page-loading>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="message && !pageLoading">
+  <div class="error-cover">
+    <div style="text-align: center">
+      <img style="width: 10em" src="assets/icons/logos/joble-bg.png" alt="" />
+    </div>
+    <div class="error-msg">{{ message }}</div>
+  </div>
+</ng-container>

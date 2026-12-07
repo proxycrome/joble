@@ -1,0 +1,250 @@
+.cover{
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-body{
+    padding: 30px;
+    width: 60%;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+
+    border-radius: 12px;
+    background: #FFF;
+    box-shadow: 0px 2px 10px 0px rgba(0, 140, 254, 0.10), 0px 4px 4px 0px rgba(0, 0, 0, 0.05);
+
+    &.small{
+        width: 40% !important;
+        max-width: 40em !important;
+        display: block !important;
+    }
+
+    .left-side{
+        width: 50%;
+        padding: 20px;
+        border-right: 1px solid #CACACA;
+
+        &.contract{
+            width: 30%;
+        }
+    }
+
+    .right-side{
+        padding: 20px;
+        width: 50%;
+
+        &.expand{
+            width: 70%;
+            display: flex;
+            align-items: flex-start;
+        }
+    }
+}
+
+.txt{
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 2;
+}
+
+.profile-pic{
+    display: flex;
+    justify-content: center;
+}
+
+.company-logo{
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.company-name{
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.title{
+    font-weight: 600;
+    margin-top: 3em;
+    line-height: 2;
+}
+
+.lock{
+    pointer-events: none;
+    filter: grayscale(100%);
+    background: #e2e2e2;
+}
+
+.tag-lock{
+    margin-left: 20px;
+    color: #ffffff;
+    background: #b70000;
+    padding: 5px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.sessions{
+    width: 100%;
+    margin-bottom: 10px;
+
+    .session{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid black;
+        border-radius: 10px;
+        padding: 10px 20px;
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        &:hover{
+            background-color: #efefef;
+        }
+    }
+}
+
+.meetings{
+    width: 95%;
+    margin-bottom: 10px;
+    height: 40vh;
+    overflow: auto;
+    padding-right: 10px;
+
+    .meeting{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--blue);
+        border-radius: 10px;
+        padding: 10px 20px;
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        &.active{
+            background-color: #07C0EA26 !important;
+        }
+
+        &:hover{
+            background-color: #efefef;
+        }
+    }
+}
+
+.img-circle{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #F2DAF7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+
+    &.txt{
+        font-size: 20px;
+        color: white;
+        background-color: var(--blue);
+    }
+}
+
+.img-circle-2{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #F2DAF7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.txt{
+        font-size: 20px;
+        color: white;
+        background-color: var(--blue);
+    }
+}
+
+.flex-el{
+    display: flex;
+    align-items: center;
+}
+
+.topic{
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.det{
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 2;
+    color: #515151;
+}
+
+
+.time-card{
+    background-color: #D5D4E3;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+::ng-deep .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+    pointer-events: none !important;
+}
+
+.select-date{
+    width: 60%;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dropdown-search{
+    padding: 10px;
+    background-color: white;
+    width: 95%;
+    border: none;
+    position: sticky;
+    top: -9px;
+    z-index: 999;
+}
+
+.label {
+    font-size: 13px;
+    padding: 0 10px 15px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    line-height: 2;
+    color: #515151;
+}
+
+@media screen and (max-height: 800px) {
+    .select-date{
+        height: 90vh;
+    }
+}
+
+@media screen and (max-height: 700px) {
+    .select-date{
+        height: 100vh;
+    }
+}

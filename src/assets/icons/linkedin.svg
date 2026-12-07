@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 1.44 1.44"
+   fill="none"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="linkedin-svgrepo-com.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="11.243092"
+     inkscape:cx="9.2501243"
+     inkscape:cy="13.252582"
+     inkscape:window-width="1440"
+     inkscape:window-height="847"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2" />
+  <g
+     id="g2"
+     transform="matrix(0.03515705,0,0,0.03515705,-0.1237692,-0.1237692)">
+    <circle
+       cx="24"
+       cy="24"
+       r="20"
+       fill="#0077b5"
+       id="circle1" />
+    <path
+       fill-rule="evenodd"
+       clip-rule="evenodd"
+       d="m 18.7747,14.2839 c 0,1.2451 -0.948,2.2527 -2.4305,2.2527 -1.4248,0 -2.3729,-1.0076 -2.3435,-2.2527 C 13.9713,12.9783 14.9193,12 16.3726,12 c 1.4541,0 2.3737,0.9783 2.4021,2.2839 z M 14.1199,32.8191 V 18.3162 h 4.5072 v 14.5019 h -4.5072 z"
+       fill="#ffffff"
+       id="path1" />
+    <path
+       fill-rule="evenodd"
+       clip-rule="evenodd"
+       d="m 22.2393,22.9446 c 0,-1.8089 -0.0596,-3.3511 -0.1192,-4.6264 h 3.915 l 0.2081,1.9868 h 0.089 c 0.5932,-0.9196 2.0757,-2.3123 4.4779,-2.3123 2.9651,0 5.1894,1.9575 5.1894,6.2263 v 8.602 h -4.5073 v -8.0372 c 0,-1.8694 -0.6518,-3.1439 -2.2829,-3.1439 -1.246,0 -1.9869,0.86 -2.283,1.6898 -0.1192,0.2971 -0.1779,0.7115 -0.1779,1.1277 v 8.3636 h -4.5073 v -9.8764 z"
+       fill="#ffffff"
+       id="path2" />
+  </g>
+</svg>

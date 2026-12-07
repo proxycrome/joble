@@ -1,0 +1,42 @@
+<div class="panel">
+  <div class="panel-body">
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="start"
+      [disablePagination]="true"
+      [preserveContent]="true"
+      [selectedIndex]="selectedIndex"
+    >
+      <!-- Tabs -->
+      <ng-container *ngFor="let tab of tabs; trackBy: trackByIndex">
+        <mat-tab [label]="tab.name">
+          <ng-template mat-tab-label>
+            <span class="zt-d-flex align-items-center">
+              <!-- <img
+                [src]="iconBaseUrl + tab.icon"
+                class="icon"
+                *ngIf="tab.icon"
+              /> -->
+              <svg height="20" width="20" *ngIf="tab.icon">
+                <use
+                  class="icon"
+                  [attr.href]="iconBaseUrl + tab.icon + '#' + tab.icon"
+                ></use>
+              </svg>
+              <span>{{ tab.name }}</span>
+            </span>
+          </ng-template>
+
+          <ng-template matTabContent>
+            <app-activity-feed
+              [groupedActivities]="DB[tab.activityType]"
+              [activityType]="tab.activityType"
+              (onGotoChat)="gotoChat($event)"
+            ></app-activity-feed>
+          </ng-template>
+        </mat-tab>
+      </ng-container>
+      <!-- Tabs -->
+    </mat-tab-group>
+  </div>
+</div>

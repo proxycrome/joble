@@ -1,0 +1,52 @@
+$primary: #b4effd;
+
+.circles {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px;
+  max-width: 100%;
+  overflow-x: hidden;
+  border: 1px solid #f4f4f4;
+  background-color: #ffffff;
+  border-radius: 20px;
+
+  &:hover {
+    background: $primary;
+  }
+
+  .heading-2 {
+    display: inline-block;
+    line-height: 24px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #000000;
+    min-width: 100px;
+  }
+
+  .zt-t-small {
+    font-size: 0.65rem;
+  }
+
+  .icon {
+    height: 28px;
+    width: 28px;
+  }
+
+  .icon-sm {
+    height: 20px;
+    width: 20px;
+  }
+
+  .content {
+    margin-left: 0.5rem;
+  }
+}
+
+.circle-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

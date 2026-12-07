@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 24 24"
+   fill="none"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <path
+     d="m 16.513159,8.4625361 c 3.370296,1.9447569 3.370296,5.1302579 0,7.0749979 l -2.719115,1.566351 -2.719116,1.566351 c -3.3614949,1.94474 -6.1158093,0.35199 -6.1158093,-3.537489 V 12.000044 8.8673235 c 0,-3.8894791 2.7543144,-5.4822296 6.1246103,-3.5374901 l 1.979938,1.1439645"
+     stroke="currentColor"
+     stroke-width="1.31996"
+     stroke-miterlimit="10"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path1" />
+</svg>

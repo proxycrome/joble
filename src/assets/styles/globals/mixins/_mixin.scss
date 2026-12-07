@@ -1,0 +1,60 @@
+@mixin for-smaller-phone-only {
+    @media (max-width: 399px) {
+        @content;
+    }
+}
+@mixin for-small-phone-only {
+    @media (max-width: 499px) {
+        @content;
+    }
+}
+@mixin for-phone-only {
+    @media (max-width: 599px) {
+        @content;
+    }
+}
+@mixin for-tablet-portrait-up {
+    @media (max-width: 702px) {
+        @content;
+    }
+}
+@mixin for-ipad-mini-below {
+    @media (max-width: 717px) {
+        @content;
+    }
+}
+@mixin for-menu-mobile {
+    @media (max-width: 830px) {
+        @content;
+    }
+}
+@mixin for-tablet-landscape-up {
+    @media (max-width: 900px) {
+        @content;
+    }
+}
+@mixin for-desktop-mini {
+    @media (max-width: 953px) {
+        @content;
+    }
+}
+@mixin for-desktop-mid {
+    @media (max-width: 1020px) {
+        @content;
+    }
+}
+@mixin for-desktop-up {
+    @media (max-width: 1200px) {
+        @content;
+    }
+}
+@mixin for-mid-desktop-up {
+    @media (max-width: 1400px) {
+        @content;
+    }
+}
+@mixin for-big-desktop-up {
+    @media (max-width: 1600px) {
+        @content;
+    }
+}

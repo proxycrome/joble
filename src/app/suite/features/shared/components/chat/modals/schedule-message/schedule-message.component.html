@@ -1,0 +1,187 @@
+<div class="dialog-container">
+  <!-- Header -->
+  <div class="schedule-pane-header">
+    <div class="zt-d-flex justify-content-between">
+      <div>
+        <ng-container *ngIf="view.main">
+          <ng-container *ngIf="!isEdit">
+            <h4 class="title-text">Schedule Message</h4>
+            <p class="subtitle-text">Save a message to send later</p>
+          </ng-container>
+
+          <ng-container *ngIf="isEdit">
+            <h4 class="title-text">Edit Scheduled Message</h4>
+            <p class="subtitle-text">
+              Change date, time and frequency of scheduled message
+            </p>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <button class="close-btn justify-self-end" mat-dialog-close>
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+  <!-- Header -->
+
+  <ng-container
+    [formGroup]="scheduleForm"
+    (ngSubmit)="save()"
+    *ngIf="view.main"
+  >
+    <div class="schedule-pane-body">
+      <!-- Menu -->
+      <ul class="tab">
+        <li class="tab-item">
+          <button
+            type="button"
+            [ngClass]="{ active: !isRecurring }"
+            (click)="isRecurring = false"
+          >
+            Now
+          </button>
+        </li>
+        <li class="tab-item">
+          <button
+            type="button"
+            [ngClass]="{ active: isRecurring }"
+            (click)="isRecurring = true"
+          >
+            Recurring
+          </button>
+        </li>
+      </ul>
+      <!-- Menu -->
+
+      <!-- Date/Time -->
+      <div class="zt-form-group">
+        <div class="zt-w-per-100 form-datepicker">
+          <label for="scheduleTime" class="label">Date</label>
+          <form-datepicker
+            [iconLeft]="true"
+            [myDateValue]="dueDate"
+            (fieldValue)="dueDate = $event"
+          ></form-datepicker>
+        </div>
+
+        <div class="zt-w-per-100 form-timepicker">
+          <label for="scheduleTime" class="label">Time</label>
+          <form-timepicker
+            [iconLeft]="true"
+            [myTime]="time"
+            [min]="minDate"
+            (fieldValue)="time = $event"
+          ></form-timepicker>
+        </div>
+      </div>
+      <!-- Date/Time -->
+
+      <!-- Send Location -->
+      <div>
+        <label class="label">Send Location</label>
+        <form-select-search
+          [config]="{ options: chatOptions, value: chatId }"
+          (fieldObject)="chatId = $event.id"
+        ></form-select-search>
+      </div>
+      <!-- Send Location -->
+
+      <!-- Recurring -->
+      <ng-container *ngIf="isRecurring">
+        <div>
+          <label class="label">Repeat it</label>
+          <form-select
+            [config]="{ options: options, value: recurringType }"
+            (fieldObject)="recurringType = $event.value"
+            [inputControl]="fc['recurringType']"
+          ></form-select>
+        </div>
+
+        <ng-container
+          *ngIf="
+            recurringType === MessageScheduleRecurringTypes.ParticularWeekDays
+          "
+        >
+          <div class="slide-toggle-pane">
+            <ng-container *ngFor="let day of weekDays">
+              <div class="zt-d-flex align-items-center">
+                <label [id]="'label-' + day.name">
+                  {{ shortName(day.name) }}&nbsp;
+                </label>
+                <app-switch
+                  [switchState]="!!day.selected"
+                  (switchStateEmitter)="selectDay(day)"
+                ></app-switch>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+      </ng-container>
+      <!-- Recurring -->
+
+      <!-- Editor -->
+      <div>
+        <label for="editor" class="message-label">Message</label>
+        <div class="editor-pane">
+          <app-editor-v2
+            [inputControl]="fc['text']"
+            [canShow]="true"
+            [isMobile]="true"
+            [showSender]="false"
+            [showSchedule]="false"
+            (emitMentions)="setMentions($event)"
+            (emitFiles)="setFiles($event)"
+            (emitUploadInProgress)="uploadInProgress = $event"
+            id="editor"
+          ></app-editor-v2>
+          <p class="error" *ngIf="textControl.touched && textControl.errors">
+            Message is required
+          </p>
+        </div>
+      </div>
+      <!-- Editor -->
+
+      <!-- Files -->
+      <ng-container *ngIf="messageFiles.length > 0">
+        <div class="form-group">
+          <app-file-layout [files]="messageFiles"></app-file-layout>
+        </div>
+      </ng-container>
+      <!-- Files -->
+    </div>
+    <!-- Footer -->
+    <div class="schedule-pane-footer">
+      <button class="zt-btn zt-btn-primary zt-btn-block" (click)="save()">
+        <span *ngIf="!processing">{{ isEdit ? 'Save' : 'Schedule' }}</span>
+        <mat-spinner
+          [diameter]="20"
+          class="zt-d-inline-block"
+          [color]="'#ffffff'"
+          *ngIf="processing"
+        ></mat-spinner>
+      </button>
+
+      <button
+        class="zt-btn zt-btn-light zt-btn-block"
+        type="button"
+        mat-dialog-close
+      >
+        Cancel
+      </button>
+    </div>
+    <!-- Footer -->
+  </ng-container>
+
+  <!-- Info -->
+  <ng-container *ngIf="view.info">
+    <div class="zt-text-center">
+      <div class="icon-pane">
+        <img [src]="message.icon" />
+      </div>
+      <h4 class="message-title-text">{{ message.title }}</h4>
+      <p>{{ message.content }}</p>
+    </div>
+  </ng-container>
+  <!-- Info -->
+</div>

@@ -1,0 +1,23 @@
+<ng-template #chatMessagesTemplate>
+  <!-- UI-Scroll -->
+  <ng-container *ngIf="datasource">
+    <div *uiScroll="let message of datasource">
+      <!-- Message -->
+      <ng-container *ngIf="message.isSystemGenerated; else chatMessage">
+        <app-system-chat-message [message]="message"></app-system-chat-message>
+      </ng-container>
+
+      <ng-template #chatMessage>
+        <app-chat-message
+          (emitReply)="onReply($event)"
+          (onRemoveMessage)="onRemoveMessage($event)"
+          [showAvatar]="true"
+          [message]="message"
+          [chat]="chat"
+        ></app-chat-message>
+      </ng-template>
+      <!-- Message -->
+    </div>
+  </ng-container>
+  <!-- UI-Scroll -->
+</ng-template>

@@ -1,0 +1,46 @@
+.message-pane {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+
+  &.other-message {
+    align-items: flex-start;
+
+    .message-card {
+      --card-bg-color: #ebf6ff;
+      --card-color: #596780;
+      --card-border-color: #ebf6ff;
+    }
+  }
+
+  .message-card {
+    --card-bg-color: #07c0ea;
+    --card-color: #ffffff;
+    --card-border-color: #07c0ea;
+
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background-color: var(--card-bg-color);
+    color: var(--card-color);
+    border: 1px solid var(--card-border-color);
+    max-width: 210px;
+
+    .message-card-body {
+      flex: 1 1;
+      padding: 1rem;
+
+      p {
+        margin-bottom: 0;
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .time {
+    font-size: 0.65rem;
+    color: #90a3bf;
+    margin-bottom: 0;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,59 @@
+<div
+  class="zt-d-flex align-items-center justify-content-between"
+  style="gap: 20px; display: flex"
+>
+  <div
+    class="option"
+    [ngClass]="{ selected: online }"
+    (click)="selectLocation(LocationTypes.Online)"
+  >
+    <div class="zt-d-flex align-items-center">
+      <div class="icon">
+        <img src="assets/icons/video-call.svg" alt="video" class="icn" />
+      </div>
+      <div class="name">Online</div>
+    </div>
+    <!-- <input type="radio" [(ngModel)]="online" #onlin (change)="selectLocation($event, 'online')"> -->
+    <div class="zt-d-flex align-items-center">
+      <mat-icon *ngIf="!online">radio_button_unchecked</mat-icon>
+      <mat-icon *ngIf="online">radio_button_checked</mat-icon>
+    </div>
+  </div>
+
+  <div
+    class="option"
+    [ngClass]="{ selected: inperson }"
+    (click)="selectLocation(LocationTypes.InPerson)"
+  >
+    <div class="zt-d-flex align-items-center">
+      <div class="icon">
+        <img src="assets/icons/user-tag.svg" alt="video" class="icn" />
+      </div>
+      <div class="name">In Person</div>
+    </div>
+    <!-- <input type="radio" [(ngModel)]="inperson" #inpers (change)="selectLocation($event, 'inperson')"> -->
+    <div class="zt-d-flex align-items-center">
+      <mat-icon *ngIf="!inperson">radio_button_unchecked</mat-icon>
+      <mat-icon *ngIf="inperson">radio_button_checked</mat-icon>
+    </div>
+  </div>
+</div>
+
+<div [hidden]="!inperson" class="zt-mt-1">
+  <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+    <input
+      type="text"
+      placeholder="Enter Location"
+      matInput
+      [formControl]="loc"
+      (change)="exportValue()"
+      #addressText
+    />
+    <!-- [matAutocomplete]="auto" -->
+    <!-- <mat-autocomplete #auto="matAutocomplete">
+            <ng-container *ngFor="let option of filteredOptions | async; track option">            
+                <mat-option [value]="option">{{option}}</mat-option>
+            </ng-container>
+        </mat-autocomplete> -->
+  </mat-form-field>
+</div>

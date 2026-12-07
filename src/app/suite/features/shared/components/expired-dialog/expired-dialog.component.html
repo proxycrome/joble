@@ -1,0 +1,17 @@
+<div style="padding: 30px; background-color: white;">
+    <div style="display: flex; justify-content: flex-end;" (click)="closepop()"><mat-icon>close</mat-icon></div>
+    <div style="padding: 10px 0;">
+        <img [src]="companyData.tenant.LogoUrl" *ngIf="companyData.tenant.LogoUrl" alt="">
+        <img src="assets/event.png" *ngIf="!companyData.tenant.LogoUrl" alt="">
+    </div>
+    <div style="font-weight: 600; font-size: 20px; padding: 10px 0;">Subscription Expired - Action Required</div>
+    <div class="text-space">
+        <div>Your company's subscription to {{productName}} has expired. To continue accessing all featuers without interruption, please renew your subscription as soon as possible</div>
+        <div>If you already have already made a payment or need assistance, please contact our support team at <b class="make-blue">{{companyData.Email}}</b>.</div>
+        <div>Thank you for being a valued user!</div>
+        <div>The {{productName | titlecase}} Team.</div>
+    </div>
+    <div style="margin-top: 20px; width: 100%;">
+        <button mat-flat-button color="primary" style="background-color: #008cfe; width: 100%;">Make Payment</button>
+    </div>
+</div>

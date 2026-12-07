@@ -1,0 +1,96 @@
+:host {
+  * {
+    box-sizing: border-box;
+  }
+
+  .call-card {
+    --call-card-border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--call-card-border-radius);
+    background-color: #fafafa;
+
+    .call-card-header {
+      border-top-left-radius: var(--call-card-border-radius);
+      border-top-right-radius: var(--call-card-border-radius);
+      padding: 1rem;
+      min-height: 5em;
+      background: url('../../../../../../../../../../../assets/images/bubble-effect.svg'),
+        linear-gradient(180deg, #9f40ff 0%, #9f40ff 100%);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+
+      .call-badge {
+        color: #9f40ff;
+        background-color: #ecd9ff;
+        border-radius: 20px;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.65rem;
+        font-weight: 500;
+      }
+
+      .timer {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .header-text {
+        font-size: 0.65rem;
+        color: #fff;
+        font-weight: 500;
+      }
+    }
+
+    .call-card-body {
+      flex: 1 1;
+      padding: 1rem 1rem 2em 1rem;
+
+      .call-state {
+        color: #ff8447;
+      }
+
+      .user-profile {
+        color: #b366ff;
+
+        .title {
+          font-weight: 500;
+          font-size: 1.1rem;
+        }
+      }
+    }
+
+    .call-card-footer {
+      border-bottom-left-radius: var(--call-card-border-radius);
+      border-bottom-right-radius: var(--call-card-border-radius);
+      padding: 0 1rem 1rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #596780;
+
+      .zt-btn {
+        --btn-size: 3rem;
+        width: var(--btn-size);
+        height: var(--btn-size);
+        padding: 0;
+        border-radius: 50%;
+
+        &.zt-btn-danger {
+          background-color: #db6255;
+          color: #fff;
+        }
+
+        &.zt-btn-success {
+          background-color: #06c270;
+          color: #fff;
+
+          &:disabled {
+            background-color: #a1f8d2;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<div class="history zt-d-flex flex-column zt-gap-10">
+  <ng-container *ngFor="let key of callGroupKeys">
+    <app-call-history-card
+      [timestamp]="key"
+      [calls]="callGroup[key]"
+    ></app-call-history-card>
+  </ng-container>
+</div>

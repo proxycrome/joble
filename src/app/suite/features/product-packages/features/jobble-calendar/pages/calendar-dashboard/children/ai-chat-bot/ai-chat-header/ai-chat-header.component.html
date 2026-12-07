@@ -1,0 +1,41 @@
+<div class="header-wrapper">
+    <!-- <div class="zt-d-flex justify-content-between align-items-center">
+        <span class="section-title zt-d-flex">AI Schedule Planner</span>
+        <span class="cursor-pointer" (click)="createSchedule()"><img src="{{ iconBaseUrl }}settings.svg" alt="" ></span>
+    </div> -->
+    <div class="zt-d-flex justify-content-between align-items-center zt-w-per-100">
+        <div class="zt-d-flex align-items-center zt-gap-15">
+            <div class="ai-avater">
+                <span>
+                    <img  *ngIf="!avatarCharacter" src="{{ imgBaseUrl }}britney.svg" alt="AI Avatar" class="ai_image">
+                    <img 
+                        *ngIf="avatarCharacter" 
+                        [src]="avatarCharacter.image_url" 
+                        alt="AI Avatar" 
+                        (error)="onImageError($event)"
+                        class="ai_image">
+                </span>
+            </div>
+
+            <p class="header-info-text">{{avatarCharacter?.name || 'Britney'}}</p>
+        </div>
+        <div class="zt-d-flex align-items-center zt-gap-10">
+            <span (click)="closeChat()" class="cursor-pointer chat-icon">
+                <img *ngIf="typingStatus" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                <svg *ngIf="!typingStatus" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.3642 2.33398C9.67084 2.33398 5.0625 6.63897 5.0625 11.9473C5.0625 12.2506 5.07418 12.5423 5.10918 12.834C6.14751 12.1573 7.39584 11.7723 8.74917 11.7723C12.2958 11.7723 15.1658 14.4556 15.1658 17.769C15.1658 19.1573 14.6525 20.4407 13.7892 21.4557C14.3025 21.5257 14.8275 21.5606 15.3642 21.5606L20.2525 24.4656C21.0808 24.9673 22.1192 24.2906 22.0025 23.3223L21.5475 19.6357C24.0442 17.8857 25.6658 15.0973 25.6658 11.9473C25.6658 8.36564 23.5658 5.23899 20.4392 3.58233" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M5.1087 12.8331C6.14704 12.1565 7.39536 11.7715 8.7487 11.7715C12.2954 11.7715 15.1654 14.4548 15.1654 17.7681C15.1654 19.1564 14.652 20.4398 13.7887 21.4548C12.6337 22.8548 10.802 23.7531 8.7487 23.7531L5.7037 25.5614C5.19036 25.8764 4.53703 25.4448 4.60703 24.8498L4.89869 22.5515C3.33536 21.4665 2.33203 19.7281 2.33203 17.7681C2.33203 17.4181 2.36703 17.0798 2.42537 16.7531" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </span>
+            <div class="history" [class.active]="button == 'history'" (click)="openHistoryChat()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.3346 10.0003C18.3346 14.6003 14.6013 18.3337 10.0013 18.3337C5.4013 18.3337 1.66797 14.6003 1.66797 10.0003C1.66797 5.40033 5.4013 1.66699 10.0013 1.66699C14.6013 1.66699 18.3346 5.40033 18.3346 10.0003Z" [attr.stroke]="(button == 'history') ? '#07C0EA' : '#292D32'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.0914 12.6505L10.5081 11.1088C10.0581 10.8421 9.69141 10.2005 9.69141 9.67546V6.25879" [attr.stroke]="(button == 'history') ? '#07C0EA' : '#292D32'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                History
+            </div>
+            <!-- <img src="{{ iconBaseUrl }}microphone.svg" alt="click to speak" *ngIf="button == 'voice'" class="cursor-pointer" (click)="openVoiceChat()">
+            <img src="{{ iconBaseUrl }}cancel.svg" alt="Close britney" *ngIf="button == 'cancel'" class="cursor-pointer" (click)="closeVoiceChat()"> -->
+        </div>
+    </div>
+</div>

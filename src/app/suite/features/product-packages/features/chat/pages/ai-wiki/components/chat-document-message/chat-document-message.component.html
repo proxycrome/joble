@@ -1,0 +1,129 @@
+<div class="chat-message-pane">
+  <div class="chat-message" [ngClass]="messageStyle">
+    <div class="chat-content" [ngClass]="messageContentStyle">
+      <div class="content-header">
+        <!-- Other -->
+        <ng-container *ngIf="!isCurrentUser">
+          <ng-container [ngTemplateOutlet]="avatarTemplate"></ng-container>
+
+          <div class="header-inner-pane">
+            <ng-container [ngTemplateOutlet]="accessTemplate"></ng-container>
+
+            <div class="zt-d-flex align-items-center read-time-pane">
+              <ng-container [ngTemplateOutlet]="timeTemplate"></ng-container>
+              <!-- <ng-container [ngTemplateOutlet]="readReceipt"></ng-container> -->
+            </div>
+          </div>
+        </ng-container>
+        <!-- Other -->
+
+        <!-- Current -->
+        <ng-container *ngIf="isCurrentUser">
+          <div class="header-inner-pane">
+            <div class="zt-d-flex align-items-center read-time-pane">
+              <!-- <ng-container
+                [ngTemplateOutlet]="readReceiptOther"
+              ></ng-container> -->
+              <ng-container [ngTemplateOutlet]="timeTemplate"></ng-container>
+            </div>
+
+            <ng-container [ngTemplateOutlet]="accessTemplate"></ng-container>
+          </div>
+
+          <ng-container [ngTemplateOutlet]="avatarTemplate"></ng-container>
+        </ng-container>
+        <!-- Current -->
+      </div>
+
+      <div
+        class="zt-d-flex flex-column document-stack"
+        *ngIf="files.length > 0"
+      >
+        <ng-container *ngFor="let file of files; trackBy: trackFileBy">
+          <app-chat-document-card
+            [document]="file"
+            [isStacked]="files.length > 1"
+          ></app-chat-document-card>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <ng-template #readReceipt>
+  <img
+    [src]="iconAssets + 'check-light-green.svg'"
+    class="read-check"
+    alt=""
+    *ngIf="!isRead"
+  />
+  <img
+    [src]="iconAssets + 'check-double-light-green.svg'"
+    class="read-check"
+    alt=""
+    *ngIf="isRead"
+  />
+</ng-template>
+
+<ng-template #readReceiptOther>
+  <img
+    [src]="iconAssets + 'check-green.svg'"
+    alt=""
+    *ngIf="!isRead"
+    class="read-check"
+  />
+  <img
+    [src]="iconAssets + 'check-double-green.svg'"
+    alt=""
+    *ngIf="isRead"
+    class="read-check"
+  />
+</ng-template> -->
+
+<ng-template #timeTemplate>
+  <!-- Timeframe -->
+  <div class="time-frame">
+    <span [innerHTML]="date"></span>
+    <div class="divider-pipe"></div>
+    <span [innerHTML]="time"></span>
+  </div>
+  <!-- Timeframe -->
+</ng-template>
+
+<ng-template #accessTemplate>
+  <!-- Tags -->
+  <div class="tag-pane">
+    <ng-container
+      *ngFor="let item of access; trackBy: trackAccessBy; index as i"
+    >
+      <ng-container *ngIf="item.IsActive">
+        <div
+          class="tag"
+          [style.color]="colors[i]"
+          [style.backgroundColor]="colors[i] + 'a6'"
+        >
+          <span>{{ item.DepartmentName }}</span>
+
+          <button type="button" (click)="removeAccess(item)">
+            <img
+              [src]="iconAssets + 'close-dark.svg'"
+              aria-hidden="true"
+              alt=""
+            />
+          </button>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+  <!-- Tags -->
+</ng-template>
+
+<ng-template #avatarTemplate>
+  <!-- Avatar -->
+  <div class="avatar-floating-pane">
+    <div class="avatar-wrapper">
+      <app-avatar [user]="senderProfile" [size]="50"></app-avatar>
+    </div>
+  </div>
+  <!-- Avatar -->
+</ng-template>

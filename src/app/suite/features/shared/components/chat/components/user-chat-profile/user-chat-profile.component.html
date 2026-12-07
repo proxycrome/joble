@@ -1,0 +1,132 @@
+<div class="profile-card about-card">
+  <div class="card-body">
+    <!-- Close -->
+    <button type="button" class="zt-btn btn-close" (click)="close()">
+      <img [src]="iconAssets + 'close-dark.svg'" alt="" />
+    </button>
+    <!-- Close -->
+
+    <div class="avatar-wrapper">
+      <app-avatar
+        [size]="100"
+        [filled]="true"
+        [user]="avatar"
+        [showStatus]="false"
+      ></app-avatar>
+      <ng-container *ngIf="profile && profile.Status">
+        <span
+          class="status-badge"
+          [style]="{ borderColor: status.color, color: status.color }"
+        >
+          <span>{{ status.displayName }}</span>
+          <span class="orb" [style]="{ backgroundColor: status.color }"></span>
+        </span>
+      </ng-container>
+    </div>
+
+    <p class="title" *ngIf="name">{{ name }}</p>
+    <p class="subtitle" *ngIf="designation">{{ designation }}</p>
+
+    <div class="tag-group">
+      <ng-container *ngFor="let department of departments">
+        <span class="tag">{{ department }}</span>
+      </ng-container>
+    </div>
+
+    <ng-container *ngIf="!isCurrentUser">
+      <div class="action-menu">
+        <button
+          class="zt-btn"
+          type="button"
+          (click)="startCall(CHAT_CALL_FORMAT.VIDEO)"
+        >
+          <img [src]="iconAssets + 'video-dark.svg'" alt="call: video" />
+        </button>
+        <button class="zt-btn" type="button" (click)="startCall()">
+          <img [src]="iconAssets + 'call-dark.svg'" alt="call: audio" />
+        </button>
+        <button class="zt-btn" type="button" (click)="createTodo()">
+          <img [src]="iconAssets + 'task-dark.svg'" alt="action: todo" />
+        </button>
+        <button
+          class="zt-btn meeting-btn"
+          type="button"
+          (click)="createMeeting()"
+        >
+          Schedule a call
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<div class="profile-scroll-tab">
+  <div class="profile-card">
+    <div class="card-body">
+      <p class="card-title">Bio</p>
+      <p class="content">{{ bio || 'NA' }}</p>
+    </div>
+  </div>
+
+  <div class="profile-card profile-contact-card">
+    <div class="card-body">
+      <p class="card-title">Work phone number</p>
+      <p class="content">{{ phone || 'NA' }}</p>
+    </div>
+  </div>
+
+  <div class="profile-card profile-contact-card">
+    <div class="card-body">
+      <p class="card-title">Email Address</p>
+      <p class="content">{{ email || 'NA' }}</p>
+    </div>
+  </div>
+
+  <!-- Attachments -->
+  <div class="attachment-tab">
+    <p class="title">Attachments</p>
+    <app-nav-tab [bgColor]="'#fafafa'">
+      <ng-container *ngFor="let tab of tabs">
+        <app-nav-tab-item
+          [color]="'#9F9C9C'"
+          [activeColor]="'#4D4D4D'"
+          [activeBorderColor]="'#EEF0F1'"
+          [active]="tab.mode === activeAttachmentTab"
+          (click)="selectTab(tab.mode)"
+        >
+          {{ tab.name }}
+        </app-nav-tab-item>
+      </ng-container>
+    </app-nav-tab>
+
+    <div class="tab-content">
+      <ng-container *ngFor="let tab of tabs">
+        <div [hidden]="activeAttachmentTab !== tab.mode">
+          <ng-container *ngIf="attachments[tab.mode].length > 0">
+            <!-- Attachments -->
+            <div
+              [ngClass]="{
+                'grid-layout': tab.mode === AttachmentViews.Media,
+                'column-layout': tab.mode !== AttachmentViews.Media
+              }"
+            >
+              <ng-container *ngFor="let attachment of attachments[tab.mode]">
+              </ng-container>
+            </div>
+            <!-- Attachments -->
+          </ng-container>
+
+          <ng-container *ngIf="attachments[tab.mode].length === 0">
+            <!-- Empty State -->
+            <div class="empty-state">
+              <img [src]="iconImages + 'walking-dog.gif'" alt="no media" />
+              <p class="empty-text">No media yet</p>
+            </div>
+            <!-- Empty State -->
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <!-- Attachments -->
+</div>

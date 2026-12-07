@@ -1,0 +1,11 @@
+{
+    "/api": {
+      "target": "https://zarttechapplication-env.pactocoin.com",
+      "secure": false,
+      "changeOrigin": true,
+      "pathRewrite": {
+        "^/api": "https://zarttechapplication-env.pactocoin.com/api"
+      }
+    }
+  }
+  

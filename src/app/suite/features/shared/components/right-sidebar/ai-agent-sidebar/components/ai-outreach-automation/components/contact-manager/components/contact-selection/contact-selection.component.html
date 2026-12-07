@@ -1,0 +1,117 @@
+<div class="contact-card">
+  <div class="contact-card-header">
+    <header class="zt-d-flex flex-column zt-gap-10">
+      <div class="zt-d-flex align-items-center zt-gap-10">
+        <button
+          type="button"
+          class="zt-btn zt-btn-primary menu-btn-circle"
+          (click)="onGoBack()"
+        >
+          <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+        </button>
+
+        <p class="title">Select Contacts</p>
+      </div>
+
+      <div
+        class="quick-menu zt-d-flex align-items-center justify-content-between"
+      >
+        <p class="title">{{ selectedContacts.size | number }}</p>
+
+        <div class="zt-d-flex zt-gap-10">
+          <button
+            class="zt-btn zt-btn-primary menu-btn-circle"
+            type="button"
+            (click)="toggleSearch()"
+          >
+            <app-svg-icon [icon]="'search'" [size]="15"></app-svg-icon>
+          </button>
+        </div>
+      </div>
+
+      <ng-container *ngIf="isSearchShown">
+        <app-search-menu
+          (search)="search($event)"
+          [showFilter]="false"
+        ></app-search-menu>
+      </ng-container>
+    </header>
+    <div class="all-check zt-d-flex align-items-center zt-gap-5">
+      <button
+        class="zt-btn zt-d-flex align-items-center zt-gap-10"
+        type="button"
+        (click)="selectAll()"
+      >
+        <ng-container
+          [ngTemplateOutlet]="checkbox"
+          [ngTemplateOutletContext]="{
+            checked: selectedContacts.size === totalContacts()
+          }"
+        ></ng-container>
+        <p>All</p>
+      </button>
+    </div>
+  </div>
+  <div class="contact-card-body zt-d-flex flex-column">
+    <ng-container *ngFor="let char of letters; trackBy: trackByValue">
+      <ng-container
+        *ngIf="groupedContacts[char] && groupedContacts[char].length"
+      >
+        <p class="title" [id]="'ai-contact-list--' + char">{{ char }}</p>
+        <ng-container
+          *ngFor="let contact of groupedContacts[char]; trackBy: trackById"
+        >
+          <button
+            class="contact-btn"
+            type="button"
+            (click)="toggleSelect(contact)"
+          >
+            {{ contact.Name }}
+
+            <span class="checkbox">
+              <ng-container
+                [ngTemplateOutlet]="checkbox"
+                [ngTemplateOutletContext]="{
+                  checked: selectedContacts.has(contact.Id)
+                }"
+              ></ng-container>
+            </span>
+          </button>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </div>
+  <ng-container *ngIf="selectedContacts.size > 0">
+    <div class="contact-card-footer zt-d-flex zt-gap-10">
+      <button
+        class="zt-btn zt-btn-primary"
+        type="button"
+        (click)="onGroupContacts()"
+      >
+        Group
+      </button>
+      <button
+        class="zt-btn zt-btn-outline-primary"
+        type="button"
+        [disabled]="processingDelete"
+        (click)="onDeleteContacts()"
+      >
+        Delete
+      </button>
+    </div>
+  </ng-container>
+</div>
+
+<!-- Templates -->
+<ng-template #checkbox let-checked="checked">
+  <ng-container *ngIf="checked; else boxSquare">
+    <span class="zt-d-flex align-items-center zt-text-primary">
+      <app-svg-icon [icon]="'checkbox'"></app-svg-icon>
+    </span>
+  </ng-container>
+</ng-template>
+
+<ng-template #boxSquare>
+  <app-svg-icon [icon]="'box-square'"></app-svg-icon>
+</ng-template>
+<!-- Templates -->

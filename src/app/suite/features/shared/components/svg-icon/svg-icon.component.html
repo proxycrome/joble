@@ -1,0 +1,14 @@
+<ng-template #svgTemplate>
+  <span
+    [innerHTML]="svg"
+    class="svg-icon-pane"
+    [style.color]="color"
+    [ngClass]="iconClass"
+    [ngStyle]="{
+      width: width,
+      height: height,
+      '--stroke-color': strokeColor,
+      '--fill-color': fillColor
+    }"
+  ></span>
+</ng-template>

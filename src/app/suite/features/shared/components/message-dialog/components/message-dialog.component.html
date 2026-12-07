@@ -1,0 +1,33 @@
+<div class="dialog-container {{ data.size }}">
+  <!-- Header -->
+  <div
+    class="dialog-header zt-d-flex flex-column align-items-center justify-content-center"
+  >
+    <img [src]="iconAssets + 'alert-warning.svg'" alt="" class="alert-icon" />
+    <h5 class="title" [innerHTML]="data.title | safe : 'html'"></h5>
+
+    <!-- <div>
+      <button class="zt-btn btn-close" mat-dialog-close>
+        <mat-icon>close</mat-icon>
+      </button>
+    </div> -->
+  </div>
+  <!-- Header -->
+
+  <!-- Body -->
+  <div class="dialog-body">
+    <div [innerHTML]="data.body | safe : 'html'"></div>
+  </div>
+  <!-- Body -->
+
+  <!-- Footer -->
+  <div class="dialog-footer zt-d-flex justify-content-center">
+    <button mat-dialog-close class="zt-btn btn-light" autofocus="false">
+      {{ data.actionText?.decline }}
+    </button>
+    <button [mat-dialog-close]="true" class="zt-btn {{ btnStyle }}">
+      {{ data.actionText?.accept }}
+    </button>
+  </div>
+  <!-- Footer -->
+</div>

@@ -1,0 +1,17 @@
+<div class="todo-card">
+  <div class="todo-card-body">
+    <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+      <app-ai-avatar [size]="30"></app-ai-avatar>
+      <p class="title">
+        Todo created for
+        {{ '08-08-2025 13:30:00' | dateFormat : 'dddd do (hh - '
+        }}{{ '08-08-2025 05:30:00' | dateFormat : 'hha)' }}
+      </p>
+    </div>
+
+    <div class="task-badge zt-d-flex align-items-center zt-gap-10">
+      <app-svg-icon [icon]="'note'"></app-svg-icon>
+      <span>Read meeting transcript and send to tech team</span>
+    </div>
+  </div>
+</div>

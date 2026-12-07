@@ -1,0 +1,9 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  app-file-card {
+    width: 100%;
+  }
+}

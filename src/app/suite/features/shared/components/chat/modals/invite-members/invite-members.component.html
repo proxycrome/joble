@@ -1,0 +1,57 @@
+<div class="invite-members-dialog">
+  <div class="invite-members-dialog-header">
+    <app-searchbox
+      [borderRadius]="'10px'"
+      [curvedBorder]="true"
+      [height]="'2.5rem'"
+      [placeHolder]="'Search for member to add...'"
+      (exportSearchTerm)="search($event)"
+    ></app-searchbox>
+  </div>
+
+  <div class="invite-members-dialog-body">
+    <p class="title">Team Members ({{ memberCount }})</p>
+    <ng-container *ngFor="let member of members; trackBy: trackById">
+      <div
+        class="member-card"
+        role="button"
+        [ngClass]="{ active: selectedMembers.has(member.Id) }"
+        (click)="selectMember(member)"
+      >
+        <div class="card-body">
+          <div class="main-content">
+            <app-avatar
+              [user]="getProfile(member)"
+              [filled]="true"
+              [size]="24"
+            ></app-avatar>
+            <span class="title-text">
+              {{ member.FirstName }} {{ member.LastName }}
+            </span>
+            <span>{{ member.Email }}</span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Empty State -->
+    <div class="invite-empty-state" *ngIf="members.length === 0">
+      <img [src]="imageAssets + 'team-discussing.png'" />
+      <p>Team members will show up here</p>
+    </div>
+    <!-- Empty State -->
+  </div>
+
+  <div class="invite-members-dialog-footer" *ngIf="selectedMembers.size > 0">
+    <button
+      class="zt-btn zt-btn-primary cta-btn"
+      *ngIf="!isProcessing"
+      (click)="submit()"
+    >
+      Submit
+    </button>
+    <div *ngIf="isProcessing">
+      <mat-spinner diameter="20" strokeWidth="3"></mat-spinner>
+    </div>
+  </div>
+</div>

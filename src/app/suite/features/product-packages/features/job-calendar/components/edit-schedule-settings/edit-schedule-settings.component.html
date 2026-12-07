@@ -1,0 +1,52 @@
+<div class="zt-d-flex align-items-center mt-3">
+    <div class="back">
+        <img [src]="iconBaseUrl + 'arrow-left.png'" width="20" alt="" routerLink="/suite/pkg/calendar/schedule">
+    </div>
+
+    <div class="txt">Back to schedules</div>
+</div>
+
+<div class="section">
+    <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="title">{{newSchedule ? 'Create' : 'Edit'}} {{type}} Hours</div>
+        <div><button mat-flat-button class="mat-submit-btn" color="primary" (click)="save()"
+                [disabled]="saveLoading">Save</button></div>
+    </div>
+
+    <div>
+        <span>TIMEZONE: </span>
+        <span>
+            <mat-form-field class="custom-form-outline" appearance="outline" style="width: 20vw;">
+                <mat-select placeholder="Select Time Zone" [(ngModel)]="timezone">
+                  <input class="dropdown-search" autofocus #searchKey placeholder="Select Timezone" (keyup)="onKey(searchKey.value)">
+                  <mat-option [value]="time" *ngFor="let time of timeZoneList">{{time.id}} {{time.name}} (GMT-{{time.value}})</mat-option>
+                </mat-select>
+              </mat-form-field>
+        </span>
+        <!-- <span *ngIf="!newSchedule">{{timezone}} Zone</span> -->
+    </div>
+
+    <div class="week" *ngFor="let day of week; let i = index">
+        <div class="zt-d-flex">
+            <app-switch [switchState]="day.activated" (switchStateEmitter)="setDay($event, day, i); "></app-switch>
+            <p style="margin-left: 20px;">{{day.name}}</p>
+        </div>
+
+        <div class="zt-d-flex align-items-center zt-mt-1">
+            <div>
+                <div class="zt-d-flex align-items-center" *ngFor="let time of day.time">
+                    <form-timepicker [config]="{placeholder: ''}" [isGrouped]="true" [myTime]="time.start"
+                        (fieldValue)="checkTime(day, time, $event, 'start')">
+                    </form-timepicker>
+                    <span></span>
+                    <form-timepicker [config]="{placeholder: ''}" [isGrouped]="true" [myTime]="time.end"
+                        (fieldValue)="checkTime(day, time, $event, 'end')">
+                    </form-timepicker>
+                </div>
+                <div class="error-msg" *ngIf="day.timeError">{{day.timeError}}</div>
+            </div>
+            <img *ngIf="day.time.length" (click)="addTime(day)" [src]="iconBaseUrl + 'add.png'" width="25"
+                style="margin-left: 10px; position: relative; top: -17px;" alt="">
+        </div>
+    </div>
+</div>

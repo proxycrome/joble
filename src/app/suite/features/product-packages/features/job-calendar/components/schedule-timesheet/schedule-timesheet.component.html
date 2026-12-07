@@ -1,0 +1,62 @@
+<div class="time-sheet-card">
+  <div class="time-sheet-card-body">
+    <header class="zt-d-flex align-items-center justify-content-between">
+      <p class="title">{{ scheduleType }} schedule</p>
+
+      <div class="zt-d-flex align-items-center">
+        <app-meeting-team-member-avatar
+          [dimension]="50"
+          [teamMemberAvatarText]="scheduleOwner?.avatarText || 'NA'"
+          [teamMemberImg]="scheduleOwner?.photoURL || ''"
+          [teamMemberName]="scheduleOwner?.name || 'N/A'"
+        ></app-meeting-team-member-avatar>
+
+        <button class="zt-btn btn-add" [matMenuTriggerFor]="menu">
+          <mat-icon> keyboard_arrow_down </mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <table border="0" [cellSpacing]="15" class="table">
+      <thead>
+        <tr>
+          <ng-container *ngFor="let sheet of timesheet; index as i">
+            <td class="zt-text-center title">
+              {{ DAY_OF_WEEK[sheet.weekDay].substring(0, 3) }}
+            </td>
+          </ng-container>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <ng-container *ngFor="let sheet of timesheet; index as i">
+            <td class="zt-text-center">
+              <ng-container *ngFor="let slot of timesheet[i].slots">
+                <div class="slot-item" [class.available]="slot.available">
+                  {{ slot.date | dateFormat : 'hh:mm A' }}
+                </div>
+              </ng-container>
+            </td>
+          </ng-container>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<mat-menu #menu="matMenu">
+  <ng-container *ngFor="let member of members; trackBy: trackByIndex">
+    <button mat-menu-item (click)="selectScheduleOwner(member)">
+      <div class="zt-d-flex align-items-center zt-gap-5">
+        <app-meeting-team-member-avatar
+          [dimension]="30"
+          [teamMemberAvatarText]="member.avatarText || 'NA'"
+          [teamMemberImg]="member.photoURL || ''"
+          [teamMemberName]="member.name || 'N/A'"
+        ></app-meeting-team-member-avatar>
+        <span class="menu-title">{{ member.name }}</span>
+      </div>
+    </button>
+  </ng-container>
+</mat-menu>

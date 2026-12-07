@@ -1,0 +1,202 @@
+<div class="topbar-wrap zt-d-flex align-items-center zt-pt-2 zt-pb-05" style="position: relative" [ngStyle]="style">
+  <div class="searchbox zt-p-relative zt-d-flex align-items-center zt-mx-2 zt-w-per-100">
+    <!-- <app-searchbox></app-searchbox> -->
+    <app-searchbox (exportSearchTerm)="globalSearch($event)" [hasBorder]="true" [curvedBorder]="true"
+      placeHolder="Search for projects, sprints, to-dos..."></app-searchbox>
+
+    <div *ngIf="searchTerm">
+      <!-- <div class="selected">{{selected || 'All categories'}}</div>
+      <div><mat-icon>chevron_down</mat-icon></div> -->
+      <select name="categories" class="custom-dropdown">
+        <option [value]="cate" *ngFor="let cate of categories">{{cate}}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="searchTerm" class="search-results-panel zt-d-flex zt-box-shadow-4 zt-p-absolute"
+    (clickOutside)="resetSearch()">
+    <div class="result-col" *ngFor="let result of searchResult | keyvalue">
+      <div class="result-col-title">{{ result.key }}</div>
+      <div class="result-col-body" *ngIf="$any(result).value.length; else noResult">
+        <div class="result-link" *ngFor="let link of $any(result).value">
+          <span *ngIf="result.key === 'Projects'" (click)="searchNavigator(result.key, link.ProjectId)">{{ link.Name
+            }}</span>
+          <span *ngIf="result.key === 'Sprints'" (click)="searchNavigator(result.key, link.Id)">{{ link.Name }}</span>
+          <span *ngIf="result.key === 'Todos'" (click)="searchNavigator(result.key, link.SprintProjectId)">(#{{
+            link.TodoName }}) {{ link.TodoSummary }}</span>
+        </div>
+      </div>
+      <ng-template #noResult>
+        <div class="result-col-body empty">No result</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="other-options zt-d-flex">
+    <div class="select">
+      <app-select></app-select>
+    </div>
+
+    <app-generic></app-generic>
+
+    <!-- <div class="options zt-d-flex zt-max-h-50px justify-content-center align-items-center">
+      <div class="lucid zt-d-flex justify-content-center align-items-center zt-min-w-90">
+        <img
+          [src]="userCompany?.tenant?.LogoUrl"
+          (error)="$any($event.target).src = iconBaseUrl + 'lucid-icon.png'"
+          alt=""
+          class="zt-max-h-36"
+        />
+        <span class="companyName">{{ userCompany?.tenant?.CompanyName }}</span>
+      </div>
+
+      <div
+        class="pkg-tray zt-d-flex justify-content-center align-items-center zt-p-relative"
+        (clickOutside)="showPkgs = false"
+      >
+        <img
+          [src]="iconBaseUrl + 'group-tray.png'"
+          alt=""
+          class="zt-max-h-14 zt-min-w-14 cursor-pointer"
+          (click)="showPkgs = true"
+        />
+
+        <ng-container *ngIf="showPkgs">
+          <app-tray-two (selectionNotifier)="showPkgs = false"></app-tray-two>
+        </ng-container>
+      </div>
+
+      <div
+        class="user-profile zt-d-flex justify-content-center align-items-center zt-p-relative"
+        (clickOutside)="showProfile = false"
+      >
+        <div (click)="showProfile = true">
+          <user-profile-avatar-two
+            [imgUrl]="userCompany?.user?.ProfilePictureUrl"
+            [name]="
+              userCompany?.user?.FirstName + ' ' + userCompany?.user?.LastName
+            "
+            [padding]="1"
+            [height]="30"
+            [width]="30"
+            [fontSize]="12"
+            [showTip]="false"
+          >
+          </user-profile-avatar-two>
+        </div>
+
+        <div class="profile zt-p-absolute zt-d-grid" *ngIf="showProfile">
+          <div class="zt-d-flex zt-px-1 zt-mx-05">
+            <user-profile-avatar-two
+              [imgUrl]="userCompany?.user?.ProfilePictureUrl"
+              [name]="
+                userCompany?.user?.FirstName + ' ' + userCompany?.user?.LastName
+              "
+              [padding]="1"
+              [height]="44"
+              [width]="44"
+              [fontSize]="16"
+              [showTip]="false"
+            >
+            </user-profile-avatar-two>
+
+            <div class="zt-ml-05">
+              <div class="profile-name">
+                {{ userCompany?.user?.FirstName }}
+                {{ userCompany?.user?.LastName }}
+              </div>
+              <div class="profile-role">
+                {{ userCompany?.user?.RoleName || "User" }}
+              </div>
+            </div>
+          </div>
+
+          <div class="zt-px-05">
+            <div class="manage-btn zt-mx-1">Manage profile</div>
+          </div>
+
+          <div class="zt-divider"><span></span></div>
+
+          <div class="workspace zt-px-1 zt-mx-05">
+            <img
+              [src]="userCompany?.tenant?.LogoUrl"
+              (error)="$any($event.target).src = iconBaseUrl + 'lucid-icon.png'"
+              alt=""
+            />
+            <span>{{ userCompany?.tenant?.CompanyName }}</span>
+          </div>
+
+          <div class="zt-divider"><span></span></div>
+
+          <div class="zt-px-05">
+            <div class="free-trial zt-mx-1 zt-mb-05 zt-d-flex">
+              <span>Free Trial</span>
+            </div>
+            <div
+              class="add-workspace-btn cursor-pointer zt-mx-1 zt-d-flex justify-content-center align-items-center"
+            >
+              <span>Upgrade Your Account</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- <div class="options zt-d-flex zt-max-h-50px justify-content-center align-items-center">
+
+            <div class="lucid zt-d-flex justify-content-center align-items-center zt-min-w-90">
+                <img [src]="userCompany?.tenant?.LogoUrl" (error)="$any($event.target).src=iconBaseUrl + 'lucid-icon.png'" alt="" class="zt-max-h-36">
+                <span class="companyName">{{userCompany?.tenant?.CompanyName}}</span>
+            </div>
+
+            <div class="pkg-tray zt-d-flex justify-content-center align-items-center zt-p-relative" (clickOutside)="showPkgs = false">
+                <img [src]="iconBaseUrl + 'group-tray.png'" alt="" class="zt-max-h-14 zt-min-w-14 cursor-pointer" (click)="showPkgs = true">
+                <ng-container *ngIf="showPkgs">
+                   
+                    <app-tray-two (selectionNotifier)="showPkgs = false"></app-tray-two>
+                </ng-container>
+            </div>
+
+            <div class="user-profile zt-d-flex justify-content-center align-items-center zt-p-relative" (clickOutside)="showProfile = false">
+                <div (click)="showProfile = true">
+                    <user-profile-avatar></user-profile-avatar>
+                </div>
+
+                <div class="profile zt-p-absolute zt-d-grid" *ngIf="showProfile">
+                    <div class="zt-d-flex zt-px-1 zt-mx-05">
+                        <user-profile-avatar [padding]="1" [height]="40" [width]="40"></user-profile-avatar>
+
+                        <div class="zt-ml-05">
+                            <div class="profile-name">{{ userCompany?.user?.FirstName }} {{  userCompany?.user?.LastName }}</div>
+                            <div class="profile-role">{{ userCompany?.user?.RoleName || "User"}}</div>
+                        </div>
+
+                    </div>
+
+                    <div class="zt-px-05">
+                        <div class="manage-btn zt-mx-1">Manage profile</div>
+                    </div>
+
+                    <div class="zt-divider"><span></span></div>
+
+                    <div class="workspace zt-px-1 zt-mx-05">
+                        <img [src]="userCompany?.tenant?.LogoUrl" (error)="$any($event.target).src=iconBaseUrl + 'lucid-icon.png'" alt="">
+                        <span>{{userCompany?.tenant?.CompanyName}}</span>
+                    </div>
+
+                    <div class="zt-divider"><span></span></div>
+
+                    <div class="zt-px-05">
+                        <div class="add-workspace-btn zt-mx-1 zt-d-flex justify-content-center align-items-center">
+                            <i class="ri-add-line"></i>
+                            <span>Add new workspace</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div> -->
+  </div>
+</div>

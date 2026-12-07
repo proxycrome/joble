@@ -1,0 +1,86 @@
+
+
+.make-blue{
+    cursor: pointer;
+}
+
+.top{
+    padding: 15px 20px;
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.topic{
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.det{
+    font-size: 12px;
+}
+
+.flex-el{
+    display: flex;
+    align-items: center;
+}
+
+.flex-end{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.label {
+    padding: 5px 0;
+}
+
+.close-icon{
+    padding: 5px;
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+}
+
+.txt{
+    font-family: poppins;
+    padding-left: 20px;
+}
+
+.pop-icon{
+    width: 20px;
+    position: relative;
+    top: 4px;
+}
+
+.body-pop{
+    padding: 10px 20px;
+}
+
+.img-circle {
+    width: 22px;
+    height: 22px;
+    margin-right: 5px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.txt-img {
+        font-size: 9px;
+        color: white;
+        border: 0.5px solid;
+        // background-color: white;
+    }
+}
+
+.mat-submit-stroked-btn{
+    border-radius: 5px !important;
+    padding: 20px 35px !important;
+}
+
+.mat-submit-btn{
+    border-radius: 5px !important;
+    padding: 20px 35px !important;
+}

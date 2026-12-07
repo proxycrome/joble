@@ -1,0 +1,48 @@
+.activity-card {
+  --border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e6e6e6;
+  border-radius: var(--border-radius);
+
+  .activity-card-header {
+    padding: 1rem;
+    background-color: #fafafa;
+    border-bottom: 1px solid #e6e6e6;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+
+    .zt-btn {
+      background-color: inherit;
+      padding: 5px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .activity-card-body {
+    padding: 1rem;
+  }
+}
+
+::ng-deep app-campaign-activity-card {
+  [ariaexpanded='false'] {
+    .activity-card-header {
+      border-bottom: 0 !important;
+      border-bottom-left-radius: var(--border-radius);
+      border-bottom-right-radius: var(--border-radius);
+    }
+  }
+
+  [ariaexpanded='true'] {
+    .activity-card-header {
+      .zt-btn {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}

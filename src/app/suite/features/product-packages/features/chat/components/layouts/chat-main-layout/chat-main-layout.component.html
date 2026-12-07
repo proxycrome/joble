@@ -1,0 +1,48 @@
+<div class="chat-layout">
+  <div class="layout-sidebar" [ngClass]="{ opened: views.sidebar }">
+    <app-chat-feed></app-chat-feed>
+  </div>
+  <div class="layout-main" [ngClass]="{ opened: views.main }">
+    <ng-content></ng-content>
+  </div>
+  <!-- Right Sidebar -->
+  <ng-container *ngIf="sidebar">
+    <div class="layout-right-sidebar">
+      <ng-container [ngSwitch]="sidebar.mode">
+        <!-- Profile -->
+        <ng-container *ngSwitchCase="ChatSidebarModes.Profile">
+          <app-user-chat-profile
+            [userId]="sidebar.jobProUserId!"
+            [chatUserId]="sidebar.chatUserId"
+            [chatId]="sidebar.chatId"
+          ></app-user-chat-profile>
+        </ng-container>
+        <!-- Profile -->
+
+        <!-- Circle Details -->
+        <ng-container *ngSwitchCase="ChatSidebarModes.Details">
+          <app-chat-details [chatId]="sidebar.chatId"></app-chat-details>
+        </ng-container>
+        <!-- Circle Details -->
+
+        <!-- Ai Wiki -->
+        <ng-container *ngSwitchCase="ChatSidebarModes.Wiki">
+          <ng-container [ngSwitch]="sidebar.tab">
+            <ng-container *ngSwitchCase="WikiSidebar.DepartmentAccess">
+              <app-departments-access
+                [isWrapped]="true"
+                [selectedDepartments]="selectedDepartments"
+                (selectionChange)="onSelectDepartment($event)"
+              ></app-departments-access>
+            </ng-container>
+            <ng-container *ngSwitchCase="WikiSidebar.RoleAccess">
+              <app-roles-access></app-roles-access>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+        <!-- Ai Wiki -->
+      </ng-container>
+    </div>
+  </ng-container>
+  <!-- Right Sidebar -->
+</div>

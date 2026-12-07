@@ -1,0 +1,84 @@
+<div id="calendar-container">
+  <div class="zt-mt-3">
+    <div class="row calendar-header" [ngStyle]="{'display': showCalendarHeader ? 'block' : 'none'}">
+      <div class="text-center">
+        <div class="zt-d-flex flex-wrap align-items-center">
+          <ng-content select="[calendarTitle]"></ng-content>
+
+          <div class="flex-1">
+            <div class="zt-d-flex align-items-center justify-content-end zt-mr-0 zt-ml-auto">
+              <button *ngIf="showToday" class="btn-select-today" style="cursor: pointer;" mwlCalendarToday [(viewDate)]="viewDate">
+                Today
+              </button>
+              <app-calendar-view-selection *ngIf="showViewSelection" class="zt-ml-1" [view]="view" [type]="type"
+                (selectedViewEmitter)="changeView($event)"></app-calendar-view-selection>
+
+              <div class="btn-nav-group" role="group">
+                <span class="zt-d-flex flex-wrap zt-mr-2 align-items-center">
+                  <img [ngSrc]="iconBaseUrl + 'calendar.png'" alt="calendar" width="24" height="24" class="zt-mr-05" />
+                  <span class="date-label">
+                    {{viewDate | calendarSchedulerDate : view + "ViewTitle" : locale : weekStartsOn : excludeDays :
+                    viewDays : startsWithToday}}
+                  </span>
+                </span>
+                <div class="zt-d-flex flex-wrap">
+                  <button type="button" class="btn-nav" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                    [daysInWeek]="viewDays" [excludeDays]="excludeDays" (viewDateChange)="dateOrViewChanged()">
+                    <span class="valign-center">
+                      <i title="Precedente" class="material-icons md-18">keyboard_arrow_left</i>
+                    </span>
+                  </button>
+                  <button type="button" class="btn-nav" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                    [daysInWeek]="viewDays" [excludeDays]="excludeDays" [disabled]="nextBtnDisabled"
+                    (viewDateChange)="dateOrViewChanged()">
+                    <span class="valign-center">
+                      <i title="Successivo" class="material-icons md-18">keyboard_arrow_right</i>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngIf="useCustomViewTemplate; else defaultViewTemplate">
+      <ng-container *ngTemplateOutlet="customViewTemplate"></ng-container>
+    </ng-container>
+    <ng-template #defaultViewTemplate>
+      <div [ngSwitch]="view">
+        <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="eventsData"
+           [hourSegments]="hourSegment" [hourSegmentHeight]="hourSegmentHeight"
+          [eventTemplate]="customCellTemplate" (hourSegmentClicked)="onEmptySlotClicked($event)">
+        </mwl-calendar-day-view>
+
+        <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="eventsData"
+          [weekStartsOn]="weekStartsOn" [refresh]="refresh" [hourSegments]="hourSegment"
+         [hourSegmentHeight]="hourSegmentHeight" 
+         [eventTemplate]="customCellTemplate" (hourSegmentClicked)="onEmptySlotClicked($event)">
+        </mwl-calendar-week-view>
+
+        <!-- </mwl-calendar-all-day-event> -->
+        <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="eventsData"
+          [cellTemplate]="customCellTemplate" (mwlClick)="onEmptySlotClicked($event)">
+        </mwl-calendar-month-view>
+      </div>
+
+    </ng-template>
+  </div>
+</div>
+<ng-template #customCellTemplate let-day="day" let-locale="locale" let-event="event" let-weekEvent="weekEvent">
+  <ng-container *ngIf="customCellTemplateContent?.templateRef">
+    <ng-container [ngTemplateOutlet]="customCellTemplateContent.templateRef" [ngTemplateOutletContext]="{
+        $implicit: { day, locale, event, weekEvent, view }
+      }"></ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #customViewTemplate>
+  <ng-container *ngIf="customCellTemplateContent?.templateRef">
+    <ng-container [ngTemplateOutlet]="customCellTemplateContent.templateRef" [ngTemplateOutletContext]="{
+        $implicit: { viewDate }
+      }"></ng-container>
+  </ng-container>
+</ng-template>

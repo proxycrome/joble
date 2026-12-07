@@ -1,0 +1,101 @@
+<div class="info-card">
+  <div class="card-body">
+    <p class="title">Main Info</p>
+
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="zt-d-flex align-items-center gap-1 sized-box-8">
+        <img
+          [src]="iconAssets + 'profile-circle-dark.svg'"
+          alt=""
+          class="icon"
+        />
+        <span>Creator</span>
+      </div>
+
+      <div class="zt-d-flex align-items-center gap-1">
+        <app-avatar [user]="creator" [filled]="true" [size]="30"></app-avatar>
+        <span class="text-truncate">{{ creator?.username | titlecase }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-card">
+  <div class="card-body">
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="zt-d-flex align-items-center gap-1">
+        <img
+          [src]="iconAssets + 'calendar-circle-dark.svg'"
+          alt=""
+          class="icon"
+        />
+        <span>Date Created</span>
+      </div>
+
+      <div>
+        <span class="date-label">
+          {{ chat?.createdAt | date : 'MMMM d, y' }}</span
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-container *ngIf="isCircle || !isCurrentUser">
+  <div class="info-card">
+    <div class="card-body">
+      <p class="title">Description</p>
+
+      <p class="body-text">
+        {{ chat?.description || 'NA' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="info-card leave-card" *ngIf="!chat?.isGeneral">
+    <div class="card-body" role="button" (click)="onLeaveChannel()">
+      <div class="zt-d-flex justify-content-between align-items-center">
+        <div class="zt-d-flex align-items-center gap-1 zt-text-danger">
+          <img [src]="iconAssets + 'exit-red.svg'" alt="" class="icon" />
+          <span>Leave</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card members-card">
+    <div
+      class="card-header zt-d-flex justify-content-between align-items-center"
+    >
+      <div class="zt-d-flex align-items-center gap-1">
+        <img [src]="iconAssets + 'profile-user-dark.svg'" alt="" class="icon" />
+        <span>Members</span>
+      </div>
+
+      <ng-container *ngIf="canAddMember">
+        <button type="button" class="zt-btn icon-btn" (click)="invite()">
+          <img [src]="iconAssets + 'add-dark.svg'" alt="" class="icon" />
+        </button>
+      </ng-container>
+    </div>
+    <ng-container *ngFor="let member of members">
+      <div
+        class="card-body zt-d-flex align-items-center justify-content-between"
+      >
+        <div class="zt-d-flex align-items-center gap-2">
+          <app-avatar [user]="member" [filled]="true"></app-avatar>
+          <div class="zt-d-flex flex-column">
+            <span class="title-text text-truncate">{{ member.username }}</span>
+            <span class="body-text">{{ member.designation }}</span>
+          </div>
+        </div>
+
+        <ng-container *ngIf="canRemoveOthers(member)">
+          <button class="zt-btn remove-btn" (click)="removeMember(member.id!)">
+            Remove
+          </button>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</ng-container>

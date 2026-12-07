@@ -1,0 +1,36 @@
+<div class="reaction-pane">
+  <div
+    class="reactions-container"
+    role="button"
+    (click)="addReactionCount()"
+    (mouseover)="showDialog()"
+    (mouseleave)="hideDialog()"
+    [ngClass]="{ reacted: userReacted }"
+  >
+    <span class="reaction-emoji">{{ reaction.reaction }}</span>
+    <span class="reaction-count">{{ reaction.count }}</span>
+  </div>
+
+  <label
+    class="reaction-dialog-trigger"
+    [matMenuTriggerFor]="reactionDialog"
+  ></label>
+</div>
+
+<mat-menu
+  #reactionDialog="matMenu"
+  [hasBackdrop]="false"
+  panelClass="reaction-dialog-menu"
+  class="reaction-dialog-menu"
+>
+  <ng-template matMenuContent>
+    <div class="users-reaction-container">
+      <div class="reaction-pane">
+        <span>{{ reaction.reaction }}</span>
+      </div>
+      <div class="usernames-pane">
+        <strong>{{ getUserNames() }}</strong> reacted
+      </div>
+    </div>
+  </ng-template>
+</mat-menu>

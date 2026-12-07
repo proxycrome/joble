@@ -1,0 +1,231 @@
+<ng-container [ngTemplateOutlet]="mainTemplate"></ng-container>
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="ContactViews.Create">
+    <app-create-contact
+      (goBack)="backToMain()"
+      [contact]="selectedContact!"
+    ></app-create-contact>
+  </ng-container>
+  <ng-container *ngSwitchCase="ContactViews.Import">
+    <app-import-contacts (goBack)="backToMain()"></app-import-contacts>
+  </ng-container>
+  <ng-container *ngSwitchCase="ContactViews.Select">
+    <app-contact-selection (goBack)="backToMain()"></app-contact-selection>
+  </ng-container>
+  <ng-container *ngSwitchCase="ContactViews.Details">
+    <app-contact-details
+      (goBack)="backToMain()"
+      [contact]="selectedContact!"
+    ></app-contact-details>
+  </ng-container>
+  <ng-container *ngSwitchCase="ContactViews.Chat">
+    <app-contact-sms (goBack)="backToMain()"></app-contact-sms>
+  </ng-container>
+  <ng-container *ngSwitchCase="ContactViews.Phone">
+    <app-ai-phone
+      [contact]="selectedContact!"
+      (goBack)="backToMain()"
+    ></app-ai-phone>
+  </ng-container>
+</ng-container>
+
+<!-- Templates -->
+<ng-template #mainTemplate>
+  <div
+    class="contact-manager-card"
+    [hidden]="view !== ContactViews.Main"
+    [class.zt-d-flex]="view === ContactViews.Main"
+  >
+    <div class="contact-manager-card-header">
+      <header class="zt-d-flex zt-gap-10 flex-column">
+        <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+          <button
+            type="button"
+            class="zt-btn zt-btn-primary menu-btn-circle"
+            (click)="onGoBack()"
+          >
+            <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+          </button>
+          <p class="title">Manage Contacts</p>
+        </div>
+
+        <div
+          class="quick-menu zt-d-flex align-items-center justify-content-between"
+        >
+          <p class="title">
+            {{
+              (tab === ContactTabs.Campaigns
+                ? totalContactGroups()
+                : totalContacts
+              ) | number
+            }}
+          </p>
+
+          <div class="zt-d-flex zt-gap-10">
+            <ng-container *ngIf="tab !== ContactTabs.Campaigns">
+              <app-create-contact-menu
+                (select)="onSelectCreateContact($event)"
+              ></app-create-contact-menu>
+            </ng-container>
+
+            <button
+              class="zt-btn zt-btn-primary menu-btn-circle"
+              type="button"
+              (click)="toggleMenu(MenuPaneViews.Search)"
+            >
+              <app-svg-icon [icon]="'search'" [size]="15"></app-svg-icon>
+            </button>
+
+            <ng-container *ngIf="tab !== ContactTabs.Campaigns && isAdmin">
+              <app-filter-contact-menu></app-filter-contact-menu>
+            </ng-container>
+
+            <button
+              class="zt-btn zt-btn-primary menu-btn-circle"
+              type="button"
+              (click)="setView(ContactViews.Select)"
+            >
+              <app-svg-icon [icon]="'ellipsis-v'" [size]="15"></app-svg-icon>
+            </button>
+          </div>
+        </div>
+
+        <ng-container [ngSwitch]="menuView">
+          <ng-container *ngSwitchCase="MenuPaneViews.Search">
+            <app-search-menu
+              (search)="search($event)"
+              (filter)="filter($event)"
+              [showFilter]="tab === ContactTabs.Contacts"
+            ></app-search-menu>
+          </ng-container>
+        </ng-container>
+      </header>
+
+      <div class="menu zt-d-flex align-items-center justify-content-between">
+        <button
+          class="zt-btn"
+          type="button"
+          [class.active]="
+            tab === ContactTabs.Contacts && selectedFilter === ContctFilters.New
+          "
+          (click)="filterBy(ContctFilters.New)"
+        >
+          New Contacts
+        </button>
+        <button
+          class="zt-btn"
+          type="button"
+          [class.active]="
+            tab === ContactTabs.Contacts &&
+            selectedFilter === ContctFilters.Used
+          "
+          (click)="filterBy(ContctFilters.Used)"
+        >
+          Used Contacts
+        </button>
+        <button
+          class="zt-btn"
+          type="button"
+          [class.active]="tab === ContactTabs.Campaigns"
+          (click)="setTab(ContactTabs.Campaigns)"
+        >
+          Groups
+        </button>
+      </div>
+    </div>
+    <ng-container [ngSwitch]="tab">
+      <ng-container
+        *ngSwitchCase="ContactTabs.Contacts"
+        [ngTemplateOutlet]="contactsTemplate"
+      ></ng-container>
+      <ng-container
+        *ngSwitchCase="ContactTabs.Campaigns"
+        [ngTemplateOutlet]="campaignsTemplate"
+      ></ng-container>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #contactsTemplate>
+  <div class="contact-manager-card-body zt-d-flex">
+    <div
+      class="contact-list"
+      appScrollSpy
+      [spiedTags]="['DIV']"
+      (sectionChange)="contactSectionChanged($event)"
+      #contactContainer
+    >
+      <ng-container *ngFor="let char of letters; trackBy: trackByValue">
+        <ng-container
+          *ngIf="groupedContacts[char] && groupedContacts[char].length"
+        >
+          <div class="zt-d-flex flex-column" [id]="'ai-contact-list--' + char">
+            <p class="title">{{ char }}</p>
+            <ng-container
+              *ngFor="
+                let contact of groupedContacts[char];
+                trackBy: trackById;
+                index as index
+              "
+            >
+              <div
+                class="zt-d-flex align-items-center justify-content-between contact-btn"
+              >
+                <button
+                  class="zt-btn zt-w-per-100"
+                  type="button"
+                  [appTestId]="'ai-contact--' + index"
+                  (click)="viewContact(contact)"
+                >
+                  {{ contact.Name }}
+                </button>
+
+                <div class="zt-d-flex align-items-center">
+                  <button
+                    class="zt-btn icon-btn"
+                    type="button"
+                    (click)="viewContactSms(contact)"
+                  >
+                    <app-svg-icon [icon]="'comment-dot-solid'"></app-svg-icon>
+                  </button>
+                  <button
+                    class="zt-btn icon-btn"
+                    type="button"
+                    (click)="makeCall(contact)"
+                  >
+                    <app-svg-icon [icon]="'phone-solid'"></app-svg-icon>
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+
+    <div class="filter-list">
+      <ng-container *ngFor="let char of letters">
+        <button
+          [id]="'ai-contact-letter--' + char"
+          [appTestId]="'ai-contact-letter--' + char"
+          (click)="scrollIntoView('#ai-contact-list--' + char)"
+          class="zt-btn"
+        >
+          {{ char }}
+        </button>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #campaignsTemplate>
+  <div class="contact-manager-card-body">
+    <app-campaigns
+      [search$]="search$.asObservable()"
+      (viewContact)="viewContact($event)"
+      (viewContactSms)="viewContactSms($event)"
+      (makeCall)="makeCall($event)"
+    ></app-campaigns>
+  </div>
+</ng-template>
+<!-- Templates -->

@@ -1,0 +1,70 @@
+.create_project {
+    width: 30.625rem;
+    // height: 39.0625rem;
+
+    .project_input {
+        width: 100%;
+        height: 2.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--Colour-White-Neutral-50, #cacaca);
+    }
+
+    .act_btn {
+        width: 95%;
+        padding: 0.6rem 1.4375rem 0.6rem 1.0625rem;
+        align-items: center;
+        border-radius: 0.5rem;
+        color: #07c0ea;
+        background: #fff;
+    }
+    .input_prefix {
+        background-color: grey;
+        height: 2.75rem;
+        padding: 0.5rem;
+    }
+    .billable_input {
+        border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .billable_select {
+        border: none;
+        border-radius: 0.5rem 0 0 0.5rem;
+        background-color: #cce8ff;
+    }
+
+    .project_name-input {
+        width: 100% !important;
+    }
+}
+
+.entry-field {
+    border: 1px solid #ababab;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    min-height: 45px;
+    position: relative;
+    cursor: pointer;
+
+    .artif-placeholder {
+        font-size: 13px;
+        color: #bac2c6;
+        font-weight: 500;
+    }
+
+    &.invalid {
+        border-color: #e92c2c;
+    }
+
+    input {
+        border: none !important;
+        outline: none !important;
+        width: 100% !important;
+    }
+}
+
+.todo-icon {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}

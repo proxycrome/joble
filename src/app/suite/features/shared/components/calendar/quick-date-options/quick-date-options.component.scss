@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.quick-date-picker-pane {
+  background-color: #f7f8f9;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 8px;
+  height: 100%;
+
+  .quick-option-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+    padding: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #e8eaed;
+    }
+
+    .zt-text-light {
+      color: rgb(135, 144, 158);
+    }
+  }
+}

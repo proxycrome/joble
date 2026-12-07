@@ -1,0 +1,140 @@
+<div class="page-wrapper zt-my-1">
+  <div class="zt-d-flex justify-content-between align-items-center">
+    <p class="text-18">MEETING EFFICIENCY SCORE</p>
+    <div>
+      <span class="score">
+        <ng-container *ngIf="efficiencyScore$ | async as score">
+          {{ score || 0 }}%
+        </ng-container>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="page-wrapper zt-my-1">
+  <div class="efficiency-containing">
+    <div
+      class="zt-d-flex justify-content-between align-items-center efficiency-header"
+    >
+      <div>
+        <p class="text-18">Meeting Efficiency Analytics</p>
+        <p class="text-14 grey-text">Keep track of how your meetings went</p>
+      </div>
+      <div>
+        <div
+          class="btn normal-btn zt-t-center"
+          role="button"
+          (click)="onShare()"
+        >
+          <span>Share</span>
+        </div>
+      </div>
+    </div>
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="tab-container zt-d-flex zt-gap-10">
+        <ng-container *ngFor="let item of tabs; trackBy: trackByIndex">
+          <div
+            class="tab-list"
+            role="button"
+            [class.active]="(tab$ | async) === item.tab"
+            (click)="selectTab(item.tab)"
+          >
+            <span>{{ item.title }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="skills-performance-wrapper">
+      <div class="zt-d-flex zt-gap-20 zt-mb-1 flex-wrap">
+        <ng-container *ngIf="(tab$ | async) !== null">
+          <ng-container
+            *ngFor="let item of analytics[tab$.value]; trackBy: trackByIndex"
+          >
+            <app-analytic-card
+              [title]="item.title"
+              [subtitle]="item.subtitle"
+              [percent]="item.percent"
+              [percentSubText]="item.percentText"
+              [computed]="item.computed"
+            ></app-analytic-card>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <ng-container [ngSwitch]="tab$ | async">
+        <ng-container *ngSwitchCase="AnalyticTabs.All">
+          <div class="performance-wrapper zt-gap-20">
+            <div class="performance">
+              <app-ai-avatar [size]="24"></app-ai-avatar>
+              <div class="zt-d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-18">Participant Performance</p>
+                  <p class="text-14">How did your participants perform?</p>
+                </div>
+                <p class="text-14">{{ members.length }} Meeting Participants</p>
+              </div>
+
+              <!-- Participants Performance -->
+              <div class="zt-d-flex zt-gap-5 flex-wrap">
+                <ng-container
+                  *ngFor="let participant of members; trackBy: trackByIndex"
+                >
+                  <ng-container *ngIf="skillMatch$ | async as skillMatch">
+                    <app-participant-card
+                      [participant]="participant"
+                      [skillMatchScore]="
+                        skillMatch.team_member_matches[participant.Id]
+                      "
+                    ></app-participant-card>
+                  </ng-container>
+                </ng-container>
+              </div>
+              <!-- Participants Performance -->
+            </div>
+            <div class="performance">
+              <app-ai-avatar [size]="24"></app-ai-avatar>
+
+              <div class="zt-d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-18">How do you compare to others?</p>
+                  <div class="compare-buttons">
+                    <ng-container *ngFor="let item of performanceTabs">
+                      <span
+                        role="tab"
+                        [class.active]="performanceTab === item.tab"
+                        (click)="selectPerformaceTab(item.tab)"
+                        >{{ item.title }}</span
+                      >
+                    </ng-container>
+
+                    <!-- <span
+                      role="tab"
+                      (click)="selectPerformaceTab(PerformanceChartTab.Global)"
+                      >Globally</span
+                    >
+                    <span
+                      role="tab"
+                      (click)="
+                        selectPerformaceTab(PerformanceChartTab.Industry)
+                      "
+                      >Industry</span
+                    >
+                    <span
+                      role="tab"
+                      (click)="selectPerformaceTab(PerformanceChartTab.Company)"
+                      >Company</span
+                    > -->
+                  </div>
+                </div>
+              </div>
+              <app-performance-chart
+                [labels]="performanceChartData[performanceTab].label"
+                [datasets]="performanceChartData[performanceTab].dataset"
+              ></app-performance-chart>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>

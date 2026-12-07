@@ -1,0 +1,79 @@
+<div class="zt-container">
+  <div class="zt-row zt-h-per-100">
+    <!-- Main -->
+    <div
+      role="complementary"
+      class="zt-col-12 zt-mb-2 agent-main"
+      [class.zt-mb-lg-2]="isRightSibebarOpen"
+      [class.zt-col-lg-12]="isRightSibebarOpen"
+      [class.zt-col-lg-8]="!isRightSibebarOpen"
+      [class.zt-mb-lg-0]="!isRightSibebarOpen"
+    >
+      <div class="header-card">
+        <div class="header-card-header">
+          <button class="zt-btn" type="button" (click)="backToDashboard()">
+            <app-svg-icon [icon]="'arrow-left'"></app-svg-icon>
+          </button>
+        </div>
+        <div class="header-card-body">
+          <div class="zt-d-flex justify-content-between content-pane">
+            <div class="zt-d-flex zt-gap-30">
+              <app-ai-avatar
+                [size]="100"
+                [backgroundColor]="'#8C1AFF'"
+                [innerBackgroundColor]="'#fff'"
+              ></app-ai-avatar>
+              <div class="zt-d-flex flex-column">
+                <p class="title">Your Britney Activity Log</p>
+                <p class="subtitle">
+                  AI-driven Personal Assistant that handles my calls.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                class="zt-btn zt-d-flex align-items-center zt-gap-10 justify-content-center"
+                (click)="openSettings()"
+              >
+                <app-svg-icon [icon]="'cog'" [size]="20"></app-svg-icon>
+                <span>AI Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="agent-main-body">
+        <app-ai-agent-britney-dashboard></app-ai-agent-britney-dashboard>
+      </div>
+    </div>
+    <!-- Main -->
+
+    <!-- Sidebar -->
+    <aside
+      role="complementary"
+      class="zt-col-12"
+      [class.zt-col-lg-12]="isRightSibebarOpen"
+      [class.zt-col-lg-4]="!isRightSibebarOpen"
+      [class.full-height]="isRightSibebarOpen"
+    >
+      <header class="zt-d-flex justify-content-between align-items-center">
+        <p class="title">Britney Statistics</p>
+        <button
+          class="zt-btn zt-d-flex align-items-center justify-content-center zt-gap-5"
+        >
+          <span>This Week</span>
+          <app-svg-icon [icon]="'triangle-down'" [size]="10"></app-svg-icon>
+        </button>
+      </header>
+
+      <app-ai-agent-britney-metric-card></app-ai-agent-britney-metric-card>
+
+      <app-ai-agent-britney-insight-card></app-ai-agent-britney-insight-card>
+    </aside>
+    <!-- Sidebar -->
+  </div>
+</div>
+
+<app-ai-onboarding></app-ai-onboarding>

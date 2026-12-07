@@ -1,0 +1,54 @@
+.message-panel {
+  background-color: #ecf5ff;
+  border: 1px solid #07c0ea;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.55rem;
+  position: relative;
+
+  .panel-header {
+    padding: 1rem 1rem 0.75rem 1rem;
+
+    app-avatar + * {
+      margin-left: 0.55rem;
+    }
+
+    .username {
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-right: 0.55rem;
+    }
+
+    .time {
+      font-size: 0.8rem;
+    }
+  }
+
+  .panel-body {
+    padding: 0rem 1rem 1rem 1rem;
+  }
+
+  .pinned-icon {
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    right: 0.35rem;
+    top: 0.35rem;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .text {
+    font-size: 0.8rem;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &:hover {
+    .pinned-icon {
+      opacity: 1;
+    }
+  }
+}

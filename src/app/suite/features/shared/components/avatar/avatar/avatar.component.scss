@@ -1,0 +1,64 @@
+.avatar-container {
+  align-items: center;
+  cursor: pointer;
+  justify-content: center;
+  border-radius: 50%;
+  display: flex;
+  user-select: none;
+  position: relative;
+
+  .status {
+    width: 8px;
+    height: 8px;
+    background-color: #39d98a;
+    border-radius: 50%;
+    bottom: 15%;
+    right: 15%;
+    transform: translate(50%, 50%);
+    position: absolute;
+    border: 1px solid #b5f9d7;
+  }
+
+  .avatar-pane {
+    border-radius: 50%;
+    position: relative;
+
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      background-color: #007bff;
+      color: #ffffff;
+      font-weight: 400;
+      font-family: 'Rubik';
+
+      &.count {
+        background-color: #888888;
+      }
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .avatar,
+    span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+  }
+
+  &.avatar-shadow {
+    box-shadow: 0 0 0 3px #ffffff;
+  }
+}

@@ -1,0 +1,33 @@
+<div class="alert-card">
+  <div class="alert-card-header">
+    <button class="zt-btn zt-close-btn" (click)="onCancel()">
+      <app-svg-icon [icon]="'times-circle'"></app-svg-icon>
+    </button>
+  </div>
+  <div class="alert-card-body">
+    <div class="alert-card-content">
+      <div>
+        <app-svg-icon [icon]="'phone-slash'" [color]="'#FF4242'"></app-svg-icon>
+        <p class="title">Call Failed!</p>
+      </div>
+
+      <div>
+        <p>You're Out of Credits</p>
+        <p>To continue making AI calls, please top up your credit balance.</p>
+      </div>
+
+      <div class="zt-d-flex justify-content-center align-items-center zt-gap-5">
+        <button type="button" class="zt-btn zt-btn-primary">
+          Purchase Credits
+        </button>
+        <button
+          type="button"
+          class="zt-btn zt-btn-outline-primary"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

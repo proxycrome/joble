@@ -1,0 +1,262 @@
+$danger: #d9534f;
+
+:host {
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+    color: #000000;
+  }
+
+  .go-back-btn {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 8px;
+    border: transparent;
+  }
+
+  .schedule-form-wrap {
+    .group-fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media screen and (min-width: 1440px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px !important;
+    }
+  }
+
+  .form-cover {
+    width: 100%;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0px 1px 10px 0px #07C0EA24;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .label {
+    margin-right: 1.25rem;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 10px;
+  }
+
+  .error-msg{
+    font-size: 12px;
+    color: red;
+  }
+
+  .sub-label{
+    font-size: 12px;
+    color: #777;
+  }
+
+  form {
+    background: #ffffff;
+    box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);
+    border-radius: 12px;
+
+    .label {
+      margin-right: 1.25rem;
+      font-size: 16px;
+      line-height: 16px;
+      margin-bottom: 10px;
+    }
+
+    .time-label {
+      padding-bottom: 18px;
+    }
+
+    .form-error-text {
+      width: 100%;
+      font-size: 12px;
+      line-height: 1;
+      height: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: $danger;
+
+      em {
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+
+  .btn-create-meeting {
+    width: 344px;
+    height: 52px;
+    background: #07C0EA;
+    border: 1px solid #fcfcfc;
+    border-radius: 8px;
+    color: #ffffff;
+  }
+
+  .btn-add-schedule {
+    $dimension: 3rem;
+    width: $dimension;
+    height: $dimension;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #5e246d;
+    border-radius: 4px;
+    background: #ffffff;
+    margin: auto;
+
+    @media screen and (min-width: 1440px) {
+      // 64px is the gap of the grid
+      // 25% is 100% width divided by 4 to position in middle of the second column
+      margin-top: calc(20% - 64px);
+    }
+  }
+
+  .time-schedule {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 2rem;
+  }
+
+  .time-button-wrapper {
+    $dimension: 1.5rem;
+    width: $dimension;
+    height: $dimension;
+    margin-left: 1rem;
+    margin-bottom: 35px;
+
+    button {
+      border: none;
+      background: transparent;
+      color: $danger;
+      cursor: pointer;
+    }
+  }
+
+  .btn-add-schedule-time,
+  .btn-remove-schedule {
+    border: 1px solid;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .btn-add-schedule-time {
+    color: #07C0EA;
+    border-color: #07C0EA;
+  }
+
+  .btn-remove-schedule {
+    color: $danger;
+    border-color: $danger;
+  }
+
+  .swicth-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 1rem auto 3rem;
+    width: 100%;
+
+    & > div {
+      flex: 1;
+      padding-right: 1rem;
+
+      label {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 16px;
+        color: #000000;
+      }
+      span {
+        font-size: 14px;
+        font-weight: 300;
+      }
+    }
+  }
+
+  .schedule-switch {
+    --prop-1: 2rem;
+    --prop-2: 52px;
+    --prop-3: calc(100% - var(--prop-1));
+  }
+}
+
+::ng-deep {
+  #schedule-form {
+    .schedule-form-wrap {
+      form-select,
+      form-timepicker {
+        .dynamic-field {
+          margin-bottom: 0;
+        }
+      }
+
+      form-select.select-time-zone {
+        width: 70%;
+        max-width: 360px;
+      }
+    }
+
+    .availibility-switch {
+      --prop-1: 1.5rem;
+      --prop-2: 2.5rem;
+      --prop-3: calc(100% - var(--prop-1));
+      height: 32px;
+
+      .zt-switch {
+        $height: 0.75rem;
+        height: $height;
+        overflow: visible;
+
+        &::after {
+          margin-top: -0.5 * $height;
+        }
+
+        &.zt-switch-checked::after {
+          //2px from border width of 1px left & right
+          left: calc(var(--prop-2) - var(--prop-1) + 2px);
+        }
+      }
+    }
+  }
+}
+
+::ng-deep.dynamic-field-wrap .dynamic-field {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep.mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+// ::ng-deep.dynamic-field-wrap .dynamic-field .form-element {
+//   max-width: 8em !important;
+// }
+
+::ng-deep.mat-mdc-option.mdc-list-item {
+  background: white !important;
+  border-bottom: 1px solid #eee !important;
+  word-break: break-word;
+}
+
+.dropdown-search{
+  padding: 10px;
+  background-color: white;
+  width: 97%;
+  border: none;
+  position: sticky;
+  top: -9px;
+  z-index: 999;
+}
+
+::ng-deep.mat-mdc-slide-toggle .mdc-switch:enabled .mdc-switch__track::before {
+  background: #c1c1c1 !important;
+}
+
+::ng-deep.mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle::after {
+  background: #fff !important;
+}

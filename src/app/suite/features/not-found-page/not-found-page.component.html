@@ -1,0 +1,13 @@
+<div class="not-found">
+    <div class="image-bkg">
+        <img [src]="iconBaseUrl + 'not-found.svg'" alt="">
+    </div>
+    <div class="logo">
+        <img [src]="iconBaseUrl + 'JobPro.png'" alt="logo">
+    </div>
+    <div class="back">
+        <p class="msg">Sorry this page does not exist on JobPro</p>
+
+        <button mat-flat-button class="mat-submit-btn" (click)="goBack()">Back to home</button>
+    </div>
+</div>

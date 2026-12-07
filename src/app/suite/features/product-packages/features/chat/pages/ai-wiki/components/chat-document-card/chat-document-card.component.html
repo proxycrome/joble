@@ -1,0 +1,80 @@
+<div class="chat-document-card" [ngClass]="cardStyle">
+  <div class="chat-document-card-body">
+    <div class="card-content-wrapper">
+      <app-file-icon
+        [file]="{ filename: filename }"
+        (click)="preview()"
+      ></app-file-icon>
+      <div class="card-content">
+        <p class="title zt-t-truncate">{{ name }}</p>
+        <div class="foot-note">
+          <span>{{ extname | titlecase }}</span>
+          <span class="divider-pipe"></span>
+          <span>{{ size }}</span>
+        </div>
+      </div>
+    </div>
+    <span class="divider-pipe"></span>
+    <div class="card-action">
+      <button class="zt-btn" type="button" (click)="openUploader()">
+        <img [src]="iconAssets + 'cloud-change-dark.svg'" aria-hidden="true" />
+        <span class="zt-t-truncate">Update</span>
+      </button>
+      <!-- <button class="zt-btn" type="button" (click)="openUploader()">
+        <img
+          [src]="iconAssets + 'profile-circle-dark.svg'"
+          aria-hidden="true"
+        />
+        <span class="zt-t-truncate">Access</span>
+      </button> -->
+      <ng-container
+        [ngTemplateOutlet]="stackedAccessButton"
+        *ngIf="isStacked; else accessButton"
+      ></ng-container>
+      <!-- <button class="zt-btn" type="button" (click)="openUploader()">
+        <img [src]="iconAssets + 'trash-dark.svg'" aria-hidden="true" />
+        <span class="zt-t-truncate">Delete</span>
+      </button> -->
+      <ng-container
+        [ngTemplateOutlet]="stackedDeleteButton"
+        *ngIf="isStacked; else deleteButton"
+      ></ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #stackedAccessButton>
+  <button class="zt-btn" type="button" (click)="openUploader()">
+    <img [src]="iconAssets + 'profile-circle-dark.svg'" aria-hidden="true" />
+    <span class="zt-t-truncate">Access</span>
+  </button>
+</ng-template>
+
+<ng-template #accessButton>
+  <app-department-access-menu
+    [selected]="selectedDepartments"
+    (remove)="removeDepartment($event)"
+    (select)="addDepartment($event)"
+  >
+    <button class="zt-btn" type="button">
+      <img [src]="iconAssets + 'profile-circle-dark.svg'" aria-hidden="true" />
+      <span class="zt-t-truncate">Access</span>
+    </button>
+  </app-department-access-menu>
+</ng-template>
+
+<ng-template #stackedDeleteButton>
+  <button class="zt-btn" type="button" (click)="openUploader()">
+    <img [src]="iconAssets + 'trash-dark.svg'" aria-hidden="true" />
+    <span class="zt-t-truncate">Delete</span>
+  </button>
+</ng-template>
+
+<ng-template #deleteButton>
+  <button class="zt-btn" type="button" (click)="onDelete()">
+    <img [src]="iconAssets + 'trash-dark.svg'" aria-hidden="true" />
+    <span class="zt-t-truncate">Delete</span>
+  </button>
+</ng-template>
+<!-- Templates -->

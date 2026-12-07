@@ -1,0 +1,45 @@
+<ng-container *ngIf="teamMemberImg; else avaterTextTemplate">
+  <img
+    class="zt-team-member-img"
+    [src]="teamMemberImg"
+    [alt]="teamMemberName"
+    [title]="teamMemberName"
+    onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+    [matTooltip]="showTip ? teamMemberName : ''"
+    [matTooltipShowDelay]="tooltipShowDelay"
+    [height]="dimension"
+    [width]="dimension"
+    [style.borderRadius.%]="100"
+    [style.display]="'table-cell'"
+    [style.verticalAlign]="'middle'"
+    [style.textAlign]="'center'"
+  />
+</ng-container>
+
+<ng-template #avaterTextTemplate>
+  <div [style.display]="'table-cell'" [style.verticalAlign]="'middle'">
+    <div
+      class="zt-team-member-avatar"
+      [style.fontSize]="fontSize + 'px'"
+      [style.width]="dimension + 'px'"
+      [style.height]="dimension + 'px'"
+      [style.backgroundColor]="'#07c0ea'"
+      [style.verticalAlign]="'middle'"
+      [style.fontWeight]="500"
+      [style.textTransform]="'uppercase'"
+      [style.color]="'#fff'"
+      [style.display]="'table'"
+      [style.borderRadius.%]="50"
+      [matTooltip]="showTip ? teamMemberName : ''"
+      [matTooltipShowDelay]="tooltipShowDelay"
+    >
+      <span
+        [style.display]="'table-cell'"
+        [style.verticalAlign]="'middle'"
+        [style.textAlign]="'center'"
+      >
+        {{ teamMemberAvatarText }}
+      </span>
+    </div>
+  </div>
+</ng-template>

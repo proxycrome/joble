@@ -1,0 +1,112 @@
+//
+
+.dynamic-field-wrap {
+  &.isEven {
+    background: var(--is-even-bg-color);
+    padding: 15px 20px 5px;
+  }
+
+  .dynamic-field {
+    grid-template-columns: 1fr;
+    // margin-bottom: 24px;
+
+    label {
+      &.gray-label {
+        color: var(--gray-label-color);
+        font-weight: 300;
+      }
+      &.text-right {
+        text-align: right;
+      }
+    }
+
+    .form-element {
+      // width: 100%;
+      font-family: inherit;
+      border: 1px solid var(--gray-field-border);
+      outline: none;
+      padding: 10px 15px;
+      padding-right: 30px;
+      color: var(--black);
+      border-radius: 8px;
+
+      background-repeat: no-repeat;
+      background-position: 97%;
+      background-size: 20px;
+
+      &:focus {
+        color: var(--black);
+      }
+
+      &.ng-invalid.ng-dirty.ng-touched {
+        border-color: var(--red)-field-border;
+      }
+    }
+
+    .triangle {
+      display: none;
+
+      &.open-select {
+        // display: block;
+        // position: absolute;
+        // top: -5px;
+        // left: 12px;
+        // margin: auto;
+        // height: 10px;
+        // width: 10px;
+        // border: 1px solid var(--gray-100);
+        // transform: rotate(45deg);
+        // background-color: var(--blue);
+        // z-index: 20;
+
+        display: block;
+        position: absolute;
+        top: -4px;
+        left: 12px;
+        margin: auto;
+        height: 7.5px;
+        width: 7.5px;
+        transform: rotate(45deg);
+        background-color: #07c0ea;
+        z-index: 20;
+      }
+    }
+
+    .select-options {
+      display: none;
+      font-size: 0.85rem;
+
+      &.open-select {
+        border-radius: 8px;
+        // margin-top: -10px;
+        background-color: var(--white);
+        display: block;
+        border: 1px solid var(--blue);
+        min-height: 40px;
+        overflow: hidden;
+        color: #555;
+        z-index: 20;
+
+        .select-option {
+          &:hover {
+            cursor: pointer;
+            background-color: var(--gray-100);
+          }
+
+          &.selected {
+            color: var(--white);
+            background-color: var(--blue);
+          }
+        }
+      }
+    }
+
+    .select-option {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.no-border {
+  border: none !important;
+}

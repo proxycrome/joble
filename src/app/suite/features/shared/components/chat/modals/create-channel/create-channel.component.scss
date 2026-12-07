@@ -1,0 +1,384 @@
+/* * {
+  background-color: white;
+  color: rgb(76, 76, 76);
+} */
+
+label {
+  color: #000000;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 500;
+  font-family: 'Rubik';
+}
+
+.mt-1 {
+  margin-top: 10px;
+  font-family: 'Rubik';
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #000000;
+}
+
+mat-card {
+  height: 100%;
+  background-color: white;
+  color: rgb(76, 76, 76);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background: #ffffff !important;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+}
+
+::ng-deep .mdc-menu-surface.mat-mdc-select-panel {
+  background: #ffffff !important;
+  min-height: 150px;
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-form-field-flex {
+  height: 40px;
+}
+
+::ng-deep
+  .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+    .mdc-text-field--textarea
+  )
+  .mat-mdc-form-field-infix {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+::ng-deep
+  .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+  .mat-mdc-floating-label {
+  color: #303030;
+}
+
+::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
+  color: #303030;
+}
+
+::ng-deep .mat-pseudo-checkbox-full {
+  color: #303030;
+}
+
+.example-additional-selection {
+  opacity: 0.75;
+  font-size: 0.75em;
+}
+
+input:focus,
+select:focus {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+  padding-left: 10px;
+  padding-right: 20px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+  padding-left: 10px;
+  padding-right: 20px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.page-title {
+  height: 20px;
+  font-family: 'Rubik';
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+
+  color: #000000;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 10px 0 10px 0;
+}
+
+.cancel-icon-btn :hover {
+  background-color: white;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 39px;
+  height: 24px;
+}
+
+mat-spinner {
+  background-color: transparent;
+}
+
+input[type='text'],
+input[type='password'],
+select,
+textarea {
+  outline: 1px solid transparent;
+  /* You can adjust the color and thickness of the outline */
+}
+
+.create-btn {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 40px;
+  gap: 8px;
+
+  width: 153px;
+  height: 40px;
+
+  /* Colour/Primary Blue/60 */
+
+  background: #07c0ea;
+  /* Colour/White Neutral/99 */
+
+  border: 1px solid #fcfcfc;
+  border-radius: 8px;
+  color: white;
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.create-btn[disabled] {
+  background-color: grey;
+  color: white;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 21px;
+  width: 21px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #7270a2;
+}
+
+::ng-deep .mat-mdc-select-value-text {
+  color: #303030;
+  font-family: 'Rubik';
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.form-label {
+  color: #303030;
+  font-family: 'Rubik';
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px#7270A2;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(17px);
+  -ms-transform: translateX(17px);
+  transform: translateX(17px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 21px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.create-text {
+  width: 49px;
+  height: 20px;
+
+  /* Label large/medium */
+
+  /* font-family: 'Poppins'; */
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  /* identical to box height, or 143% */
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.001em;
+
+  /* Colour/White Neutral/99 */
+
+  color: #fcfcfc;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.cancel-text {
+  /* width: 51px; */
+  height: 20px;
+
+  /* Label large/medium */
+  background-color: transparent;
+  /* font-family: 'Poppins'; */
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.001em;
+
+  color: #303030;
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.cancel-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 50px;
+  gap: 8px;
+  cursor: pointer;
+  /* width: fit-content; */
+  height: 40px;
+
+  /* Colour/White Neutral/70 */
+
+  background: #f4f4f4;
+  border-radius: 8px;
+  border: 1px solid transparent;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.cancel-icon-btn {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  background: #fcfcfc;
+  box-shadow: 0px 1px 10px 0px #07c0ea24;
+  padding: 7px;
+  cursor: pointer;
+}
+
+input:focus {
+  border: 0.1px solid #07c0ea;
+}
+
+.menu {
+  padding: 0 0.5rem;
+}
+
+::ng-deep.menu {
+  .searchbox-wrap {
+    border-radius: 20px !important;
+    .search-input {
+      width: 100% !important;
+      input {
+        width: 86% !important;
+        max-width: 86% !important;
+        padding-left: 0 !important;
+        padding-right: 0.3rem !important;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full {
+    background-color: #07c0ea !important;
+    border-color: #07c0ea !important;
+
+    &::after {
+      color: #ffffff !important;
+    }
+  }
+}

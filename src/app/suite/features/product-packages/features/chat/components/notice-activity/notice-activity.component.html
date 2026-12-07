@@ -1,0 +1,30 @@
+<div class="activity-panel">
+  <!-- Header -->
+  <div class="activity-panel-header justify-content-between">
+    <div class="zt-d-flex gap-2">
+      <div class="zt-d-flex align-items-center gap-2">
+        <app-avatar
+          [user]="senderProfile!"
+          [filled]="true"
+          [size]="35"
+        ></app-avatar>
+        <span class="profile-title">{{ senderProfile.username }}</span>
+      </div>
+
+      <div class="zt-d-flex align-items-center gap-1 action-text">
+        <span [innerHTML]="text | safe : 'html'"></span>
+        <button type="button" class="zt-btn cta-btn" (click)="goto()">
+          <div class="btn-content">
+            <span>{{ chatName }}</span>
+          </div>
+        </button>
+        <span>Circle</span>
+      </div>
+    </div>
+
+    <div>
+      <button class="zt-btn btn-outline" (click)="goto()">Open circle</button>
+    </div>
+  </div>
+  <!-- Header -->
+</div>

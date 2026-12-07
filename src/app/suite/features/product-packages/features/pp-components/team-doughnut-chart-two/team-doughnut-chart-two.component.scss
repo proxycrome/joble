@@ -1,0 +1,22 @@
+:host {
+    display: block;
+    padding: 20px 0;
+    
+    div.svgWrapper {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scale(1.4);
+  
+      // g.g-arcs {
+      //   g.g-arc {
+      //   }
+      // }
+    }
+  }

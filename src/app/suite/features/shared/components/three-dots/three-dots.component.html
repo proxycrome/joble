@@ -1,0 +1,21 @@
+<div class="three-dots-wrap zt-p-relative zt-d-flex" 
+    (click)="showDropdown = true; $event.stopPropagation()" 
+    (clickOutside)="showDropdown = false">
+
+    <img class="dots cursor-pointer" 
+    [src]="iconBaseUrl + (whiteIcon ? 'more-white.png':'more.png') " alt="" 
+    [ngStyle]="{'height' : 'auto', 'max-height' : height+'px', 'max-width' : width+'px'}">
+
+    <div class="dropdown zt-p-absolute" *ngIf="showDropdown">
+        <div class="item zt-d-flex zt-gap-10 cursor-pointer" *ngIf="viewBtn" (click)="viewRequest()">
+            <img class="zt-w-20 zt-max-h-20" [src]="iconBaseUrl + 'eye.png'" alt="">View
+        </div>
+        <div class="item zt-d-flex zt-gap-10 cursor-pointer" *ngIf="editBtn" (click)="editRequest()">
+            <img class="zt-w-20 zt-max-h-20" [src]="iconBaseUrl + 'edit.png'" alt="">Edit
+        </div>
+        <div class="item zt-d-flex zt-gap-10 cursor-pointer" *ngIf="deleteBtn" (click)="deleteRequest()">
+            <img class="zt-w-20 zt-max-h-20" [src]="iconBaseUrl + 'trash.png'" alt=""> Delete
+        </div>
+    </div>
+
+</div>

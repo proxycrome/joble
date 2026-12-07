@@ -1,0 +1,157 @@
+$baseColor: #07c0ea;
+
+:host {
+  .team-member-name {
+    margin-bottom: 0 !important;
+  }
+  .go-back-btn {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 8px;
+    border: transparent;
+  }
+}
+
+::ng-deep {
+  #schedule-page {
+    .cal-scheduler-time.unselectable {
+      display: none;
+    }
+  }
+
+  calendar-scheduler-event {
+    display: flex;
+    width: 100%;
+  }
+  .cal-scheduler-view
+    .cal-scheduler
+    .cal-scheduler-cols
+    .cal-scheduler-col
+    .cal-scheduler-hour
+    .cal-scheduler-hour-segments
+    :not(:last-child)
+    .cal-scheduler-hour-segment {
+    border-color: #cacaca;
+  }
+
+  .schedule-view {
+    background: #55b2fe;
+    border-radius: 4px;
+    min-height: 100px;
+    min-width: fit-content;
+  }
+
+  .meeting-event-menu-options {
+    background: #fff;
+    border-radius: 1.25rem !important;
+    box-shadow: var(--box-shadow);
+    width: 25vw !important;
+
+    > div {
+      padding: 0.625rem 1.5rem 2.625rem;
+      background: white;
+    }
+    span {
+      color: #000000;
+    }
+
+    .close-btn {
+      border-radius: 100%;
+      box-shadow: var(--box-shadow);
+      border: none;
+      background: #fff;
+      $dimension: 2.5rem;
+      width: $dimension;
+      height: $dimension;
+    }
+
+    .footer-btn {
+      font-size: 14px;
+      color: $baseColor;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+
+      &.cancel {
+        color: #a1a1a1;
+        margin-right: 1rem;
+      }
+    }
+  }
+}
+
+.dates {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  .date {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    overflow: auto;
+    // height: 50vh;
+    height: 100%;
+    padding: 20px;
+    width: 100%;
+
+    .day {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .num {
+      font-size: 20px;
+    }
+
+    .days {
+      margin-top: 10px;
+      .day-card {
+        border: 1px solid #b5b5b5;
+        color: #292727;
+        padding: 5px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        margin: 10px;
+        height: 8em;
+        width: 100%;
+
+        &.selected {
+          color: var(--blue);
+        }
+      }
+    }
+  }
+}
+
+.crd {
+  width: 100%;
+  padding: 5px;
+  line-height: 1;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+
+  &.work {
+    background-color: #fdead3;
+    color: black;
+  }
+
+  &.emer {
+    background-color: #f1c0bb;
+    color: black;
+  }
+
+  .dot {
+    background-color: white;
+    border-radius: 50%;
+    margin-right: 20px;
+    width: 10px;
+    height: 10px;
+  }
+}

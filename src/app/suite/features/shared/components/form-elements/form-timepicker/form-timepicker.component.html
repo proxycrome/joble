@@ -1,0 +1,53 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven">
+  <div
+    class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0"
+    (clickOutside)="showTime = false"
+  >
+    <ng-container *ngIf="config.label">
+      <label
+        [class.text-right]="config.labelTextRight"
+        [class.gray-label]="isGrouped"
+        >{{ config.label }}</label
+      >
+    </ng-container>
+
+    <input
+      class="form-element zt-d-block"
+      [value]="myTime || date | date : 'HH:mm'"
+      [class.moveIconLeft]="iconLeft"
+      [attr.placeholder]="config.placeholder"
+      [ngStyle]="{ 'background-image': 'url(' + iconBaseUrl + 'clock.png)' }"
+      readonly
+      (click)="showTime = !showTime; exportValue()"
+      [ngClass]="{ error: !isValid }"
+    />
+
+    <ngx-mat-timepicker
+      color="accent"
+      appendToInput="true"
+      [format]="24"
+      #picker
+    ></ngx-mat-timepicker>
+
+    <div class="popover zt-p-relative">
+      <div
+        class="popover-wrap zt-p-absolute"
+        *ngIf="showTime"
+        (change)="exportValue()"
+      >
+        <timepicker
+          [showMeridian]="false"
+          [arrowkeys]="false"
+          name="myTime"
+          id="myTime"
+          [minuteStep]="5"
+          [min]="min"
+          [max]="max"
+          [(ngModel)]="myTime"
+          (click)="exportValue()"
+          (isValid)="validate($event)"
+        ></timepicker>
+      </div>
+    </div>
+  </div>
+</div>

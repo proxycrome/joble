@@ -1,0 +1,11 @@
+.table-size-wrap {
+    .number {
+        padding: 5px 8px;
+        border-radius: 5px;
+        border: 1px solid transparent;
+        
+        &.currentSize {
+            border: 1px solid #F79521;
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<div class="race-container">
+  <div class="lanes">
+    <div *ngFor="let racer of racers" class="lane">
+      <div>
+        <div class="racer" [style.left.%]="racer.WeeklyPercentage">
+          <user-profile-avatar-two [imgUrl]="racer.CompanyLogo" [name]="racer.CompanyName" [height]="30" [width]="30"></user-profile-avatar-two>
+        </div>
+      </div>
+      <div class="trophies">
+        <img class="trophy" [src]="'assets/icons/ranks/rank' + racer.Rank + '.png'" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="finish-line"></div>
+</div>

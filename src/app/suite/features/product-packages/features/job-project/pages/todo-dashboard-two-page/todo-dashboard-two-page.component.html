@@ -1,0 +1,338 @@
+<div class="todo-dashboard-wrap">
+  <div class="top-bar">
+    <!-- <dashboard-topbar></dashboard-topbar> -->
+    <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    <!-- <add-project-topbar></add-project-topbar> -->
+  </div>
+
+  <div class="dashboard-content">
+    <div class="zt-mx-1 zt-my-2">
+      <div
+        class="title-container zt-d-grid align-items-center justify-content-between zt-gap-18 zt-fw-200 zt-mt-3"
+      >
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div
+              class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+              (click)="goBack()"
+            >
+              <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+            </div>
+
+            <div class="zt-fs-24 zt-t-nowrap zt-fw-600">To-Dos</div>
+          </div>
+        </div>
+
+        <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end">
+          <app-searchbox
+            placeHolder="Search for todos..."
+            (exportSearchTerm)="searchTodo($event)"
+            height="2.5rem"
+            [curvedBorder]="true"
+            borderRadius="8"
+          ></app-searchbox>
+
+          <ng-container *ngIf="isAdmin">
+            <app-searchbox-users
+              *ngIf="filterValue == 'All Todos'"
+              (selectUser)="loadTodobyUser($event)"
+            ></app-searchbox-users>
+            <div class="filterBy zt-d-flex zt-gap-10 align-items-center">
+              <!-- Filter By:  -->
+              <!-- <graph-select class="" [config]="{ placeholder:' Filter By', options: [
+                                    {name: 'All Todos', value: 'all-todos'},
+                                    {name: 'My Todos', value: 'my-todos'},
+                                ]}">
+                            </graph-select> -->
+
+              <div class="custom-select filter">
+                <div
+                  class="selected_container"
+                  (click)="toggleFilterDropdown()"
+                >
+                  <span>{{ filterValue }}</span>
+                  <mat-icon>keyboard_arrow_down</mat-icon>
+                </div>
+                <ul class="dropdown" *ngIf="isFilterDropdownOpen">
+                  <li
+                    *ngFor="let filter of todoFilterParams"
+                    [class.selected]="filter.name === filterValue"
+                    (click)="selectFilterValue(filter.name)"
+                  >
+                    {{ filter.name }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </ng-container>
+
+          <div
+            class="calendar-btn zt-d-flex justify-content-center align-items-center zt-fs-13 zt-gap-5 cursor-pointer"
+            (click)="goToCalendar()"
+          >
+            <span>View Calendar</span>
+            <i class="ri-eye-line zt-fs-16"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="zt-mt-1 zt-d-flex align-items-center" style="gap: 20px">
+        <!-- <div>
+                    <div class="zt-d-flex flex-row align-items-center month_selection" style="width: fit-content;">
+                        <img [src]="iconBaseUrl + 'calendar.svg'" width="15" height="15">
+                        <span>{{currentMonth}}</span>
+                        <mat-icon>keyboard_arrow_down</mat-icon>
+                        <select [(ngModel)]="currentMonth" (change)="updateMonth()">
+                            <option class="month_option" *ngFor="let month of allMonths" [value]="month.value">
+                                {{ month.value }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="month_selection-dropdown">
+                        <div *ngFor="let month of allMonths">{{month.value}}</div>
+                    </div>
+                </div> -->
+        <div class="custom-select">
+          <div class="selected_container" (click)="toggleType()">
+            <!-- <img [src]="iconBaseUrl + 'calendar.svg'" width="15" height="15"> -->
+            <span>{{ calType | titlecase }}</span>
+            <mat-icon>keyboard_arrow_down</mat-icon>
+          </div>
+          <ul class="dropdown" *ngIf="isDropdownOpen2">
+            <li
+              *ngFor="let month of allCalTypes"
+              [class.selected]="month === calType"
+              (click)="selectType(month); isDropdownOpen2 = false"
+            >
+              {{ month | titlecase }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="custom-select" *ngIf="calType != 'week'">
+          <div class="selected_container" (click)="toggleDropdown()">
+            <img [src]="iconBaseUrl + 'calendar.svg'" width="15" height="15" />
+            <span>{{ currentMonth || 'Select a month' }}</span>
+            <mat-icon>keyboard_arrow_down</mat-icon>
+          </div>
+          <ul class="dropdown" *ngIf="isDropdownOpen">
+            <li
+              *ngFor="let month of allMonths"
+              [class.selected]="month.value === currentMonth"
+              (click)="selectMonth(month.value)"
+            >
+              {{ month.value }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <ng-container *ngIf="calType != 'month'"></ng-container>
+      <app-horizontal-calendar
+        [CalendarType]="calType"
+        [dateCardWidth]="90"
+        [showToday]="true"
+        [displayTitle]="false"
+        [startDate]="startDate"
+        [onStart]="false"
+        (selectedDateEmitter)="onDateSelected($event)"
+      ></app-horizontal-calendar>
+
+      <div class="table-container zt-p-relative">
+        <div
+          class="tabs-wrap zt-d-flex justify-content-between align-items-center zt-py-1 zt-gap-10 zt-mt-2"
+        >
+          <div class="tabs zt-d-flex" tourAnchor="filter-todo">
+            <div
+              class="tab cursor-pointer"
+              (click)="selectTab('All')"
+              [class.selected]="selectedTab == 'All'"
+              (click)="selectedTab = 'All'"
+            >
+              All
+              <span
+                style="background-color: #969696; color: white"
+                *ngIf="!isFetchingTodoCount"
+                >{{ sumStatus() }}</span
+              >
+              <span
+                style="background-color: #f8f9fa; padding: 5px"
+                class="loader all_loader"
+                *ngIf="isFetchingTodoCount"
+              ></span>
+            </div>
+            <div
+              class="tab cursor-pointer"
+              (click)="selectTab('Todo')"
+              [class.selected]="selectedTab == 'Todo'"
+              (click)="selectedTab = 'Todo'"
+            >
+              Upcoming
+              <span
+                style="background-color: #f79521; color: white"
+                *ngIf="!isFetchingTodoCount"
+                >{{ isMe ? todoBadges.todo : todoBadgesGeneral.todo }}</span
+              >
+              <span
+                style="background-color: #f8f9fa; padding: 5px"
+                class="loader upcoming_loader"
+                *ngIf="isFetchingTodoCount"
+              ></span>
+            </div>
+            <div
+              class="tab cursor-pointer"
+              (click)="selectTab('In-Progress')"
+              [class.selected]="selectedTab == 'In-Progress'"
+              (click)="selectedTab = 'In-Progress'"
+            >
+              In-Progress
+              <span
+                style="background-color: #39a1f8; color: white"
+                *ngIf="!isFetchingTodoCount"
+                >{{
+                  isMe ? todoBadges.progress : todoBadgesGeneral.progress
+                }}</span
+              >
+              <span
+                style="background-color: #f8f9fa; padding: 5px"
+                class="loader inpogress_loader"
+                *ngIf="isFetchingTodoCount"
+              ></span>
+            </div>
+            <div
+              class="tab cursor-pointer"
+              (click)="selectTab('Overdue')"
+              [class.selected]="selectedTab == 'Overdue'"
+              (click)="selectedTab = 'Overdue'"
+            >
+              Overdue
+              <span
+                style="background-color: #d44333; color: white"
+                *ngIf="!isFetchingTodoCount"
+                >{{
+                  isMe ? todoBadges.overdue : todoBadgesGeneral.overdue
+                }}</span
+              >
+              <span
+                style="background-color: #f8f9fa; padding: 5px"
+                class="loader overdue_loader"
+                *ngIf="isFetchingTodoCount"
+              ></span>
+            </div>
+            <div
+              class="tab cursor-pointer"
+              (click)="selectTab('Completed')"
+              [class.selected]="selectedTab == 'Completed'"
+              (click)="selectedTab = 'Completed'"
+            >
+              Completed
+              <span
+                style="background-color: #0e8d45; color: white"
+                *ngIf="!isFetchingTodoCount"
+                >{{
+                  isMe ? todoBadges.completed : todoBadgesGeneral.completed
+                }}</span
+              >
+              <span
+                style="background-color: #f8f9fa; padding: 5px"
+                class="loader completed_loader"
+                *ngIf="isFetchingTodoCount"
+              ></span>
+            </div>
+          </div>
+
+          <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end">
+            <form-button
+              btnText="+ Create To-do"
+              tourAnchor="add-todo"
+              [solidBlue]="false"
+              routerLink="/suite/pkg/project/create-todo"
+            ></form-button>
+          </div>
+        </div>
+
+        <div
+          class="project-section zt-pb-1 todo_list-background"
+          *ngIf="fectedTodos.length; else noTodo"
+        >
+          <div class="todo_header-container">
+            <div class="todo_header">To-do Title</div>
+            <div class="todo_header">Tag</div>
+            <div class="todo_header">Status</div>
+            <div class="todo_header">Priority</div>
+            <div class="todo_header">Assignee</div>
+            <div class="todo_header">Duration</div>
+            <div></div>
+          </div>
+          <div
+            style="height: 50vh; overflow: auto"
+            #scrollContainer
+            (scroll)="scrollReload()"
+          >
+            <ng-container *ngFor="let todo of fectedTodos">
+              <div
+                class="line-container"
+                *ngIf="
+                  todo.StartDateAndTime == globalTime && todo.Id == globalId
+                "
+              >
+                <div class="circle"></div>
+                <div class="line"></div>
+              </div>
+              <todo-card-two
+                [todo]="todo"
+                [memberid]="memberid"
+                (reload)="initTenantUser($event)"
+              ></todo-card-two>
+            </ng-container>
+            <!-- 
+                        <div class="line-container" *ngIf="pendingAndInprogressTodo.length && overdueAndCompletedTodo.length">
+                            <div class="circle"></div>
+                            <div class="line"></div>
+                        </div> -->
+
+            <!-- <ng-container *ngFor="let todo of overdueAndCompletedTodo">
+                            <todo-card-two [todo]="todo" (reload)="initTenantUser($event)"></todo-card-two>
+                        </ng-container> -->
+          </div>
+
+          <div class="scroll-loader" *ngIf="todoLoading">
+            <mat-progress-spinner
+              mode="indeterminate"
+              color="primary"
+              diameter="14"
+            ></mat-progress-spinner>
+            <div>Loading...</div>
+          </div>
+          <!-- <div class="table-pagination" *ngIf="fectedTodos.length">
+                        <app-custom-paginator [currPage]="pageNumber" [length]="totalResults" [size]="pageSize"
+                            (page)="updatePageNumber($event)"></app-custom-paginator>
+                    </div> -->
+        </div>
+
+        <ng-template #noTodo>
+          <div
+            class="project-section zt-pb-1 zt-d-flex flex-column justify-content-center align-items-center zt-w-per-100 zt-h-200 zt-fs-17 zt-fs-18"
+          >
+            <div class="notodo-holder">
+              <img
+                style="height: 230px; width: 230px"
+                src="assets/images/jobtodo.gif"
+                alt=""
+              />
+            </div>
+            <div
+              class="text-center"
+              style="display: flex; flex-direction: column; align-items: center"
+            >
+              <p class="font-32"><b>You have no to-dos</b></p>
+              <p>Create a new to-do and track your productivity</p>
+              <!-- {{ statusParam.toLowerCase() !== 'todo' ? statusParam : 'Upcoming' }} Todos will display here -->
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

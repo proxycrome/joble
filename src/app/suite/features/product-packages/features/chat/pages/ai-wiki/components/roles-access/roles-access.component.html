@@ -1,0 +1,118 @@
+<div class="roles-panel">
+  <div class="panel-header">
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <div class="title-container">
+        <!-- Avatar -->
+        <div class="avatar-container">
+          <app-ai-wiki-avatar></app-ai-wiki-avatar>
+        </div>
+        <!-- Avatar -->
+
+        <!-- Chat Name -->
+        <div class="title-pane">
+          <p class="title zt-t-truncate">{{ title }}</p>
+          <p class="subtitle">{{ subtitle }}</p>
+        </div>
+        <!-- Chat Name -->
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center cta-pane"></div>
+  </div>
+  <div class="panel-body">
+    <div class="search-pane">
+      <app-searchbox
+        placeHolder="Search for a member to add"
+        [showSearchIcon]="false"
+        (exportSearchTerm)="search($event)"
+      ></app-searchbox>
+    </div>
+
+    <ng-container *ngIf="hasSelections">
+      <div
+        class="zt-d-flex justify-content-end zt-gap-10 align-items-center group-action-pane"
+      >
+        <p class="title">Quick Actions</p>
+        <button
+          type="button"
+          class="zt-btn"
+          (click)="updateAccessStatus(WikiMemberAccessStatus.Access)"
+        >
+          Access
+        </button>
+        <button
+          type="button"
+          class="zt-btn"
+          (click)="updateAccessStatus(WikiMemberAccessStatus.NoAccess)"
+        >
+          No Access
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- Menu -->
+    <div class="menu zt-d-flex justify-content-between align-items-center">
+      <div class="menu-header zt-d-flex align-items-center">
+        <form-checkbox
+          (changed)="toggleSelectAllMember()"
+          [checked]="isAllSelected"
+        >
+          <span class="title-text">SubAdmin</span>
+        </form-checkbox>
+      </div>
+
+      <app-nav-tab>
+        <ng-container *ngFor="let item of navItems">
+          <app-nav-tab-item
+            [active]="item.mode === selectedFilter"
+            (click)="selectFilter(item.mode)"
+          >
+            {{ item.name | titlecase }}
+          </app-nav-tab-item>
+        </ng-container>
+      </app-nav-tab>
+    </div>
+    <!-- Menu -->
+
+    <!-- Empty State -->
+    <div *ngIf="!hasMembers" class="empty-chat-container">
+      <app-chat-empty-state
+        message="Team members will show here"
+        [icon]="imageAssets + 'document.gif'"
+        [fontSize]="9"
+      ></app-chat-empty-state>
+    </div>
+    <!-- Empty State -->
+
+    <!-- Team Members -->
+    <ul class="member-list" [hidden]="!hasMembers" #scrollContainer>
+      <ng-container *ngFor="let member of members; trackBy: trackById">
+        <li>
+          <app-team-member
+            [member]="member"
+            [selected]="isMemberSelected(member)"
+            (selectChanged)="onSelectMember($event)"
+          ></app-team-member>
+        </li>
+      </ng-container>
+    </ul>
+    <!-- Team Members -->
+  </div>
+  <div class="panel-footer">
+    <button
+      type="button"
+      class="zt-btn zt-btn-sm zt-btn-outline-light"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      class="zt-btn zt-btn-sm zt-btn-outline-primary"
+      (click)="save()"
+    >
+      Done
+    </button>
+  </div>
+</div>

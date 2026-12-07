@@ -1,0 +1,82 @@
+<!-- <hr />
+<div class="page-wrapper zt-my-1">
+  <p class="text-18">AI ACTIONS</p>
+
+  <div class="tab-container zt-d-flex zt-gap-10 zt-mb-1">
+    <div class="tab-list active"><span>All</span></div>
+    <div class="tab-list"><span>To-Do</span></div>
+    <div class="tab-list"><span>Meetings</span></div>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="actionList; else emptyAction">
+      <div class="ai-actions zt-gap-30">
+        <ng-container *ngFor="let action of actionList | slice : 0 : 4">
+          <app-ai-action-cards [action]="action"></app-ai-action-cards>
+        </ng-container>
+      </div>
+    </div>
+
+    <ng-template #emptyAction></ng-template>
+  </div>
+</div> -->
+<hr />
+<div class="page-wrapper zt-my-1">
+  <p class="text-18">NOTES</p>
+  <div class="zt-d-flex justify-content-between align-items-center">
+    <div class="tab-container zt-d-flex zt-gap-10 zt-mb-1">
+      <ng-container *ngFor="let tab of noteTabs">
+        <div
+          class="tab-list"
+          role="tab"
+          [class.active]="activeNoteTab === tab.mode"
+          (click)="selectNoteTab(tab.mode)"
+        >
+          <span>{{ tab.title }}</span>
+        </div>
+      </ng-container>
+    </div>
+    <div>
+      <button class="action-button primary" role="button">
+        <span>Generate Meeting Notes</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="notes.length > 0; else emptyNotes">
+      <ng-container *ngFor="let note of notes">
+        <div class="zt-mb-1">
+          <ng-container *ngIf="note.AINote">
+            <app-ai-note-cards
+              [note]="note.AINote"
+              [title]="meetingName"
+              [rtcID]="rtcID"
+            ></app-ai-note-cards>
+          </ng-container>
+
+          <ng-container *ngIf="note.MeetingNote">
+            <app-meeting-note-card
+              [note]="note.MeetingNote"
+            ></app-meeting-note-card>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+
+    <ng-template #emptyNotes>
+      <div class="empty zt-d-flex justify-content-center align-items-center">
+        <div>
+          <img
+            style="max-width: 175px; max-height: 175px"
+            [src]="imgBaseUrl + 'edit-note.gif'"
+            alt=""
+          />
+          <p>
+            To generate meeting notes, please click on generate meeting notes
+          </p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

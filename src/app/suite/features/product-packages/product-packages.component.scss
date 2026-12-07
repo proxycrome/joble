@@ -1,0 +1,171 @@
+.pause-play {
+    border: 1px solid white;
+    display: flex;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+
+    i {
+        font-size: 20px;
+        cursor: pointer;
+    }
+}
+
+.timer-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 20em;
+    box-shadow: 0 0 8px 1px #ebebeb;
+    position: relative;
+
+    .minimize {
+        font-size: 16px;
+        border: 1px solid #898384;
+        color: #898384;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .mini-img {
+        cursor: pointer;
+        height: 20px;
+        width: 20px;
+    }
+
+    .dur {
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .spinner-bkg {
+        width: 200px;
+    }
+
+    .spinner {
+        height: 200px;
+        width: 200px;
+        position: absolute;
+        top: -4px;
+        left: -4px;
+    }
+
+    .time {
+        font-size: 24px;
+        font-weight: 600;
+        padding: 10px;
+        border-radius: 12px;
+        position: absolute;
+        top: 72px;
+        margin: auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .time-mini {
+        font-size: 24px;
+        font-weight: 600;
+        color: #9f40ff;
+
+        &.red {
+            color: #d44333 !important;
+        }
+    }
+
+    .time-name {
+        font-size: 14px;
+        font-weight: 500;
+        overflow-wrap: break-word;
+        width: 10em;
+        // text-align: center;
+        line-height: 1.5;
+
+        &.mini {
+            width: fit-content !important;
+        }
+    }
+
+    .mini-but {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .but-sect {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        width: 90%;
+
+        &.mini {
+            justify-content: flex-end !important;
+            width: 50% !important;
+        }
+
+        .but {
+            color: #596780;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 0.5px solid #c3d4e9;
+            border-radius: 20px;
+            padding: 10px 20px;
+
+            &.pause {
+                padding: 5px 20px;
+            }
+
+            &.stop {
+                border: none;
+                border-radius: 20px;
+                background-color: #d44333 !important;
+                color: white !important;
+                display: flex;
+                padding: 5px 10px;
+                align-items: center;
+            }
+
+            &.play {
+                padding: 5px 20px;
+            }
+        }
+    }
+}
+
+// ::ng-deep mat.progress-spinner-overrides {
+//     active-indicator-color: #9f40ff;
+//     active-indicator-width: 8;
+// }
+
+::ng-deep .spinner {
+    .timer-progress {
+        .mat-mdc-progress-spinner {
+            --mdc-circular-progress-active-indicator-color: #9f40ff !important;
+        }
+    }
+
+    .timer-progress-red {
+        .mat-mdc-progress-spinner {
+            --mdc-circular-progress-active-indicator-color: #d44333 !important;
+        }
+    }
+
+    .mat-mdc-progress-spinner .mdc-circular-progress__determinate-circle,
+    .mat-mdc-progress-spinner .mdc-circular-progress__indeterminate-circle-graphic {
+        stroke-width: 12px !important;
+        stroke-linecap: round;
+    }
+}

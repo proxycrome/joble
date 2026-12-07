@@ -1,0 +1,36 @@
+
+:host {
+    z-index: 4;
+}
+select {
+    outline: none;
+    padding: 4px 8px;
+    border: none;
+    background-color: #eee;
+    font-size: 13px;
+
+}
+
+.pag-btn {
+    color: #797979;
+    background: #FFFFFF;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 4px;
+    padding: 4px 12px;
+    border: 1px solid #eeeeee87;
+    
+    &.selected {
+        background: #07C0EA;
+        color: white;
+        border: 1px solid #07C0EA;
+    }
+}
+
+.prev, .next {
+    background: #FFFFFF;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 4px;
+    padding: 0px 6px;
+    font-size: 18px;
+    border: 1px solid #eeeeee87;
+}

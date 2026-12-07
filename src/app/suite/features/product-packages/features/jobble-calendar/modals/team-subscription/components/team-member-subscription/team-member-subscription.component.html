@@ -1,0 +1,31 @@
+<div class="list align-items-center">
+  <div class="topic">{{ member.FirstName }} {{ member.LastName }}</div>
+  <div class="zt-d-flex align-items-center">
+    <div
+      class="subscribe-btn zt-d-flex zt-gap-5 align-items-center"
+      [class.activated]="isSubscribed"
+      (click)="toggleSubscription()"
+    >
+      <span>{{ labelText }}</span>
+    </div>
+
+    <div class="zt-ml-1 zt-d-flex align-items-center color-picker-pane">
+      <div
+        class="zt-d-flex align-items-center zt-gap-5"
+        role="button"
+        (click)="colorPicker.click()"
+      >
+        <span>Choose color</span>
+        <img [src]="iconBaseUrl + 'chevron-down.svg'" alt="" />
+      </div>
+      <input
+        type="color"
+        #colorPicker
+        name="favcolor"
+        [(ngModel)]="color"
+        class="color-picker"
+        (input)="onColorChange()"
+      />
+    </div>
+  </div>
+</div>

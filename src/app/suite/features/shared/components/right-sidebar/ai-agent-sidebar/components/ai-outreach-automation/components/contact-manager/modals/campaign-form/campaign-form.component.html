@@ -1,0 +1,172 @@
+<div class="dialog-body" [formGroup]="campaignForm">
+  <div class="contact-form-control">
+    <span>
+      <span class="icon">
+        <app-svg-icon [icon]="'people'" [size]="15"></app-svg-icon>
+      </span>
+    </span>
+    <input
+      type="text"
+      autocomplete="off"
+      [value]="data.contactIds.length + ' contacts'"
+      [readOnly]="true"
+    />
+  </div>
+
+  <div
+    class="contact-form-control"
+    [class.error]="fc.name.touched && fc.name.invalid"
+  >
+    <span>
+      <span class="icon">
+        <app-svg-icon [icon]="'receipt'" [size]="15"></app-svg-icon>
+      </span>
+    </span>
+    <input
+      type="text"
+      placeholder="Name of campaign"
+      autocomplete="off"
+      formControlName="name"
+    />
+  </div>
+
+  <div
+    class="contact-form-control"
+    [class.error]="fc.language.touched && fc.language.invalid"
+    [matMenuTriggerFor]="languageMenu"
+  >
+    <span>
+      <span class="icon">
+        <app-svg-icon [icon]="'globe'" [size]="15"></app-svg-icon>
+      </span>
+    </span>
+
+    <input
+      type="text"
+      placeholder="Language"
+      autocomplete="off"
+      readonly="true"
+      formControlName="language"
+    />
+
+    <span [style.color]="'#8F90A6'">
+      <app-svg-icon [icon]="'chevron-down'" [size]="15"></app-svg-icon>
+    </span>
+  </div>
+
+  <div
+    class="contact-form-control"
+    [class.error]="fc.voice.touched && fc.voice.invalid"
+    [matMenuTriggerFor]="voiceMenu"
+  >
+    <span>
+      <span class="icon">
+        <app-svg-icon [icon]="'voice-circle'" [size]="15"></app-svg-icon>
+      </span>
+    </span>
+
+    <input
+      type="text"
+      placeholder="Preferred Voice AI"
+      autocomplete="off"
+      readonly="true"
+      [value]="selectedVoice ?? ''"
+    />
+
+    <span [style.color]="'#8F90A6'">
+      <app-svg-icon [icon]="'chevron-down'" [size]="15"></app-svg-icon>
+    </span>
+  </div>
+
+  <div
+    class="contact-form-control"
+    [class.error]="fc.pitch.touched && fc.pitch.invalid"
+  >
+    <span class="align-self-start">
+      <span class="icon">
+        <app-svg-icon [icon]="'comment-dot'" [size]="15"></app-svg-icon>
+      </span>
+    </span>
+    <textarea
+      placeholder="Sales pitch (5000 words max)"
+      [rows]="10"
+      formControlName="pitch"
+    ></textarea>
+  </div>
+  <div class="zt-d-flex justify-content-end">
+    <button
+      class="zt-btn upload-btn zt-d-flex align-items-center justify-content-center zt-gap-5"
+      (click)="fileUploader.click()"
+    >
+      <app-svg-icon [icon]="'export'" [size]="15"></app-svg-icon>
+      <span>Or Upload document</span>
+    </button>
+  </div>
+
+  <div class="zt-d-flex justify-content-between zt-gap-10" *ngIf="attachment">
+    <app-file-card
+      [file]="{
+        filename: attachment.name,
+        originalname: attachment.name,
+        size: attachment.size,
+        type: attachment.type,
+        url: fileUrl || '',
+      }"
+      [showDownload]="false"
+      class="zt-w-per-100"
+    ></app-file-card>
+    <button class="zt-btn delete-btn" type="button" (click)="deleteFile()">
+      <app-svg-icon [icon]="'trash-alt'"></app-svg-icon>
+    </button>
+  </div>
+</div>
+<div class="dialog-footer">
+  <ng-container *ngIf="processing; else createBtn">
+    <mat-spinner [mode]="'indeterminate'" [diameter]="22"></mat-spinner>
+  </ng-container>
+</div>
+
+<!-- Upload File -->
+<input
+  type="file"
+  [multiple]="false"
+  [accept]="allowedFiles"
+  [hidden]="true"
+  (change)="onSelectFile($event)"
+  #fileUploader
+/>
+<!-- Upload File -->
+
+<!-- Menu -->
+<mat-menu #languageMenu="matMenu" class="campaign-form-select-menu">
+  <button
+    mat-menu-item
+    *ngFor="let lang of languages"
+    (click)="fc.language.patchValue(lang)"
+  >
+    <span>{{ lang }}</span>
+  </button>
+</mat-menu>
+
+<mat-menu #voiceMenu="matMenu" class="campaign-form-select-menu">
+  <button
+    mat-menu-item
+    *ngFor="let voice of voices"
+    (click)="fc.voice.patchValue(voice.value)"
+  >
+    <span>{{ voice.title }}</span>
+  </button>
+</mat-menu>
+<!-- Menu -->
+
+<!-- Templates -->
+<ng-template #createBtn>
+  <button
+    class="zt-btn zt-btn-outline-primary"
+    type="button"
+    (click)="create()"
+  >
+    Create Group
+  </button>
+</ng-template>
+<!-- Templates -->

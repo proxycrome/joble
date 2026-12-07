@@ -1,0 +1,90 @@
+<ng-template #proposalActionTemplate>
+  <ng-container *ngIf="proposal && isOwner">
+    <ng-container *ngIf="isFullscreen; else shortActionTemplate">
+      <div
+        class="zt-d-flex justify-content-between zt-my-1 align-items-center action-full"
+      >
+        <div class="zt-d-flex zt-gap-5 align-items-center">
+          <ng-container *ngIf="proposer">
+            <app-meeting-team-member-avatar
+              [teamMemberName]="proposerName"
+              [teamMemberImg]="proposer.ProfilePictureUrl"
+              [teamMemberAvatarText]="proposerName.substring(0, 1)"
+              [dimension]="40"
+            ></app-meeting-team-member-avatar>
+          </ng-container>
+          <span class="faint-blue date">
+            {{
+              proposal.NewProposedStartDateAndTime | date : 'd MMMM y, h:mma'
+            }}&nbsp;-&nbsp;{{
+              proposal.NewProposedEndDateAndTime | date : 'h:mma'
+            }}
+          </span>
+        </div>
+
+        <div class="zt-d-flex zt-gap-10">
+          <ng-container *ngIf="processing; else actionTemplate">
+            <mat-progress-spinner
+              [mode]="'indeterminate'"
+              [diameter]="22"
+            ></mat-progress-spinner>
+          </ng-container>
+
+          <ng-template #actionTemplate>
+            <button
+              [attr.data-proposal]="proposal.Id"
+              class="zt-btn cta-success"
+              type="button"
+              (click)="acceptProposal($event)"
+            >
+              <img
+                [src]="iconBaseUrl + 'check-success.svg'"
+                width="24"
+                height="24"
+                alt=""
+                draggable="false"
+              />
+            </button>
+            <button
+              [attr.data-proposal]="proposal.Id"
+              class="zt-btn cta-danger"
+              type="button"
+              (click)="rejectProposal($event)"
+            >
+              <img
+                [src]="iconBaseUrl + 'close-danger.svg'"
+                width="24"
+                height="24"
+                alt=""
+                draggable="false"
+              />
+            </button>
+          </ng-template>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-template>
+
+<!-- Templates -->
+<ng-template #shortActionTemplate>
+  <div class="zt-d-flex zt-gap-2 action-short">
+    <button
+      [attr.data-proposal]="proposal?.Id"
+      type="button"
+      class="zt-btn cta-btn"
+      (click)="acceptProposal($event)"
+    >
+      Accept
+    </button>
+    <button
+      [attr.data-proposal]="proposal?.Id"
+      type="button"
+      class="zt-btn cta-btn cta-btn-danger"
+      (click)="rejectProposal($event)"
+    >
+      Decline
+    </button>
+  </div>
+</ng-template>
+<!-- Templates -->

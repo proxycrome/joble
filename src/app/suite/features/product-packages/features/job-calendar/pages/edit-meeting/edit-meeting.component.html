@@ -1,0 +1,407 @@
+<div *ngIf="pageReady$ | async" class="w-full zt-py-5">
+  <div class="zt-d-flex w-full flex-column zt-mb-1">
+    <div class="zt-d-flex align-items-start">
+      <button class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()">
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </button>
+      <div class="zt-d-flex flex-column zt-pl-1">
+        <h1 class="zt-fs-28 flex-1">Edit Meeting</h1>
+        <p class="zt-mt-05">
+          Edit meeting in your scedule like a meeting or interview. Event is
+          automatically saved in your schedule
+        </p>
+      </div>
+    </div>
+  </div>
+  <form class="zt-p-1 creating-meeting-form-wrapper zt-pt-3 zt-fw-400 zt-d-grid zt-column-gap-40 zt-row-gap-10"
+    [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="zt-p-1">
+      <div class="zt-d-flex flex-column">
+        <h2>Meeting details</h2>
+        <form-input [config]="{
+            label: 'Meeting Name',
+            placeholder: '',
+            value: form.get('name')?.value
+          }" (fieldValue)="updateFormValue('name', $event)"></form-input>
+        <div class="">
+          <label class="zt-d-block zt-mb-033">Meeting date and time</label>
+
+          <div class="group-fields zt-d-grid zt-column-gap-40">
+            <!-- <form-datepicker
+              [config]="{
+                label: 'Date',
+                placeholder: ''
+              }"
+              [isGrouped]="true"
+              [myDateValue]="startDate"
+              (fieldValue)="updateFormValue('startDate', $event)"
+            ></form-datepicker> -->
+            <mat-form-field appearance="outline" class="zt-w-per-100">
+              <input matInput autocomplete="off" formControlName="startDate" [min]="maxDate"
+                (dateChange)="setTimeDate($event)" [matDatepicker]="picker">
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="zt-mb-1">
+          <div class="group-fields zt-d-grid zt-column-gap-40">
+            <form-timepicker [config]="{
+                step: 1,
+                label: 'Start Time',
+                placeholder: ''
+              }" [isGrouped]="true" (fieldValue)="updateFormValue('startTime', $event)"
+              [myTime]="startDate"></form-timepicker>
+            <form-timepicker [config]="{
+                step: 1,
+                label: 'End Time',
+                placeholder: '',
+                labelTextRight: true
+              }" [isGrouped]="true" (fieldValue)="updateFormValue('endTime', $event)"
+              [myTime]="endDate"></form-timepicker>
+          </div>
+          <div *ngIf="
+              ((form?.get('startTime')?.errors
+                | getFormError : 'durationInvalid') ||
+                (form?.get('endTime')?.errors
+                  | getFormError : 'durationInvalid')) &&
+              !meetingDuration
+            " class="w-full error-text">
+            <em>Start Date must be before End Date</em>
+          </div>
+          <div class="w-full" *ngIf="meetingDuration">
+            <label class="zt-d-block zt-mb-033">Meeting duration -
+              <b>{{ meetingDuration | duration | titlecase }}</b>
+            </label>
+          </div>
+        </div>
+        <div *ngIf="meetingFrequencies$ | async as meetingFrequencies">
+          <label class="zt-d-block zt-mb-033" for="radiogroup" id="meeting_frequency_label">Meeting frequency</label>
+          <div role="radiogroup" aria-labelledby="meeting_frequency_label" class="radio-group-wrapper">
+            <button *ngFor="let frequency of meetingFrequencies" type="button" role="radio" class="radio-group-button"
+              [ngClass]="{
+                selected: frequency.id === form.get('meetingFrequency')?.value
+              }" [attr.aria-checked]="
+                frequency.id === form.get('meetingFrequency')?.value
+              " tabindex="0" (click)="updateMeetingFreqFormValue(frequency.id)">
+              {{ frequency.title }}
+            </button>
+            <button mat-button #frequencyMenuTrigger="matMenuTrigger" [matMenuTriggerFor]="addMeetFrequencyMenu"
+              type="button" role="radio" class="radio-group-button" [ngClass]="{
+                selected:
+                  customMeetingFrequency &&
+                  customMeetingFrequency === form.get('meetingFrequency')?.value
+              }" [attr.aria-checked]="
+                customMeetingFrequency &&
+                customMeetingFrequency === form.get('meetingFrequency')?.value
+              " tabindex="0">
+              <ng-container *ngIf="customMeetingFrequency">
+                {{ customMeetingFrequency }}
+              </ng-container>
+              <ng-container *ngIf="!customMeetingFrequency">
+                <img height="24" width="24" src="{{ iconBaseUrl }}add.svg" alt="more actions" />
+              </ng-container>
+            </button>
+
+            <mat-menu class="meeting-frequency-menu-options creating-meeting-menu-options"
+              #addMeetFrequencyMenu="matMenu" [hasBackdrop]="false">
+              <div class="zt-d-flex flex-column popup-view" (click)="$event.stopPropagation(); $event.preventDefault()"
+                [formGroup]="customMeetingFreqencyForm">
+                <div class="zt-d-flex zt-mb-033 justify-content-between align-items-center zt-mb-1 zt-pb-05 zt-pt-1">
+                  <span class="title">Custom Occurence</span>
+                </div>
+                <div class="flex-1 zt-mb-1">
+                  <div class="zt-d-flex zt-flex-wrap align-items-center zt-mb-05 zt-pb-1">
+                    <span class="zt-mr-033"> Repeat every </span>
+                    <mat-form-field class="zt-mr-033" appearance="fill">
+                      <input matInput type="number" min="1" step="1" formControlName="repeatDuration" />
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <mat-select formControlName="repeatDurationType">
+                        <mat-option *ngFor="let duration of durationType" [value]="duration"
+                          class="meeting-form-mat-option">{{ duration }}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="zt-d-flex flex-column zt-pb-1 zt-mb-05">
+                    <span class="zt-mb-05"> Repeat on </span>
+                    <div class="zt-d-flex flex-wrap w-full">
+                      <button *ngFor="let day of durationDays" class="btn-select-day" type="button" [ngClass]="{
+                          selected: repeatDays && repeatDays.includes(day)
+                        }" (click)="updateCustomMeetingDay(day)">
+                        {{ day | slice : 0 : 1 }}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="zt-d-flex flex-column zt-pb-1 zt-mb-05">
+                    <span class="zt-mb-05"> Ends </span>
+                    <mat-radio-group class="zt-d-flex flex-column" color="primary">
+                      <mat-radio-button [value]="repeatEndTypeNever" [checked]="
+                          repeatEndTypeNever ===
+                          customMeetingFreqencyForm.get('repeatEndType')?.value
+                        " (click)="setRepeatEndType(repeatEndTypeNever)">
+                        <span>Never</span>
+                      </mat-radio-button>
+                      <mat-radio-button [value]="repeatEndTypeOn" [checked]="
+                          repeatEndTypeOn ===
+                          customMeetingFreqencyForm.get('repeatEndType')?.value
+                        " (click)="setRepeatEndType(repeatEndTypeOn)">
+                        <div class="zt-d-flex flex-1 justify-content-between align-items-center">
+                          <span class="zt-mr-1">On</span>
+                          <mat-form-field>
+                            <input matInput [matDatepicker]="picker" type="text" formControlName="repeatEndOn" />
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                          </mat-form-field>
+                        </div>
+                      </mat-radio-button>
+                      <mat-radio-button [value]="repeatEndTypeAfter" [checked]="
+                          repeatEndTypeAfter ===
+                          customMeetingFreqencyForm.get('repeatEndType')?.value
+                        " (click)="setRepeatEndType(repeatEndTypeAfter)">
+                        <div class="zt-d-flex flex-1 justify-content-between align-items-center">
+                          <span class="zt-mr-1">After</span>
+                          <mat-form-field>
+                            <input matInput type="number" min="1" formControlName="repeatAfter" />
+                            <span class="zt-pr-1" matSuffix> Occurence </span>
+                          </mat-form-field>
+                        </div>
+                      </mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+                <div class="flex-1">
+                  <div class="zt-d-flex justify-content-end align-items-center">
+                    <button type="button" class="footer-btn cancel" (click)="frequencyMenuTrigger.closeMenu()">
+                      Cancel
+                    </button>
+                    <button type="submit" class="footer-btn" (click)="
+                        submitCustomMeetingForm();
+                        frequencyMenuTrigger.closeMenu()
+                      ">
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </mat-menu>
+          </div>
+        </div>
+
+        <!-- <form-input [config]="{
+            label: 'Meeting location',
+            placeholder: '',
+            value: form.get('location')?.value
+          }" (fieldValue)="updateFormValue('location', $event)"></form-input> -->
+        <!-- <div>
+          <div class="label">Meeting Location</div>
+          <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+            <input type="text" placeholder="Enter Country" matInput formControlName="location" [matAutocomplete]="auto">
+            <mat-autocomplete #auto="matAutocomplete">
+              <mat-option *ngFor="let option of filteredOptions | async; track option"
+                [value]="option.Name">{{option.Name}}</mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div> -->
+        <div>
+          <div class="label">Meeting Location</div>
+          <app-form-location [initial]="form.get('location')?.value" (fieldValue)="form.get('location')?.setValue($event)"></app-form-location>
+        </div>
+      </div>
+    </div>
+    <div class="zt-p-1">
+      <div class="zt-d-flex flex-column">
+        <h2>Add Attendees</h2>
+        <div *ngIf="teamMembers$" class="team-member-section">
+          <label class="zt-d-block" for="radiogroup" id="notify_label">Team members</label>
+          <div class="zt-d-flex w-full" *ngIf="teamMembers$ | async as teamMembers" [ngClass]="{
+              'justify-content-between align-items-center':
+                selectedTeamMembersId.length || externalTeamMembersId.length
+            }">
+            <div class="selected-team-members zt-d-flex flex-wrap flex-1">
+              <ng-container *ngFor="let member of selectedTeamMembers">
+                <app-meeting-team-member-avatar class="selected-team-member" [teamMemberName]="member.name"
+                  [teamMemberImg]="member.photoURL" [teamMemberAvatarText]="member.avatarText"
+                  [dimension]="45"></app-meeting-team-member-avatar>
+              </ng-container>
+              <ng-container *ngIf="externalTeamMembers && externalTeamMembers.length">
+                <app-meeting-team-member-avatar *ngFor="let member of externalTeamMembers"
+                  class="selected-team-member" [teamMemberName]="member" [teamMemberAvatarText]="member.substr(0,1)"
+                  [dimension]="45"></app-meeting-team-member-avatar>
+              </ng-container>
+            </div>
+            <button class="team-member-filter-menu-btn" mat-icon-button (click)="selectMembers()" type="button" 
+              [ngStyle]="{
+                'width':
+                  selectedTeamMembersId.length || externalTeamMembersId.length ? 'fit-content' : '100%'
+              }">
+              <img height="24" width="24" src="{{ iconBaseUrl }}chevron-down.svg" alt="more actions" />
+              <!-- <span class="add-icon">+</span> -->
+            </button>
+            <mat-menu class="team-member-filter-menu-options creating-meeting-menu-options" #meetingFilterMenu="matMenu"
+              [hasBackdrop]="false">
+              <div class="zt-d-flex flex-column popup-view" (click)="$event.stopPropagation(); $event.preventDefault()">
+                <div class="zt-d-flex zt-mb-033 justify-content-between align-items-center zt-mb-1 zt-pb-05">
+                  <span>Team members</span>
+                  <button type="button" class="close-btn" >
+                    <img height="24" width="24" src="{{ iconBaseUrl }}x-close.svg" alt="more actions" />
+                  </button>
+                </div>
+                <div class="flex-1 zt-mb-1">
+                  <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Invite team member</mat-label>
+                    <input matInput placeholder="Email" #externalTeamMember (keydown.enter)="
+                        addExternalTeamMember(externalTeamMember)
+                      " />
+                    <button class="add-external-team-memeber-btn" type="button" matSuffix
+                      (click)="addExternalTeamMember(externalTeamMember)">
+                      Add
+                    </button>
+                  </mat-form-field>
+                </div>
+                <div class="flex-1 zt-mb-1">
+                  <app-searchbox placeHolder="Search for team member"
+                    (exportSearchTerm)="onSearchTeamMembers($event)"></app-searchbox>
+                </div>
+                <div *ngIf="teamMembers.length" class="flex-1">
+                  <div class="zt-d-flex flex-column">
+                    <button *ngFor="let member of teamMembers" mat-menu-item class="team-member"
+                      (click)="selectTeamMember(member, $event)">
+                      <input type="checkbox" [checked]="selectedTeamMembersId.includes(member.id)" />
+                      <app-meeting-team-member-avatar class="team-member-avatar" [teamMemberName]="member.name"
+                        [teamMemberImg]="member.photoURL" [teamMemberAvatarText]="member.avatarText" [showTip]="false"
+                        style="--team-member-avatar-font-size: 1rem"></app-meeting-team-member-avatar>
+                      <span class="zt-d-flex flex-column">
+                        <span class="team-member-name">{{ member.name }}</span>
+                        <span class="team-member-email">{{
+                          member.email
+                          }}</span>
+                      </span>
+                    </button>
+                    <div *ngIf="externalTeamMembersId.length" class="zt-d-flex flex-column w-full">
+                      <div *ngFor="let member of externalTeamMembersId"
+                        class="zt-d-flex flex-row align-items-center zt-mb-033">
+                        <button class="delete-external-team-member" (click)="removeExternalTeamMember(member)">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                        <span class="external-team-member-name">{{
+                          member
+                          }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </mat-menu>
+          </div>
+        </div>
+        <div *ngIf="meetingNotificatonTimes$ | async as meetingNotificatonTimes">
+          <label class="zt-d-block zt-mb-033" for="radiogroup" id="notify_label">Notify me before meeting</label>
+          <div role="radiogroup" aria-labelledby="notify_label" class="radio-group-wrapper">
+            <button *ngFor="let meetingNotificatonTime of meetingNotificatonTimes" type="button" role="radio"
+              class="radio-group-button" [ngClass]="{
+                selected:
+                  meetingNotificatonTime.value ===
+                  form.get('meetingNotificatonTime')?.value
+              }" [attr.aria-checked]="
+                meetingNotificatonTime.value ===
+                form.get('meetingNotificatonTime')?.value
+              " tabindex="0" (click)="
+                updateMeetingNotificationFormValue(meetingNotificatonTime.value)
+              ">
+              {{ meetingNotificatonTime.title }}
+            </button>
+            <button mat-button #notificatonTimeMenuTrigger="matMenuTrigger"
+              [matMenuTriggerFor]="addMeetNotificatonTimeMenu" type="button" role="radio" class="radio-group-button"
+              [ngClass]="{
+                selected:
+                  customNotifyMe &&
+                  customNotifyMe === form.get('meetingNotificatonTime')?.value
+              }" [attr.aria-checked]="
+                customNotifyMe &&
+                customNotifyMe === form.get('meetingNotificatonTime')?.value
+              " tabindex="0">
+              <ng-container *ngIf="customNotifyMe">
+                {{ customNotifyMe }}
+              </ng-container>
+              <ng-container *ngIf="!customNotifyMe">
+                <img height="24" width="24" src="{{ iconBaseUrl }}add.svg" alt="more actions" />
+              </ng-container>
+            </button>
+
+            <mat-menu class="meeting-frequency-menu-options creating-meeting-menu-options"
+              #addMeetNotificatonTimeMenu="matMenu" [hasBackdrop]="false">
+              <div class="zt-d-flex flex-column popup-view" (click)="$event.stopPropagation(); $event.preventDefault()"
+                [formGroup]="customMeetingNotifacationForm">
+                <div class="zt-d-flex zt-mb-033 justify-content-between align-items-center zt-mb-1 zt-pb-05 zt-pt-1">
+                  <span class="title">Custom Notification</span>
+                </div>
+                <div class="flex-1 zt-mb-1">
+                  <div class="zt-d-flex zt-flex-wrap align-items-center zt-mb-05 zt-pb-1">
+                    <mat-form-field class="zt-mr-033" appearance="fill">
+                      <input matInput type="number" min="1" step="1" formControlName="duration" />
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                      <mat-select formControlName="type">
+                        <mat-option *ngFor="let duration of notificationType" class="meeting-form-mat-option"
+                          [value]="duration.type | titlecase">{{ duration.type | titlecase }}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="flex-1">
+                  <div class="zt-d-flex justify-content-end align-items-center">
+                    <button type="button" class="footer-btn cancel" (click)="notificatonTimeMenuTrigger.closeMenu()">
+                      Cancel
+                    </button>
+                    <button type="submit" class="footer-btn" (click)="
+                        submitCustomNotificationForm();
+                        notificatonTimeMenuTrigger.closeMenu()
+                      ">
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </mat-menu>
+          </div>
+        </div>
+        <div>
+          <label class="zt-d-block">Notify guests through</label>
+
+          <div class="zt-d-flex flex-wrap">
+            <button type="button" class="notification-type-btn zt-mr-3 zt-my-05" [ngClass]="{
+                selected: notificationChannels.includes('Calendar')
+              }" (click)="updateNotificationMean('Calendar')">
+              <img src="{{ iconBaseUrl }}calendar.svg" alt="calendar mean of notification" class="zt-mr-05" height="40"
+                width="40" />
+              <span class="zt-mr-05">Calendar</span>
+            </button>
+            <button type="button" class="notification-type-btn zt-mr-3 zt-my-05" [ngClass]="{
+                selected: notificationChannels.includes('Email')
+              }" (click)="updateNotificationMean('Email')">
+              <img src="{{ iconBaseUrl }}email.svg" alt="calendar mean of notification" class="zt-mr-05" height="40"
+                width="40" />
+              <span class="zt-mr-05">Email</span>
+            </button>
+          </div>
+        </div>
+        <div class="swicth-wrapper">
+          <div class="zt-d-flex flex-column">
+            <label for="">Make Meeting Private</label>
+            <span>Only those you invite will be able to attend the Meeting</span>
+          </div>
+
+          <app-switch class="meeting-switch" (switchStateEmitter)="updateFormValue('isPrivate', $event)"></app-switch>
+        </div>
+        <div class="zt-d-flex justify-content-center">
+          <button type="submit" class="btn-create-meeting">
+            Update Meeting
+            <div *ngIf="processing" class="spinner-border" role="status"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

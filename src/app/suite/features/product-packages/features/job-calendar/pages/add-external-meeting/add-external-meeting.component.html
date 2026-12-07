@@ -1,0 +1,57 @@
+<div class="w-full zt-py-5" class="external-meeting-page">
+  <div class="zt-d-flex w-full flex-column zt-mb-1">
+    <div class="zt-d-flex align-items-start">
+      <button
+        class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()"
+      >
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </button>
+      <div class="zt-d-flex flex-column zt-pl-1">
+        <h1 class="zt-fs-28 flex-1">Create External Meeting</h1>
+      </div>
+    </div>
+  </div>
+  <form class="zt-p-2 zt-pt-3 zt-fw-400 zt-d-flex flex-column zt-mb-3">
+    <div style="max-width: 80%">
+      <div class="zt-py-1">
+        <h2>Meeting Details</h2>
+        <p>Enter the details of this meeting</p>
+        <div class="zt-mb-1">
+          <form-input
+            [config]="{ label: 'Meeting Name', placeholder: '' }"
+            (fieldValue)="updateFormValue('name', $event)"
+          ></form-input>
+        </div>
+        <div class="zt-mb-1">
+          <form-input
+            [config]="{ label: 'Location', placeholder: '' }"
+            (fieldValue)="updateFormValue('name', $event)"
+          ></form-input>
+        </div>
+        <div class="zt-mb-1">
+          <form-input
+            [config]="{ label: 'Description', placeholder: '' }"
+            (fieldValue)="updateFormValue('name', $event)"
+          ></form-input>
+        </div>
+      </div>
+      <div class="zt-py-1">
+        <h2>Schedule Details</h2>
+        <p>
+          Select from your existing schedule or create custom hours for this
+          meeting
+        </p>
+        <div class="zt-mb-1 content-border">
+          <graph-date
+            groupLabel="ssssss"
+            [config]="{
+              labelTextRight: true,
+              placeholder: 'click to select date'
+            }"
+          ></graph-date>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

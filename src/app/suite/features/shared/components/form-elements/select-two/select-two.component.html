@@ -1,0 +1,31 @@
+<div class="select-wrap zt-d-flex align-items-center zt-h-per-100">
+    <div class="zt-p-relative" (clickOutside)="closeStatusMenu()">
+        <div class="select-active-item zt-d-flex align-items-center zt-p-relative zt-of-hidden" (click)="openStatusMenu()">
+
+            <div class="active-item zt-fs-14">{{title}}</div>
+
+            <div class="chevron-down zt-d-flex align-items-end">
+                <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="">
+            </div>
+        </div>
+
+        <div class="select-list" [class.zt-py-05]="!addNew" *ngIf="openStatusList">
+            <div *ngFor="let option of options" class="select-item" (click)="goToDetails(option)">{{$any(option)[optionKey]}}</div>
+            
+            <div  *ngIf="viewAll" class="zt-divider"><span></span></div>
+
+            <div *ngIf="viewAll" class="select-item add-new zt-d-flex align-items-center zt-gap-6" (click)="goToViewAll()">
+                <i class="ri-eye-line"></i> {{viewAll}}
+            </div>
+            
+            <div  *ngIf="addNew" class="zt-divider"><span></span></div>
+
+            <div *ngIf="addNew" class="select-item add-new zt-d-flex align-items-center zt-gap-6" (click)="goToAdd()">
+                <i class="ri-add-line"></i> 
+                <ng-container *ngIf="addNew == 'Team'; else addText">Invite</ng-container>
+                <ng-template #addText>Add</ng-template>
+                {{addNew}}
+            </div>
+        </div>
+    </div>
+</div>

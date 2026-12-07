@@ -1,0 +1,43 @@
+//
+
+.dynamic-field-wrap {
+    
+    &.isEven {
+        background: var(--is-even-bg-color);
+        padding: 15px 20px 5px;
+    }
+
+    .dynamic-field {
+        grid-template-columns: 1fr;
+        margin-bottom: 10px;
+
+        label {
+            &.gray-label {
+                color: var(--gray-label-color);
+                font-weight: 300;
+            }
+            &.text-right {
+                text-align: right;
+            }
+        }
+    
+        .form-element {
+            // width: 100%;
+            font-family: inherit;
+            border: 1px solid var(--gray-field-border);
+            outline: none;
+            padding: 10px 15px;
+            color: var(--black);
+            border-radius: 8px;
+
+            &:focus {
+                color: var(--black);
+            }
+
+            &.ng-invalid.ng-dirty.ng-touched {
+                border-color: var(--red)-field-border;
+            }
+        }
+    }
+
+}

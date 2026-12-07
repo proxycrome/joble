@@ -1,0 +1,83 @@
+.editor-box {
+  box-sizing: border-box;
+  height: 20%;
+  background: #FFFFFF;
+  border: 1px solid #80C5FE;
+}
+
+.reply-box {
+  box-sizing: border-box;
+  height: 50px;
+  background: #FFFFFF;
+  border: 1px solid #80C5FE;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.editor {
+  box-sizing: border-box;
+  height: 100px;
+  background: #FFFFFF;
+  overflow-y: auto;
+  padding: 5px 15px;
+  width: 100%;
+  margin-left: -10px;
+  margin-right: -200px;
+  /* border: 1px solid #80C5FE; */
+}
+
+mat-toolbar {
+  display: initial;
+}
+
+.stickyBar {
+  position: sticky;
+  top: 0;
+}
+
+.send-btn {
+
+  max-width: 98px;
+  height: 40px;
+  background: #07C0EA;
+  border-radius: 8px;
+  border-color: transparent;
+}
+
+.send-text {
+  max-width: 32px;
+  height: 16px;
+  // font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 16px;
+  color: #FCFCFC;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.send-icon {
+  /* position: absolute;
+  left: 12.99%;
+  right: 13%;
+  top: 12.99%;
+  bottom: 12.99%; */
+
+  /* Colour/White Neutral/99 */
+
+  border: 1.5px solid #FCFCFC;
+}
+
+* {
+  background-color: white;
+  // color: rgb(76, 76, 76);
+}
+
+mat-card {
+  // height: 100%;
+  background-color: white;
+  // color: rgb(76, 76, 76);
+}

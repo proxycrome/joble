@@ -1,0 +1,852 @@
+
+.fw-400 {
+    font-weight: 400;
+}
+.mt-6 {
+    margin-top: -6rem !important;
+}
+
+.todo-dashboard-wrap {
+  .member-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--gray-field-border);
+    border-radius: 11px;
+    padding: 0px;
+    margin: 5px;
+    height: 55px !important;
+    margin-bottom: 20px;
+    }
+    .add-members {
+        margin-left: auto; /* Ensures the "Add More Members or Teams" div is pushed to the right */
+        cursor: pointer;   /* Changes cursor to pointer on hover */
+    }
+    margin-bottom: 20px;
+    margin-bottom: 20px;
+    .make-blue {
+        color: var(--blue);
+    }
+
+    .card-container {
+        width: 470px;
+        height: 147px;
+        padding: 10px;
+        border-radius: 25px;
+        //background-color: #F2DAF7; /* Background color */
+        // box-shadow: 4px 4px 4px 0px rgba(7, 192, 234, 0.99);
+    }
+    
+    .card {
+        /* Add any other styles you need for the card here */
+    }
+    .grid-container {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap; 
+        margin-bottom: -5px;
+    }
+    .cl-2 {
+        font-weight: 500;
+        font-size: 16px
+    }
+    .cl-3 {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 24px;
+    }
+    .rw2-col {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 24px;
+        color: #515151;
+    }
+    
+    .grid-container > div {
+        display: flex; /* Make each inner div a flex container */
+        flex-direction: row; /* Ensure inner items are laid out horizontally */
+        align-items: center; /* Align items vertically within each flex item */
+        margin-bottom: px; /* Add margin between rows */
+    }
+    
+    .grid-container > div img {
+        margin-right: 10px; /* Adjust margin between image and text */
+    }
+    
+    .grid-container > div:nth-child(3) > div {
+        flex: 1; /* Ensure equal width for all columns in row three */
+    }
+    
+    .grid-container > div:nth-child(2) {
+        justify-content: center; /* Align center for row two */
+    }
+    .grid-container > div:first-child > button {
+        border-radius: 20px;
+        border: 1px solid #07C0EA;
+        padding: 8px 17px; 
+        background-color: #CCE8FF;
+        //color: #07C0EA;
+        width: 117px;
+        font-size: 10px;
+    }
+    .grid-container > div:nth-child(2) > button {
+        border-radius: 20px;
+        border: 1px solid #F79521;
+        padding: 8px 17px;
+        background-color: #FDEAD3;
+        //color: #F79521;
+        width: 114px;
+        font-size: 10px;
+    }
+    .grid-container > div:nth-child(3) > button {
+        border-radius: 20px;
+        border: 1px solid #BC48D9;
+        padding: 8px 17px;
+        background-color: #F2DAF7;
+        //color: #BC48D9;
+        width: 83px;
+        font-size: 10px;
+    }
+    .grid-container > div:last-child > button {
+        border-radius: 20px;
+        border: 1px solid #0E8D45;
+        padding: 8px 17px;
+        background-color: #CFE8DA;
+        //color: #0E8D45;
+        width: auto !important;
+        font-size: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .grid-container > div {
+            width: calc(50% - 20px); /* Set width for columns on smaller screens */
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .grid-container > div {
+            width: calc(100% - 20px); /* Set width for columns on even smaller screens */
+        }
+    }
+    
+
+    .title-container {
+        grid-template-columns: 3fr 1fr;
+    }
+
+    .card-structure {
+        display: grid;
+        grid-template-columns: 2.5fr 1.5fr 1.5fr 1.5fr 1fr 1fr 1fr;
+        
+        &.extra-cols {
+            grid-template-columns: 2.5fr 1.5fr 1.5fr 1.5fr 1fr 1fr .5fr .5fr;
+        }
+    }
+    .notodo-holder {
+        margin-top: 15rem !important;
+    }
+
+    .custom-tab-group {
+        display: flex;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Add box shadow */
+      }
+      
+      .custom-buttons {
+        display: flex;
+      }
+      
+      .custom-button {
+        display: flex;
+        align-items: center; /* Align items vertically */
+        padding: 10px 20px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        background-color: #f0f0f0;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: background-color 0.3s ease;
+      }
+
+      .custom-button img {
+        margin-right: 5px; /* Add margin between icon and label */
+      }
+      
+      .custom-button.active {
+        background-color: #ffffff;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Add box shadow */
+      }
+      
+      .custom-content {
+        margin-top: 20px;
+      }
+      
+      .split-content {
+        display: flex;
+        justify-content: space-between; // Ensure left and right content are spaced evenly
+        align-items: flex-start; // Align items at the start of the cross axis
+      }
+      
+      .left-content,
+      .right-content {
+        flex-basis: calc(50% - 10px); // Set the basis for flex items to take up half of the container width minus the gap
+      }
+      
+      .left-content {
+        margin-right: 5rem !important; // Add margin to separate left and right content
+        margin-top: -7.5rem !important;
+      }
+      .rm-24 {
+        margin-bottom: 1.5rem !important;
+      }
+      ::ng-deep .left-content form-input .form-element {
+        height: 50px !important; 
+        width: auto !important;
+      }
+      ::ng-deep .left-content form-input {
+        margin-bottom: 0px !important;
+      }
+      ::ng-deep .left-content form-select-search .form-element {
+        height: 50px !important;
+      }
+
+      ::ng-deep .left-content form-textarea .form-element {
+        height: 48px !important;
+      }
+      
+      .todo-container {
+        margin-top: 2rem !important;
+      }
+      .todo-div {
+        margin-bottom: 24px !important;
+      }
+      .group-fields {
+        display: flex;
+        align-items: center; // Align items vertically in the center
+     }
+    
+        .calendar-input {
+            flex-basis: 90%; // Calendars take up 3/4 of the available width
+            margin-right: 20px; // Add margin between calendar inputs
+        }
+        .calendar-input:nth-child(2) {
+            margin-right: 0.25rem; // Remove margin for the end-date calendar input
+        }
+        ::ng-deep .right-content form-datepicker .form-element {
+            height: 48px !important;
+        }
+        ::ng-deep .right-content form-datepicker .dynamic-field {
+            margin-bottom: 0px !important;
+        }
+        ::ng-deep .right-content mat-form-field  .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+            border: 1px solid var(--gray-field-border) !important;
+            padding: 10px !important;
+            border-radius: 10px !important;
+            height: 48px !important;
+        } 
+        ::ng-deep .right-content form-input .form-element {
+            height: 50px !important; 
+            width: auto !important;
+          }
+        
+    
+    .image-container {
+        flex-basis: 10%; // Image container takes up 1/4 of the available width
+        text-align: center; // Center the image horizontally
+        //margin-top: 20px; // Add margin for spacing
+    }
+    .member-group {
+        flex-basis: 80%;
+        margin-right: 0.25rem; 
+    }
+      .image-container2 {
+        flex-basis: 20%; // Make image containers take up full width
+        text-align: center; // Center the image horizontally
+      }
+      
+      .centered-button {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px; // Add margin for spacing
+      }
+      
+      .add-button {
+        background-color: transparent; 
+        border: none;
+        cursor: pointer; 
+        display: inline-flex; 
+        align-items: center; 
+        padding: 0; 
+        font-size: 16px;
+        font-family: Arial, sans-serif; 
+        color: #000; 
+        text-decoration: none; 
+        color: #4164AD;
+        font-weight: 500;
+      }
+    
+      /* Style for the plus icon */
+      .add-button::before {
+        content: "+"; 
+        display: inline-block; 
+        width: 20px; 
+        height: 20px; 
+        margin-right: 5px; 
+        text-align: center;
+        line-height: 20px; 
+        border-radius: 50%;
+        color: #4164AD;
+      }
+      .save-todo-button {
+        width: 400px;
+        height: 48px;
+        border-radius: 70px;
+        border: 1px solid #07C0EA;
+        padding: 14px 120px;
+        margin: 8px;
+        color: #FFFFFF;
+        background-color: #07C0EA;
+        cursor: pointer;
+        outline: none;
+        display: inline-flex; 
+        justify-content: center;
+        align-items: center;
+      }
+      
+      
+    }
+
+    .tl-container {
+        display: flex;
+        width: 406px;
+    }
+    
+    .tl-text {
+        flex: 1; /* Take up remaining space */
+    }
+    
+    .tl-button {
+        flex-shrink: 0; /* Don't allow button to shrink */
+        margin-top: 1rem;
+    }
+    .tl-button button {
+        width: 128px; /* Width */
+        height: 37px; /* Height */
+        border-radius: 70px; /* Radius */
+        border: 1px solid #07C0EA; /* Border */
+        padding: 8px 24px; /* Padding */
+        margin-left: 9px; /* Gap */
+        font-size: 14px; /* Copy */
+        color: #07C0EA; /* Colour/Primary Blue/60 */
+        background-color: transparent;
+        cursor: pointer;
+    }
+    
+    .tl-button button:hover {
+        background-color: #07C0EA;
+        color: white;
+    }
+    .todo-table {
+        margin-top: 1rem !important;
+        width: 100%;
+        //border-collapse: collapse;
+        border : 1px solid #828282;
+      }
+      
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center; /* Center vertically */
+        padding: 10px; /* Add padding */
+        background-color: #E0E9F4 !important;
+      }
+      
+      .todo-count {
+        float: left;
+      }
+      
+      .header-row,
+        .row {
+          display: flex;
+        }
+
+.column {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.todo-row .column {
+  height: 112px; /* Set height */
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.header-row {
+  font-weight: bold;
+}
+
+.button-column {
+  flex: 0;
+}
+
+button {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.timer {
+  display: flex;
+  align-items: center; /* Align items vertically */
+  justify-content: center; /* Align items horizontally */
+  font-size: 1.5em; /* Adjust font size */
+}
+
+.time {
+  flex-grow: 0.05; /* Let the time fill the available space */
+  font-size: 5rem !important;
+}
+
+.ampm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ddd; /* Add border */
+  }
+  
+  .am,
+  .pm {
+    font-size: 0.6em; /* Adjust font size */
+    width: 100%; /* Ensure full width */
+    text-align: center; /* Center text */
+    padding: 5px 0; /* Adjust padding */
+    cursor: pointer;
+  }
+  
+  .am.active,
+  .pm:not(.active) {
+    background-color: #E0E9F4; /* Set active background color for AM */
+  }
+  
+  .pm.active,
+  .am:not(.active) {
+    background-color: #fff; /* Set active background color for PM */
+  }
+
+/* Adjust width for Todo Topic and Todo Description */
+.topic-column {
+  flex: 7; /* Takes up 70% of the width */
+}
+
+.description-column {
+  flex: 7; /* Takes up 70% of the width */
+}
+
+//.todo-container {
+//         margin-top: 20px; /* Adjust margin as needed */
+
+//     }
+//     ::ng-deep form-input .form-element {
+//         height: 32px !important;
+//         width: 80% !important;
+//     }
+//     ::ng-deep form-select-search .form-element {
+//         height: 32px !important;
+//     }
+    
+//     label {
+//         display: block; /* Ensure labels are displayed on separate lines */
+//         font-weight: 400; /* Set font weight to 400 */
+//         font-size: 14px; /* Set font size to 14px */
+//         line-height: 12.55px; /* Set line height to 12.55px */
+//         margin-bottom: 5px; //* Add spacing between labels */
+//     }
+    
+//     input[type="text"] {
+//         width: 100%; /* Take up full width of the container */
+//         box-sizing: border-box; /* Ensure padding and border are included in the width */
+//         margin-bottom: 10px; /* Add spacing between inputs */
+//         border: 1px solid #cacaca; /* Border with specified color */
+//         padding: 0 16px; /* Padding: top 0px, right 16px, bottom 0px, left 16px */
+//     }
+//     textarea {
+//         width: 100%; /* Take up full width of the container */
+//         box-sizing: border-box; /* Ensure padding and border are included in the width */
+//         margin-bottom: 10px; /* Add spacing between inputs */
+//         border: 1px solid #cacaca; /* Border with specified color */
+//         padding: 0 16px; /* Padding: top 0px, right 16px, bottom 0px, left 16px */
+//     }
+    
+//     select {
+//         width: 100%;
+//         box-sizing: border-box;
+//         margin-bottom: 10px;
+//         border: 1px solid #cacaca;
+//         padding: 12px 16px; /* Adjust padding to create space for the text */
+//         background-position: right 12px center; /* Adjust position of the dropdown icon */
+//         background-repeat: no-repeat;
+//         //appearance: none; /* Remove default appearance */
+//         //-webkit-appearance: none; /* For older versions of Safari */
+//     }
+//     .warning-text {
+//         font-size: 12px; /* Adjust font size for warning text */
+//         color: #000000; /* Set color to red */
+//         margin-top: -5px; /* Adjust margin to overlap with the input */
+//     }
+
+//     .split-content {
+//         display: flex; /* Use Flexbox */
+//         justify-content: space-between; /* Distribute items along the main axis */
+//         flex-wrap: wrap; /* Allow items to wrap onto a new line if needed */
+//     }
+    
+//     .left-content,
+//     .right-content {
+//         width: calc(50% - 10px); /* Set width for left and right content with some spacing */
+//         box-sizing: border-box; /* Include padding and border in the width calculation */
+//     }
+    
+//     @media (max-width: 768px) {
+//         .left-content,
+//         .right-content {
+//             width: 100%; /* Take full width on smaller screens */
+//         }
+//     }
+//       .group-fields {
+//         display: flex;
+//         margin-bottom: 20px;
+//       }
+      
+//       /* .calendar-input {
+//         width: 230px; 
+//         height: 63.28px; 
+//         margin-right: 10px; 
+//         //margin-right: 20px;
+//       } */
+//       .calendar-input form-datepicker {
+//         height: 100%; 
+//       }
+      
+//       /* .image-container img {
+//         width: 37px;
+//         height: 37px;
+//         border-radius: 50%;
+//         margin-top: 15px;
+//       }
+//       .image-container2 img {
+//         width: 37px;
+//         height: 37px;
+//         border-radius: 50%;
+//       } */
+//       .calendar-input ,
+//     .image-container,
+//     .image-container2 {
+//         width: 100%; /* Make these elements take full width */
+//         margin-right: 0; /* Remove any right margin */
+//     }
+
+//       .input-field {
+//         margin-bottom: 20px; /* Adjust spacing between input fields */
+//       }
+
+//       .upload-container {
+//         border: 1px solid #cacaca;
+//         height: 48px;
+//         display: flex;
+//         align-items: center;
+//       }
+//       .upload-button {
+//         cursor: pointer;
+//         background-color: #8C8C8C;
+//         color: #fff;
+//         padding: 10px 20px;
+//         border-radius: 5px;
+//         margin-left: 10px;
+//         margin-top: 10px;
+//       }
+      
+//       .input-field input[type="text"]
+//       {
+//         height: 48px;
+//         width: 100%; /* Set width to 100% for input fields */
+//         padding: 8px 20px;
+//         border: 1px solid #E0E9F4; 
+//         background-color: #FFFFFF;
+//         display: flex;
+//         align-items: center;
+//         border-radius: 12px;
+//      }
+//       .input-field select {
+//         height: 48px; 
+//         width: 473px; 
+//         padding: 8px 20px; 
+//         border: 1px solid #E0E9F4; 
+//         background-color: #FFFFFF;
+//         flex: 1; 
+//         border-radius: 12px;
+//       }
+      
+//       .input-field label {
+//         margin-bottom: 5px; 
+//         display: block; 
+//       }
+//       .add-button {
+//         background-color: transparent; 
+//         border: none;
+//         cursor: pointer; 
+//         display: inline-flex; 
+//         align-items: center; 
+//         padding: 0; 
+//         font-size: 16px;
+//         font-family: Arial, sans-serif; 
+//         color: #000; 
+//         text-decoration: none; 
+//         color: #4164AD;
+//         font-weight: 500;
+//       }
+    
+//       /* Style for the plus icon */
+//       .add-button::before {
+//         content: "+"; 
+//         display: inline-block; 
+//         width: 20px; 
+//         height: 20px; 
+//         margin-right: 5px; 
+//         text-align: center;
+//         line-height: 20px; 
+//         border-radius: 50%;
+//         color: #4164AD;
+//       }
+//       .centered-button {
+//         display: flex;
+//         justify-content: center;
+//         margin-top: 20px; 
+//     }
+//       .save-todo-button {
+//         width: 400px;
+//         height: 48px;
+//         border-radius: 70px;
+//         border: 1px solid #07C0EA;
+//         padding: 14px 120px;
+//         margin: 8px;
+//         color: #FFFFFF;
+//         background-color: #07C0EA;
+//         cursor: pointer;
+//         outline: none;
+//         display: inline-flex; 
+//         justify-content: center;
+//         align-items: center;
+//       }
+
+//     app-searchbox {
+//        max-width: 50%;
+//     }
+
+//     graph-select, .calendar-btn {
+//         padding: 4px 8px;
+//         border-radius: 8px;
+//         border: 1px solid #d2dbee;
+//         cursor: pointer;
+//         font-weight: 400;
+//         color: #4f4f4fc7;
+
+//     }
+
+//     graph-select {
+//         ::ng-deep .dynamic-field {
+//             margin-bottom: 0;
+//             row-gap: 0 !important;
+//             .chevron-down {
+//                 right: 0 !important;
+//             }
+//         }
+//      }
+
+//     .todo-long-card {
+//         box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+//         border-radius: 12px;
+//         padding: 14px 20px;
+
+//         i.play {
+//             color: white;
+//             font-size: 24px;
+//             border: 2px solid #ffffff8a;
+//             border-radius: 50%;
+//             height: 30px;
+//             width: 30px;
+//             display: flex;
+//             justify-content: center;
+//             align-items: center;
+//         }
+
+//         .todo-title {
+//             color: white;
+//             font-size: 12px;
+//             text-transform: uppercase;
+//         }
+
+//         .todo-value {
+//             margin-top: 10px;
+//             color: white;
+//         }
+
+//         &.blue-card {
+//             background-color: var(--blue);
+            
+//             .todo-status {
+//                 color:#F79521;
+//             }
+//         }
+//         &.red-card {
+//             background-color: #D44333;
+//             .todo-status {
+//                 color:#D44333;
+//             }
+//         }
+//         &.green-card {
+//             background-color: #0E8D45;
+//             .todo-status {
+//                 color:#0E8D45;
+//             }
+//         }
+//         &.amber-card {
+//             background-color: #F79521;
+//             .todo-status {
+//                 color:#F79521;
+//             }
+//         }
+        
+//         .timer-btn {
+//             border: 1px solid white;
+//             border-radius: 4px;
+//             color: white;
+//             font-size: 13px;
+//             padding: 4px 10px;
+//             white-space: nowrap;
+//             cursor: pointer;
+//         }
+        
+//         .todo-priority {
+//             color:#F79521;
+//             .high {
+//                 color:#D44333;
+//             }
+//         }
+
+//         .todo-status, .todo-priority {
+//             border-radius: 50px;
+//             display: inline-flex;
+//             justify-content: center;
+//             font-size: 14px;
+//             padding: 2px 16px;
+//             background-color: #FCFCFC;
+//             font-size: 13px;
+//         }
+//     }
+
+//     .tabs-wrap {
+//         .tabs {
+//             column-gap: 24px;
+//             flex-flow: wrap;
+//             background-color: #eff8ff;
+    
+//             .tab {
+//                 font-size: 14px;
+//                 font-weight: 500;
+//                 min-width: 70px;
+//                 text-align: center;
+//                 padding-bottom: 6px;
+//                 letter-spacing: normal;
+//                 padding: 10px 10px 7px;
+    
+//                 &:hover {
+//                     background: rgb(102 51 153 / 7%);
+//                 }
+    
+//                 &.selected {
+//                     color: var(--purple);
+//                     border-bottom: 2px solid var(--purple);
+//                 }
+//             }
+//         }
+//     }
+
+//     app-switch {
+//        ::ng-deep .zt-switch.zt-switch-checked {
+//             border-color: #000000d1;
+//             box-shadow: #000000d1 0 0 0 0.6em inset;
+//             transition: border 0.4s, box-shadow 0.4s, background-color 1.2s;
+//             -webkit-transition: border 0.4s, box-shadow 0.4s, background-color 1.2s;
+//             background-color: #000000d1;
+//         }
+//     }
+
+
+//     stacked-avatars ::ng-deep .stack .extra {
+//         color: black;
+//     }
+// }
+
+// ::ng-deep .custom-tour{
+//     .mat-mdc-card{
+//         background-color: white !important;
+//         color: black !important;
+//     }
+
+//     .mat-mdc-card-content{
+//         font-size: 13px !important;
+//         color: #07C0EA !important;
+//     }
+
+//     .mat-mdc-card-title {
+//         font-size: 15px !important;
+//         font-weight: 500 !important;
+//     }
+
+//     .mat-mdc-button{
+//         font-size: 12px !important;
+//         --mdc-text-button-disabled-label-text-color: rgb(134 131 131) !important;
+//         --mdc-text-button-label-text-color: #07C0EA !important;
+//     }
+// }
+// .font-32 {
+//     font-size: 32px !important;
+// }
+
+// .split-content {
+//     .left-content,
+//     .right-content {
+//         width: calc(50% - 10px); /* Moved from .left-content, .right-content */
+//         box-sizing: border-box; /* Moved from .left-content, .right-content */
+//     }
+
+//     @media (max-width: 768px) {
+//         .left-content,
+//         .right-content {
+//             width: 100%; /* Take full width on smaller screens */
+//         }
+//     }
+
+//     .todo-container {
+//         margin-top: 20px; /* Adjusted from .todo-container */
+//     }
+
+//     .warning-text {
+//         font-size: 12px; /* Adjusted from .warning-text */
+//         color: #000000; /* Adjusted from .warning-text */
+//         margin-top: -5px; /* Adjusted from .warning-text */
+//     }
+
+//     ::ng-deep form-input .form-element {
+//         height: 32px !important; /* Moved from ::ng-deep */
+//         width: 80% !important;
+//     }
+
+//     ::ng-deep form-select-search .form-element {
+//         height: 32px !important; /* Moved from ::ng-deep */
+//     }
+// }

@@ -1,0 +1,208 @@
+
+
+// ::ng-deep .mdc-button{
+//     color: black !important;
+// }
+
+::ng-deep mwl-calendar-week-view-event {
+    min-width: 13em !important;
+    min-height: 4em !important;
+}
+
+.title{
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.dot-title{
+    color: black !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.subtitle{
+    font-size: 11px;
+}
+
+.sub-txt{
+    font-size: 13px;
+    font-weight: 400;
+}
+
+::ng-deep .custom-mat-menu{
+    &.mat-mdc-menu-panel.mat-mdc-menu-panel {
+        min-width: 30em !important;
+        max-width: 50em !important;
+        padding: 30px !important;
+        background-color: white !important;
+    }
+}
+
+.menu-cover{
+    background-color: white;
+    color: black;
+}
+
+.pop-title{
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.trig-title{
+    font-size: 18px;
+    font-weight: 500;
+    color: #D44333;
+}
+
+.mat-submit-btn{
+    width: 20em !important;
+    border-radius: 10px;
+}
+
+.txt{
+    font-family: poppins;
+    padding-left: 20px;
+}
+
+.pop-icon{
+    width: 20px;
+    position: relative;
+    top: 4px;
+}
+
+.option{
+    border-radius: 20px;
+    width: fit-content;
+    border: 1px solid #CACACA;
+    padding: 5px;
+
+    span{
+        font-size: 13px;
+        font-weight: 500;
+        padding: 10px;
+        border-right: 1px solid #CACACA;
+
+        &.act{
+            background-color: #07C0EA;
+            color: white;
+        }
+    }
+
+    span:last-child{
+        border-right: none !important;
+    }
+}
+
+.edit-but{
+    background: #F6F6F6;
+    border-radius: 10px;
+    width: 15em;
+    padding: 25px;
+    color: black !important;
+}
+
+.trig-but{
+    background: #F6F6F6;
+    border-color: var(--purple);
+    border-radius: 10px;
+    width: 15em;
+    padding: 25px;
+    color: var(--purple) !important;
+}
+
+.warn-btn{
+    border-radius: 10px;
+    width: 15em;
+    padding: 25px;
+    border-color: #D44333;
+    color: #D44333;
+}
+
+.dot{
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    margin-right: 10px;
+    margin-left: 5px;
+}
+
+.type{
+    background-color: white;
+    padding: 3px 7px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.img-circle {
+    width: 22px;
+    height: 22px;
+    // margin-right: 5px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.txt-img {
+        font-size: 9px;
+        color: white;
+        border: 0.5px solid;
+        // background-color: white;
+    }
+}
+
+.day-view{
+    border-radius: 5px !important;
+    color: black !important;
+    &.todo{
+        background: #CCE8FF !important;
+        border-left: 4px solid #07C0EA !important;
+    }
+
+    &.meeting{
+        border-left: 4px solid #D44333;
+        background: #F6D9D6;
+    }
+}
+
+.month-view{
+    border-radius: 5px !important;
+    color: black !important;
+    padding: 5px !important;
+
+    .title{
+        font-size: 11px !important;
+    }
+
+    .type{
+        padding: 2px 5px !important;
+        font-size: 10px !important;
+    }
+}
+
+.view-more{
+    font-size: 11px;
+    margin-top: 10px;
+    color: #07C0EA;
+    cursor: pointer;
+    text-align: right;
+    margin-right: 5px;
+}
+
+::ng-deep .custom-popup-child {
+    .mat-mdc-dialog-container .mdc-dialog__surface {
+        background-color: white !important;
+        border-radius: 10px !important;
+        padding: 0px !important;
+    }
+}
+
+.name-tag{
+    border-radius: 10px;
+    padding: 2px 10px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}

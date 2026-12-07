@@ -1,0 +1,177 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.card-title,
+.text-title {
+    color: $heading;
+}
+
+.zt-t-monospace { font-family: monospace !important; }
+
+// Text Alignment
+
+.zt-t-justify  { text-align: justify !important; }
+.zt-t-wrap     { white-space: normal !important; }
+.zt-t-nowrap   { white-space: nowrap !important; }
+.zt-t-truncate { @include text-truncate(); }
+
+// Responsive alignment
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    .zt-t#{$infix}-left   { text-align: left !important; }
+    .zt-t#{$infix}-right  { text-align: right !important; }
+    .zt-t#{$infix}-center { text-align: center !important; }
+  }
+}
+
+// Text Transformation
+
+.zt-t-lowercase  { text-transform: lowercase !important; }
+.zt-t-uppercase  { text-transform: uppercase !important; }
+.zt-t-capitalize { text-transform: capitalize !important; }
+
+// Text Overflow
+
+.zt-t-of-ellipsis  { text-overflow: ellipsis !important; }
+.zt-t-of-clip  { text-overflow: clip !important; }
+.zt-t-of-revert  { text-overflow: revert !important; }
+.zt-t-of-unset  { text-overflow: unset !important; }
+
+// Font Size
+
+@for $i from 4 through 78 {
+  .zt-fs-#{$i} {
+      font-size: #{$i}px;
+  }
+}
+
+.zt-t-small {
+  font-size: .75rem;
+}
+
+// Font Weight and italics
+
+.zt-fw-light   { font-weight: $font-weight-light !important; }
+.zt-fw-lighter { font-weight: $font-weight-lighter !important; }
+.zt-fw-normal  { font-weight: $font-weight-normal !important; }
+.zt-fw-bold    { font-weight: $font-weight-bold !important; }
+.zt-fw-bolder  { font-weight: $font-weight-bolder !important; }
+.font-italic    { font-style: italic !important; }
+
+@for $i from 1 through 9 {
+  .zt-fw-#{$i * 100} {
+      font-weight: #{$i * 100};
+  }
+}
+
+
+// Contextual colors
+.zt-t-white { color: $white !important; }
+.zt-t-black { color: $black}
+.zt-t-body { color: $body-color !important; }
+.zt-t-muted { color: $text-muted !important; }
+
+.zt-t-black-50 { color: rgba($black, .5) !important; }
+.zt-t-white-50 { color: rgba($white, .5) !important; }
+
+// Misc
+
+.zt-t-hide {
+  @include text-hide();
+}
+
+.zt-t-deco-none { text-decoration: none !important; }
+.zt-t-deco-through { text-decoration: line-through !important; }
+
+.zt-t-break {
+  word-break: break-word !important; // IE & < Edge 18
+  overflow-wrap: break-word !important;
+}
+
+// Reset
+
+.zt-t-reset { color: inherit !important; }
+
+.blockquote {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.blockquote-footer {
+  display: block;
+  font-size: 80%;
+  color: $gray-500;
+}
+
+// second typography
+
+.section-info {
+  font-size: 14px;
+  color: $gray-500;
+}
+
+.heading {
+  color: darken(desaturate($primary-base, 40), 5);
+  font-weight: 700;
+}
+
+.display-content {
+  margin: 20px 0;
+}
+
+.display-1 {
+  font-size: 6rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.display-2 {
+  font-size: 5.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.display-3 {
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+.display-4{
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.zt-t-shadow {
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.22);
+}
+
+.zt-text-center {
+  text-align: center;
+}
+
+.zt-text-end {
+  text-align: end;
+}
+
+.zt-text-start {
+  text-align: start;
+}
+
+.zt-text-primary {
+  color: $blue;
+}
+
+.zt-text-green {
+  color: $green;
+}
+
+.zt-text-underline {
+  text-decoration: underline;
+}
+

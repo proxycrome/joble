@@ -1,0 +1,543 @@
+<div class="todo-dashboard-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        <!-- <add-project-topbar></add-project-topbar> -->
+    </div>
+
+    <div class="dashboard-content">
+        <div class="zt-mx-3 zt-my-2">
+            <div
+                class="title-container zt-d-grid align-items-center justify-content-between zt-gap-18 zt-fw-200 zt-mt-3">
+
+                <div class="zt-d-flex align-items-center zt-gap-10 mt-3  zt-pt-2">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                        (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+
+                    <div class="zt-fs-24 zt-t-nowrap fw-400 zt-t-roboto">Let's Create a To-do</div>
+                </div>
+
+                <!-- <div class="card-container">
+                  <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end card"> -->
+                <!-- First row with 3 equal spaced columns -->
+                <!-- <div class="grid-container zt-d-flex justify-content-around">
+                          <div>
+                              <img *ngIf="!avatarCharacter" class="zt-h-50 zt-w-50" src="assets/icons/AI_icon.png" alt="">
+                              <img 
+                                  *ngIf="avatarCharacter" 
+                                  [src]="avatarCharacter.image_url" 
+                                  alt="Avatar" 
+                                  (error)="onImageError($event)"
+                                  class="ai_image">
+                          </div>
+                          <div>
+                              <p class="cl-2">
+                                  Welcome To Your To-do Deck!
+                              </p>
+                          </div>
+                          <div>
+                              <p class="cl-3">
+                                  STEP 9 OF 12
+                              </p>
+                          </div>
+                      </div> -->
+
+                <!-- Second row with one centered column -->
+                <!-- <div class="grid-container zt-d-flex justify-content-center">
+                          <div>
+                              <p class="rw2-col">
+                                  What kind of task do you want to create?
+                              </p>
+                          </div>
+                      </div> -->
+
+                <!-- Third row with 4 equal columns -->
+                <!-- <div class="grid-container zt-d-flex justify-content-around">
+                          <div>
+                              <button>
+                                  Set up a reminder
+                              </button>
+
+                          </div>
+                          <div>
+                              <button>
+                                  Set up a meeting
+                              </button>
+                          </div>
+                          <div>
+                              <button>
+                                  Block time
+                              </button>
+                          </div>
+                          <div>
+                              <button>
+                                  Send an email
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+              </div> -->
+                <!-- <div class="custom-buttons">
+                  <button class="custom-button" (click)="showContent(1)" [class.active]="activeTab === 1">
+                    <img src="assets/images/task-square.svg" alt="Single Todo Icon"> Single To-do
+                  </button>
+                  <button  class="custom-button" (click)="showContent(2)" [class.active]="activeTab === 2">
+                    <img src="assets/images/task-square.svg" alt="Bulk Todos Icon"> Bulk To-dos
+                  </button>
+              </div> -->
+            </div>
+            <div class="custom-content" *ngIf="activeTab === 1">
+                <div class="split-content">
+                    <div class="left-content">
+                        <div class="todo-container">
+                            <!-- <div class="todo-div">
+                              <label class="zt-fw-500" for="todo-id">To-Do ID:</label>
+                              <p style="margin-top: 24px !important;" id="todo-id">TD-4567890-98</p>
+                          </div> -->
+                            <div class="form-fields">
+                                <div class="rm-24">
+                                    <form-input
+                                        [config]="{label: 'To-do Summary', placeholder: '', value: todoSummary, minWords: '5 words minimum'}"
+                                        (fieldValue)="todoSummary = $event">
+                                    </form-input>
+                                </div>
+                                <div class="rm-24">
+                                    <form-textarea [rows]="3"
+                                        [config]="{label: 'To-do Description', placeholder: '', value: todoDescription}"
+                                        (fieldValue)="todoDescription = $event">
+                                    </form-textarea>
+                                </div>
+                                <div class="rm-24">
+                                    <form-select-search
+                                        [config]="{label: 'Attach to a project (Optional)', placeholder: !projects.length ? 'No Project(s) found' : ' ', disabled: !projects.length ? false : true, options: projects, z_index: '2000'}"
+                                        (fieldObject)="fetchSprints($event)" [notInitialised]="true">
+                                    </form-select-search>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-content">
+                        <div class="todo-container">
+                            <div class="group-fields">
+                                <div class="calendar-input"
+                                    *ngIf="meetingNotificatonTimes$ | async as meetingNotificatonTimes">
+                                    <form-select-search [config]="{label: 'Duration', placeholder: '30 Mins', options: meetingNotificatonTimes, z_index: '2001',
+                                          }" (fieldObject)="updateData($event, 'time')">
+                                    </form-select-search>
+                                </div>
+                                <div class="calendar-input">
+                                    <label class="zt-fw-400" for="due-date">Due Date</label>
+                                    <form-datepicker [config]="{placeholder: '', labelTextRight: true}"
+                                        [isGrouped]="true" [myDateValue]="dueDate"
+                                        (fieldValue)="dueDate = $event; onDateChange()" id="due-date"></form-datepicker>
+                                </div>
+                                <div class="image-container">
+                                    <img *ngIf="!avatarCharacter" src="assets/images/Component 482.png" alt="Image">
+                                    <img *ngIf="avatarCharacter" [src]="avatarCharacter.image_url" alt="Avatar"
+                                        (error)="onImageError($event)" class="ai_avatar">
+                                </div>
+                            </div>
+                            <!-- <div class="group-fields zt-d-flex justify-content-between align-items-center">
+                              <div class="calendar-input equal-width">
+                                  <label class="zt-fw-400" for="start-date">Start Date</label>
+                                  <form-datepicker [config]="{ placeholder: ''}" [isGrouped]="true" [myDateValue]="startDate"
+                                      (fieldValue)="startDate = $event; onDateChange()" id="start-date"></form-datepicker>
+                              </div>
+
+                              <div class="calendar-input equal-width">
+                                  <label class="zt-fw-400" for="due-date">End Date(Optional)</label>
+                                  <form-datepicker [config]="{placeholder: '', labelTextRight: true}" [isGrouped]="true"
+                                      [myDateValue]="dueDate" (fieldValue)="dueDate = $event; onDateChange()" id="due-date"></form-datepicker>
+                              </div>
+
+                              <div class="image-container">
+                                  <img src="assets/images/Component 482.png" alt="Image">
+                              </div>
+                          </div> -->
+                            <div class="additional-fields">
+                                <!-- Add Tags -->
+                                <label class="zt-d-block zt-mb-033 zt-mt-1 zt-fw-400">Add Tags (Optional)</label>
+                                <div class="mat-form">
+                                    <mat-form-field appearance="outline" class="custom-form" appearance="outline"
+                                        style="width: 100%;">
+                                        <mat-chip-grid #chipGrid aria-label="Enter Tag">
+                                            <ng-container *ngFor="let tag of todoTagsFromApi">
+                                                <mat-chip-row (removed)="remove(tag)" [editable]="true"
+                                                    (edited)="edit(tag, $event)"
+                                                    [aria-description]="'press enter to edit ' + tag.value">
+                                                    {{tag.value}}
+                                                    <button matChipRemove [attr.aria-label]="'remove ' + tag.value">
+                                                        <mat-icon>cancel</mat-icon>
+                                                    </button>
+                                                </mat-chip-row>
+                                            </ng-container>
+                                            <input placeholder="Enter Tag" [matChipInputFor]="chipGrid"
+                                                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                                (matChipInputTokenEnd)="add($event)"
+                                                style="padding-top: 10px; padding-bottom: 10px;" />
+                                        </mat-chip-grid>
+                                    </mat-form-field>
+                                </div>
+                                <!-- Add Participants -->
+                                <div class="group-fields zt-d-flex justify-content-between align-items-center">
+                                    <div class="member-group">
+                                        <ng-container *ngIf="!userLists.length; else foundMembers">
+                                            <label class="zt-d-block zt-mb-033 zt-mt-1 zt-fw-400">Add Participants
+                                                (Optional)</label>
+                                            <form-input style="width: 100%;"
+                                                [config]="{label: '', placeholder: 'Click to view team members'}"
+                                                (click)="openMembersDialog()"></form-input>
+                                        </ng-container>
+
+                                        <ng-template #foundMembers>
+                                            <label class="zt-d-block zt-mb-033 zt-mt-1 zt-fw-400">Add Participants
+                                                (Optional)</label>
+                                            <div class="member-container">
+                                                <stacked-avatars-two style="margin-left: 5px;" [padding]=1 [height]=40
+                                                    [width]=40 [imagesAndIds]="selectedTeamMemberAvatars"
+                                                    [fontSize]="15">
+                                                </stacked-avatars-two>
+
+                                                <div style="margin-right: 5px;" class="add-members"
+                                                    (click)="openMembersDialog()" title="Add More Members or Teams">
+                                                    <mat-icon>add_circle</mat-icon>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+
+                                        <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                                            <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                                            <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                                                <span *ngFor="let exEmails of selectedExternalMemberAvatars">{{ exEmails
+                                                    }}</span>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+
+                                    <div class="image-container2">
+                                        <img *ngIf="!avatarCharacter" src="assets/images/Component 482.png" alt="Image">
+                                        <img *ngIf="avatarCharacter" [src]="avatarCharacter.image_url" alt="Avatar"
+                                            (error)="onImageError($event)" class="ai_avatar2">
+                                    </div>
+                                </div>
+
+
+                                <!-- Upload Files -->
+                                <form-input [config]="{label: '', placeholder: '', valueType: 'file'}"
+                                    (fieldFiles)="recieveFiles($event)"></form-input>
+                                <div>
+                                    <!-- <button class="add-button">Add trigger</button> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="centered-button">
+                    <button class="save-todo-button" (click)="onSubmit()">Save To-do</button>
+                </div>
+            </div>
+
+            <div class="custom-content" *ngIf="activeTab === 2">
+                <div class="todo-container">
+                    <div class="tl-container">
+                        <div class="tl-text">
+                            <p class="zt-fs-16 zt-fw-500 zt-t-rubik">Autofill Bulk To-dos</p>
+                            <span class="zt-fs-14">Import CSV with titles and description</span>
+                        </div>
+                        <div class="tl-button">
+                            <input type="file" #fileInput (change)="onFileSelected($event)" accept=".csv,.xlsx,.xls"
+                                style="display:none;" />
+                            <button (click)="fileInput.click()">Import CSV</button>
+                            <a class="clickable-link" (click)="downloadTemplate()">Download xls template</a>
+                            <!-- <p *ngIf="fileSizeError" style="color:red;">{{ fileSizeError }}</p> -->
+                        </div>
+                    </div>
+
+                    <div class="create_todo-table">
+                        <div class="create_todo-header">
+                            <div class="add_todo-text">
+                                <img src="assets/icons/task-square.svg" alt="Single Todo Icon">
+                                <span>Add To-do</span>
+                            </div>
+                            <div class="add_new-btn">
+                                <button class="add-new" (click)="addNewRow()"><span>+</span> Add </button>
+                            </div>
+                        </div>
+
+                        <div class="table_row">
+                            <div class="table_column title_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/images/task-square.svg" alt="Single Todo Icon">
+                                <span>To-do Title</span>
+                            </div>
+                            <div class="table_column description_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/document-text.svg" alt="Single Todo Icon">
+                                <span>To-do Description</span>
+                            </div>
+                            <div class="table_column assigned_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/profile-circle.svg" alt="Single Todo Icon">
+                                <span>Assignee</span>
+                            </div>
+                            <div class="table_column tags_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/tag-2.svg" alt="Single Todo Icon">
+                                <span>Tags</span>
+                            </div>
+                            <div class="table_column priority_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/flag.svg" alt="Single Todo Icon">
+                                <span>Priority</span>
+                            </div>
+                            <div class="table_column duration_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">Duration</div>
+                            <div class="table_column date_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon">
+                                <span>Start Date</span>
+                            </div>
+                            <!-- <div class="table_column date_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <img src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon">
+                                <span>Due Date</span>
+                            </div> -->
+                            <div class="table_column action_column"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">Action</div>
+                        </div>
+
+                        <div class="table_row" *ngFor="let todo of todos; let i = index">
+                            <div class="table_column title_column cursor-pointer"
+                                [ngClass]="{ 'invalid-border': todos[i].isInvalid?.title }">
+                                <!-- <textarea rows="1" (input)="autoResize($event)" [(ngModel)]="todos[i].title"
+                                    class="topic-input"
+                                    [ngClass]="{ 'textarea-floatingchart-open': isFloatingChartOpen }">
+                                </textarea> -->
+                                <textarea rows="1"
+                                    (input)="autoResize($event); capitalizeFirstLetter($event, 'title', i)"
+                                    [(ngModel)]="todos[i].title" class="topic-input"
+                                    [ngClass]="{ 'textarea-floatingchart-open': isFloatingChartOpen }">
+                                </textarea>
+
+                            </div>
+                            <div class="table_column description_column cursor-pointer">
+                                <textarea [(ngModel)]="todos[i].description" class="topic-input" rows="1"
+                                    (input)="autoResize($event); capitalizeFirstLetter($event, 'description', i)"
+                                    [ngClass]="{ 'textarea-floatingchart-open': isFloatingChartOpen }">
+                              </textarea>
+                            </div>
+                            <div class="table_column assigned_column cursor-pointer" (click)="showAssignee(i)">
+                                <img *ngIf="todo.selectedTeamMemberAvatars.length < 1"
+                                    src="assets/icons/profile-circle.svg" alt="Single Todo Icon" class="todo-icon" />
+
+                                <app-assignee (selectedMember)="selectMember($event, i)"
+                                    (click)="$event.stopPropagation()" *ngIf="todo.showAssigneeComponent"
+                                    (closeAssigneeComponent)="closeAssigneeComponent(i)">
+                                </app-assignee>
+
+                                <div *ngIf="todo.selectedTeamMemberAvatars.length > 0" class="assignee-cover">
+                                    <div *ngFor=" let teamMember of todo.selectedTeamMemberAvatars">
+                                        <div *ngIf="teamMember" class="assigness_profile"
+                                            [ngClass]="{ 'assigness_profile-floatingchart-open': isFloatingChartOpen }">
+                                            <user-profile-avatar-two [imgUrl]="teamMember?.image"
+                                                [name]="teamMember?.name" [matTooltip]="teamMember?.name || '' " [padding]="1"
+                                                [height]="assigneeProfileHeight" [width]="assigneeProfileWidth"
+                                                [fontSize]="assigneeProfileFontSize" [showTip]="false">
+                                            </user-profile-avatar-two>
+                                            <div class="assignee_text-container"
+                                                *ngIf="todo.selectedTeamMemberAvatars.length == 1"
+                                                [ngClass]="{ 'assignee_name-floatingchart-open': isFloatingChartOpen }"
+                                                [attr.data-tooltip]="teamMember?.name">
+                                                {{ teamMember?.name }}
+                                            </div>
+                                        </div>
+                                        <div class="assignee_not-found" *ngIf="!teamMember">User not found</div>
+                                    </div>
+                                </div>
+
+                                <!-- <stacked-avatars-two 
+                                    *ngIf="todo.selectedTeamMemberAvatars.length > 0"
+                                    [padding]=1 
+                                    [height]=40 
+                                    [width]=40 
+                                    [imagesAndIds]="todo.selectedTeamMemberAvatars" 
+                                    [(ngModel)]="todo.selectedTeamMemberAvatars"
+                                    [fontSize]="15"
+                                    (click)="showAssignee(i)">
+                                </stacked-avatars-two> -->
+                            </div>
+                            <div class="table_column tags_column zt-d-block" (click)="openTagComponent(i, $event)"
+                                (clickOutside)="todo.openTag = false">
+                                <!-- <img *ngIf="!todo.tags?.length" src="assets/icons/tag-2.svg" alt="Single Todo Icon"> -->
+                                <!-- <div style="width: 100%;" class="tag_container" *ngIf="todo.tags.length > 0">
+                                    <span class="todo_tag" *ngFor="let tag of todo.tags; let idx = index"
+                                        (mouseenter)="hoverIndex = idx" (mouseleave)="hoverIndex = null"
+                                        (click)="openEditTag(i, tag, idx, $event)"
+                                        [ngClass]="{ 'todo_tag-floatingchart-open': isFloatingChartOpen }">
+                                        {{ tag | slice:0:23 }}<ng-container *ngIf="tag.length > 26">...</ng-container>
+                                        <span *ngIf="hoverIndex === idx" (click)="removeTagByIndex(todo.tags, idx)"
+                                            [ngClass]="{ 'cancel_tag-floatingchart-open': isFloatingChartOpen }">
+                                            x
+                                        </span>
+                                    </span>
+                                </div>
+                                <app-tags *ngIf="todo.openTag" (closeTag)="closeTag(i)"
+                                    (selectedTag)="onTagEnter($event, i)" [editTag]="todo.editingTag"
+                                    [editTagValue]="tagInputText" (editSelectedTag)="onEditTagEnter($event, i)">
+                                </app-tags> -->
+                                <div style="width: 100%;" class="tag_container" *ngIf="todo.tags.length > 0">
+                                    <span class="todo_tag" *ngFor="let tag of todo.tags; let idx = index"
+                                        (mouseenter)="hoverIndex = idx" (mouseleave)="hoverIndex = null"
+                                        (click)="openEditTag(i, tag, idx, $event)"
+                                        [ngClass]="{ 'todo_tag-floatingchart-open': isFloatingChartOpen }">
+                                        {{ tag?.name | slice:0:23 }}<ng-container
+                                            *ngIf="tag?.length > 26">...</ng-container>
+                                        <span *ngIf="hoverIndex === idx" (click)="removeTagByIndex(todo.tags, idx)"
+                                            [ngClass]="{ 'cancel_tag-floatingchart-open': isFloatingChartOpen }">
+                                            x
+                                        </span>
+                                    </span>
+                                </div>
+                                <input type="text" [(ngModel)]="todo.tagText"
+                                    [ngClass]="{'hide-display': !todo.openTag}"
+                                    (keyup)="pressEnter($event, todo.tagText)" style="width: 100%; border: none;"
+                                    (keyup)="capitalizeFirstLetter($event, 'tagText', i)">
+                                <div class="dropdown-container"
+                                    [ngClass]="{'hide-display': !todo.tagText || todo.tagText!.length < 1}">
+                                    <app-tags (closeTag)="closeTag(i)" [searchTag]="todo.tagText || ''"
+                                        [addaTag]="addaTag" (selectedTag)="onTagEnter($event, i)"
+                                        (selectedTags)="onTagEnter($event, i)" [editTag]="todo.editingTag"
+                                        [editTagValue]="tagInputText" (editSelectedTag)="onEditTagEnter($event, i)">
+                                    </app-tags>
+                                </div>
+                            </div>
+                            <div class="table_column priority_column"
+                                [ngClass]="{ 'invalid-border': todos[i].isInvalid?.priority }"
+                                (click)="openPriorityDropdown(todo)">
+                                <div class="relative inline-block text-left">
+                                    <ng-container *ngIf="!todo.priority; else prioritySelected">
+                                        <img src="assets/icons/flag.svg" alt="Priority Icon" class="h-5 w-5">
+                                    </ng-container>
+
+                                    <ng-template #prioritySelected>
+                                        <div class="priority_selected"
+                                            [ngClass]="{ 'priority_selected-floatingchart-open': isFloatingChartOpen }">
+                                            <i [ngClass]="getPriorityClass(todo.priority)"
+                                                class="fa-regular fa-flag"></i>
+                                            <span [ngClass]="getPriorityClass(todo.priority)">
+                                                {{ todo.priority }}
+                                            </span>
+                                        </div>
+                                    </ng-template>
+
+                                    <app-priority-list *ngIf="todo.isPriorityDropdownOpen"
+                                        (closePriorityComponent)="closePriorityComponent(i)"
+                                        (selectedPriority)="selectPriority($event, i)"></app-priority-list>
+                                </div>
+                            </div>
+                            <div class="table_column duration_column"
+                                [ngClass]="{ 'invalid-border': todos[i].isInvalid?.duration }"
+                                (click)="showTimeEstimate(i, $event)"
+                                [ngClass]="{ 'table_column-floatingchart-open': isFloatingChartOpen }">
+                                <div *ngIf="todo.duration">
+                                    <div *ngIf="todo.duration.hours > 0 && todo.duration.minutes < 1">
+                                        {{ todo.duration.hours }} hour<span *ngIf="todo.duration.hours > 1">s</span>
+                                    </div>
+                                    <div *ngIf="todo.duration.hours < 1 && todo.duration.minutes > 0">
+                                        {{ todo.duration.minutes }} minute<span
+                                            *ngIf="todo.duration.minutes > 1">s</span>
+                                    </div>
+                                    <div *ngIf="todo.duration.hours > 0 && todo.duration.minutes > 0">
+                                        {{ todo.duration.hours }} hour<span *ngIf="todo.duration.hours > 1">s</span>
+                                        {{todo.duration.minutes}} minute<span *ngIf="todo.duration.minutes > 1">s</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <app-custom-time-estimate *ngIf="todo.showTimeEstimate"
+                                        (closeComponent)="closeTimeEstimate(i)"
+                                        (timeFinalized)="onTimeEstimateFinalized($event, i)"></app-custom-time-estimate>
+                                </div>
+
+                            </div>
+                            <div class="table_column date_column" style="position: relative;">
+                                <!-- <app-calendar-picker
+                                    [selectedRangeValue]="dateRange"
+                                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event, i)">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!todo.startDate" src="assets/icons/calendar-2-two.svg"
+                                            alt="Calendar Icon" style="margin-right: 1px;" />
+                                        <span *ngIf="todo.startDate" class="todo_date"
+                                            [ngClass]="{ 'todo_date-floatingchart-open': isFloatingChartOpen }">
+                                            {{todo.startDate | date : 'MM/dd/yyyy h:mm a'}} <b>&mdash;</b> {{todo.dueDate | date:'MM/dd/yyyy h:mm a'}}
+                                        </span>
+                                    </div>
+                                </app-calendar-picker> -->
+                                <app-calendar-picker-single [selectedValue]="dateRange.start" [activeSelection]="0"
+                                    (selectedValueChange)="setStartandDueDate($event, i)">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!todo.startDate" src="assets/icons/calendar-2-two.svg"
+                                            alt="Calendar Icon" style="margin-right: 1px;" />
+                                        <span *ngIf="todo.startDate" class="todo_date"
+                                            [ngClass]="{ 'todo_date-floatingchart-open': isFloatingChartOpen }">
+                                            {{todo.startDate | date : 'medium'}}
+                                        </span>
+                                    </div>
+                                </app-calendar-picker-single>
+                                <span *ngIf="todo.suggestedTime" class="sugg" (click)="setSuggested(i)"><b>Suggested
+                                        Time:</b> {{todo.suggestedTime.SuggestedStartTime | date : 'medium'}}</span>
+
+                                <!-- <div *ngIf="todo.suggestedTime" class="suggest" (click)="setSuggested(i)">
+                                    <div>Suggested:</div>
+                                    <div>
+                                    </div>
+                                </div> -->
+                            </div>
+                            <!-- <div class="table_column date_column">
+                                <app-calendar-picker
+                                    [selectedRangeValue]="getStartandDueDateRange(todo.startDate, todo.dueDate)"
+                                    [activeSelection]="1" (selectedRangeValueChange)="setStartandDueDate($event, i)">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!todo.startDate" src="assets/icons/calendar-2-two.svg"
+                                            alt="Single Todo Icon" style="margin-right: 1px;">
+                                        <span *ngIf="todo.dueDate" class="todo_date"
+                                            [ngClass]="{ 'todo_date-floatingchart-open': isFloatingChartOpen }">
+                                            {{todo.dueDate | date:'MM/dd/yyyy h:mm a'}}
+                                        </span>
+                                    </div>
+                                </app-calendar-picker>
+                            </div> -->
+                            <div class="table_column action_column">
+                                <div matRipple matRippleColor="rgba(0, 0, 0, 0.1)" class="icon-container grey-icon">
+                                    <mat-icon (click)="removeTodoItem(i)"
+                                        class="clickable-icon cursor-pointer">delete_outline</mat-icon>
+                                </div>
+
+                                <!-- <mat-icon (click)="removeTodoItem(i)">delete_outline</mat-icon> -->
+                                <!-- <span (click)="removeTodoItem(i)"><img src="{{ iconBaseUrl }}trash.png" class="zt-mr-05 key-icon" width="14" height="14" alt="time" /></span> -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="centered-button">
+                    <!-- <button class="clear-todo-button" *ngIf="todos.length > 0" (click)="todos = []">Clear All To-do's</button> -->
+                    <div *ngIf="isTodoCreating" class="speedbar_loader">
+                        <div class="loader"></div>
+                    </div>
+                    <button class="save-todo-button" *ngIf="todos.length > 0 && !isTodoCreating"
+                        (click)="createBulkTodo()">Save {{ todos.length }} To-do's</button>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+</div>
+
+<router-outlet></router-outlet>

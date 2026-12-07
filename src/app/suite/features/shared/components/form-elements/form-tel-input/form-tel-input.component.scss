@@ -1,0 +1,21 @@
+::ng-deep .form-tel-input {
+  width: 100%;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  min-height: 35px;
+  border: 1px solid #e1e1e1 !important;
+  border-radius: 4px;
+
+  &:focus,
+  &:focus-visible,
+  &:focus-within {
+    border: 1.5px solid #e1e1e1 !important;
+    outline: 0 !important;
+  }
+}
+
+::ng-deep .form-tel {
+  .iti {
+    margin-bottom: 0 !important;
+  }
+}

@@ -1,0 +1,115 @@
+<div class="create_project zt-py-2 zt-mx-sm-8 zt-box-shadow-7">
+  <div class="zt-d-flex justify-content-between">
+    <div class="zt-d-flex">
+      <!-- <div>
+        <img class="zt-h-50 zt-w-50" src="assets/icons/AI_icon.png" alt="">
+      </div> -->
+      <div class="ai_onboarding-image">
+        <img class="zt-h-50 zt-w-50" *ngIf="!avatarCharacter" src="assets/icons/ai_onboarding.png" alt="">
+        <img 
+          *ngIf="avatarCharacter" 
+          [src]="avatarCharacter.image_url" 
+          class="zt-h-50 zt-w-50"
+          alt="AI Avatar" 
+          (error)="onImageError($event)"
+          >
+      </div>
+      <div class="ml-3 zt-t-rubik zt-fs-17 zt-fw-light zt-t-dark-gray pt-3">Create Project</div>
+    </div>
+    <div class="zt-t-poppins zt-fs-12 zt-fw-light zt-t-dark-gray pt-2 cursor-pointer" (click)="skip()">Skip</div>
+  </div>
+  <div class="zt-t-rubik zt-fs-14 zt-fw-400 zt-t-dark-gray mt-3">
+    To-do's are like the cute babies of sprints, and sprints
+    are the adorable babies of projects. Let's kickstart
+    our productivity family tree!
+  </div>
+
+  <div class="mt-3">
+    <div>
+      <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Project Name*</div>
+      <div class="entry-field">
+        <input type="text" [(ngModel)]="projectName" placeholder="Enter Project Name">
+      </div>
+      <!-- <div class="project_name-input">
+        <form-input [config]="{placeholder: '', validation: [requireProjectName], valueType: 'text'}"
+          (fieldValue)="projectName = $event"></form-input>
+      </div> -->
+    </div>
+
+    <!-- <div class="mt-3">
+      <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Project Timeline</div>
+      <div class="group-fields zt-d-flex justify-content-between">
+
+        <div class="zt-w-48p">
+            <form-datepicker [config]="{ placeholder: ''}"
+            [isGrouped]="true"
+            [myDateValue]="startDate"
+            (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+        </div>
+
+        <div class="zt-w-48p">
+            <form-datepicker [config]="{placeholder: '', labelTextRight: true}"
+            [isGrouped]="true"
+            [myDateValue]="dueDate"
+            (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+        </div>
+      </div> 
+    </div> -->
+    <div class="entry-field mt-3">
+      <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)" [activeSelection]="0"
+        (selectedRangeValueChange)="setStartandDueDate($event)">
+        <div class="zt-d-flex align-items-center">
+          <img *ngIf="!startDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+            style="margin-right: 1px;" />
+          <span *ngIf="startDate" class="todo_date">
+            {{startDate | date : 'd MMM y, h:mm a'}} to {{dueDate | date : 'd MMM y, h:mm a'}}
+          </span>
+        </div>
+        <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon"  />
+      </app-calendar-picker>
+    </div>
+
+    <div class="group-fields zt-d-flex justify-content-between align-items-center mt-3">
+      <div class="zt-w-48p">
+        <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Client Name*</div>
+        <div class="entry-field">
+          <input type="text" [(ngModel)]="clientName" placeholder="Enter Client Name">
+        </div>
+        <!-- <form-input [config]="{placeholder: '', validation: [requireClientName], valueType: 'text'}"
+          (fieldValue)="clientName = $event"></form-input> -->
+      </div>
+      <div class="zt-w-48p">
+        <button class="act_btn ml-3 cursor-pointer zt-border-primary">Integrate with Echo</button>
+      </div>
+    </div>
+
+    <div *ngIf="isBillable">
+      <div class="mt-3">
+        <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Expected Project Value</div>
+        <form-amount-only-input [config]="{placeholder: '', valueType: 'number', value: 0 }"
+          (fieldValue)="amount = $event" (currencyName)="currencyType = $event">
+        </form-amount-only-input>
+      </div>
+
+      <div class="mt-3">
+        <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Project Rate (Universal)</div>
+        <form-rate-input [config]="{placeholder: '', valueType: 'number', value: 0}" (fieldValue)="projectRate = $event"
+          (interval)="billableInterval = $event" (interval)="frequency = $event">
+        </form-rate-input>
+      </div>
+    </div>
+
+    <div class="zt-d-flex justify-content-between mt-3">
+      <div class="zt-t-poppins zt-fs-13 zt-fw-light zt-t-dark-gray">Billable</div>
+      <div>
+        <mat-slide-toggle [(ngModel)]="isBillable"></mat-slide-toggle>
+      </div>
+    </div>
+
+    <div class="zt-d-flex justify-content-end mt-3">
+      <!-- <div class="zt-btn-no-border previous_btn">Previous</div> -->
+      <button class="zt-btn-primary zt-px-xl-5 zt-rounded-xs py-5 cursor-pointer" (click)="createProject()">Create
+        Project</button>
+    </div>
+  </div>
+</div>

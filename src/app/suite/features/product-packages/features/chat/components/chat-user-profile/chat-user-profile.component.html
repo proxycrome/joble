@@ -1,0 +1,94 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h5 class="dialog-title">Profile</h5>
+
+    <button class="zt-btn btn-close" mat-dialog-close>
+      <img src="assets/icons/x-close.png" />
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="profile-pane zt-t-center">
+      <div class="avatar-pane zt-d-flex justify-content-center">
+        <app-avatar
+          [user]="profile"
+          [size]="100"
+          [filled]="true"
+          [showStatus]="false"
+        ></app-avatar>
+      </div>
+      <p class="title-text">{{ profile?.username }}</p>
+      <p class="subtitle-text">{{ profile?.role }}</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-pane" *ngIf="!isCurrentUser">
+      <button
+        class="cta-item meeting"
+        (click)="openCreateMeetingModal()"
+        matTooltip="Create Meeting"
+      >
+        <img src="assets/icons/device-meeting-green.svg" />
+      </button>
+      <button
+        class="cta-item call"
+        (click)="startAudioCall()"
+        matTooltip="Audio Call"
+      >
+        <img src="assets/icons/audio-call-purple.svg" />
+      </button>
+      <button
+        class="cta-item video"
+        (click)="startVideoCall()"
+        matTooltip="Video Call"
+      >
+        <img src="assets/icons/video-call-blue.svg" />
+      </button>
+    </div>
+    <!-- CTA -->
+
+    <!-- Details -->
+    <div class="detail-pane">
+      <div class="detail-item">
+        <span class="detail-title"> Status: </span>
+        <span>
+          {{ status.displayName }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-title"> Phone Number: </span>
+        <span>
+          {{ profile?.phone }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-title"> Email: </span>
+        <span>
+          {{ profile?.email }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <span class="detail-title"> Bio: </span>
+        <span>
+          {{ profile?.bio }}
+        </span>
+      </div>
+    </div>
+    <!-- Details -->
+
+    <!-- Shared Files -->
+    <h4 class="title">Shared Files</h4>
+    <div class="shared-file-empty" *ngIf="!hasFiles">
+      <p class="zt-t-muted">Shared files will show up here</p>
+    </div>
+
+    <div class="shared-file-item">
+      <ng-container *ngFor="let file of files; trackBy: trackByIndex">
+        <app-file-card [file]="file"></app-file-card>
+      </ng-container>
+    </div>
+    <!-- Shared Files -->
+  </div>
+</div>

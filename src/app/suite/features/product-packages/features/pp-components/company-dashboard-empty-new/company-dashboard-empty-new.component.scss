@@ -1,0 +1,999 @@
+//
+
+.add-project-btn {
+    background-color: var(--blue);
+    color: var(--white);
+    border-radius: 8px;
+}
+
+.empty_dashboard {
+    display: flex;
+    padding: 0 6rem;
+}
+
+
+.dashboard_container{
+    width: 100% !important;
+
+    .dashboard_header {
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 40px;
+        text-align: left;
+        color: #000000;
+    }
+
+    .dashboard_grid{
+        width: 100% !important;
+        display: grid;
+        grid-template-columns: 4fr 3fr 5fr;
+        margin-top: 15px;
+
+        .dashboard_grid-container {
+
+            .profile_container {
+                height: 300px;
+            }
+            
+        }
+
+        .dashboard_grid-container .dashboard_grid-details {
+            border: 1px solid #E0E9F4;
+            border-radius: 10px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .user {
+            padding: 1rem 0;
+            div {
+                width: 148px;
+                text-align: center;
+                align-content: center;
+                margin: 0 auto;
+            }
+            .user_name {
+                font-family: 'Rubik', sans-serif;
+                font-size: 18px;
+                font-weight: 300;
+                line-height: 21.33px;
+                margin: 10px 0;
+                color: #000000;
+            }
+
+            .user_role {
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                font-weight: 300;
+                line-height: 14.22px;
+                margin: 10px 0;
+                color: #000000;
+            }
+
+            .user_team {
+                border: none;
+                border-radius: 20px;
+                padding: 8px;
+                background: #F2DAF7;
+                
+                span {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 12px;
+                    font-weight: 400;
+                    line-height: 14.22px;
+                    color: #BC48D9;
+                    margin: 10px 0;
+                }
+            }
+        }
+
+        .empty_avatar {
+            width: 121px;
+            height: 121px;
+        }
+
+        .profile_picture {
+            width: 121px;
+            height: 121px;
+            border-radius: 50%;
+        }
+
+        .traits {
+            padding: 1rem 2rem 3rem;
+
+            .traits_header {
+                font-family: 'Rubik', sans-serif;
+                font-size: 16px;
+                font-weight: 200;
+                line-height: 18.96px;
+                color: #000000;
+                margin-bottom: 5rem;
+                text-align: left;
+            }
+
+            .traits_icon {
+                text-align: center;
+                img {
+                    width: 61px;
+                    height: 61px;
+                    gap: 0px;
+                    opacity: 0px;
+
+                }
+            }
+
+            .traits_status {
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                font-weight: 300;
+                line-height: 14.22px;
+                color: #6D6D6D;
+                text-align: center;
+                margin: 10px 0;
+            }
+
+            .traits_btn {
+                text-align: center;
+                width: 100%;
+                
+
+                button {
+                    padding: 10px 8px 10px 8px;
+                    background: #07C0EA;
+                    border: none;
+                    border-radius: 50px;
+                    color: #fff;
+                    text-align: center;
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 12px;
+                    font-weight: 400;
+                    line-height: 11.85px;
+                    width: 100%;
+                    margin: 5px auto;
+                    cursor: pointer;
+                }
+            }
+
+            .trait_result-container {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+
+                .trait_result {
+                    font-size: 12px;
+                    line-height: 14px;
+                    font-weight: 300;
+                }
+                .trait_img {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+            
+        }
+
+        .dashboard_gif {
+            padding: 12rem 2rem;
+
+            .gif_container {
+                margin: 0 auto;
+                text-align: center;
+                padding: 0.4rem 0;
+
+                img {
+                    width: 150px;
+                    height: 150px;
+                }
+
+                .speed {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 14px;
+                    font-weight: 200;
+                    line-height: 20px;
+                    text-align: center;
+                    color: #515151
+                }
+            }
+        }
+    }
+
+    .dashboard_productivity {
+        padding: 3rem 4rem;
+        text-align: center;
+
+        .productivity_avatar-icon{
+            margin-bottom: 5px;
+        }
+        
+        .productivity_no-data {
+            margin: 10px 0;
+        }
+
+        .productivity_text {
+            font-family: 'Rubik', sans-serif;
+            font-size: 14px;
+            font-weight: 200;
+            line-height: 22.7px;
+            text-align: center;
+            color: #515151;
+            padding: 0.3rem 0;
+            margin: 5px 0;
+        }
+
+        .productivity_img {
+            width: 302px;
+            height: 288.13px;
+            opacity: 0px;
+            margin: 0.5rem 0;
+
+        }
+
+        .productivity_btn {
+            text-align: center;
+            width: 100%;
+            
+        
+            button {
+                padding: 10px 8px 10px 8px;
+                background: #07C0EA;
+                border: none;
+                border-radius: 50px;
+                color: #fff;
+                text-align: center;
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                font-weight: 400;
+                line-height: 11.85px;
+                width: 100%;
+                margin: 7px auto;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+.no_data {
+    font-family: 'Rubik', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 21.33px;
+    color: #515151;
+}
+
+.grid_height {
+    height: 616px !important;
+}
+
+
+
+
+
+// if floating chart is open
+
+.empty_dashboard-float {
+    display: flex;
+    padding: 0 2rem;
+}
+.dashboard_header-float {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 34px !important;
+}
+
+
+.profile_container-float {
+    height: 180px !important;
+}
+.profile_picture-float {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50%;
+}
+.empty_avatar-float {
+    width: 50px !important;
+    height: 50px !important;
+}
+
+.user_name-float {
+    font-size: 14px !important;
+    line-height: 18px !important;
+    margin: 8px 0 !important;
+}
+
+.user_role-float {
+    font-size: 9px !important;
+    line-height: 10px !important;
+    margin: 9px 0 !important;
+}
+
+.user_team-float {
+    padding: 5px !important;
+    span {
+        font-size: 9px !important;
+        font-weight: 400;
+        line-height: 10px !important;
+        margin: 9px 0 !important;
+    }
+}
+.traits-float {
+    padding: 0.3rem 1rem 1.5rem !important;
+
+    .traits_header-float {
+        font-size: 13px !important;
+        font-weight: 200 !important;
+        line-height: 14px !important;
+        margin-bottom: 2.3rem !important;
+    }
+
+    .traits_icon-float {
+        text-align: center;
+        img {
+            width: 50px !important;
+            height: 50px !important;
+            gap: 0px;
+            opacity: 0px;
+        }
+    }
+
+    .traits_status-float {
+        font-size: 9px !important;
+        font-weight: 300;
+        line-height: 10px !important;
+        margin: 5px 0 !important;
+    }
+
+    .traits_btn-float {
+        text-align: center;
+        width: 100%;
+        
+        button {
+            padding: 8px 6px 8px 6px !important;
+            border-radius: 45px;
+            font-size: 8px !important;
+            font-weight: 400;
+            line-height: 8px !important;
+            width: 100%;
+            margin: 3px auto !important;
+            cursor: pointer;
+        }
+    }
+
+    .trait_result-container-float {
+        display: flex;
+        justify-content: space-between;
+        
+        .trait_result-float {
+            font-size: 10px;
+            line-height: 12px;
+            font-weight: 300;
+        }
+        .trait_img-float {
+            width: 15px;
+            height: 15px;
+        }
+    }
+}
+
+.dashboard_gif-float {
+    padding: 6rem 1.5rem !important;
+
+    .gif_container-float {
+        margin: 0 auto;
+        text-align: center;
+        padding: 0.3rem 0 !important;
+
+        img {
+            width: 100px !important;
+            height: 100px !important;
+        }
+
+        .speed-float {
+            font-size: 10px !important;
+            font-weight: 200;
+            line-height: 16px !important;
+        }
+    }
+}
+
+.dashboard_productivity-float {
+    padding: 1rem 3rem !important;
+    text-align: center;
+
+    .productivity_avatar-icon-float {
+        margin-bottom: 2px !important;
+    }
+    
+    .productivity_no-data-float {
+        margin: 2px 0 !important;
+    }
+
+    .productivity_text-float {
+        font-size: 10px !important;
+        font-weight: 200;
+        line-height: 18px !important;
+        padding: 0.3rem 0 !important;
+        margin: 1px 0 !important;
+    }
+
+    .productivity_img-float {
+        width: 170px !important;
+        height: 156px !important;
+        opacity: 0px;
+        margin: 0.4rem 0 !important;
+
+    }
+
+    .productivity_btn-float {
+        text-align: center;
+        width: 100%;
+        
+    
+        button {
+            padding: 8px 6px 8px 6px !important;
+            border-radius: 50px;
+            font-size: 8px !important;
+            font-weight: 400;
+            line-height: 9px !important;
+            width: 100%;
+            margin: 3px auto !important;
+            cursor: pointer;
+        }
+    }
+}
+
+
+.no_data-float {
+    font-size: 15px !important;
+    font-weight: 400;
+    line-height: 19px !important;
+}
+
+.grid_height-float {
+    height: 376px !important;
+}
+
+
+.rainbow {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    overflow: hidden;
+  }
+  
+  .arc {
+    position: absolute;
+    border-radius: 50%;
+    border: 5px solid;
+    width: 25px;
+    height: 25px;
+    top: 0;
+    left: 0;
+  }
+  
+  .dominance {
+    border-color: #BC48D9;
+    transform: scale(1);
+  }
+  
+  .conscientiousness {
+    border-color: #008000;
+    transform: scale(0.8);
+  }
+  
+  .influence {
+    border-color: #008CFE;
+    transform: scale(0.6);
+  }
+  
+  .steadiness {
+    border-color: #FFA500;
+    transform: scale(0.4);
+  }
+  
+
+
+
+// if floating chart is open
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1400px) {
+    .empty_dashboard {
+        display: flex;
+        padding: 0 4rem;
+    }
+    .dashboard_header {
+        font-size: 26px !important;
+        font-weight: 400 !important;
+        line-height: 36px !important;
+    }
+
+    .profile_container {
+        height: 200px !important;
+    }
+    .profile_picture {
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50%;
+    }
+    .empty_avatar {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    .user_name {
+        font-size: 16px !important;
+        line-height: 20px !important;
+        margin: 10px 0;
+    }
+
+    .user_role {
+        font-size: 10px !important;
+        line-height: 12px !important;
+        margin: 10px 0;
+    }
+
+    .user_team {
+        padding: 6px !important;
+        span {
+            font-size: 10px !important;
+            font-weight: 400;
+            line-height: 12px !important;
+            margin: 10px 0;
+        }
+    }
+    .traits {
+        padding: 0.5rem 1rem 1.5rem !important;
+
+        .traits_header {
+            font-size: 14px !important;
+            font-weight: 200 !important;
+            line-height: 16px !important;
+            margin-bottom: 2.5rem !important;
+        }
+
+        .traits_icon {
+            text-align: center;
+            img {
+                width: 50px !important;
+                height: 50px !important;
+                gap: 0px;
+                opacity: 0px;
+            }
+        }
+
+        .traits_status {
+            font-size: 10px !important;
+            font-weight: 300;
+            line-height: 12px !important;
+            margin: 6px 0 !important;
+        }
+
+        .traits_btn {
+            text-align: center;
+            width: 100%;
+            
+            button {
+                padding: 8px 6px 8px 6px !important;
+                border-radius: 45px;
+                font-size: 10px !important;
+                font-weight: 400;
+                line-height: 9px !important;
+                width: 100%;
+                margin: 3px auto !important;
+                cursor: pointer;
+            }
+        }
+
+        .trait_result-container {
+            display: flex;
+            justify-content: space-between;
+            
+            .trait_result {
+                font-size: 10px;
+                line-height: 12px;
+                font-weight: 300;
+            }
+            .trait_img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+
+    .dashboard_gif {
+        padding: 6.5rem 2rem !important;
+
+        .gif_container {
+            margin: 0 auto;
+            text-align: center;
+            padding: 0.4rem 0 !important;
+
+            img {
+                width: 100px !important;
+                height: 100px !important;
+            }
+
+            .speed {
+                font-size: 12px !important;
+                font-weight: 200;
+                line-height: 18px !important;
+            }
+        }
+    }
+
+    .dashboard_productivity {
+        padding: 1.5rem 4rem !important;
+        text-align: center;
+
+        .productivity_avatar-icon{
+            margin-bottom: 3px !important;
+        }
+        
+        .productivity_no-data {
+            margin: 2px 0 !important;
+        }
+
+        .productivity_text {
+            font-size: 12px !important;
+            font-weight: 200;
+            line-height: 20px !important;
+            padding: 0.1rem 0 !important;
+            margin: 2px 0 !important;
+        }
+
+        .productivity_img {
+            width: 200px !important;
+            height: 186px !important;
+            opacity: 0px;
+            margin: 0.3rem 0 !important;
+
+        }
+
+        .productivity_btn {
+            text-align: center;
+            width: 100%;
+            
+        
+            button {
+                padding: 8px 6px 8px 6px !important;
+                border-radius: 50px;
+                font-size: 10px !important;
+                font-weight: 400;
+                line-height: 9px !important;
+                width: 100%;
+                margin: 3px auto !important;
+                cursor: pointer;
+            }
+        }
+    }
+
+
+    .no_data {
+        font-size: 15px !important;
+        font-weight: 400;
+        line-height: 19px !important;
+    }
+
+    .grid_height {
+        height: 416px !important;
+    }
+
+
+    .rainbow {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        overflow: hidden;
+      }
+      
+      .arc {
+        position: absolute;
+        border-radius: 50%;
+        border: 5px solid;
+        width: 18px;
+        height: 18px;
+        top: 0;
+        left: 0;
+      }
+
+      .dominance {
+        border-color: #BC48D9;
+        transform: scale(1);
+      }
+      
+      .conscientiousness {
+        border-color: #008000;
+        transform: scale(0.8);
+      }
+      
+      .influence {
+        border-color: #008CFE;
+        transform: scale(0.6);
+      }
+      
+      .steadiness {
+        border-color: #FFA500;
+        transform: scale(0.4);
+      }
+
+      .responsive_height {
+        height: 215px !important;
+      }
+
+      .responsive_grid-height {
+        height: 430px !important;
+      }
+    
+}
+
+
+@media (max-width: 1285px) {
+    .empty_dashboard {
+        display: flex;
+        padding: 0 3rem;
+    }
+    .dashboard_header {
+        font-size: 26px !important;
+        font-weight: 400 !important;
+        line-height: 36px !important;
+    }
+    
+}
+
+@media (max-width: 1025px) {
+    .empty_dashboard {
+        display: flex;
+        padding: 0 2rem;
+    }
+    .dashboard_header {
+        font-size: 24px !important;
+        font-weight: 400 !important;
+        line-height: 34px !important;
+    }
+
+
+    .profile_container {
+        height: 180px !important;
+    }
+    .profile_picture {
+        width: 50px !important;
+        height: 50px !important;
+        border-radius: 50%;
+    }
+    .empty_avatar {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .user_name {
+        font-size: 14px !important;
+        line-height: 18px !important;
+        margin: 8px 0 !important;
+    }
+
+    .user_role {
+        font-size: 9px !important;
+        line-height: 10px !important;
+        margin: 9px 0 !important;
+    }
+
+    .user_team {
+        padding: 5px !important;
+        span {
+            font-size: 9px !important;
+            font-weight: 400;
+            line-height: 10px !important;
+            margin: 9px 0 !important;
+        }
+    }
+    .traits {
+        padding: 0.3rem 1rem 1.5rem !important;
+
+        .traits_header {
+            font-size: 13px !important;
+            font-weight: 200 !important;
+            line-height: 14px !important;
+            margin-bottom: 2.3rem !important;
+        }
+
+        .traits_icon {
+            text-align: center;
+            img {
+                width: 50px !important;
+                height: 50px !important;
+                gap: 0px;
+                opacity: 0px;
+            }
+        }
+
+        .traits_status {
+            font-size: 9px !important;
+            font-weight: 300;
+            line-height: 10px !important;
+            margin: 5px 0 !important;
+        }
+
+        .traits_btn {
+            text-align: center;
+            width: 100%;
+            
+            button {
+                padding: 8px 6px 8px 6px !important;
+                border-radius: 45px;
+                font-size: 8px !important;
+                font-weight: 400;
+                line-height: 8px !important;
+                width: 100%;
+                margin: 3px auto !important;
+                cursor: pointer;
+            }
+        }
+
+        .trait_result-container {
+            display: flex;
+            justify-content: space-between;
+            
+            .trait_result {
+                font-size: 8px;
+                line-height: 10px;
+                font-weight: 200;
+            }
+            .trait_img {
+                width: 15px;
+                height: 15px;
+            }
+        }
+    }
+
+    .dashboard_gif {
+        padding: 6rem 1.5rem !important;
+
+        .gif_container {
+            margin: 0 auto;
+            text-align: center;
+            padding: 0.3rem 0 !important;
+
+            img {
+                width: 100px !important;
+                height: 100px !important;
+            }
+
+            .speed {
+                font-size: 10px !important;
+                font-weight: 200;
+                line-height: 16px !important;
+            }
+        }
+    }
+
+    .dashboard_productivity {
+        padding: 1rem 3rem !important;
+        text-align: center;
+
+        .productivity_avatar-icon{
+            margin-bottom: 2px !important;
+        }
+        
+        .productivity_no-data {
+            margin: 2px 0 !important;
+        }
+
+        .productivity_text {
+            font-size: 10px !important;
+            font-weight: 200;
+            line-height: 18px !important;
+            padding: 0.3rem 0 !important;
+            margin: 1px 0 !important;
+        }
+
+        .productivity_img {
+            width: 170px !important;
+            height: 156px !important;
+            opacity: 0px;
+            margin: 0.4rem 0 !important;
+
+        }
+
+        .productivity_btn {
+            text-align: center;
+            width: 100%;
+            
+        
+            button {
+                padding: 8px 6px 8px 6px !important;
+                border-radius: 50px;
+                font-size: 8px !important;
+                font-weight: 400;
+                line-height: 9px !important;
+                width: 100%;
+                margin: 3px auto !important;
+                cursor: pointer;
+            }
+        }
+    }
+
+
+    .no_data {
+        font-size: 15px !important;
+        font-weight: 400;
+        line-height: 19px !important;
+    }
+
+    .grid_height {
+        height: 376px !important;
+    }
+
+    .rainbow {
+        position: relative;
+        width: 15px;
+        height: 15px;
+        overflow: hidden;
+      }
+    
+      .arc {
+        position: absolute;
+        border-radius: 50%;
+        border: 5px solid;
+        width: 15px;
+        height: 15px;
+        top: 0;
+        left: 0;
+      }
+
+      .dominance {
+        border-color: #BC48D9;
+        transform: scale(1);
+      }
+      
+      .conscientiousness {
+        border-color: #008000;
+        transform: scale(0.8);
+      }
+      
+      .influence {
+        border-color: #008CFE;
+        transform: scale(0.6);
+      }
+      
+      .steadiness {
+        border-color: #FFA500;
+        transform: scale(0.4);
+      }
+
+      .responsive_height {
+        height: 215px !important;
+      }
+
+      .responsive_grid-height {
+        height: 430px !important;
+      }
+    
+}
+  
+@media (max-width: 800px) {
+    .empty_dashboard {
+        display: flex;
+        padding: 0 0.5rem;
+    }
+    .dashboard_header {
+        font-size: 22px !important;
+        font-weight: 400 !important;
+        line-height: 34px !important;
+    }
+}
+  
+// @media (max-width: 480px) {
+
+// }
+  
+  
+

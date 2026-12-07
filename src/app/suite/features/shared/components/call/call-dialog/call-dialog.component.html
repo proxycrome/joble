@@ -1,0 +1,38 @@
+<ng-container *ngIf="showCall">
+  <div
+    cdkDrag
+    cdkDragRootElement=".cdk-overlay-pane"
+    cdkDragBoundary="body"
+    class="call-modal"
+    [ngClass]="{ 'zt-d-none': isDetached, expanded: isExpanded }"
+    [cdkDragFreeDragPosition]="dragPosition"
+    [style.width]="width + 'px'"
+    [style.height]="height + 'px'"
+  >
+    <div cdkDragHandle class="call-modal-header">
+      <!-- Detach -->
+      <button
+        class="cta-btn expand-icon"
+        type="button"
+        [ngClass]="{ disabled: isDetached }"
+        (click)="openCallInNewWindow()"
+      ></button>
+      <!-- Detach -->
+      <!-- <button
+        class="cta-btn expand-icon"
+        type="button"
+        (click)="toggleExpand()"
+      ></button> -->
+
+      <p class="title zt-t-truncate">{{ title | titlecase }}</p>
+    </div>
+
+    <div class="call-modal-body">
+      <app-call-frame
+        [width]="width - 5"
+        [height]="height - 40"
+        (loaded)="frameLoaded($event)"
+      ></app-call-frame>
+    </div>
+  </div>
+</ng-container>

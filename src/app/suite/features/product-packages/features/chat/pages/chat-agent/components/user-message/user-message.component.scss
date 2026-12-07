@@ -1,0 +1,45 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+
+  border-radius: 10px;
+  transition: all 200ms ease-in;
+  padding: 5px;
+
+  &:hover {
+    background-color: #fafafa;
+
+    .message-card {
+      background-color: #f3f3f3;
+    }
+  }
+
+  .message-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #f3f3f3;
+    border-radius: 15px;
+
+    .message-card-body {
+      padding: 0.75rem;
+
+      .content {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  .action-btn {
+    padding: 2px;
+    background-color: transparent;
+  }
+}
+
+::ng-deep app-user-message {
+  p {
+    margin-bottom: 0 !important;
+  }
+}

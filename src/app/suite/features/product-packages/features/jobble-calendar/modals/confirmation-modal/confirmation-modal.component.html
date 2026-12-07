@@ -1,0 +1,23 @@
+<div class="menu-cover zt-p-2">
+  <div class="zt-d-flex justify-content-between zt-mb-2">
+    <div>
+      <img src="{{ iconBaseUrl }}info.svg" alt="" [width]="45" [height]="45" />
+    </div>
+    <div>
+      <div (click)="close()" style="cursor: pointer">
+        <img src="{{ iconBaseUrl }}close.svg" alt="" />
+      </div>
+    </div>
+  </div>
+  <div class="zt-mb-2">
+    <p class="question">Are you sure?</p>
+    <p class="subtitle">{{ data.question || question }}</p>
+  </div>
+
+  <div class="zt-d-flex justify-content-end footer">
+    <button type="button" class="btn-share" (click)="close()">Cancel</button>
+    <button type="button" class="btn-copy" (click)="close(true)">
+      {{ data.key || key }}
+    </button>
+  </div>
+</div>

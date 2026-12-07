@@ -1,0 +1,69 @@
+export class UserProfile {
+    UserId: string = "";
+    FullName: string = "";
+    PhoneNumber: string = ""; 
+    Email: string = "";
+    Country: string = "";
+    // CompanyLogo: string = "";
+    ProfilePicture: string = "";
+    Address: string = "";
+    ZipCode: string = "";
+    CountryCode: string = "";
+    TimeZone: string = "";
+    State: string = "";
+    Bio: string = "";
+    InternalOrExternal: string = "";
+    Gender: string = "";
+    DateOfBirth: Date = new Date();
+    Profession: string = "";
+
+}
+
+export class userProfileModel {
+    Id: string = '';
+    JobProId: string = '';
+    UserId: string = '';
+    Gender: string = '';
+    Email: string = '';
+    FirstName: string = '';
+    LastName: string = '';
+    MiddleName: string = '';
+    JobPaysPin: string = '';
+    DOB: string = '';
+    DateCreated: string = '';
+    UpdatedBy: string = '';
+    LastUpdate: string = '';
+    IsVerified: string = '';
+    Address: string = '';
+    ZipCode: string = '';
+    CountryCode: string = '';
+    Country: string = '';
+    TimeZone: string = '';
+    State: string = '';
+    Bio: string = '';
+    ProfilePictureUrl: string = '';
+    PhoneNumber: string = '';
+    SecondaryEmail: string = '';
+    SecondaryPhoneNumber: string = '';
+    IsSuspended: string = '';
+    SuspendedEmployeeId: string = '';
+    IsDeleted: string = '';
+    QrCode: string = '';
+    AuthUserCreated: string = '';
+    AuthUserPasswordCreated: string = '';
+    Profession: string = '';
+    Currency: string = '';
+    WeavrId: string = '';
+    Kyc: string = '';
+    SignatoryId: string = '';
+    IsSignatory: string = '';
+    EventCategory: string = '';
+    EraseAcitivity: string = '';
+    InternalOrExternal: string = '';
+    LogActivity: string = '';
+    UserNotifications: string = '';
+    EmployeeRole: string = '';
+    Designation: string = '';
+    IsTwoFactorEnabled: boolean = false;
+    _2FAOptions: number = 0;
+}

@@ -1,0 +1,23 @@
+<!-- Menu Tigger -->
+<div [matMenuTriggerFor]="docTypeMenuRef">
+  <ng-content></ng-content>
+</div>
+<!-- Menu Tigger -->
+
+<mat-menu
+  class="mat-menu-content doc-type-menu"
+  #docTypeMenuRef="matMenu"
+  x-position="before"
+  y-position="below"
+>
+  <ul class="menu-list">
+    <ng-container *ngFor="let option of options">
+      <li>
+        <button (click)="onSelect(option.value)">
+          {{ option.key | titlecase }}
+        </button>
+      </li>
+    </ng-container>
+  </ul>
+</mat-menu>
+<!-- Menu -->

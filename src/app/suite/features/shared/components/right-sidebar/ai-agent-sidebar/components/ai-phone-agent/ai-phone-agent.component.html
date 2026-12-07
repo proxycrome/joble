@@ -1,0 +1,31 @@
+<div
+  [hidden]="session"
+  [class.zt-d-flex]="!session"
+  class="flex-column"
+  [style.height.%]="100"
+>
+  <ng-container [ngSwitch]="view">
+    <ng-container *ngSwitchCase="AiPhoneAgentViews.Main">
+      <app-ai-phone-agent-quick-actions
+        (select)="setView($event)"
+      ></app-ai-phone-agent-quick-actions>
+    </ng-container>
+    <ng-container *ngSwitchCase="AiPhoneAgentViews.Call">
+      <app-ai-phone (goBack)="backToMain()"></app-ai-phone>
+    </ng-container>
+    <ng-container *ngSwitchCase="AiPhoneAgentViews.Automation">
+      <app-ai-outreach-automation
+        (goBack)="backToMain()"
+      ></app-ai-outreach-automation>
+    </ng-container>
+  </ng-container>
+</div>
+
+<div *ngIf="session">
+  <ng-container *ngIf="session.direction === 'outgoing'">
+    <app-outgoing-call (goBack)="backToMain()"></app-outgoing-call>
+  </ng-container>
+  <ng-container *ngIf="session.direction === 'incoming'">
+    <app-incoming-call (goBack)="backToMain()"></app-incoming-call>
+  </ng-container>
+</div>

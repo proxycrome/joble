@@ -1,0 +1,86 @@
+ /* Dialog Styles */
+ //
+
+ ::ng-deep .cdk-overlay-dark-backdrop {
+    background: rgba(255, 255, 255, .7);
+}
+
+// ::ng-deep .cdk-overlay-pane,
+// ::ng-deep .cdk-global-overlay-wrapper .cdk-overlay-pane,
+// ::ng-deep .mat-sidenav-container {
+//     max-width: auto !important;
+//     width: auto !important;
+//     height: auto !important
+// }
+
+// ::ng-deep .mat-dialog-container {
+//     background: #fff;
+//     color: var(--blue);
+//     padding: 10% 7% !important;
+//     max-width: 500px !important;
+// }
+
+.confirmation-modal-wrap {
+    padding: 30px;
+    background: white;
+}
+
+.takeAction {
+    font-size: 16px;
+    letter-spacing: 0;
+    padding: 10px 15px;
+    margin-top: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: transparent;
+    border-radius: 12px;
+    width: 150px;
+    border: none;
+}
+
+button {
+    outline: none;
+}
+
+.takeAction.one {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.takeAction.two {
+    background-color: var(--blue);
+    color: white;
+}
+
+.takeAction.one:hover {
+    background-color: var(--blue) + '1a';
+}
+
+.d-mssge {
+    padding: 0;
+    letter-spacing: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.question {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.btn-outer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    grid-gap: 20px;
+    padding: 5px 30px;
+}
+
+@media (max-width: 468px) {
+    .takeAction.one {
+        width: 120px;
+        padding: 5px 15px;
+    }
+}

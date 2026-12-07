@@ -1,0 +1,22 @@
+<div
+  class="frame-pane"
+  [style.height]="height + 'px'"
+  [style.width]="width + 'px'"
+  [ngClass]="{
+    maximize: maximized,
+    fullScreen: fullScreen
+  }"
+>
+  <div [ngClass]="{ 'zt-d-none': isDetached }">
+    <div
+      #frameContainer
+      [id]="frameId"
+      [ngClass]="{ maximize: maximized, fullScreen: fullScreen }"
+    ></div>
+
+    <div class="loading">
+      <mat-spinner strokeWidth="4"></mat-spinner>
+    </div>
+  </div>
+  <p *ngIf="isDetached" class="alert-text">Open in another window</p>
+</div>

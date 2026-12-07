@@ -1,0 +1,43 @@
+<div
+  class="call-ended-container"
+  [ngClass]="{ btn: isCallInProgress }"
+  (click)="joinCall()"
+>
+  <div>
+    <div class="call-ended-icon {{ icon }}"></div>
+  </div>
+  <div class="call-ended-body">
+    <div class="call-ended-body-content">
+      <ng-container *ngIf="isMissedCall; else callLog">
+        <span class="call-ended-title">
+          {{ title }}
+        </span>
+      </ng-container>
+
+      <ng-template #callLog>
+        <span class="call-ended-title">
+          {{ title }}
+        </span>
+        <span class="call-ended-text">
+          {{ subtitle }}
+        </span>
+      </ng-template>
+    </div>
+    <div class="zt-d-flex flex-column" *ngIf="isCallEnded || isMissedCall">
+      <div class="zt-d-flex align-items-center" style="gap: 5px" *ngIf="message.createdAt">
+        <span class="call-ended-text">{{ message.createdAt | timeFromNow}}</span>
+        <span class="divider-v"></span>
+        <span class="call-ended-text">
+          {{ message.createdAt | date : 'shortTime' }}
+        </span>
+      </div>
+      <span class="call-ended-text" *ngIf="isCallEnded && durationInSeconds">
+        {{ durationInSeconds | secondsToTime }}
+      </span>
+    </div>
+
+    <span class="call-ended-text" *ngIf="isCallInProgress">
+      {{ message.updatedAt | date : 'shortTime' }}
+    </span>
+  </div>
+</div>

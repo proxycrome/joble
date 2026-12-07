@@ -1,0 +1,50 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  color: #515151;
+
+  .title {
+    font-size: 0.8rem;
+  }
+
+  .zt-btn {
+    border-bottom: 1px solid #07c0ea;
+    box-shadow: 0px 0px 5.94px 1px #8787874f;
+    background-color: #fff;
+    border-radius: 10px;
+  }
+
+  &.active {
+    background-color: #f8feff;
+  }
+}
+
+::ng-deep .chat-bot-history-item-menu {
+  border-radius: 15px;
+
+  .mat-mdc-menu-item-text {
+    --mat-menu-item-label-text-size: 0.8rem;
+  }
+
+  .mat-mdc-menu-item {
+    min-height: 30px;
+  }
+}
+
+::ng-deep app-chat-bot-history-item-card {
+  p {
+    margin-bottom: 0 !important;
+    text-align: left;
+  }
+
+  .title {
+    display: -webkit-box;
+    display: -moz-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    -moz-box-orient: vertical;
+    box-orient: vertical;
+    overflow: hidden;
+  }
+}

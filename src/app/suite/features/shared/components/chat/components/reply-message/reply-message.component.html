@@ -1,0 +1,17 @@
+<div class="reply-card">
+  <div class="reply-body">
+    <ng-container *ngIf="sender$ | async as sender">
+      <span class="reply-title">{{ sender.username }}</span>
+    </ng-container>
+    <div
+      [innerHTML]="text | safe : 'html'"
+      class="reply-content zt-t-truncate"
+    ></div>
+  </div>
+
+  <div>
+    <button class="zt-btn btn-close" (click)="onExit()">
+      <img [src]="iconAssets + 'close-dark.svg'" alt="" draggable="false" />
+    </button>
+  </div>
+</div>

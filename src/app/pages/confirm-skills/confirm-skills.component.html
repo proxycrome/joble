@@ -1,0 +1,156 @@
+<ng-container [ngSwitch]="currentView">
+  <ng-container *ngSwitchCase="ConfirmSkillViews.Main">
+    <div class="main-pane">
+      <div
+        class="zt-d-flex flex-column justify-content-center align-items-center mb-3"
+      >
+        <div class="mb-2">
+          <app-ai-sophia-avatar [size]="60"></app-ai-sophia-avatar>
+        </div>
+        <p class="title">
+          Hi {{ currentUser?.userProfile?.FirstName }}! Welcome to Joble
+          Meetings!
+        </p>
+        <p class="subtitle">Please choose or input your skills</p>
+      </div>
+
+      <div class="skill-pane py-5">
+        <div class="zt-row">
+          <div class="zt-col-12 zt-col-lg-6 zt-mb-1 zt-mb-lg-0 skill-card-pane">
+            <div class="skill-card">
+              <div class="skill-card-body">
+                <p class="skill-card-title">Suggested by meeting creator</p>
+
+                <div
+                  class="zt-d-flex flex-wrap zt-gap-10 justify-content-center"
+                >
+                  <mat-spinner
+                    [diameter]="30"
+                    [mode]="'indeterminate'"
+                    *ngIf="skillsSuggestionLoading"
+                  ></mat-spinner>
+                  <ng-container *ngFor="let skill of suggestedSkills">
+                    <button
+                      class="zt-btn skill-badge"
+                      (click)="selectSkill(skill)"
+                      [class.active]="selectedSkills.includes(skill)"
+                    >
+                      {{ skill }}
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zt-col-12 zt-col-lg-6 skill-card-pane">
+            <div class="skill-card">
+              <div class="skill-card-body">
+                <p class="skill-card-title">Skills from your account</p>
+
+                <div
+                  class="zt-d-flex flex-wrap zt-gap-10 justify-content-center"
+                >
+                  <mat-spinner
+                    [diameter]="30"
+                    [mode]="'indeterminate'"
+                    *ngIf="userSkillsLoading"
+                  ></mat-spinner>
+                  <ng-container *ngFor="let item of userSkills">
+                    <button class="zt-btn skill-badge">
+                      {{ item.Skill }}
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="my-5 py-5 zt-t-center">
+          <p class="zt-fw-bold">Or</p>
+        </div>
+
+        <mat-form-field class="skills-form" [appearance]="'outline'">
+          <mat-label>Please enter your skills</mat-label>
+          <mat-chip-grid #chipGrid aria-label="Enter fruits">
+            <mat-chip-row
+              *ngFor="let skill of userFormSkills"
+              (removed)="removeSkill(skill)"
+              [editable]="true"
+              (edited)="editSkill(skill, $event)"
+              [aria-description]="'press enter to edit ' + skill.Skill"
+            >
+              {{ skill.Skill }}
+              <button matChipRemove [attr.aria-label]="'remove ' + skill.Skill">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+            <input
+              #skillInput
+              placeholder="Leave a comma ',' after each skill"
+              [matChipInputFor]="chipGrid"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              [matChipInputAddOnBlur]="addOnBlur"
+              (matChipInputTokenEnd)="addSkill($event)"
+              [formControl]="skillsControl"
+              [matAutocomplete]="auto"
+              appFirstLetterCapitalize
+            />
+          </mat-chip-grid>
+          <mat-autocomplete
+            #auto="matAutocomplete"
+            (optionSelected)="selectOption($event)"
+          >
+            <mat-option
+              *ngFor="let option of skillsFiltered$ | async"
+              [value]="option"
+            >
+              {{ option.Skill }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <div class="zt-t-center">
+          <button
+            class="zt-btn zt-btn-primary cta-btn"
+            type="button"
+            (click)="submit()"
+            [disabled]="processing"
+          >
+            <ng-container *ngIf="processing; else submitText">
+              <mat-spinner
+                [diameter]="20"
+                [mode]="'indeterminate'"
+                [style.margin]="'0 auto'"
+              ></mat-spinner>
+            </ng-container>
+            <ng-template #submitText> Submit Skills </ng-template>
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngSwitchCase="ConfirmSkillViews.Feedback">
+    <div class="feedback-pane">
+      <div class="message">
+        <div class="zt-d-flex align-items-start zt-gap-10 zt-mb-2">
+          <div>
+            <app-ai-sophia-avatar [size]="60"></app-ai-sophia-avatar>
+          </div>
+
+          <div>
+            <p class="title mb-0">Yay!</p>
+            <p class="subtitle">
+              Your response has been recorded and you have increased the meeting
+              efficiency.
+            </p>
+          </div>
+        </div>
+
+        <a class="zt-btn zt-btn-primary" routerLink="/">Go back to app</a>
+      </div>
+    </div>
+  </ng-container>
+</ng-container>

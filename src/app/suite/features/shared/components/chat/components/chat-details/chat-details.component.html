@@ -1,0 +1,57 @@
+<div class="chat-details-header">
+  <p class="title">{{ title }} Details</p>
+
+  <button class="zt-btn btn-close" (click)="close()">
+    <img [src]="iconAssets + 'close-dark.svg'" alt="" />
+  </button>
+</div>
+
+<div class="chat-details-body">
+  <ng-container *ngIf="loaded">
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="start"
+      [disablePagination]="true"
+      [preserveContent]="true"
+      [selectedIndex]="selectedIndex"
+    >
+      <ng-container *ngIf="!isDM">
+        <!-- Info -->
+        <mat-tab [label]="'Info'">
+          <ng-template mat-tab-label>
+            <span>Info</span>
+          </ng-template>
+
+          <ng-template matTabContent>
+            <app-chat-info [chatId]="chatId"></app-chat-info>
+          </ng-template>
+        </mat-tab>
+        <!-- Info -->
+      </ng-container>
+
+      <!-- Pins -->
+      <mat-tab [label]="'Pins'">
+        <ng-template mat-tab-label>
+          <span>Pins</span>
+        </ng-template>
+
+        <ng-template matTabContent>
+          <app-chat-pins [chatId]="chatId"></app-chat-pins>
+        </ng-template>
+      </mat-tab>
+      <!-- Pins -->
+
+      <!-- Files -->
+      <mat-tab [label]="'Files'">
+        <ng-template mat-tab-label>
+          <span>Files</span>
+        </ng-template>
+
+        <ng-template matTabContent>
+          <app-chat-files [chatId]="chatId"></app-chat-files>
+        </ng-template>
+      </mat-tab>
+      <!-- Files -->
+    </mat-tab-group>
+  </ng-container>
+</div>

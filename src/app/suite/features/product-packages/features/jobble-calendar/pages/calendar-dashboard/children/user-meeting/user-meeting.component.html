@@ -1,0 +1,140 @@
+<div class="w-full zt-d-flex flex-wrap calendar-event-page">
+  <div class="event-wrapper inter">
+    <div class="zt-d-flex justify-content-between flex-wrap zt-mb-1">
+      <div>
+        <app-searchbox
+          (exportSearchTerm)="searchMeetings($event)"
+          (closeSearch)="searchUpdate($event)"
+          [showClearBtn]="false"
+          [hasBorder]="false"
+          [curvedBorder]="true"
+          [height]="'2.5rem'"
+          placeHolder="Search"
+        ></app-searchbox>
+      </div>
+
+      <div class="btn-nav-group" role="group">
+        <span class="zt-d-flex flex-wrap zt-mr-2 align-items-center">
+          <app-calendar-picker
+            [selectedRangeValue]="dateRange"
+            [activeSelection]="0"
+            (selectedRangeValueChange)="setStartandDueDate($event)"
+          >
+            <img
+              #openDate
+              [ngSrc]="iconBaseUrl + 'calendar.png'"
+              alt="calendar"
+              width="24"
+              height="24"
+              class="zt-mr-05 calendar-icon"
+            />
+          </app-calendar-picker>
+          <span class="date-label" (click)="openDate.click()">
+            {{ dateRange.start | date : 'dd MMM' }} -
+            {{ dateRange.end | date : 'dd MMM' }}
+          </span>
+        </span>
+        <div class="zt-d-flex align-items-center zt-column-gap-20">
+          <small
+            ><em>{{ currentPage + 1 }}</em> of <em>{{ totalPages }}</em></small
+          >
+          <div class="zt-d-flex flex-wrap">
+            <button
+              type="button"
+              [disabled]="this.currentPage === 0"
+              class="btn-nav cursor-pointer"
+              (click)="prevProfiles()"
+            >
+              <span class="valign-center">
+                <i title="Previous" class="material-icons md-18"
+                  >keyboard_arrow_left</i
+                >
+              </span>
+            </button>
+            <button
+              type="button"
+              [disabled]="isLastPage()"
+              class="btn-nav cursor-pointer"
+              (click)="nextProfiles()"
+            >
+              <span class="valign-center">
+                <i title="Next" class="material-icons md-18"
+                  >keyboard_arrow_right</i
+                >
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="event-list grid-wrapper"
+      *ngIf="meetings.length > 0; else emptyMeeting"
+    >
+      <ng-container *ngFor="let meeting of meetings">
+        <app-meeting-card [meeting]="meeting"></app-meeting-card>
+      </ng-container>
+    </div>
+    <ng-template #emptyMeeting>
+      <div class="action-card-wrapper">
+        <div *ngFor="let action of createListActions" class="action-card">
+          <div class="zt-d-flex flex-column h-full w-full">
+            <div
+              class="w-full zt-d-flex justify-content-center align-items-center"
+            >
+              <img
+                [src]="action.imgUrl"
+                [alt]="action.title"
+                height="202"
+                width="238"
+              />
+            </div>
+            <div class="zt-t-center w-full zt-pt-1">
+              <p class="action-title">{{ action.title }}</p>
+              <a
+                class="action-button"
+                [routerLink]="action.link"
+                *ngIf="action.type == 'schedule'"
+              >
+                <span class="zt-d-flex flex-wrap">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="no schedule"
+                  />
+                  <span>{{ action.buttonTitle }}</span>
+                </span>
+              </a>
+              <a
+                class="action-button cursor-pointer"
+                routerLink="/suite/pkg/calendar/new-meeting"
+                *ngIf="action.type == 'meeting'"
+              >
+                <span class="zt-d-flex flex-wrap">
+                  <img
+                    class="icon"
+                    src="assets/icons/add.svg"
+                    alt="no schedule"
+                  />
+                  <span>{{ action.buttonTitle }}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="ai-wrapper">
+    <app-ai-chat-bot
+      [meetings]="aiMeetings"
+      style="height: 100%; max-height: 100%"
+    ></app-ai-chat-bot>
+    <!-- <app-ai-chat-bot
+      [meetings]="aiMeetings"
+      style="height: 100%; max-height: 100%"
+    ></app-ai-chat-bot> -->
+  </div>
+</div>

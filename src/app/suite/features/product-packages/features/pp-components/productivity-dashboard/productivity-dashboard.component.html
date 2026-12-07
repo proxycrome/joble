@@ -1,0 +1,385 @@
+<div class="productivity_dashboard">
+  <div
+    class="dashboard_ratings"
+    [ngStyle]="{ width: isRightOpen ? '100%' : '' }"
+  >
+    <div class="dasboard_ratings-header">
+      <div class="header_text-container">
+        <div class="ratings_text">
+          <div class="ratings_text-heading">personal productivity ratings</div>
+          <div class="ratings_subheading">
+            Joble automated weekly analysis of your productivity
+          </div>
+        </div>
+        <div class="duration">
+          <span class="duration_icon">
+            <img src="assets/icons/chart-square1.png" />
+          </span>
+          <span class="duration_week">
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: duration,
+                z_index: '2001',
+                border_radius: '50px',
+                border_color: '#F2F2F5'
+              }"
+              (fieldObject)="filterProductivity($event)"
+            >
+            </form-select>
+          </span>
+        </div>
+      </div>
+
+      <div class="score_card-container">
+        <div class="score_card-child">
+          <score-card
+            [title]="'To-dos completion rate'"
+            [imgUrl]="'assets/icons/chart.png'"
+            [rating]="{
+              percentage: selectedAnalytic == 'week' ? todoAnalytics.WeeklyTodoCompletionRateOnTime.toFixed(0) + '%' : todoAnalytics.TodoCompletionRateonTime?.toFixed(0) + '%'
+            }"
+          ></score-card>
+        </div>
+
+        <div class="score_card-child">
+          <score-card
+            [title]="'Total To-dos completed'"
+            [imgUrl]="'assets/icons/task-square2.png'"
+            [rating]="{
+              percentage: selectedAnalytic == 'week' ? todoAnalytics.WeeklyTotalTodoCompleted.toFixed(0) : todoAnalytics.TotalCompletedTodo?.toFixed(0) || 0
+            }"
+          ></score-card>
+        </div>
+
+        <div class="score_card-child">
+          <score-card
+            [title]="'Productivity score'"
+            [imgUrl]="'assets/icons/star2.png'"
+            [rating]="{
+              percentage: productivityPercent?.toFixed(0),
+              difference: productivityDiff?.toFixed(0)
+            }"
+          ></score-card>
+        </div>
+      </div>
+    </div>
+
+    <div class="productivity_container">
+      <div class="productivity_rating">
+        <div>
+          <div class="productivity_rating-text">
+            <div class="productivity_rating-icon">
+              <img
+                *ngIf="!avatarCharacter?.image_url"
+                src="assets/icons/ai_onboarding.png"
+              />
+              <img
+                *ngIf="avatarCharacter?.image_url"
+                [src]="avatarCharacter?.image_url"
+                (error)="onImageError($event)"
+                class="avatar_icon"
+              />
+            </div>
+            <div class="productivity_rating-heading">
+              <div class="productivity_rating-title">
+                your productivity
+                <span *ngIf="isEmpty">_____</span>
+                <span *ngIf="!isEmpty"
+                  >{{ productivityDiff < 0 ? 'Dropped' : 'Increased' }}!</span
+                >
+              </div>
+              <div *ngIf="isEmpty" class="productivity_rating-subtitle">
+                No productivity rating yet
+              </div>
+              <div
+                *ngIf="!isEmpty"
+                class="productivity_rating-subtitle text-wrapper"
+              >
+                You completed
+                {{ productivityDiff < 0 ? 'less' : 'more' }} to-dos these past
+                few days. {{ productivityMessage }}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="productivity_rating-result">
+              <span class="productivity_rating-score"
+                >{{ productivityPercent }}%</span
+              >
+              <span class="productivity_rating-gain">
+                <!-- <i class="fa fa-arrow-circle-down" aria-hidden="true"></i> -->
+                <svg *ngIf="productivityDiff > 0" xmlns="http://www.w3.org/2000/svg" height="12" width="9" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path fill="#008000" d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
+                <svg *ngIf="productivityDiff < 0" xmlns="http://www.w3.org/2000/svg" height="12" width="9" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path fill="#d44333" d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+                <span class="rating_percent" *ngIf="isEmpty">--%</span>
+                <span
+                  class="rating_percent"
+                  [ngClass]="{
+                    red: productivityDiff < 0,
+                    green: productivityDiff >= 0
+                  }"
+                  *ngIf="!isEmpty"
+                >
+                  {{ productivityDiff < 0 ? '' : '+' }}{{ productivityDiff }}%
+                </span>
+                <span
+                  class="rating-alphabet"
+                  *ngFor="
+                    let rating of productivityRating;
+                    let f = first;
+                    let l = last
+                  "
+                  [ngStyle]="{
+                    'background-color':
+                      rating.grade == productRating ? rating.color : '',
+                    'border-color':
+                      rating.grade == productRating ? rating.border : ''
+                  }"
+                  [ngClass]="{
+                    active: rating.grade == productRating,
+                    first: f,
+                    last: l
+                  }"
+                  >{{ rating.grade }}</span
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="productivity_chart">
+          <app-dashboard-line-chart
+            [chartData]="DailyPercentage"
+            [colorGrade]="colorGrade"
+          ></app-dashboard-line-chart>
+        </div>
+      </div>
+
+      <div class="work_circle-container">
+        <div class="work_circle-text">
+          <div class="work_circle-heading">
+            <div class="title">your work circle</div>
+            <div class="subtitle">Your most recent collaboration</div>
+          </div>
+          <div class="work_circle-duration">
+            <!-- <form-select
+              [config]="{label: '', placeholder: '', options: duration, z_index: '2001', border_radius: '50px', border_color: '#F2F2F5' }"
+              (fieldObject)="updateJoinMeetingOption('join', $event)">
+            </form-select> -->
+            <div class="work_circle-filter">
+              <span style="position: relative; top: 3px">
+                <svg
+                  width="17"
+                  height="16"
+                  viewBox="0 0 17 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    opacity="0.4"
+                    d="M13.7632 6.36808L13.7631 6.3679C12.2927 4.05735 10.1831 2.78613 8.01823 2.78613C6.93196 2.78613 5.86865 3.10283 4.88748 3.70497C3.90578 4.31409 3.01105 5.21058 2.27328 6.36808H13.7632ZM13.7632 6.36808C14.0343 6.79375 14.1849 7.38331 14.1849 7.99863C14.1849 8.6141 14.0343 9.20131 13.764 9.62297L13.7633 9.62406C13.0255 10.7816 12.1308 11.6781 11.1491 12.2872C10.1679 12.8894 9.10454 13.2061 8.01823 13.2061C5.85277 13.2061 3.74357 11.941 2.27373 9.62489L2.27328 9.62419M13.7632 6.36808L2.27328 9.62419M2.27328 9.62419C2.00203 9.19831 1.85156 8.61032 1.85156 7.99613M2.27328 9.62419L1.85156 7.99613M1.85156 7.99613C1.85156 7.38201 2.002 6.79407 2.2732 6.3682L1.85156 7.99613ZM4.8249 7.99947C4.8249 9.76147 6.24795 11.1928 8.01823 11.1928C9.78851 11.1928 11.2116 9.76147 11.2116 7.99947C11.2116 6.23746 9.78851 4.80613 8.01823 4.80613C6.24795 4.80613 4.8249 6.23746 4.8249 7.99947Z"
+                    fill="#596780"
+                    stroke="#596780"
+                  />
+                  <path
+                    d="M6.62109 7.99944C6.62109 7.22111 7.25171 6.59277 8.02109 6.59277C8.79162 6.59277 9.42776 7.22892 9.42776 7.99944C9.42776 8.76769 8.7939 9.39944 8.02109 9.39944C7.25057 9.39944 6.62109 8.76996 6.62109 7.99944Z"
+                    fill="#596780"
+                    stroke="#596780"
+                  />
+                </svg>
+              </span>
+            
+              <!-- <span>This week</span> -->
+              <div class="custom-select filter">
+                <div class="selected_container" (click)="toggleFilterDropdown()">
+                  <span>{{filterValue}}</span>
+                  <!-- <mat-icon>keyboard_arrow_down</mat-icon> -->
+                </div>
+                <ul class="dropdown" *ngIf="isFilterDropdownOpen">
+                  <li *ngFor="let filter of workCircleFilterParams" [class.selected]="filter.name === filterValue"
+                    (click)="selectFilterValue(filter)">
+                    {{ filter.name }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isFetchingWorkCircle" class="speedbar_loader">
+          <div class="loader"></div>
+        </div>
+
+        <div *ngIf="!isFetchingWorkCircle">
+          <div *ngIf="!workUsers.length" class="empty_work-cicle">
+            <img src="assets/icons/empty-circle.png" />
+            <div class="empty_text">no recent collaboration</div>
+          </div>
+          
+          <div *ngIf="workUsers.length" class="work_circle-users">
+            <div *ngFor="let user of workUsers">
+              <app-dashboard-circle-profile [config]="user"></app-dashboard-circle-profile>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare_with-container">
+        <div class="compare_with-header">
+          <div class="compare_with-text">
+            <div class="compare_with-icon">
+              <img
+                *ngIf="!avatarCharacter?.image_url"
+                src="assets/icons/ai_onboarding.png"
+              />
+              <img
+                *ngIf="avatarCharacter?.image_url"
+                [src]="avatarCharacter?.image_url"
+                (error)="onImageError($event)"
+                class="avatar_icon"
+              />
+            </div>
+            <div class="compare_with-heading">
+              <div class="compare_with-title">
+                How do you compare to others?
+              </div>
+              <div class="compare_with-subtitle">
+                How does your productivity compare with others in your company,
+                industry and globally
+              </div>
+            </div>
+          </div>
+          <div class="compare_with-button">
+            <span
+              type="button"
+              *ngFor="let b of buttons"
+              [ngClass]="{ 'selected-button': b == selected }"
+              (click)="selected = b"
+              >{{ b }}</span
+            >
+          </div>
+        </div>
+        <div class="compare_with-chart" *ngIf="selected == 'company'">
+          <app-dashboard-bar-chart
+            *ngIf="isFetchingChartData"
+            [chartLabel]="chartLabels"
+            [chartInputData]="chartData"
+          ></app-dashboard-bar-chart>
+        </div>
+
+        <div *ngIf="selected == 'Industry'">
+          <app-leader-board [racers]="industryComparison"></app-leader-board>
+        </div>
+
+        <div *ngIf="selected == 'Globally'" class="global">
+          <div class="user-global">
+            <div>
+              <user-profile-avatar-two
+                [name]="loggedInUserRank.CompanyName"
+                [height]="100"
+                [width]="100"
+                [fontSize]="24"
+              ></user-profile-avatar-two>
+            </div>
+            <span class="">My Rank</span>
+            <div class="global-button">
+              {{ getOrdinalSuffixOfRank(loggedInUserRank.Rank) }}
+            </div>
+          </div>
+          <div class="others-global">
+            <div class="card-global" *ngFor="let rank of globalComparisson">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <user-profile-avatar-two
+                  [name]="rank.CompanyName"
+                  [height]="40"
+                  [width]="40"
+                ></user-profile-avatar-two>
+                <div class="flag"></div>
+                <div>
+                  <div class="name">{{ rank.CompanyName }}</div>
+                  <div class="role">{{ rank.Role }}</div>
+                </div>
+              </div>
+              <div>
+                <img
+                  [src]="'assets/icons/ranks/rank' + rank.Rank + '.png'"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard_profile" *ngIf="!this.isRightOpen">
+    <div>
+      <div class="profile_container">
+        <profile-info
+          [userFirstName]="authUser?.FirstName"
+          [userLastName]="authUser?.LastName"
+          [imgUrl]="authUser?.ProfilePictureUrl"
+          [userRole]="authUser?.Designation"
+          [jobid]="loggedInUserAuth?.User?.JobProId"
+        >
+        </profile-info>
+      </div>
+      <div class="personality_test-container">
+        <personality-test
+          [title]="'your personality'"
+          [personalityTestResult]="personalityTestResult"
+        >
+        </personality-test>
+      </div>
+      <div class="ai_button zt-fw-bold" (click)="goToPersonalityTest()">
+        {{
+          personalityTestResult
+            ? 'Retake Personality Test'
+            : 'Take Personality Test'
+        }}
+      </div>
+    </div>
+    <div>
+      <div class="strenght_container">
+        <div class="strenght_container-title">How fast and strong are you?</div>
+        <div class="strenght">
+          <div class="strenght_heading">Speed</div>
+          <div class="strenght_subheading">
+            High speed compared to 100% of your team members
+          </div>
+          <div class="zt-mt-1">
+            <div *ngIf="isFetchingSpeedStamina" class="speedbar_loader">
+              <div class="loader"></div>
+            </div>
+            <app-speed-bar
+              *ngIf="!isFetchingSpeedStamina"
+              [speedbars]="speed"
+            ></app-speed-bar>
+          </div>
+        </div>
+        <div class="strenght">
+          <div class="strenght_heading">Stamina</div>
+          <div class="strenght_subheading">
+            High stamina compared to 100% of your team members
+          </div>
+          <div class="zt-mt-1">
+            <div *ngIf="isFetchingSpeedStamina" class="speedbar_loader">
+              <div class="loader"></div>
+            </div>
+            <app-speed-bar
+              *ngIf="!isFetchingSpeedStamina"
+              [speedbars]="stamina"
+            ></app-speed-bar>
+          </div>
+        </div>
+      </div>
+      <div class="ai_button zt-fw-bold" (click)="startAiCustomization()">
+        AI Settings
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-ai-onboarding></app-ai-onboarding>

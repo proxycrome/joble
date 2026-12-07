@@ -1,0 +1,289 @@
+<div class="project-report-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="report-content">
+
+        <div class="zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-22 zt-fw-600 zt-t-capitalize">{{project.ProjectName ? project.ProjectName : titleName}}</div>
+
+                <div class="cta">
+                    <div class="reopen cursor-pointer" (click)="confirmationDialog('Are you sure you want to Reopen this Project?')">Reopen Project</div>
+                </div>
+            </div>
+        </div>
+
+        <ng-container [ngSwitch]="project.Id.length > 0">
+            <ng-container *ngSwitchCase="true">
+                <div class="chart zt-mx-3">
+                    <div class="chart-title zt-fs-16">Project Analytics</div>
+                    <div class="chart-main">
+                        <zt-line-chart [analyticsData]="project.ProjectAnalytics"></zt-line-chart>
+                    </div>
+                    <!-- <div class="chart-legend"></div> -->
+                </div>
+
+                <div class="project-details zt-mx-3 zt-my-2">
+                    <div class="zt-d-flex zt-gap-60 zt-w-300 justify-content-between">
+                        <div class="key zt-fs-14 zt-fw-600">Total time Tracked:</div>
+                        <div class="value zt-fw-600">{{project.totalTimeTracked}}</div>
+                    </div>
+                    <div class="zt-d-flex zt-gap-60 zt-w-300 justify-content-between">
+                        <div class="key zt-fs-14 zt-fw-600">Start Date:</div>
+                        <div class="value zt-fw-600">{{project.StartDate | date}}</div>
+                    </div>
+                    <div class="zt-d-flex zt-gap-60 zt-w-300 justify-content-between">
+                        <div class="key zt-fs-14 zt-fw-600">End Date:</div>
+                        <div class="value zt-fw-600">{{project.EndDate | date }}</div>
+                    </div>
+                    <div class="zt-d-flex zt-gap-60 zt-w-300 justify-content-between">
+                        <div class="key zt-fs-14 zt-fw-600">Team members:</div>
+                        <div class="value zt-fw-600">
+                            <stacked-avatars-two 
+                                [padding]=1 
+                                [height]=30 
+                                [width]=30
+                                [imagesAndIds]="projectAvatars" 
+                                [fontSize]="12">
+                            </stacked-avatars-two>
+                        </div>
+                    </div>
+                    <div class="zt-d-flex zt-gap-60 zt-w-300 justify-content-between">
+                        <div class="key zt-fs-14 zt-fw-600">Documents:</div>
+                        <div class="value zt-fw-600">{{project.ProjectFilesUrls.length || 0}} Files</div>
+                    </div>
+                </div>
+        
+                <div class="zt-mx-3">
+                    <div class="zt-d-flex align-items-center justify-content-between">
+                        <div class="zt-fs-16 zt-fw-500">Project Overview</div>
+                        <img class="edit-btn" [src]="iconBaseUrl + 'edit.png'" alt="">
+                    </div>
+                    <div class="zt-fs-14 zt-mt-05">
+                        {{project.Description || "No project description found"}}
+                    </div>
+                </div>
+        
+                <div class="zt-mx-3 zt-my-2">
+                    <div class="zt-d-flex align-items-center justify-content-between">
+                        <div class="zt-fs-16 zt-fw-500">Sprints in {{project.ProjectName ? project.ProjectName : titleName}}</div>
+                        <div class="see-all">See All</div>
+                    </div>
+        
+                    <div class="zt-d-flex flex-wrap zt-mt-05 zt-gap-20">
+                        <ng-container *ngIf="project.SprintSummary.length; else noSprint">
+                            <sprint-report-card *ngFor="let sprintReport of project.SprintSummary" [Sprint]="sprintReport" [routerLink]="'/suite/pkg/project/report/sprint/'+$any(sprintReport).Id" ></sprint-report-card>
+                        </ng-container>
+                        <ng-template #noSprint>
+                            <div class="">No sprints found</div>
+                        </ng-template>
+                    </div>
+                </div>
+        
+                <div class="zt-mx-3">
+                    <div class="zt-d-flex align-items-center justify-content-between">
+                        <div class="zt-fs-16 zt-fw-500">Files</div>
+                        <!-- <div class="see-all">See All</div> -->
+                    </div>
+        
+                    <div class="upload-files zt-d-flex justify-content-start zt-mt-05 zt-p-1 zt-gap-20">
+                        <ng-container *ngIf="project.ProjectFilesUrls.length; else noFile">
+                            <div class="file zt-d-grid justify-content-center align-items-center" *ngFor="let file of project.ProjectFilesUrls">
+                                <div class="zt-t-center" >
+                                    <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                                    <div class="file-name">Project Contract</div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-template #noFile>
+                            No files found
+                        </ng-template>
+                    </div>
+                </div>
+        
+                <div class="zt-mx-3 zt-my-2">
+                    <div class="d-actions zt-d-flex zt-gap-20 justify-content-end zt-mt-1">
+                        <div class="zt-p-relative">
+                            <div class="zt-p-absolute download-options" *ngIf="showDowloadOptions">
+                                <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10" (click)="reportAction('download', 'PDF')">
+                                    <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z" fill="#DB6255"/>
+                                    </svg>
+                                    <span>As PDF</span>
+                                </div>
+
+                                <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10" (click)="reportAction('download', 'CSV')">
+                                    <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z" fill="#36A064"/>
+                                    </svg>
+                                    <span>As Excel</span>
+                                </div>
+                            </div>
+
+                            <form-button btnText="Download Report" (click)="showDowloadOptions = !showDowloadOptions"></form-button>
+                        </div>
+
+                        <div class="zt-p-relative">
+                            <div class="zt-p-absolute download-options" *ngIf="showSendOptions">
+                                <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10" (submit)="reportAction('send', 'PDF')">
+                                    <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z" fill="#DB6255"/>
+                                    </svg>
+                                    <span>As PDF</span>
+                                </div>
+
+                                <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10" (submit)="reportAction('send', 'CSV')">
+                                    <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z" fill="#36A064"/>
+                                    </svg>
+                                    <span>As Excel</span>
+                                </div>
+                            </div>
+
+                            <form-button btnText="Send Report" [solidBlue]="true" (click)="showSendOptions = !showSendOptions"></form-button>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+
+            <div class="no-sprint-report flex-1" *ngSwitchCase="false">
+                <div class="zt-t-center">
+                    <div>Sprint Report details will display here</div>
+                </div>
+            </div>
+        </ng-container>
+
+        
+    </div>
+</div>
+
+
+<!-- Donwloadable Table -->
+<div class="hiddenTable zt-d-none">
+    <span id="print_table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sprint Name</th>
+                    <th>Todo Status</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+            </thead>
+            <tbody *ngIf="project?.SprintSummary?.length">
+                <tr *ngFor="let sprint of project.SprintSummary;let i=index">
+                    <td>{{ $any(sprint).SprintName }}</td>
+                    <td>{{ $any(sprint).Status }}</td>
+                    <td>{{ $any(sprint).StartDate | date }}</td>
+                    <td>{{ $any(sprint).EndDate | date }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </span>
+</div>
+
+
+
+<!-- New Download Table -->
+
+<div id="print_table_02" class="zt-d-none newDownloadTable zt-mx-3 zt-my-2">
+
+    <section class="one">
+        <div class="zt-fs-22 zt-fw-600">{{ project.ProjectName }}</div>
+    </section>
+
+    <section class="two">
+        <div class="zt-d-flex justify-content-between">
+            <div class="left zt-d-grid zt-gap-20">
+                <div>
+                    <div class="key">Start Date</div>
+                    <div class="value">{{ project.StartDate | date }}</div>
+                </div>
+                <div>
+                    <div class="key">End Date</div>
+                    <div class="value">{{ project.EndDate | date }}</div>
+                </div>
+                <div>
+                    <div class="key">Total Time Tracked</div>
+                    <div class="value">{{ project.totalTimeTracked }} hours</div>
+                </div>
+            </div>
+            <div class="right zt-d-grid zt-gap-20">
+                <div>
+                    <div class="key">Team members</div>
+                    <ng-container *ngIf="projectAvatars.length">
+                        <div class="value" *ngFor="let member of projectAvatars">{{member.name}}</div>
+                    </ng-container>
+                </div>
+                <div>
+                    <div class="key">Documents</div>
+                    <div class="value zt-d-flex">
+                        <ng-container *ngIf="project.ProjectFilesUrls.length; else noFile">
+                            <div class="file zt-d-flex zt-gap-15 align-items-center zt-max-w-320 flex-wrap" *ngFor="let file of sprint.ProjectFilesUrls">
+                                <div class="zt-t-center single-file" >
+                                    <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                                    <div class="file-name zt-fs-10">Sprint Contract</div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-template #noFile>
+                            No files found
+                        </ng-template>
+
+                        <!-- <div class="file zt-d-flex zt-gap-15 align-items-center zt-max-w-320 flex-wrap">
+                            <div class="zt-t-center single-file" >
+                                <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                                <div class="file-name zt-fs-10">Sprint Contract</div>
+                            </div>
+                            <div class="zt-t-center single-file" >
+                                <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                                <div class="file-name zt-fs-10">Sprint Contract</div>
+                            </div>
+                            <div class="zt-t-center single-file" >
+                                <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                                <div class="file-name zt-fs-10">Sprint Contract</div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="three">
+        <div class="export-table-wrap" *ngFor="let sprint of project.SprintSummary;let i=index">
+            <div class="export-table-title zt-d-flex justify-content-between">
+                <div class="zt-fw-400 zt-fs-18">Sprint {{i+1}}: {{$any(sprint)?.SprintName}}</div>
+                <div>20 Hours</div>
+            </div>
+    
+            <div id="export-table" class="export-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Todo Description</th>
+                            <th>Total Time Tracked</th>
+                            <th>Todo Status</th>
+                            <th>Billable</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="$any(sprint)?.Todos">
+                        <tr *ngFor="let todo of $any(sprint)?.Todos;let i=index">
+                            <td>{{ todo.TodoSummary }}</td>
+                            <td>{{ todo.ActualTimeSpent || todo.TimeSpent }}</td>
+                            <td>{{ todo.TodoStatus }}</td>
+                            <td>{{ todo.IsBillable ? 'Yes' : 'No' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>

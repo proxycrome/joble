@@ -1,0 +1,44 @@
+//
+
+.submenu-tray {
+    background-color: var(--gray-100);
+    z-index: 1;
+
+    .submenu {
+        background-color: var(--white);
+
+        &-title {
+            background-color: var(--purple)-light;
+        }
+
+        .navlist {
+
+            .nav-item {
+                &:focus {
+                    outline: none;
+                }
+                &:hover, &:focus,  &.active  {
+                    background-color: var(--gray-100);
+                    cursor: pointer;
+                }
+                &.active .nav-link{
+                    background-color: #f4f8fc !important;
+                }
+                &.active.nav-link,
+                &:focus .nav-link {
+                    outline: none !important;
+                }
+                .nav-link {
+                    img {
+                        transform: rotate(90deg);
+                    }
+                } 
+                &.sub_submenu {
+                    background-color: #FCFCFC;
+                    color: var(--purple);
+                }
+
+            }
+        }
+    }
+}

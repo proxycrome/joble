@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Joble</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" id="favicon" type="image/x-icon" href="assets/icons/fav/favicon.png" />
+  <link rel="stylesheet" href="assets/fonts/Inter/inter.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=stop" />
+
+  <script src="https://unpkg.com/phosphor-icons"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+
+  <script>
+    window.onmessage = function (e) {
+      const self_urls = ['joble', 'localhost:42332'];
+      // console.log('matchFound', !isURLAllowed(e.origin));
+      if (e.origin.includes(self_urls[0]) || e.origin.includes(self_urls[1]))
+        return;
+      if (!e['data']) return;
+      if (typeof e['data'] !== 'string') return;
+
+      var payload = JSON.parse(e.data);
+      if (!payload['key']) return;
+
+      localStorage.setItem(payload.key, JSON.stringify(payload.data));
+      localStorage.setItem('app-loaded', true);
+    };
+  </script>
+  <script src="https://cdn.lordicon.com/lordicon.js" async="true"></script>
+  <!-- <script src="https://iframe-api-cdn.onrender.com/rtccallapi_external.js"></script> -->
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1976d2" />
+</head>
+
+<body class="zt-of-y-hidden mat-typography">
+  <app-root>
+    <div class="load-cent">
+      <lord-icon src="https://cdn.lordicon.com/ccrlythv.json" trigger="loop" state="loop-machine"
+        colors="primary:#008cfe" style="width: 250px; height: 250px">
+      </lord-icon>
+    </div>
+  </app-root>
+  <noscript>Please enable JavaScript to continue using this application.</noscript>
+</body>
+
+</html>

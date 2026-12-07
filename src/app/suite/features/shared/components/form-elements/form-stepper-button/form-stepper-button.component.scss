@@ -1,0 +1,18 @@
+//
+
+.add-project-btn {
+
+    .stepper-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 70px;
+        padding: 10px 24px;
+    }
+    .previous {
+        .btn-type.prev {
+            transform: rotate(180deg);
+        }
+    }
+}

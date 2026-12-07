@@ -1,0 +1,62 @@
+<ng-container *ngIf="hasOnGoingCall">
+  <div
+    cdkDrag
+    cdkDragRootElement=".cdk-overlay-pane"
+    cdkDragBoundary="body"
+    class="on-going-call-dialog"
+    [ngClass]="{
+      'zt-d-none': isDetached || isMinimised,
+      expanded: isMaximised
+    }"
+    [cdkDragFreeDragPosition]="dragPosition"
+  >
+    <div cdkDragHandle class="card-header">
+      <p class="title zt-t-truncate">{{ title }}</p>
+
+      <div class="zt-d-flex align-items-center menu-action">
+        <button class="zt-btn" type="button" (click)="onMinimise()">
+          <img [src]="iconAssets + 'minimize-grey.svg'" alt="" />
+        </button>
+        <button class="zt-btn" type="button" (click)="onMaximise()">
+          <img [src]="iconAssets + 'maximize-grey.svg'" alt="" />
+        </button>
+        <ng-container *ngIf="isIFrameLoaded">
+          <button class="zt-btn" type="button" (click)="onPopUp()">
+            <img [src]="iconAssets + 'pop-up-grey.svg'" alt="" />
+          </button>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <ng-container *ngIf="activeCallStatus$ | async as status">
+        <div
+          class="active-call"
+          [ngClass]="{
+            show:
+              status === CHAT_CALL_STATUS.IN_PROGRESS ||
+              status === CHAT_CALL_STATUS.ACCEPTED ||
+              participants.length > 1
+          }"
+        >
+          <app-call-frame
+            [width]="width"
+            [height]="height"
+            [maximized]="isMaximised"
+            (loaded)="onFrameLoaded($event)"
+          ></app-call-frame>
+        </div>
+
+        <app-outgoing-call
+          [callData]="callData"
+          [status$]="activeCallStatus$"
+          *ngIf="
+            status !== CHAT_CALL_STATUS.IN_PROGRESS &&
+            status !== CHAT_CALL_STATUS.ACCEPTED &&
+            participants.length === 1
+          "
+        ></app-outgoing-call>
+      </ng-container>
+    </div>
+  </div>
+</ng-container>

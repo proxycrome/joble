@@ -1,0 +1,48 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven" >
+    <div class="dynamic-field zt-d-grid zt-row-gap-6 align-items-center zt-fw-400 zt-pr-0 " (clickOutside)="closeAll()">
+       
+        <ng-container *ngIf="config.label">
+            <label [class.text-right]="config.labelTextRight" [class.gray-label]="isGrouped">{{ config.label }}</label>
+        </ng-container>
+
+        <div class="dropdowns">
+            <div class="currency-dropdown dropdown-options" *ngIf="showCurrencyOptions">
+                <div class="dropdown-option zt-d-flex align-items-center zt-gap-10" 
+                [class.selected]="selectedCurrency == currency.path" 
+                (click)="selectedCurrency = currency.path; exportCurrency(currency.alias); closeAll()"
+                *ngFor="let currency of currencies">
+                    <img [src]="iconBaseUrl + 'currency/' + currency.path" alt="" class="zt-h-16">
+                    <span class="zt-t-capitalize">({{currency.name}})</span>
+                </div>
+            </div>
+
+            <!-- <div class="interval-dropdown dropdown-options" *ngIf="showIntervalOptions">
+                <div class="dropdown-option" 
+                [class.selected]="selectedInterval == interval" 
+                (click)="selectedInterval = interval; exportInterval(); closeAll()"
+                *ngFor="let interval of intervals">
+                    {{interval}}
+                </div>
+            </div> -->
+        </div>
+
+        <div class="zt-p-relative zt-d-flex align-items-center">
+            <input class="form-element zt-d-block zt-fs-14 flex-1" 
+            [type]="config.valueType" 
+            [formControl]="myInput"
+            min="0"
+            (input)="exportValue()" 
+            [attr.placeholder]="config.placeholder">
+
+            <div class="left-dropdown-control select-control zt-p-absolute" (click)="toggleCurrencySelect()">
+                <img [src]="iconBaseUrl + 'currency/' + selectedCurrency" alt="" class="zt-h-14">
+                <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="" class="zt-h-14">
+            </div>
+            <!-- <div class="right-dropdown-control select-control zt-p-absolute" (click)="toggleIntervalSelect()">
+                <div class="zt-fs-15 zt-fw-300">{{selectedInterval}}</div>
+                <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="" class="zt-h-16">
+            </div> -->
+        </div>
+
+    </div>
+</div>

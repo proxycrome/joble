@@ -1,0 +1,50 @@
+:host {
+  * {
+    box-sizing: border-box;
+  }
+
+  .outreach-card {
+    display: flex;
+    flex-direction: column;
+    border: 5px solid #07c0ea;
+    border-radius: 15px;
+
+    .outreach-card-body {
+      flex: 1 1;
+      border: 5px solid #5eb383;
+      border-radius: 10px;
+      padding: 1rem;
+
+      .header {
+        margin-bottom: 20px;
+
+        .zt-btn {
+          --btn-size: 30px;
+          width: var(--btn-size);
+          height: var(--btn-size);
+          border-radius: 50%;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .title {
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #1a1a1a;
+          margin-bottom: 0;
+        }
+      }
+
+      .action-btn {
+        border: 1px solid #c3d4e9;
+        border-radius: 20px;
+        background-color: #fff;
+        display: block;
+        font-weight: 500;
+        color: #596780;
+      }
+    }
+  }
+}

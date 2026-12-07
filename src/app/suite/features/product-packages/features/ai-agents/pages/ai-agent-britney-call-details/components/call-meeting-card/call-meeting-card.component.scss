@@ -1,0 +1,59 @@
+:host {
+  p {
+    margin: 0;
+  }
+
+  .meeting-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #bd75ee;
+    box-shadow: 0px 2px 10px 0px #20212114;
+    color: #fff;
+    border-radius: 16px;
+
+    .meeting-card-body {
+      padding: 1rem;
+
+      .date-pane {
+        background-color: #7d449f;
+        border: 1px solid #ffffff80;
+        padding: 10px;
+        font-size: 0.65rem;
+        border-radius: 30px;
+      }
+
+      .creator-badge {
+        background-color: #fff;
+        border-radius: 30px;
+        padding: 5px 10px;
+        color: #303030;
+        gap: 8px;
+      }
+
+      .more-btn {
+        background-color: inherit;
+        padding: 0;
+        color: inherit;
+      }
+
+      .title {
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: #fafafa;
+        margin: 10px 0;
+      }
+
+      .participant-pane {
+        font-size: 0.65rem;
+      }
+
+      .btn-opaque {
+        background-color: rgba(255, 255, 255, 0.25);
+        box-shadow: 0px 4px 4px 0px #0000000d, 0px 2px 10px 0px #008cfe1a;
+        color: #fff;
+        border-radius: 10px;
+        font-size: 0.65rem;
+      }
+    }
+  }
+}

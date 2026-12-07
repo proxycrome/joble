@@ -1,0 +1,125 @@
+<!-- Main -->
+<div class="external-meeting-dashboard-wrap zt-mb-2 inter">
+  <div class="zt-d-flex justify-content-between">
+    <div class="title-container zt-d-flex zt-gap-18 zt-fw-200">
+      <div
+        class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()"
+        *ngIf="!isModal && !isPreview"
+      >
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </div>
+      <div>
+        <div class="zt-fs-24 zt-fw-500 rubik">Meeting Agenda</div>
+        <p>You can create and edit the meeting agenda to fit your needs.</p>
+      </div>
+    </div>
+
+    <div
+      (click)="close()"
+      class="zt-p-1"
+      style="cursor: pointer"
+      *ngIf="isModal"
+    >
+      <mat-icon>close</mat-icon>
+    </div>
+  </div>
+
+  <div class="agenda-header zt-gap-20">
+    <app-ai-sophia-avatar [size]="58"></app-ai-sophia-avatar>
+    <div class="header-content">
+      <div class="zt-d-flex zt-gap-10">
+        <p class="sub-title zt-mr-1">{{ agenda?.meeting_title }}</p>
+        <!-- <small class="label">Edited by 2 participants</small> -->
+      </div>
+    </div>
+
+    <div class="header-buttons">
+      <div
+        class="zt-w-per-100 zt-d-flex flex-wrap justify-content-end zt-gap-10"
+      >
+        <ng-container *ngIf="agenda && !generating">
+          <!-- <span class="action-button" *ngIf="agenda">
+          <img [src]="iconBaseUrl + 'zoom-in.svg'" alt="" />
+        </span>
+        <span class="action-button" *ngIf="agenda">
+          <img [src]="iconBaseUrl + 'zoom-out.svg'" alt="" />
+        </span> -->
+          <span class="action-button" *ngIf="false">
+            <img [src]="iconBaseUrl + 'agenda-trash.svg'" alt="" />
+          </span>
+          <!-- <span class="action-button" *ngIf="agenda">
+          <img [src]="iconBaseUrl + 'agenda-share.svg'" alt="" />
+        </span> -->
+          <span class="action-button" *ngIf="false">
+            <img [src]="iconBaseUrl + 'agenda-plus.svg'" alt="" /> New Page
+          </span>
+
+          <button class="zt-btn zt-btn-primary" type="button" (click)="save()">
+            Save Agenda
+          </button>
+        </ng-container>
+
+        <button
+          [class.disabled]="generating || loading"
+          class="zt-btn zt-btn-primary"
+          type="button"
+          (click)="generateAgenda()"
+        >
+          {{ generateText }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div #agendaPage>
+    <app-agenda-page
+      (reload)="getAgenda()"
+      [meetingId]="meetingId"
+      [tenant]="tenant"
+      *ngIf="agenda || generating"
+      [meeting_title]="agenda?.meeting_title"
+      [meeting_start_datetime]="agenda?.meeting_start_datetime"
+      [attendees]="agenda?.attendees"
+      [attendees_object]="agenda?.attendeesObject"
+      [meeting_location]="agenda?.meeting_location"
+      [meeting_link]="agenda?.meeting_link"
+      [welcome_and_purpose]="agenda?.data.welcome_and_purpose"
+      [welcome_and_purpose_duration]="
+        agenda?.agenda_intervals?.welcome_and_purpose_interval
+      "
+      [reports_and_update]="agenda?.data?.reports_and_update"
+      [reports_and_update_duration]="
+        agenda?.agenda_intervals?.reports_and_update_interval
+      "
+      [action_items_update]="agenda?.data?.action_items_update"
+      [action_items_update_duration]="
+        agenda?.agenda_intervals?.action_items_update_interval
+      "
+      [discussions_and_decisions]="agenda?.data?.discussions_and_decisions"
+      [discussions_and_decisions_duration]="
+        agenda?.agenda_intervals?.discussions_and_decisions_interval
+      "
+      [action_items_assignments]="agenda?.data?.action_items_assignments"
+      [action_items_assignments_duration]="
+        agenda?.agenda_intervals?.action_items_assignments_interval
+      "
+      [summary_data]="agenda?.data?.summary"
+      [summary_duration]="agenda?.agenda_intervals?.summary_interval"
+      [next_steps]="agenda?.data?.next_steps"
+      [next_steps_duration]="agenda?.agenda_intervals?.next_steps_interval"
+      [qa_closing]="agenda?.data?.qa_closing"
+      [qa_closing_duration]="agenda?.agenda_intervals?.qa_closing_interval"
+      [previousAgenda]="previousAgenda"
+      [previousAgendaAttendees]="previousAgendaAttendees"
+      [previousAgendaAttendeesObject]="previousAgendaAttendeesObject"
+      [no_wrapper]="isModal || isPreview"
+    ></app-agenda-page>
+  </div>
+
+  <div class="no-agenda" *ngIf="!agenda && !generating">
+    <img [src]="imgBaseUrl + 'agenda.gif'" alt="" />
+    <p>No Agenda Created. Please click on generate agenda</p>
+  </div>
+</div>
+<!-- Main -->

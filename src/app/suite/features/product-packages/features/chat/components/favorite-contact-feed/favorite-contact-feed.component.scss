@@ -1,0 +1,46 @@
+.favorite-contact {
+  .swiffy-slider {
+    --swiffy-slider-item-gap: 0.15rem !important;
+  }
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #f4f4f4;
+  background-color: #ffffff;
+  border-radius: 10px;
+  height: 56px;
+  width: 56px;
+  cursor: pointer;
+  user-select: none;
+
+  .card-body {
+    flex: 1 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+  }
+}
+
+.favorite-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    --size: 4em;
+    width: var(--size);
+    height: auto;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}

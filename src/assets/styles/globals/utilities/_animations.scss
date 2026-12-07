@@ -1,0 +1,21 @@
+@keyframes zoomIn {
+    0%   {transform: scale(0.5); opacity: 0}
+    100% {transform: scale(1); opacity: 1;}
+}
+
+@keyframes rotation {
+    0% {transform: rotate(0)}
+    100% {transform: rotate(360deg)}
+}
+
+.zart-rotate {
+    animation: rotation 2s infinite linear;
+}
+
+.zt-txn-05 {
+    transition: .5s ease-in-out all;
+}
+
+.zt-txn-03 {
+    transition: .5s ease-in-out all;
+}

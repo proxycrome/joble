@@ -1,0 +1,18 @@
+<div class="system-chat-message-card">
+  <div class="card-body">
+    <div class="zt-d-flex align-items-center content-pane">
+      <app-avatar
+        [user]="profile"
+        [filled]="true"
+        [size]="35"
+        [showStatus]="false"
+      ></app-avatar>
+      <div class="zt-d-flex flex-column">
+        <p class="title">{{ name }}</p>
+        <p class="message-text" [innerHTML]="text"></p>
+      </div>
+    </div>
+
+    <span class="time-text">{{ date | date : 'shortTime' }}</span>
+  </div>
+</div>

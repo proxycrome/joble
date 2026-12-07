@@ -1,0 +1,66 @@
+<router-outlet></router-outlet>
+
+<movable-panel *ngIf="todoShow">
+    <!-- <div class="timer-card">
+        <div><mat-icon style="font-size: 16px;">drag_handle</mat-icon></div>
+        <div class="dur">Duration: {{storageTodo.Duration}}</div>
+        <div  [ngClass]="{'time': true, 'red': overdue}" >{{cloneTimer | sectotime}}</div>
+        <div class="time-name" [title]="storageTodo.TodoName ">{{storageTodo.TodoName | reduceText : '25'}}</div>
+        <div class="but-sect">
+            <div *ngIf="!isPaused" title="Pause"><button class="but pause" (click)="pauseTimer()"><mat-icon>pause</mat-icon></button></div>
+            <div *ngIf="!isPaused" title="Stop"><button class="but stop" (click)="stopTimer(); reset() "><mat-icon>stop</mat-icon></button></div>
+            <div *ngIf="isPaused" title="Play"><button class="but play" (click)="playTimer(storageTodo)"><mat-icon>play_arrow</mat-icon>Play</button></div>
+            <div><button class="but complete" title="Complete" (click)="completeTodo()"><mat-icon>check</mat-icon></button></div>
+        </div>
+    </div> -->
+
+    <div class="timer-card">
+        <ng-container *ngIf="!isMini">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                <div class="time-name" [title]="storageTodo.TodoName ">{{storageTodo.TodoName | reduceText : '25'}}
+                </div>
+                <div (click)="isMini = true"><mat-icon class="minimize">remove</mat-icon></div>
+            </div>
+
+            <div style="position: relative;">
+                <div class="spinner-bkg"><img [src]="iconBaseUrl + 'timer-card.svg' " alt=""></div>
+                <div [ngClass]="{'time': true, 'red': overdue}">{{(overdue ? overdueTimer : cloneTimer) | sectotime}}</div>
+                <div class="spinner"><mat-progress-spinner mode="determinate" [ngStyle]="{'--mdc-circular-progress-active-indicator-color': overdue ? '#d44333' : '#9f40ff'}" [ngClass]="{'timer-progress': !overdue, 'timer-progress-red': overdue}" diameter="210"
+                        [value]="overduePercent"></mat-progress-spinner></div>
+            </div>
+
+            <div class="but-sect">
+                <div *ngIf="!isPaused" title="Pause"><button class="but pause" (click)="pauseTimer()"><mat-icon
+                            style="font-size: 22px;">pause</mat-icon> Pause</button></div>
+                <div *ngIf="isPaused" title="Play"><button class="but play"
+                        (click)="playTimer(storageTodo)"><mat-icon>play_arrow</mat-icon>Play</button></div>
+
+                <div *ngIf="!isPaused"><button class="but complete" title="Complete Todo"
+                        (click)="completeTodo()">Done</button></div>
+                <div *ngIf="isPaused"><button class="but complete" title="Stop Todo"
+                        (click)="stopTimer(); reset()">Close</button></div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="isMini">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                <div class="time-name mini" [title]="storageTodo.TodoName ">{{storageTodo.TodoName | reduceText : '20'}}
+                </div>
+                <div (click)="isMini = false"><img class="mini-img" [src]="iconBaseUrl + 'maximize-circle.svg'" alt=""></div>
+            </div>
+            <div class="mini-but">
+                <div [ngClass]="{'time-mini': true, 'red': overdue}">{{(overdue ? overdueTimer : cloneTimer) | sectotime}}</div>
+                <div class="but-sect mini">
+                    <div *ngIf="!isPaused" title="Pause"><button class="but pause" (click)="pauseTimer()"><mat-icon
+                                style="font-size: 22px;">pause</mat-icon></button></div>
+                    <div *ngIf="isPaused" title="Play"><button class="but play"
+                            (click)="playTimer(storageTodo)"><mat-icon>play_arrow</mat-icon></button></div>
+
+                    <div *ngIf="!isPaused"><button class="but complete" title="Complete Todo"
+                            (click)="completeTodo()">Done</button></div>
+                    <div *ngIf="isPaused"><button class="but complete" title="Stop Todo"
+                            (click)="stopTimer(); reset()">Close</button></div>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</movable-panel>

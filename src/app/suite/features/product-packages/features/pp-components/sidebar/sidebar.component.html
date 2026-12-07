@@ -1,0 +1,100 @@
+<div class="sidebar-wrap zt-box-shadow-4 zt-d-flex zt-p-relative"
+  [ngClass]="isExpanded ? 'zt-w-' + fullWidth : 'zt-w-' + collapsedWidth">
+  <section>
+    <section class="mobile-hidden zt-d-block zt-p-1">
+      <!-- <div class="menu-toggle zt-d-flex justify-content-center align-items-center zt-p-1 zt-py-05"
+        [class.rotate-right]="!isExpanded">
+        <img class="zt-h-14 zt-w-auto cursor-pointer zt-txn-05" [src]="iconBaseUrl + 'direaction-left.png'" alt=""
+          (click)="toggleSiderWidth()" />
+      </div> -->
+      <div class="package-logo zt-d-flex justify-content-center align-items-center"
+        [ngClass]="isExpanded ? ' zt-p-0' : ' zt-px-0'">
+        <img class="zt-max-h-40 zt-mt-1" [src]="iconBaseUrl + logo" alt="" />
+        <!-- <img class="zt-max-h-43" [src]="imageBaseUrl + 'logos/jobid.png'" alt=""> -->
+      </div>
+    </section>
+
+    <section>
+      <div class="side-menu-nav zt-p-0">
+        <ul class="navlist zt-d-block zt-unstyle zt-m-0">
+          <!-- Upper Section Nav Items -->
+          <ng-container *ngFor="let menu of menuItems">
+            <li [id]="menu.name" class="nav-item zt-p-relative zt-py-033" [routerLink]="
+                menu.route && menu.name != 'Notifications' ? menu.route : null
+              " routerLinkActive="activeLink" [class.active]="activeNavLink == menu" matTooltipPosition="right" [matTooltip]="menu.name">
+              <a (click)="selectMenu(menu)"
+                class="nav-link zt-d-flex zt-fs-18 zt-my-0 zt-mx-auto align-items-center zt-py-1 zt-px-2">
+                <!-- <img class="nav-icon active-icon zt-h-22 zt-min-w-22" *ngIf="activeNavLink == menu"
+                  [src]="iconBaseUrl + menu.activeicon" alt="" />
+                <img class="nav-icon zt-h-22 zt-min-w-22" *ngIf="activeNavLink != menu" [src]="iconBaseUrl + menu.icon"
+                  alt="" /> -->
+                  <app-dashboard-icons [menu]="menu"></app-dashboard-icons>
+                <ng-container *ngIf="isExpanded" class="zt-txn-05">
+                  <div style="display: flex; align-items: center; gap: 50px">
+                    <!-- <span class="nav-title zt-fs-18 zt-pl-1">{{menu.name}}</span> -->
+                    <div *ngIf=" menu.name === 'JobChat' && totalUnReadCount >0 "
+                      class="dialog-badge filled-dialog-badge">
+                      {{ totalUnReadCount }}
+                    </div>
+                  </div>
+                  <img *ngIf="menu.hasChildren" class="zt-h-18 zt-p-absolute zt-right-30"
+                    [src]="iconBaseUrl + 'arrow-right.png'" alt="" />
+                </ng-container>
+
+                <!-- This is the trianglar arrow that indicates what menu has the open submenu -->
+                <!-- <div class="triangle-menu-identifier zt-p-absolute zt-txn-05" *ngIf="menu == selectedMenu"></div> -->
+              </a>
+            </li>
+          </ng-container>
+
+          <!-- Separate with a divider -->
+          <div class="zt-divider zt-txn-05" *ngIf="isExpanded">
+            <span></span>
+          </div>
+
+          <li [id]="settingsNav.name" class="nav-item zt-p-relative zt-py-033" (click)="navigateTo(settingsNav.route)"
+            [class.active]="activeNavLink == settingsNav">
+            <a (click)="selectMenu(settingsNav)"
+              class="nav-link zt-d-flex zt-fs-18 zt-my-0 zt-mx-auto align-items-center zt-py-1 zt-px-2">
+              <img class="nav-icon active-icon zt-h-22 zt-min-w-22" *ngIf="activeNavLink == settingsNav"
+                [src]="iconBaseUrl + settingsNav.activeicon" alt="" />
+              <img class="nav-icon zt-h-22 zt-min-w-22" *ngIf="activeNavLink != settingsNav"
+                [src]="iconBaseUrl + settingsNav.icon" alt="" />
+
+              <!-- <ng-container *ngIf="isExpanded" class="zt-txn-05">
+                <span class="nav-title zt-fs-18 zt-pl-1">{{
+                  settingsNav.name
+                  }}</span>
+              </ng-container> -->
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <section class="fixed-section">
+    <ul class="navlist zt-d-block zt-unstyle zt-m-0 zt-bottom-0 zt-left-0 zt-w-per-100">
+      <li class="nav-item-2 zt-p-relative cursor-pointer">
+        <a
+          class="nav-link zt-d-flex zt-fs-18 zt-m-0 align-items-center justify-content-between zt-py-1 zt-px-2 zt-txn-05">
+          <!-- <ng-container *ngIf="isExpanded">
+            <span class="nav-title zt-fs-18">Activity Log</span>
+          </ng-container> -->
+
+          <!-- <app-switch [switchState]="activityStatus" (switchStateEmitter)="setActivity($event)" tooltip="Click to toggle activity status"></app-switch> -->
+        </a>
+      </li>
+
+      <li class="nav-item-2 zt-p-relative cursor-pointer" (click)="logout()">
+        <a
+          class="nav-link zt-d-flex zt-fs-18 zt-m-0 align-items-center justify-content-between zt-py-1 zt-px-2 zt-txn-05">
+          <!-- <ng-container *ngIf="isExpanded">
+            <span class="nav-title zt-fs-18">Sign Out</span>
+          </ng-container> -->
+          <img class="nav-icon zt-h-24 zt-w-24" [src]="iconBaseUrl + 'login.png'" alt="" />
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>

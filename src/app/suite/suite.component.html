@@ -1,0 +1,11 @@
+<div class="suite-pane" *ngIf=" verified && !checkLoading">
+    <router-outlet></router-outlet>
+</div>
+<!-- <div>
+    <router-outlet></router-outlet>
+</div> -->
+<div *ngIf="showTwoFA" class="cover-body">
+    <div class="two-body">
+        <app-two-fa style="width: 100%;"></app-two-fa>
+    </div>
+</div>

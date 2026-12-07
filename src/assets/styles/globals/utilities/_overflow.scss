@@ -1,0 +1,6 @@
+@each $value in map-values($overflows) {
+  .zt-of-#{$value} { overflow: $value !important; };
+
+  .zt-of-x-#{$value} { overflow-x: $value !important; };
+  .zt-of-y-#{$value} { overflow-y: $value !important; };
+}

@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+}
+
+.metric-card {
+  --border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background-color: #fff;
+
+  .metric-card-body {
+    display: grid;
+    flex: 1 1;
+    grid-template-columns: 2fr 2fr;
+
+    .icon {
+      --icon-size: 3.5em;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fafafa;
+
+      &.icon-red {
+        color: #e92c2c;
+        background-color: #ffebeb;
+      }
+    }
+
+    .text-green {
+      color: #15b097;
+    }
+
+    .text-orange {
+      color: #f9a44b;
+    }
+
+    .text-blue {
+      color: #5b9ffe !important;
+    }
+
+    .title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .subtitle {
+      font-size: 0.65rem;
+      color: #9f9c9c;
+      margin-bottom: 0;
+    }
+
+    > * {
+      padding: 1rem;
+
+      &:nth-child(1) {
+        border-right: 1px solid #e6e6e6;
+        border-bottom: 1px solid #e6e6e6;
+      }
+
+      &:nth-child(2) {
+        border-bottom: 1px solid #e6e6e6;
+      }
+
+      &:nth-child(3) {
+        border-right: 1px solid #e6e6e6;
+      }
+    }
+  }
+
+  .metric-card-footer {
+    background: linear-gradient(145.51deg, #ac5dd9 7.21%, #004fc4 94.47%);
+    padding: 1rem;
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+    color: #fff;
+
+    p {
+      margin-bottom: 0;
+      font-size: 0.85rem;
+    }
+  }
+}

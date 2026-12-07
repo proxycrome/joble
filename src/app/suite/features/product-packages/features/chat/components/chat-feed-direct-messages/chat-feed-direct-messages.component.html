@@ -1,0 +1,41 @@
+<div class="chat-direct-message-feed">
+  <!-- <app-chat-menu-header
+    [title]="'Personal Messages'"
+    (add)="addConnection()"
+    (search)="search($event)"
+  ></app-chat-menu-header> -->
+
+  <div class="zt-d-flex align-items-center feed-filter-menu">
+    <button
+      class="zt-btn"
+      [ngClass]="{ active: isAllFilter }"
+      (click)="filterBy(ChatMessageFilter.All)"
+    >
+      All
+    </button>
+    <button
+      class="zt-btn"
+      [ngClass]="{ active: isUnreadFilter }"
+      (click)="filterBy(ChatMessageFilter.UnRead)"
+    >
+      Unread
+    </button>
+  </div>
+
+  <ng-container *ngIf="!hasChat">
+    <!-- Empty -->
+    <app-chat-feed-empty
+      [text]="
+        isUnreadFilter ? 'No Unread Messages' : 'No Personal Messages Yet'
+      "
+      [actionText]="isUnreadFilter ? '' : 'Start a Chat'"
+      [icon]="icon"
+      (add)="addConnection()"
+    ></app-chat-feed-empty>
+    <!-- Empty -->
+  </ng-container>
+
+  <ng-container *ngIf="hasChat">
+    <app-chat-list [chats]="chats"></app-chat-list>
+  </ng-container>
+</div>

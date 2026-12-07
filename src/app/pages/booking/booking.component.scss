@@ -1,0 +1,96 @@
+:host {
+  width: 100%;
+  height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0; //1rem 1rem 1rem;
+  box-sizing: border-box;
+
+  header {
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0rem;
+    background-color: #fafafa;
+    padding: 1rem;
+    z-index: 1020;
+
+    .title {
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #012c56;
+    }
+  }
+
+  .frame {
+    max-width: 10em;
+    overflow: hidden;
+    position: fixed;
+    z-index: 1021;
+
+    img {
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+      -o-object-position: center;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &.top-right {
+      top: 0;
+      right: 0;
+    }
+
+    &.bottom-left {
+      bottom: 0;
+      left: 0;
+    }
+  }
+
+  .booking-container {
+    width: 100%;
+    height: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    flex: 1 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    // overflow: auto;
+    // padding: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .frame {
+    max-height: 5em;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :host {
+    //padding: 0.5rem;
+
+    .frame {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: 576px) {
+  :host {
+    margin-bottom: 1rem;
+  }
+  .frame {
+    display: none;
+  }
+}
+
+:ng-deep app-booking {
+  > * {
+    box-sizing: border-box;
+  }
+}

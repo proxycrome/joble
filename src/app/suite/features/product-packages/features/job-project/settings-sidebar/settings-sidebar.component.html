@@ -1,0 +1,10 @@
+<div class="sett">
+    <div class="header">Settings</div>
+
+    <ng-container *ngFor="let setting of settingsMenu">
+        <div class="menu" [ngClass]="{'active': setting.name == selected}" (click)="selectMenu(setting)">
+            <i [class]="setting.icon" style="font-size: 18px;"></i>
+            <div class="text">{{setting.name}}</div>
+        </div>
+    </ng-container>
+</div>

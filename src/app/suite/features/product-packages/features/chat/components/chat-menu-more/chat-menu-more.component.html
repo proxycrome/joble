@@ -1,0 +1,48 @@
+<button class="zt-btn chat-menu-more-btn" [matMenuTriggerFor]="menu">
+  <img [src]="iconAssets + 'more-dark.svg'" alt="more options" />
+</button>
+
+<mat-menu #menu="matMenu" xPosition="before" class="chat-menu-more">
+  <ng-template matMenuContent>
+    <button
+      mat-menu-item
+      (click)="showTools(ChatTabItems.About)"
+      *ngIf="isCircleGroup"
+    >
+      Open details
+    </button>
+
+    <button
+      mat-menu-item
+      (click)="showTools(ChatTabItems.Members)"
+      *ngIf="isCircleGroup"
+    >
+      Members
+    </button>
+
+    <button mat-menu-item (click)="viewPinnedMessages()">
+      Pinned messages
+    </button>
+
+    <button
+      mat-menu-item
+      (click)="showTools(ChatTabItems.Settings)"
+      *ngIf="isCircleGroup"
+    >
+      Edit settings
+    </button>
+
+    <button mat-menu-item (click)="groupToCircle()" *ngIf="isCircleGroup">
+      Change group to circle
+    </button>
+
+    <button
+      mat-menu-item
+      class="text-danger"
+      (click)="onLeave()"
+      *ngIf="isCircleGroup"
+    >
+      {{ leaveText }}
+    </button>
+  </ng-template>
+</mat-menu>

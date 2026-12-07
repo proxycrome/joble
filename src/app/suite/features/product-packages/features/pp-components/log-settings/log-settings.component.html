@@ -1,0 +1,73 @@
+<div class="log-settings-wrap">
+    <div class="title layer1 zt-fs-20 zt-fw-300">Settings</div>
+    <div class="layer2 zt-d-grid zt-gap-14">
+        <div class="add-grp zt-d-flex align-items-center zt-gap-10 zt-p-relative">
+            <div class="add-btn make-blue zt-d-flex justify-content-center align-items-center" (click)="showTeamsOpt = true; $event.stopPropagation()">
+                <i class="ri-add-line zt-fs-18 zt-fw-600"></i>
+            </div>
+            <span class="zt-fs-13" (click)="showTeamsOpt = true; $event.stopPropagation()">Add Team</span>
+
+            <ng-container *ngIf="showTeamsOpt" (clickOutside)="showTeamsOpt = false">
+                <div class="sendRequest" (click)="showTeamsOpt = true; $event.stopPropagation(); postSettingPerTeam()">Send Request</div>
+
+                <graph-date [config]="{labelTextRight: true, placeholder: 'Select range'}"
+                    (click)="showTeamsOpt = true; $event.stopPropagation()"
+                    (fieldValue)="graphDateRange = $event"
+                    style="position: absolute;
+                    border: 1px solid #eee;
+                    border-radius: 6px;
+                    padding: 0 4px;
+                    left: 34px;
+                    background-color: #fff;">
+                </graph-date>
+
+                <popover-options style="top: 36px; left: 34px; cursor: pointer;" (exportSelectedIds)="selectedTeamsIds = $event" [showOptions]="true" [options]="teams">
+                </popover-options>
+            </ng-container>
+        </div>
+        <div class="add-grp zt-d-flex align-items-center zt-gap-10">
+            <div class="add-btn make-blue zt-d-flex justify-content-center align-items-center">
+                <i class="ri-add-line zt-fs-18 zt-fw-600"></i>
+            </div>
+            <span class="zt-fs-13">Add Person</span>
+        </div>
+    </div>
+    <div class="layer3 zt-d-grid zt-gap-22">
+        <div class="activities-ctrl zt-d-flex justify-content-between">
+            <div class="ctrl-name">Activities to Log</div>
+            <!-- <select name="entries" id="entries" [value]="logActivityOptions" (change)="postLogSettings()"
+                [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'min-width': '80px'}">
+                <option value="-1" disabled>Log activities</option>
+                <option value="all">All</option>
+                <option value="Project" selected>Project</option> 
+                <option value="Sprint">Sprint</option>
+                <option value="Todo">Todo</option>
+                <option value="Calender">Calender</option> 
+                <option value="TeamSheet">TeamSheet</option> 
+                <option value="Trigger">Trigger</option>
+                <option value="User">User</option>
+                <option value="Admin">Admin</option>
+                <option value="Message">Message</option> 
+                <option value="Call">Call</option>
+                <option value="Application">Application</option> 
+                <option value="Activity">Activity</option>
+            </select> -->
+            <app-multi-select [options]="logActivityOptions" name="Log activities"
+                    (exportSelectedIds)="postLogSettings($event)">
+            </app-multi-select>
+        </div>
+
+
+        <div class="activities-ctrl zt-d-flex justify-content-between">
+            <div class="ctrl-name">Erase activities</div>
+            <select name="entries" id="entries" [value]="eraseActivities" (change)="postLogSettings([])"
+                [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'min-width': '80px'}">
+                <option value="-1" disabled>Erase activities</option>
+                <option value="Now">Now</option>
+                <option value="In3days">In 3 days</option>
+                <option value="After7days" selected>After 7 days</option>
+                <option value="Never">Never</option>
+            </select>
+        </div>
+    </div>
+</div>

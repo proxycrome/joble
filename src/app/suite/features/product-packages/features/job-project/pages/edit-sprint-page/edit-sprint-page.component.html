@@ -1,0 +1,160 @@
+<div class="add-sprint-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="sprint-content">
+
+        <div class="add-sprint-wrap zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                    (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-28">Edit Sprint</div>
+            </div>
+            <div class="form-container">
+                <div class="add-sprint-form-wrap zt-pt-3 zt-fw-400 zt-d-grid zt-column-gap-40 zt-row-gap-10">
+                    <div class="desktop-left">
+                        <form-input [config]="{label: 'Sprint Name', placeholder: '', value: sprintData.Name}"
+                            (fieldValue)="sprintName = $event"></form-input>
+
+                        <form-input [config]="{label: 'Sprint Summary', placeholder: '', value: sprintData.Summary}"
+                            (fieldValue)="sprintSummary = $event"></form-input>
+
+                        <form-textarea
+                            [config]="{label: 'Sprint Description', placeholder: '', value: sprintData.Description}"
+                            (fieldValue)="sprintDescription = $event"></form-textarea>
+                    </div>
+
+                    <div class="desktop-right">
+
+                        <ng-container *ngIf="!selectedTeamMemberAvatars.length && !isEditing; else foundMembers">
+                            <form-input
+                                [config]="{label: 'Choose Team Members', placeholder: 'Click to view team members'}"
+                                (fieldValue)="sprintSummary = $event" (click)="openMembersDialog()"></form-input>
+                        </ng-container>
+
+                        <ng-template #foundMembers>
+                            <label class="zt-d-block zt-mb-033 zt-mt-1 zt-fw-400">Team Members</label>
+                            <div class="member-container">
+                                <stacked-avatars-two style="margin-left: 5px;" [padding]=1 [height]=40 [width]=40
+                                    [imagesAndIds]="selectedTeamMemberAvatars" [fontSize]="15">
+                                </stacked-avatars-two>
+
+                                <div style="margin-right: 5px;" class="add-members" (click)="openMembersDialog()"
+                                    title="Add More Members or Teams">
+                                    <mat-icon>add_circle</mat-icon>
+                                </div>
+                            </div>
+                        </ng-template>
+                        <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                            <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                            <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                                <span *ngFor="let exEmails of selectedExternalMemberAvatars">{{ exEmails }}</span>
+                            </div>
+                        </ng-container>
+
+                        <label class="zt-d-block zt-mb-033">Sprint Timeline</label>
+
+                        <!-- <div class="group-fields zt-d-grid zt-column-gap-40">
+                            
+                            <form-datepicker [config]="{label: 'Start Date', placeholder: '', value: startDate}" 
+                            [isGrouped]="true"
+                            [myDateValue]="startDate"
+                            (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+                            
+                            <form-datepicker [config]="{label: 'End Date', placeholder: '', labelTextRight: true}" 
+                            [isGrouped]="true"
+                            [myDateValue]="dueDate"
+                            (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+                            
+                        </div>
+                
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+                            
+                            <form-timepicker [config]="{label: 'Start Time', placeholder: '', value: startTime}" 
+                            [isGrouped]="true"
+                            [myTime]="startTime"
+                            (fieldValue)="startTime = $event; onTimeChange('start')"></form-timepicker>
+                            
+                            <form-timepicker [config]="{label: 'End Time', placeholder: '', labelTextRight: true}" 
+                            [isGrouped]="true"
+                            [myTime]="dueTime"
+                            (fieldValue)="dueTime = $event; onTimeChange('end')"></form-timepicker>
+                            
+                        </div> -->
+
+                        <div class="zt-d-flex align-items-center zt-w-per-100" style="justify-content: space-between;">
+                            <div class="entry-field mt-3">
+                                <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)"
+                                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event)">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!startDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+                                            style="margin-right: 1px;" />
+                                        <span *ngIf="startDate" class="todo_date">
+                                            {{startDate | date : 'd MMM y, h:mm a'}}
+                                        </span>
+                                    </div>
+                                    <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon" />
+                                </app-calendar-picker>
+                            </div>
+    
+                            <div class="entry-field mt-3">
+                                <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)"
+                                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event)" [activeSelection]="1">
+                                    <div class="zt-d-flex align-items-center">
+                                        <img *ngIf="!dueDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+                                            style="margin-right: 1px;" />
+                                        <span *ngIf="dueDate" class="todo_date">
+                                            {{dueDate | date : 'd MMM y, h:mm a'}}
+                                        </span>
+                                    </div>
+                                    <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon" />
+                                </app-calendar-picker>
+                            </div>
+                        </div>
+
+                        <form-input
+                            [config]="{label: 'Sprint Duration', value: sprintDuration || sprintData.Duration, valueType: 'text', disabled: true}"
+                            (fieldValue)="sprintDuration = $event"></form-input>
+
+                        <!-- <form-input-pills [config]="{label: 'Choose Tags', placeholder:'Search tags...', options: sprintTagsFromApi, value: sprintData.TagIds}" 
+                            (fieldValue)="tags = $event"
+                            (saveTagToApi)="saveTagToApi($event)">
+                        </form-input-pills> -->
+
+                        <div class="zt-mx-2">
+                            <form-button btnText="Save Sprint" (submit)="onSubmit()"></form-button>
+                            <!-- <form-button btnText="Update Sprint"></form-button> -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <ng-container *ngIf="createSuccessful">
+        <div class="add-sprint-wrap created-dialog-wrap zt-p-absolute" (click)="closeDialog()">
+            <div class="created-dialog zt-pb-3 zt-pt-1 zt-px-4" (click)="$event.stopPropagation()">
+                <div class="d-img zt-d-flex justify-content-center">
+                    <img class="zt-max-w-180" [src]="imgBaseUrl + 'task-mgt.png'" alt="">
+                </div>
+                <div class="">
+                    <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">Sprint Updated!</div>
+                    <div class="zt-t-center zt-fs-14 zt-pb-05">You can now create todos for you and your team</div>
+                </div>
+                <div class="d-actions zt-d-grid zt-mt-1">
+                    <form-button btnText="Start Later" (submit)="nextStep('startLater')"></form-button>
+                    <form-button btnText="Start Now" [solidBlue]="true" (submit)="nextStep('startNow')"></form-button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>
+
+<router-outlet></router-outlet>

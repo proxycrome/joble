@@ -1,0 +1,38 @@
+<div class="personality_test-container">
+  <div class="personality_title">
+    {{title}}
+  </div>
+
+  <div>
+    <div class="test_result">
+      <span class="test_traits">Animal Traits</span>
+      <span class="test_score">
+        <div *ngIf="!personalityTestResult" class="outer_circle">
+          <div class="inner_circle"></div>
+        </div>
+
+        <div *ngIf="personalityTestResult" class="test_score-result">
+          <img [src]="personalityTestResult.animalTestResult?.animalImg" class="score_img">
+        </div>
+      </span>
+    </div>
+    <div class="test_result">
+      <span class="test_traits">DISC Test</span>
+      <span class="test_score">
+        <div *ngIf="!personalityTestResult" class="disc_circle"></div>
+        <div *ngIf="personalityTestResult" class="disc_circle-result"></div>
+      </span>
+    </div>
+    <div class="test_result">
+      <span class="test_traits">OCEAN Test</span>
+      <span class="test_score">
+        <div *ngIf="!personalityTestResult" class="outer_circle">
+          <div class="inner_circle"></div>
+        </div>
+        <div *ngIf="personalityTestResult" class="test_score-result">
+          <img [src]="personalityTestResult.oceanTestResult?.elementImg" class="score_img ocean">
+        </div>
+      </span>
+    </div>
+  </div>
+</div>

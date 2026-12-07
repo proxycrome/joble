@@ -1,0 +1,20 @@
+<div class="label">{{label}}</div>
+<ng-container *ngIf="type != 'calender' && type != 'area' && type != 'select' ">
+    <mat-form-field class="custom-form-outline" appearance="outline">
+        <input [type]="type" matInput [placeholder]="placeholder" [formControlName]="formcontrol">
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="type == 'area'">
+    <mat-form-field class="custom-form-outline" appearance="outline">
+        <textarea  rows="6  " matInput [placeholder]="placeholder" [formControlName]="formcontrol"></textarea>
+    </mat-form-field>
+</ng-container>
+
+<ng-container *ngIf="type == 'select' ">
+    <mat-form-field class="custom-form-outline" appearance="outline">
+        <mat-select [placeholder]="placeholder" [formControlName]="formcontrol">
+          <mat-option *ngFor="let opt of options.values" [value]="opt[options?.value]">{{opt[options?.display]}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+</ng-container>

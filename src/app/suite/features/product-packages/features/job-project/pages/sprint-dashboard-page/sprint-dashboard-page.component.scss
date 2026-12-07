@@ -1,0 +1,106 @@
+
+// // 
+
+.key {
+    color: #8A999F;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.value {
+    font-size: 15px;
+    font-weight: 700;
+    padding-top: 5px;
+}
+
+.notify-counter {
+    color: var(--white);
+    background-color: #D44333;
+    top: -10px;
+    left: 10px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.action-btns {
+    flex-wrap: wrap;
+    .action-btn {
+        background-color: var(--white);
+        color: var(--blue);
+        border: 1px solid var(--blue);
+        padding: 5px 35px;
+        border-radius: 15px;
+        font-size: 15px;
+        font-weight: 400;
+
+        &:hover {
+            background-color: var(--blue);
+            color: white;
+        }
+
+        &.chat-btn {
+            color: var(--purple);
+            border-color: var(--purple);
+
+            &:hover {
+                color: var(--purple);
+                background-color: var(--white);
+            }
+        }
+    }
+}
+
+.todos-container {
+    .todos-filters ::ng-deep label, div {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        color: #797979 !important;
+        white-space: nowrap !important;
+        flex-flow: wrap !important;
+    }
+    .todos-filters form-datepicker ::ng-deep .dynamic-field-wrap .dynamic-field {
+        margin-bottom: 10px !important;
+    }
+    
+    .todos-filters ::ng-deep .dynamic-field-wrap .dynamic-field {
+        margin-bottom: 0px;
+        .form-element {
+            padding: 5px 10px !important;
+            max-width: 120px;
+
+            &.tag-search {
+                margin: -0.5px 0px 0 -3px !important;
+                border-radius: unset !important;
+            }
+        }
+        .select-options.open {
+            z-index: 1;
+        }
+    }
+    .todos-filters form-input-pills ::ng-deep .dynamic-field-wrap .dynamic-field {
+        .form-element {
+            max-width: 120px;
+            min-width: 100% !important;
+            padding: 3px 10px !important;
+            border-radius: 4px !important;
+        }
+    }
+
+    .todos-filters ::ng-deep .dynamic-field-wrap .dynamic-field .form-element {
+        border-radius: 4px !important;
+    }
+
+    .todos-filters ::ng-deep .dynamic-field-wrap .dynamic-field .select-options.open {
+        min-height: 40px !important;
+        max-height: 26vh !important;
+        overflow: auto;
+        
+        .select-option {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+    }
+}

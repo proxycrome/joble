@@ -1,0 +1,180 @@
+.main-container {
+  padding: 29px 0px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  gap: 8px;
+  max-height: 60vh;
+  overflow-x: auto;
+}
+
+.content-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: absolute;
+  z-index: 40;
+  background: #ffffff;
+  width: 31.55rem;
+  top: 0;
+  padding: 23px 29px;
+}
+
+.title-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.title-text {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #000000;
+}
+
+.title-img {
+  height: 38px;
+  width: 38px;
+}
+
+.title-subtext {
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 16px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #000000;
+}
+
+.content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 79px 23px 0px 23px;
+  width: 29rem;
+}
+
+.initials-inner {
+  height: 45px;
+  width: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  background: #07c0ea;
+  color: #ffffff;
+}
+
+.content-card {
+  padding: 0.75rem;
+  border: 1px solid #f2f2f2;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+}
+
+.content-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.content-card:hover {
+  background: #f2f2f2;
+}
+
+.pinned-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 100%;
+}
+
+.pin-header {
+  gap: 0.35rem;
+}
+
+.pin-btn {
+  background-color: transparent;
+  border: 0;
+  padding: 0.85rem;
+  border-radius: 50%;
+  position: absolute;
+  right: 0rem;
+  top: 0rem;
+
+  &:focus,
+  &:active {
+    box-shadow: none;
+    outline: 0;
+  }
+
+  img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinned-message {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: #000000;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  display: inline-block;
+  //   padding-left: 45px;
+  word-break: break-word;
+  margin-bottom: 0;
+  //   max-height: 95px;
+  display: -webkit-box;
+  line-clamp: 5;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pinned-user {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 23px;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: #000000;
+}
+
+.profile-img {
+  width: 45px;
+  height: 45px;
+}
+
+.profile-img img {
+  width: 100%;
+  border-radius: 100%;
+}
+
+.profile-initials {
+  font-size: 18px;
+  font-weight: 500;
+  background-color: transparent;
+}

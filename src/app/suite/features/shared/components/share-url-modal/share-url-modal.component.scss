@@ -1,0 +1,46 @@
+:host {
+  .title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  button {
+    $color: var(--color, #07C0EA);
+    height: 43px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: #fff;
+
+    &.social-media-btn {
+      border: 1px solid $color;
+      color: $color;
+      width: 100%;
+    }
+
+    &.close-btn {
+      border-radius: 100%;
+      box-shadow: var(--box-shadow);
+      border: none;
+      background: #fff;
+      $dimension: 2.5rem;
+      width: $dimension;
+      height: $dimension;
+    }
+  }
+}
+
+::ng-deep {
+  .share-link-modal {
+    .mat-mdc-dialog-surface {
+      background: #fff;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 20px;
+      width: 80vw;
+      max-width: 520px;
+    }
+  }
+}

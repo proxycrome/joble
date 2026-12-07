@@ -1,0 +1,92 @@
+.call-minimised-card {
+  background-color: #0e0e15;
+  border-radius: 15px;
+  padding: 8px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 3em;
+  margin: 0 auto;
+  align-items: center;
+
+  .zt-btn {
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+  }
+
+  .end-call-btn {
+    width: 35px;
+    height: 35px;
+    background-color: #f2506c;
+    border-radius: 50%;
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .maximize-call-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background-color: #eeeeee;
+    }
+  }
+
+  .avatar-wrapper {
+    width: 35px;
+    height: 35px;
+    position: relative;
+
+    .mic-btn {
+      opacity: 0;
+      z-index: 5;
+
+      img {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .member-count,
+    .mic-btn {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #00000055;
+
+      transition: all ease-in-out 0.3s;
+    }
+
+    .member-count {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fdfdfd;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+  }
+
+  &:hover {
+    .avatar-wrapper {
+      .mic-btn {
+        opacity: 1;
+      }
+    }
+  }
+}

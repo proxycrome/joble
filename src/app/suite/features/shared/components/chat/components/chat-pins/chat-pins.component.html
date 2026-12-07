@@ -1,0 +1,12 @@
+<ng-container *ngFor="let message of messages$ | async; trackBy: trackBy">
+  <app-chat-pin-message [message]="message"></app-chat-pin-message>
+</ng-container>
+
+<ng-container *ngIf="messages$ | async as messages">
+  <ng-container *ngIf="messages.length === 0">
+    <div class="empty-state">
+      <p class="title">No Pinned Messages</p>
+      <p class="subtitle">Pinned messages will show up here</p>
+    </div>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,36 @@
+<div
+  class="zt-d-flex align-items-center justify-content-center zt-gap-5 call-state"
+>
+  <ng-container [ngSwitch]="status">
+    <ng-container *ngSwitchCase="CallStatus.Busy">
+      <span>Line Busy</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.Initiated">
+      <app-svg-icon [icon]="'phone-call'"></app-svg-icon>
+      <span>Calling</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.Ringing">
+      <app-svg-icon [icon]="'phone-call'"></app-svg-icon>
+      <span>Ringing</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.Answered">
+      <app-svg-icon [icon]="'phone-call'"></app-svg-icon>
+      <span>Connected</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.InProgress">
+      <app-svg-icon [icon]="'phone-call'"></app-svg-icon>
+      <span>Connected</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.Cancelled">
+      <app-svg-icon [icon]="'phone-slash'"></app-svg-icon>
+      <span>Ended</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.Failed">
+      <app-svg-icon [icon]="'phone-slash'"></app-svg-icon>
+      <span>Connection failed</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallStatus.NoAnswer">
+      <span>No Answer</span>
+    </ng-container>
+  </ng-container>
+</div>

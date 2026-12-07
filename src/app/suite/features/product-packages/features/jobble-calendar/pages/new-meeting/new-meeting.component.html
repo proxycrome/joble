@@ -1,0 +1,1028 @@
+<div class="wrapper-container">
+  <div
+    class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200 inter zt-mb-2"
+  >
+    <div
+      class="go-back zt-box-shadow-4 radius-8 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+      (click)="goBack()"
+      *ngIf="!customData"
+    >
+      <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+    </div>
+    <div>
+      <div class="zt-fs-32 zt-fw-500">{{ pageTitle }} Meeting</div>
+      <div class="grey-text" style="font-size: 14px; font-weight: 300">
+        {{ pageTitle }} meeting in your schedule like a meeting or interview.
+        Event is automatically saved in your schedule
+      </div>
+    </div>
+  </div>
+
+  <div class="radius-12 zt-py-2 form-modal">
+    <div class="form-wrapper inter">
+      <div class="left-form border-right zt-py-1 zt-px-3">
+        <div
+          class="zt-d-flex justify-content-between align-items-center zt-mb-2"
+        >
+          <div
+            class="zt-d-flex align-items-center flex-shrink-0 flex-grow-0 zt-gap-15"
+          >
+            <!-- <div
+              class="ai-image-wrapper ai-image-multi-color-bg ai-image-wrapper-xl"
+            >
+              <span
+                class="ai_character white-border"
+                [ngStyle]="{
+                  'background-image': avatarCharacter?.image_url
+                    ? 'url(' + avatarCharacter?.image_url + ')'
+                    : 'url(' + imgBaseUrl + 'britney.svg)',
+                  width: '50px',
+                  height: '50px'
+                }"
+              >
+              </span>
+            </div> -->
+
+            <app-ai-avatar [size]="70"></app-ai-avatar>
+            <div>
+              <p class="zt-fs-14 zt-fw-500">
+                Hello! Enter your meeting name (e.g. Design project)
+              </p>
+              <p class="zt-mb-0">
+                <small
+                  >The meeting name will highlight the required skills for
+                  participants.</small
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <form class="zt-fw-400" [formGroup]="form" (ngSubmit)="submitForm()">
+          <div class="zt-d-flex flex-column">
+            <div>
+              <label for="">Meeting Info</label>
+            </div>
+            <div class="zt-mb-1">
+              <form-input
+                [config]="{
+                  placeholder: '',
+                  value: form.value.summary,
+                  valueType: 'text',
+                  minWords: '5',
+                  padding_top: '12px',
+                  padding_bottom: '12px',
+                  background_color: 'transparent !important'
+                }"
+                [isMeetingForm]="true"
+                (formValue)="
+                  updateFormValue('summary', $event); getEfficiency()
+                "
+              >
+              </form-input>
+            </div>
+
+            <div class="meeting-frequency zt-mb-2">
+              <div>
+                <label for="">Meeting Frequency</label>
+              </div>
+              <div
+                class="frequency-wrapper flex-wrap radius-20"
+                *ngIf="meetingFrequencies$ | async as frequencies"
+              >
+                <span
+                  class="frequency cursor-pointer"
+                  [class.active]="item.id == form.value.meetingFrequency"
+                  *ngFor="let item of frequencies"
+                  (click)="updateFrequencies(item)"
+                  >{{ item.value }}</span
+                >
+                <span
+                  *ngIf="customMeetingFrequency"
+                  (click)="openFrequencyModal()"
+                  class="radio-group-button frequency cursor-pointer"
+                  [ngClass]="{
+                    selected:
+                      customMeetingFrequency &&
+                      customMeetingFrequency ===
+                        form.get('meetingFrequency')?.value
+                  }"
+                  [attr.aria-checked]="
+                    customMeetingFrequency &&
+                    customMeetingFrequency ===
+                      form.get('meetingFrequency')?.value
+                  "
+                  [class.active]="customMeetingFrequency"
+                >
+                  <ng-container *ngIf="customMeetingFrequency">
+                    {{ customMeetingFrequency }}
+                  </ng-container>
+                </span>
+                <span
+                  *ngIf="!customMeetingFrequency"
+                  class="frequency cursor-pointer"
+                  (click)="
+                    updateFrequencies({ id: 'custom', value: 'Custom Time' })
+                  "
+                >
+                  <img [src]="iconBaseUrl + 'add-dark.svg'" alt="" />
+                </span>
+              </div>
+            </div>
+            <div class="meeting-date zt-mb-2">
+              <div class="meeting-date-grid">
+                <label for="">Meeting Date</label>
+                <label for=""></label>
+                <label for="">Meeting Duration</label>
+              </div>
+              <div class="meeting-date-grid">
+                <app-calendar-picker
+                  style="width: 100%"
+                  [width]="'100%'"
+                  [selectedRangeValue]="dateRange"
+                  [activeSelection]="0"
+                  (selectedRangeValueChange)="setStartandDueDate($event)"
+                >
+                  <div class="date-picker-container">
+                    <div
+                      class="zt-d-flex align-items-center justify-content-between content"
+                    >
+                      <span>
+                        {{ dateRange.start | date : 'EE, d MMM, y h:mm a' }} -
+                        {{ dateRange.end | date : 'shortTime' }}
+                      </span>
+                      <img
+                        src="assets/icons/calendar-2-two.svg"
+                        alt="Single Todo Icon"
+                        style="margin-right: 1px"
+                      />
+                    </div>
+                  </div>
+                </app-calendar-picker>
+
+                <div style="position: relative">
+                  <div class="date-suggester">
+                    <div
+                      class="ai-image-wrapper ai-image-purple-red-bg ai-image-wrapper-md cursor-pointer"
+                      (click)="getSuggestedDateDuration()"
+                      [class.process]="processingDate"
+                    >
+                      <div
+                        *ngIf="!processingDate"
+                        class="zt-d-flex align-items-center justify-content-center"
+                        style="
+                          background: #ffffff;
+                          border-radius: 50%;
+                          width: 43px;
+                          height: 43px;
+                        "
+                      >
+                        <!-- <span
+                          class="ai_character red-border"
+                          [ngStyle]="{
+                            'background-image': avatarCharacter?.image_url
+                              ? 'url(' + avatarCharacter?.image_url + ')'
+                              : 'url(' + imgBaseUrl + 'britney.svg)',
+                            width: '32px',
+                            height: '32px'
+                          }"
+                        >
+                        </span> -->
+
+                        <app-ai-avatar [size]="32"></app-ai-avatar>
+                      </div>
+
+                      <span class="info" *ngIf="processingDate">
+                        <svg
+                          width="23"
+                          height="22"
+                          viewBox="0 0 23 22"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M11.5 7.1748V11.8998"
+                            stroke="#FFFEE6"
+                            stroke-width="1.35"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M19.6734 7.92203V14.078C19.6734 15.086 19.1333 16.022 18.2603 16.535L12.9143 19.622C12.0413 20.126 10.9613 20.126 10.0793 19.622L4.73332 16.535C3.86032 16.031 3.32031 15.095 3.32031 14.078V7.92203C3.32031 6.91403 3.86032 5.97799 4.73332 5.46499L10.0793 2.378C10.9523 1.874 12.0323 1.874 12.9143 2.378L18.2603 5.46499C19.1333 5.97799 19.6734 6.90503 19.6734 7.92203Z"
+                            stroke="#FFFEE6"
+                            stroke-width="1.35"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M11.5 14.7803V14.8703"
+                            stroke="#FFFEE6"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                    <span
+                      #timeMenuTrigger="matMenuTrigger"
+                      [matMenuTriggerFor]="suggestTimeMenu"
+                    ></span>
+                    <mat-menu
+                      class="meeting-frequency-menu-options creating-meeting-menu-options suggestes-time-wrapper"
+                      #suggestTimeMenu="matMenu"
+                      [hasBackdrop]="false"
+                    >
+                      <div
+                        class="suggestes-time-menu"
+                        (click)="
+                          $event.stopPropagation(); $event.preventDefault()
+                        "
+                        [formGroup]="customMeetingNotifacationForm"
+                      >
+                        <div
+                          class="zt-d-flex justify-content-between align-items-center suggestion-header zt-mb-2"
+                        >
+                          <div class="zt-d-flex zt-gap-15 align-items-center">
+                            <div
+                              class="ai-image-wrapper ai-image-purple-red-bg ai-image-wrapper-sm"
+                            >
+                              <span
+                                class="ai_character"
+                                [ngStyle]="{
+                                  'background-image': avatarCharacter?.image_url
+                                    ? 'url(' + avatarCharacter?.image_url + ')'
+                                    : 'url(' + imgBaseUrl + 'britney.svg)',
+                                  width: '30px',
+                                  height: '30px'
+                                }"
+                              >
+                              </span>
+                            </div>
+                            <span class="title zt-fs-16 zt-fw-500"
+                              >Review Suggestion</span
+                            >
+                          </div>
+
+                          <div class="zt-d-flex align-items-center zt-gap-15">
+                            <svg
+                              width="20"
+                              height="21"
+                              viewBox="0 0 20 21"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M18.332 5.91699H13.332"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <path
+                                d="M5.0013 5.91699H1.66797"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <path
+                                d="M8.33464 8.83333C9.94547 8.83333 11.2513 7.5275 11.2513 5.91667C11.2513 4.30584 9.94547 3 8.33464 3C6.7238 3 5.41797 4.30584 5.41797 5.91667C5.41797 7.5275 6.7238 8.83333 8.33464 8.83333Z"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <path
+                                d="M18.3333 15.083H15"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <path
+                                d="M6.66797 15.083H1.66797"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <path
+                                d="M11.6667 18.0003C13.2775 18.0003 14.5833 16.6945 14.5833 15.0837C14.5833 13.4728 13.2775 12.167 11.6667 12.167C10.0558 12.167 8.75 13.4728 8.75 15.0837C8.75 16.6945 10.0558 18.0003 11.6667 18.0003Z"
+                                stroke="#292D32"
+                                stroke-width="1.5"
+                                stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                            </svg>
+
+                            <span
+                              class="close-menu cursor"
+                              (click)="timeMenuTrigger.closeMenu()"
+                            >
+                              <svg
+                                width="14"
+                                height="15"
+                                viewBox="0 0 14 15"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  d="M1.16797 1.66699L12.8339 13.3329"
+                                  stroke="#292D32"
+                                  stroke-width="1.5"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                                <path
+                                  d="M1.16615 13.3329L12.832 1.66699"
+                                  stroke="#292D32"
+                                  stroke-width="1.5"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="zt-mb-05 zt-pb-1 suggestion-body">
+                          <p class="zt-fs-14 zt-fw-400 hk-grotesk">
+                            Hey {{ userProfile?.FirstName }}, the best date and
+                            time for this meeting based on your availability
+                            are:
+                          </p>
+                          <div class="zt-d-flex zt-gap-10 flex-wrap">
+                            <span class="label radius-8">Time:</span>
+                            <span
+                              *ngFor="let item of suggestedDate"
+                              class="suggested-time radius-8"
+                              (click)="dateSelected = item"
+                              [class.selected-date]="
+                                dateSelected?.date_time == item?.date_time
+                              "
+                              >{{
+                                item?.date_time | date : 'EE, d MMM, y h:mm a'
+                              }}</span
+                            >
+                          </div>
+                        </div>
+                        <div
+                          class="zt-d-flex align-items-center justify-content-between"
+                        >
+                          <div>
+                            <button
+                              type="submit"
+                              class="footer-btn"
+                              (click)="
+                                setSelectedDate(); timeMenuTrigger.closeMenu()
+                              "
+                            >
+                              Accept
+                            </button>
+                            <button
+                              type="button"
+                              class="footer-btn cancel"
+                              (click)="timeMenuTrigger.closeMenu()"
+                            >
+                              Ignore
+                            </button>
+                          </div>
+                          <svg
+                            width="20"
+                            height="21"
+                            viewBox="0 0 20 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M4.29297 2.16699V18.8337V2.16699Z"
+                              fill="#B37878"
+                              fill-opacity="0.76"
+                            />
+                            <path
+                              d="M4.29297 2.16699V18.8337"
+                              stroke="#596780"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M4.29297 3.83301H13.6263C15.8763 3.83301 16.3763 5.08301 14.793 6.66634L13.793 7.66634C13.1263 8.33301 13.1263 9.41634 13.793 9.99967L14.793 10.9997C16.3763 12.583 15.793 13.833 13.6263 13.833H4.29297"
+                              stroke="#596780"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </mat-menu>
+                  </div>
+                </div>
+
+                <div class="duration">
+                  <form-input
+                    [config]="{
+                      label: '',
+                      placeholder: 'Meeting Duration',
+                      value: meeting_duration_string,
+                      padding_top: '13px',
+                      padding_bottom: '13px',
+                      disabled: true
+                    }"
+                  >
+                  </form-input>
+                </div>
+              </div>
+            </div>
+            <div class="location zt-mb-1">
+              <div class="zt-d-flex">
+                <label for="">{{ pageTitle }} Meeting Location</label>
+              </div>
+
+              <form-select
+                [config]="{
+                  label: '',
+                  background_color: 'transparent !important',
+                  background_repeat: 'no-repeat',
+                  background_position: 'right',
+                  placeholder: '',
+                  options: locations,
+                  z_index: '2001',
+                  padding_top: '12px',
+                  padding_bottom: '12px',
+                  value: loc
+                }"
+                (fieldObject)="updateFormLoc($event)"
+              >
+              </form-select>
+
+              <div *ngIf="loc != 'Online'" class="zt-mt-1">
+                <!-- <form-input [config]="{ label: '', placeholder: 'Enter Location', value: form.value.location,
+                                    padding_top: '12px', padding_bottom: '12px'
+                                 }"
+                                    (fieldValue)="updateFormValue('location', $event)">
+                                </form-input> -->
+
+                <form-address-autocomplete
+                  [value]="form.value.location"
+                  [addressControl]="form.controls.location"
+                  [addressType]="'establishment'"
+                  (addressChange)="updateFormValue('location', $event)"
+                ></form-address-autocomplete>
+              </div>
+            </div>
+            <div class="swicth-wrapper zt-mb-2">
+              <div>
+                <label for="">Make Meeting Private</label>
+                <p style="font-size: 14px; font-weight: 300; margin-bottom: 0">
+                  Only those you invite will be able to attend the meeting
+                </p>
+              </div>
+
+              <app-switch
+                class="meeting-switch zt-mx-1"
+                [switchState]="!!form.controls.isPrivate.value"
+                (switchStateEmitter)="updateFormPrivacy($event)"
+              ></app-switch>
+            </div>
+
+            <div class="meeting-frequency zt-mb-2">
+              <div>
+                <label for="">Notify Me</label>
+              </div>
+              <div
+                class="frequency-wrapper flex-wrap radius-20"
+                *ngIf="
+                  meetingNotificatonTimes$ | async as meetingNotificatonTimes
+                "
+              >
+                <span
+                  class="frequency cursor-pointer"
+                  [class.active]="item.id == form.value.meetingNotificatonTime"
+                  *ngFor="let item of meetingNotificatonTimes"
+                  (click)="updateData(item, 'time')"
+                  >{{ item.value }}</span
+                >
+                <mat-menu
+                  class="meeting-frequency-menu-options creating-meeting-menu-options"
+                  #addMeetNotificatonTimeMenu="matMenu"
+                  [hasBackdrop]="false"
+                >
+                  <div
+                    class="popup-view"
+                    (click)="$event.stopPropagation(); $event.preventDefault()"
+                    [formGroup]="customMeetingNotifacationForm"
+                  >
+                    <div class="zt-mb-1 zt-pb-05 zt-pt-1">
+                      <span class="title">Custom Notification</span>
+                    </div>
+                    <div class="zt-mb-05 zt-pb-1">
+                      <div class="zt-mb-05">
+                        <form-input
+                          [config]="{
+                            label: '',
+                            value: 1,
+                            valueType: 'number',
+                            min: 1,
+                            step: 1,
+                            padding_top: '9px',
+                            padding_bottom: '9px',
+                            validation: [MinValidator]
+                          }"
+                          [isCustomForm]="true"
+                          (fieldValue)="
+                            customMeetingNotifacationForm
+                              .get('duration')
+                              ?.setValue($event)
+                          "
+                        >
+                        </form-input>
+                      </div>
+                      <div>
+                        <form-select
+                          [config]="{
+                            label: '',
+                            placeholder: '',
+                            options: durationType,
+                            z_index: '2001'
+                          }"
+                          [maxHeight]="4"
+                          [removeMargin]="true"
+                          (fieldValue)="
+                            customMeetingNotifacationForm
+                              .get('type')
+                              ?.setValue($event)
+                          "
+                        >
+                        </form-select>
+                      </div>
+                    </div>
+                    <div
+                      class="zt-d-flex justify-content-end align-items-center"
+                    >
+                      <button
+                        type="button"
+                        class="footer-btn cancel"
+                        (click)="notificatonTimeMenuTrigger.closeMenu()"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        [disabled]="
+                          customMeetingNotifacationForm.get('duration')?.invalid
+                        "
+                        type="submit"
+                        class="footer-btn"
+                        (click)="
+                          submitCustomNotificationForm();
+                          notificatonTimeMenuTrigger.closeMenu()
+                        "
+                      >
+                        Done
+                      </button>
+                    </div>
+                  </div>
+                </mat-menu>
+                <span
+                  class="frequency cursor-pointer"
+                  #notificatonTimeMenuTrigger="matMenuTrigger"
+                  *ngIf="customNotifyMe"
+                  [matMenuTriggerFor]="addMeetNotificatonTimeMenu"
+                  [ngClass]="{
+                    selected:
+                      customNotifyMe &&
+                      customNotifyMe ===
+                        form.get('meetingNotificatonTime')?.value
+                  }"
+                  [attr.aria-checked]="
+                    customNotifyMe &&
+                    customNotifyMe === form.get('meetingNotificatonTime')?.value
+                  "
+                  tabindex="0"
+                  [class.active]="customNotifyMe"
+                >
+                  <ng-container *ngIf="customNotifyMe">
+                    {{ customNotifyMe }}
+                  </ng-container>
+                </span>
+                <span
+                  #notificatonTimeMenuTrigger="matMenuTrigger"
+                  [matMenuTriggerFor]="addMeetNotificatonTimeMenu"
+                  class="frequency cursor-pointer"
+                  (click)="updateData({ id: 0, value: 'Custom Time' }, 'time')"
+                >
+                  <img [src]="iconBaseUrl + 'add-dark.svg'" alt="" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="participant-modal zt-py-1 zt-px-3">
+        <div
+          class="zt-d-flex align-items-center zt-gap-15 zt-w-per-100 flex-wrap zt-mb-2"
+        >
+          <div class="ai-image-wrapper ai-image-wrapper-lg">
+            <!-- <span class="ai_character light-blue-border"
+                            [ngStyle]="{
+                                'background-image': avatarCharacter?.image_url ? 
+                                'url('+avatarCharacter?.image_url+')' : 
+                                'url('+imgBaseUrl+'sophia.svg)',
+                                'width': '56px', 'height': '56px'
+                            }">
+                        </span> -->
+            <!-- <span
+              class="ai_character yellow-bg light-blue-border"
+              [ngStyle]="{
+                'background-image': 'url(' + imgBaseUrl + 'sophia.svg)',
+                width: '56px',
+                height: '56px'
+              }"
+            >
+            </span> -->
+            <app-ai-sophia-avatar [size]="56"></app-ai-sophia-avatar>
+          </div>
+
+          <div>
+            <p class="zt-fs-16 zt-fw-600 zt-mb-0">Necessary Skills</p>
+            <p class="zt-fs-14 grey-text zt-mb-0">
+              Skills needed for an effective meeting.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="generate-skillsets radius-12 zt-mb-2"
+          *ngIf="processingEfficiency"
+        >
+          <div class="zt-t-center">
+            <img [src]="imgBaseUrl + 'skillset.gif'" alt="" />
+            <p>Generating skillsets..</p>
+          </div>
+        </div>
+
+        <div
+          class="meeting-efficiency radius-12 zt-mb-2"
+          *ngIf="!processingEfficiency && suggested_skills"
+          [class.success]="skill_match"
+        >
+          <div
+            class="efficiency-header align-items-center zt-d-flex justify-content-between zt-mb-1"
+          >
+            <div class="zt-d-flex align-items-center zt-gap-10">
+              <app-ai-avatar [size]="33"></app-ai-avatar>
+
+              <div>
+                <p class="header-title zt-mb-0 zt-fw-500">
+                  Participant Efficiency achieved
+                </p>
+              </div>
+            </div>
+
+            <span class="efficiency radius-8"
+              >{{ skill_match?.overall_skill_match || 0 }}%</span
+            >
+          </div>
+
+          <div class="efficiency-skills radius-12" *ngIf="!efficiencyList">
+            <span class="skill" *ngFor="let item of suggested_skills">{{
+              item?.skill
+            }}</span>
+          </div>
+          <div class="efficiency-skills radius-12" *ngIf="efficiencyList">
+            <span class="skill" *ngFor="let efficiency of efficiencyList"
+              >{{ efficiency?.title }} {{ efficiency?.data || 0 }}%</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="zt-d-flex justify-content-between align-items-center cursor-pointer zt-mb-2"
+        >
+          <span
+            class="add-participants cursor-pointer"
+            (click)="addTeamMember()"
+            >Add Participants</span
+          >
+          <img
+            src="{{ iconBaseUrl }}add-dark.svg"
+            alt=""
+            class="zt-mr-1"
+            (click)="addTeamMember()"
+          />
+        </div>
+
+        <div class="participants-container">
+          <div
+            class="participant-lists attendees"
+            #attendees
+            [class.auto-height]="showAttendees"
+          >
+            <span
+              class="attendee"
+              [class.bg-blue]="meetingOwner?.id === profile.id"
+              *ngFor="let profile of selectedTeamMembers; let i = index"
+            >
+              <app-meeting-team-member-avatar
+                class="selected-team-member"
+                [teamMemberName]="profile?.name || profile?.email || ''"
+                [teamMemberImg]="profile?.photoURL || ''"
+                [teamMemberAvatarText]="
+                  (profile?.name || profile?.email || '').substr(0, 1)
+                "
+                [dimension]="20"
+              >
+              </app-meeting-team-member-avatar>
+              <span *ngIf="meetingOwner?.id === profile.id; else profileName">
+                {{ 'Me' }}
+              </span>
+
+              <ng-template #profileName>
+                <span>{{ profile?.name }}</span>
+              </ng-template>
+
+              <span
+                class="close"
+                (click)="removeTeamMember(i, profile.email, profile.id)"
+                *ngIf="meetingOwner?.id !== profile.id"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1.91797 1.91699L10.0846 10.0837M10.0846 1.91699L1.91797 10.0837"
+                    stroke="#40454A"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </div>
+          <div
+            class="zt-t-center"
+            *ngIf="selectedTeamMembers.length > attendeesRowCount"
+          >
+            <button
+              class="read-more"
+              *ngIf="!showAttendees"
+              (click)="showAttendees = true"
+            >
+              {{ selectedTeamMembers.length - attendeesRowCount }} More
+            </button>
+            <button
+              class="read-more"
+              *ngIf="showAttendees"
+              (click)="showAttendees = false"
+            >
+              Show Less
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="calendar-owner"
+          *ngIf="userTeamMembers.length > 0 && userRole == 'Super Admin'"
+        >
+          <label class="gray-label">Calendar</label>
+          <div>
+            <button
+              type="button"
+              class="btn-switch-owner"
+              (click)="showMembers()"
+            >
+              <div class="zt-d-flex align-items-center">
+                <img
+                  src="{{ meetingOwner?.photoURL }}"
+                  alt=""
+                  class="owner-avatar"
+                  *ngIf="meetingOwner?.photoURL"
+                />
+                <span class="owner-avatar" *ngIf="!meetingOwner?.photoURL">{{
+                  meetingOwner?.avatarText
+                }}</span>
+                <span>{{ meetingOwner?.name }}</span>
+              </div>
+            </button>
+            <app-assignee
+              (selectedMember)="updateOwner($event)"
+              *ngIf="showAssigneeComponent"
+              (closeAssigneeComponent)="showMembers()"
+            >
+            </app-assignee>
+          </div>
+        </div>
+
+        <div
+          class="calendar-owner"
+          *ngIf="userTeamMembers.length > 0 && userRole != 'Super Admin'"
+        >
+          <label class="gray-label">Calendar</label>
+          <div>
+            <button type="button" class="btn-switch-owner" mat-button>
+              <div class="zt-d-flex align-items-center">
+                <img
+                  src="{{ meetingOwner?.photoURL }}"
+                  alt=""
+                  class="owner-avatar"
+                  *ngIf="meetingOwner?.photoURL"
+                />
+                <span class="owner-avatar" *ngIf="!meetingOwner?.photoURL">{{
+                  meetingOwner?.avatarText
+                }}</span>
+                <span>{{ meetingOwner?.name }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="agenda-container zt-py-1 zt-my-1"
+          *ngIf="form.value.summary"
+        >
+          <div
+            class="zt-d-flex align-items-center zt-gap-15 zt-w-per-100 flex-wrap zt-mb-1"
+          >
+            <div class="ai-image-wrapper ai-image-wrapper-lg">
+              <!-- <span class="ai_character light-blue-border"
+                                [ngStyle]="{
+                                    'background-image': avatarCharacter?.image_url ? 
+                                    'url('+avatarCharacter?.image_url+')' : 
+                                    'url('+imgBaseUrl+'sophia.svg)',
+                                    'width': '56px', 'height': '56px'
+                                }">
+                            </span> -->
+              <!-- <span
+                class="ai_character yellow-bg light-blue-border"
+                [ngStyle]="{
+                  'background-image': 'url(' + imgBaseUrl + 'sophia.svg)',
+                  width: '56px',
+                  height: '56px'
+                }"
+              >
+              </span> -->
+              <app-ai-sophia-avatar [size]="56"></app-ai-sophia-avatar>
+            </div>
+
+            <div>
+              <p class="zt-fs-16 zt-fw-600 zt-mb-0">Agenda</p>
+              <p class="grey-text zt-fs-14 zt-mb-0">
+                Let Sophia create an agenda for your meeting.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="agenda-content zt-d-flex justify-content-center align-items-center zt-py-1 zt-my-1"
+          >
+            <div
+              *ngIf="!createdAgenda"
+              class="generate-agenda"
+              (click)="generateAgenda()"
+            >
+              Generate Agenda
+            </div>
+            <div
+              *ngIf="createdAgenda && uuid"
+              class="zt-d-flex flex-column zt-gap-10"
+              [style.maxWidth]="'100%'"
+            >
+              <div class="preview-agenda">
+                <app-meeting-agenda-page
+                  [isPreview]="true"
+                  [startGenerating]="false"
+                ></app-meeting-agenda-page>
+              </div>
+              <div class="generate-agenda view" (click)="viewAgenda()">
+                View
+              </div>
+              <!-- Repeat agenda items as needed -->
+            </div>
+          </div>
+        </div>
+
+        <div class="file-upload-wrapper zt-w-per-80 zt-my-1">
+          <label class="gray-label"
+            >Attachment (Upload size cannot exceed 50MB)</label
+          >
+          <input
+            #uploader
+            type="file"
+            class="file-upload"
+            (change)="fileUpload($event, uploader)"
+            multiple
+          />
+        </div>
+
+        <ng-container *ngIf="fileData.length > 0">
+          <div class="zt-d-flex flex-column zt-gap-10 attachment-pane mb-3">
+            <label class="gray-label">Attachments Preview</label>
+
+            <ng-container *ngFor="let file of fileData; index as i">
+              <app-file-preview-card
+                [file]="file"
+                (remove)="removeFile(i)"
+              ></app-file-preview-card>
+            </ng-container>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="attachments.length > 0">
+          <div class="zt-d-flex flex-column zt-gap-10 attachment-pane">
+            <label class="gray-label">Attachments</label>
+
+            <ng-container *ngFor="let attachment of attachments">
+              <app-attachment-card
+                [src]="attachment"
+                [isEdit]="true"
+                [meetingID]="editMeetingID"
+                (deleted)="removeDocument($event)"
+              ></app-attachment-card>
+            </ng-container>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="zt-t-center create-meeting-footer-btn zt-my-2 zt-d-flex justify-content-center align-items-center"
+  >
+    <button
+      type="button"
+      class="zt-w-per-40 btn-create-meeting zt-d-flex justify-content-center align-items-center zt-gap-10"
+      (click)="submitForm()"
+      [disabled]="processing"
+    >
+      {{ pageTitle }} Meeting
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 200 200"
+        *ngIf="processing"
+        style="height: 1.5rem"
+      >
+        <radialGradient
+          id="a12"
+          cx=".66"
+          fx=".66"
+          cy=".3125"
+          fy=".3125"
+          gradientTransform="scale(1.5)"
+        >
+          <stop offset="0" stop-color="#07c0ea"></stop>
+          <stop offset=".3" stop-color="#07c0ea" stop-opacity=".9"></stop>
+          <stop offset=".6" stop-color="#07c0ea" stop-opacity=".6"></stop>
+          <stop offset=".8" stop-color="#07c0ea" stop-opacity=".3"></stop>
+          <stop offset="1" stop-color="#07c0ea" stop-opacity="0"></stop>
+        </radialGradient>
+        <circle
+          transform-origin="center"
+          fill="none"
+          stroke="url(#a12)"
+          stroke-width="15"
+          stroke-linecap="round"
+          stroke-dasharray="200 1000"
+          stroke-dashoffset="0"
+          cx="100"
+          cy="100"
+          r="70"
+        >
+          <animateTransform
+            type="rotate"
+            attributeName="transform"
+            calcMode="spline"
+            dur="2"
+            values="360;0"
+            keyTimes="0;1"
+            keySplines="0 0 1 1"
+            repeatCount="indefinite"
+          ></animateTransform>
+        </circle>
+        <circle
+          transform-origin="center"
+          fill="none"
+          opacity=".2"
+          stroke="#07c0ea"
+          stroke-width="15"
+          stroke-linecap="round"
+          cx="100"
+          cy="100"
+          r="70"
+        ></circle>
+      </svg>
+    </button>
+  </div>
+</div>

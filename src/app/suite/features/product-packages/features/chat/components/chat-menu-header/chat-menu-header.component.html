@@ -1,0 +1,20 @@
+<div class="chat-menu-header">
+  <div class="header-content">
+    <span class="item-title">{{ title }}</span>
+    <div class="action-menu">
+      <button class="cta-btn" type="button" (click)="toggleSearch()">
+        <img src="assets/icons/search-circle.svg" alt="" />
+      </button>
+
+      <button class="cta-btn" type="button" (click)="onAdd()">
+        <img src="assets/icons/plus-circle.svg" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <app-searchbox
+    *ngIf="showSearch"
+    (emitToggleSearch)="toggleSearch()"
+    (exportSearchTerm)="onSearch($event)"
+  ></app-searchbox>
+</div>

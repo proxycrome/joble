@@ -1,0 +1,34 @@
+<div class="zt-row">
+  <div class="zt-col-12 zt-col-lg-3 pl-0">
+    <div class="dialog-sidebar"></div>
+  </div>
+  <div class="zt-col-12 zt-col-lg-9">
+    <div class="dialog-body">
+      <div class="zt-d-flex justify-content-between">
+        <header>
+          <p class="title mb-0">Integrate Apps with Joble</p>
+          <p class="subtitle mb-0">
+            Elevate your workflow efficiency and productivity by integrating
+            your favorite applications with Joble.
+          </p>
+        </header>
+
+        <div>
+          <button class="zt-btn zt-btn-close" (click)="close()">
+            <img [src]="iconBaseUrl + 'close-dark.svg'" />
+          </button>
+        </div>
+      </div>
+
+      <p class="title">Popular Apps</p>
+
+      <div class="zt-row">
+        <ng-container *ngFor="let app of apps">
+          <div class="zt-col-12 zt-col-lg-6 mb-3">
+            <app-integration-app-card [app]="app"></app-integration-app-card>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

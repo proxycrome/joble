@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="header">
+    <div class="page-title-container">
+      <span class="page-title">Add Link</span>
+      <span class="page-subtitle">Send link as a message</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn cancel-icon-btn" (click)="close()">
+      <img src="assets/icons/x-close.png" alt="" class="close-icon" />
+    </button>
+  </div>
+
+  <div style="margin-bottom: 20px">
+    <div class="input-container">
+      <span>Text</span>
+      <input type="text" [formControl]="nameField" />
+    </div>
+
+    <div class="input-container">
+      <span>Link</span>
+      <input type="text" [formControl]="urlField" />
+    </div>
+  </div>
+  <div class="cta-pane">
+    <button (click)="submitUrl()" class="zt-btn zt-btn-primary">
+      Add Link
+    </button>
+    <button mat-dialog-close class="zt-btn">Cancel</button>
+  </div>
+</div>

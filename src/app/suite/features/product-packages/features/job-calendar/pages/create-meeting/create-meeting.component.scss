@@ -1,0 +1,466 @@
+$baseColor: #008cfe;
+
+:host {
+  @keyframes spinner-border {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spinner-border {
+    $spinner-dim: 1.25rem;
+    display: inline-block;
+    width: $spinner-dim;
+    height: $spinner-dim;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+    margin-left: 0.5rem;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+    color: #000000;
+  }
+  .error-text {
+    color: #d9534f;
+    font-size: 12px;
+  }
+
+  .go-back-btn {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 8px;
+    border: transparent;
+  }
+
+  .creating-meeting-form-wrapper {
+    .group-fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media screen and (min-width: 1440px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px !important;
+    }
+  }
+
+  .radio-group-wrapper {
+    width: 100%;
+    padding: 14px 1rem;
+    border: 1px solid #cacaca;
+    position: relative;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+
+    .radio-group-button {
+      transition: all 0.3s ease-in-out;
+      padding: 10px;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      color: #a1a1a1;
+      text-align: center;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #ffffff;
+
+      &:hover {
+        cursor: pointer;
+        color: #000000;
+      }
+
+      &.selected {
+        padding: 6px 28px;
+        min-width: 104px;
+        width: fit-content;
+        color: #2196F3;
+        border-color: #E3F2FD;
+        background: #2196f329;
+      }
+
+      &:not(:last-child) {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+
+  form {
+    background: #ffffff;
+    // box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);
+    border-radius: 12px;
+  }
+
+  .notification-type-btn {
+    background: #ffffff;
+    box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);
+    border-radius: 8px;
+    padding: 8px 22px 8px 8px;
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border: none;
+    min-width: 124px;
+    transition: all 0.3s ease-in-out;
+
+    img {
+      $dimension: 40px;
+      width: $dimension;
+      height: $dimension;
+    }
+
+    span {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 16px;
+      color: #5e246d;
+    }
+
+    &.selected {
+      color: #2196F3;
+      background: #2196f329;
+
+      span{
+        color: #2196F3 !important;
+      }
+      // background-color: rgba($color: #5e246d, $alpha: 0.15);
+
+    }
+  }
+
+  .swicth-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 1rem auto 3rem;
+    width: 100%;
+
+    & > div {
+      flex: 1;
+      padding-right: 1rem;
+
+      label {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 16px;
+        color: #000000;
+      }
+    }
+  }
+  .team-member-filter-menu-btn {
+    border: 1px solid #cacaca;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: #ffffff;
+
+    .add-icon {
+      display: none;
+    }
+
+    &.has-user {
+      background: #07c0ea;
+      $dimesion: 36px;
+      border-radius: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .add-icon {
+        display: block;
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 700;
+        color: #fff;
+      }
+    }
+  }
+
+  .meeting-switch {
+    --prop-1: 2rem;
+    --prop-2: 52px;
+    --prop-3: calc(100% - var(--prop-1));
+  }
+
+  .btn-create-meeting {
+    width: 344px;
+    height: 52px;
+    background: $baseColor;
+    border: 1px solid #fcfcfc;
+    border-radius: 8px;
+    color: #ffffff;
+  }
+
+  .team-member-section {
+    padding-bottom: 1.5rem;
+
+    label {
+      margin-bottom: 10px;
+    }
+  }
+
+  .selected-team-members {
+    .selected-team-member {
+      margin-right: -1.5rem;
+    }
+  }
+}
+
+.popup-view {
+  max-width: 40vh;
+}
+
+::ng-deep {
+  $fontColor: #111;
+
+  .mdc-menu-surface:has(.meeting-form-mat-option),
+  .creating-meeting-menu-options {
+    --mdc-theme-text-primary-on-background: #{$fontColor} !important;
+    --mdc-theme-primary: #{$baseColor} !important;
+  }
+
+  mat-form-field {
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+      border-color: var(--gray-field-border);
+    }
+
+    label,
+    mat-label {
+      color: $baseColor;
+    }
+
+    input {
+      color: $fontColor !important;
+    }
+
+    .add-external-team-memeber-btn {
+      color: #fff;
+      background: $baseColor;
+      border: none;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.25rem;
+      margin-right: 0.5rem;
+    }
+  }
+
+  .mat-datepicker-toggle {
+    color: $baseColor;
+  }
+
+  .mdc-menu-surface:has(.meeting-form-mat-option) {
+    background: #fff;
+
+    .mat-pseudo-checkbox-minimal::after {
+      color: $baseColor;
+    }
+  }
+
+  .creating-meeting-menu-options {
+    .mat-mdc-select-arrow {
+      color: $fontColor;
+    }
+
+    .mat-mdc-form-field.mat-focused.mat-primary .mat-mdc-select-arrow {
+      color: $baseColor;
+    }
+  }
+
+  .team-member-filter-menu-options {
+    background: #fff;
+    border-radius: 1.25rem !important;
+    box-shadow: var(--box-shadow);
+
+    > div {
+      padding: 0.625rem 1.5rem 2.625rem;
+      background: #fff;
+    }
+    span {
+      color: #000000;
+    }
+
+    .close-btn {
+      border-radius: 100%;
+      box-shadow: var(--box-shadow);
+      border: none;
+      background: #fff;
+      $dimension: 2.5rem;
+      width: $dimension;
+      height: $dimension;
+    }
+
+    .team-member {
+      padding: 10px 0;
+      width: 100%;
+      border: none;
+      background-color: #fff;
+
+      .mdc-list-item__primary-text {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      input[type="checkbox"] {
+        margin-right: 0.75rem;
+        $dimension: 1.5rem;
+        width: $dimension;
+        height: $dimension;
+      }
+
+      .team-member-avatar {
+        margin-right: 0.5rem;
+      }
+    }
+
+    .team-member-name,
+    .external-team-member-name {
+      font-size: 14px;
+      line-height: 18px;
+      margin-bottom: 2px;
+    }
+
+    .team-member-email {
+      font-size: 10px;
+      line-height: 15px;
+    }
+
+    .delete-external-team-member {
+      border: none;
+      padding: 0;
+      background: transparent;
+      color: $fontColor;
+      transition: all 1s ease-in-out;
+      margin: 0.75rem 1rem 0.75rem 0.25rem;
+      cursor: pointer;
+
+      &:hover {
+        color: red;
+      }
+    }
+  }
+
+  .meeting-frequency-menu-options {
+    background: #fff;
+    border-radius: 1.25rem !important;
+    box-shadow: var(--box-shadow);
+    // width: 80vw !important;
+    // max-width: 354px !important;
+
+    > div {
+      padding: 0.625rem 1.5rem 2.625rem;
+      background: #fff;
+    }
+    span {
+      color: #000000;
+    }
+
+    mat-form-field {
+      max-width: 180px;
+    }
+
+    .mdc-text-field--filled {
+      background-color: #f5f5f5;
+
+      .mdc-text-field__input {
+        color: #000000;
+      }
+
+      &.mdc-text-field--disabled {
+        opacity: 0.15;
+        background-color: #f5f5f5;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+      }
+    }
+    mat-radio-button {
+      --mdc-radio-selected-icon-color: #{$baseColor} !important;
+      --mdc-radio-unselected-icon-color: #{$baseColor} !important;
+      --mat-mdc-radio-checked-ripple-color: #{$baseColor} !important;
+      --mdc-radio-selected-pressed-icon-color: #{$baseColor} !important;
+      --mdc-radio-selected-hover-icon-color: #{$baseColor} !important;
+
+      color: #000000;
+      margin-bottom: 0.75rem;
+
+      .mdc-form-field {
+        width: 100%;
+      }
+
+      label {
+        flex: 1;
+      }
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    .close-btn {
+      border-radius: 100%;
+      box-shadow: var(--box-shadow);
+      border: none;
+      background: #fff;
+      $dimension: 2.5rem;
+      width: $dimension;
+      height: $dimension;
+    }
+    .btn-select-day {
+      border-radius: 100%;
+      border: none;
+      font-size: 0.875rem;
+      line-height: 1;
+      background: #ccc;
+      color: $fontColor;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 0.5rem;
+
+      &.selected {
+        background-color: $baseColor;
+        color: #fff;
+      }
+    }
+
+    .footer-btn {
+      font-size: 14px;
+      color: $baseColor;
+      border: none;
+      background: #fff;
+      padding: 0.625rem 1rem;
+      cursor: pointer;
+
+      &.cancel {
+        color: #a1a1a1;
+        margin-right: 1rem;
+      }
+    }
+  }
+}
+
+::ng-deep .date {
+  width: 100%;
+  input{
+    font-size: 12px !important;
+  }
+
+  .mat-datepicker-toggle{
+    color: var(--blue);
+  }
+}

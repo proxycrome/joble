@@ -1,0 +1,188 @@
+<div class="participant-modal inter">
+  <div class="zt-d-flex zt-gap-20">
+    <div class="zt-w-per-80">
+      <div class="component-header">
+        <div
+          class="zt-d-flex align-items-center flex-shrink-0 flex-grow-0 zt-gap-15 zt-mb-2"
+        >
+          <div>
+            <div
+              class="ai-image-wrapper ai-image-purple-red-bg ai-image-wrapper-xl"
+              [class.spinner-border]="processingEfficiency"
+            >
+              <span
+                class="ai_character white-border"
+                [ngStyle]="{
+                  'background-image': avatarCharacter?.image_url
+                    ? 'url(' + avatarCharacter?.image_url + ')'
+                    : 'url(' + imgBaseUrl + 'britney.svg)',
+                  width: '60px',
+                  height: '60px'
+                }"
+              >
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="zt-fs-16 zt-fw-500">
+              Add participants based on skills and positions
+            </p>
+            <p class="zt-fs-12 zt-fw-300">
+              Check if the participants you added have the necessary skills to
+              ensure that meetings are engaging and efficient.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="zt-d-flex align-items-center cursor-pointer zt-mb-2"
+          *ngIf="!addParticipant; else addingParticipants"
+        >
+          <img
+            src="{{ iconBaseUrl }}plus.svg"
+            alt=""
+            class="zt-mr-1"
+            (click)="addParticipant = true"
+          />
+          <span class="add-participants rubik" (click)="addParticipant = true"
+            >Add Participants</span
+          >
+        </div>
+        <ng-template #addingParticipants>
+          <div *ngIf="teamMembers" class="team-member-section zt-mb-2">
+            <label class="zt-d-block" for="radiogroup" id="notify_label"
+              >Add Participants</label
+            >
+            <div class="zt-d-flex zt-w-per-100">
+              <app-input-mat-chips
+                class="zt-w-per-100"
+                [config]="{
+                  label: 'Add Participants',
+                  placeholder: 'Click here',
+                  options: teamMemberOptions,
+                  z_index: '2001'
+                }"
+                [selectedMembers]="selectedTeamMembers"
+                [isGrouped]="true"
+                (fieldValue)="selectTeamMember($event); skillMatch()"
+              ></app-input-mat-chips>
+            </div>
+          </div>
+        </ng-template>
+
+        <div class="participant-frame" *ngIf="selectedTeamMembers.length < 1">
+          <div class="zt-t-center">
+            <img src="{{ imgBaseUrl }}empty-participants.svg" alt="" />
+          </div>
+          <div class="participant-content zt-t-center">
+            <p class="title zt-pb-0">No Team Members/Participants Added</p>
+            <p class="zt-mb-0">
+              <small>Your participants will appear here</small>
+            </p>
+          </div>
+        </div>
+        <div class="participant-frame" *ngIf="selectedTeamMembers.length > 0">
+          <!-- <div class="participant-content">
+              <p class="title zt-pb-0">Team Members</p>
+              <p class="zt-mb-0"><small>Adding or removing team members will increase or reduce efficiency score. You can also edit team members skills.</small></p>
+            </div> -->
+
+          <div class="zt-gap-8 member-card-container">
+            <div *ngFor="let member of selectedTeamMembers; let i = index">
+              <app-team-member-card
+                [member]="member"
+                [skillSuggestion]="suggested_skills"
+                [skillSuggestionOptions]="suggestedSkillsOptions"
+                [canEdit]="
+                  suggestedSkillsOptions && suggestedSkillsOptions.length > 0
+                "
+                [canRemove]="member.id !== data.meetingOwner?.id"
+                [recommendedSkills]="
+                  participantSuggestSkillsForMember[member.id]
+                "
+                (suggestSkill)="participantSuggestedSkills($event)"
+                (remove)="removeTeamMember(i, $event)"
+              ></app-team-member-card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zt-w-per-30">
+      <div class="zt-d-flex align-items-center justify-content-end zt-mb-2">
+        <div (click)="close()" style="cursor: pointer; color: #07c0ea">
+          Skip
+        </div>
+      </div>
+      <div class="participant-efficiency zt-w-per-100">
+        <div class="efficiency-header zt-d-flex zt-gap-15 align-items-center">
+          <div
+            class="ai-image-wrapper ai-image-purple-red-bg ai-image-wrapper-md"
+            [class.spinner-border]="processingEfficiency"
+          >
+            <div
+              *ngIf="!processingDate"
+              class="zt-d-flex align-items-center justify-content-center"
+              style="
+                background: #ffffff;
+                border-radius: 50%;
+                width: 43px;
+                height: 43px;
+              "
+            >
+              <span
+                class="ai_character red-border"
+                [ngStyle]="{
+                  'background-image': avatarCharacter?.image_url
+                    ? 'url(' + avatarCharacter?.image_url + ')'
+                    : 'url(' + imgBaseUrl + 'britney.svg)',
+                  width: '32px',
+                  height: '32px'
+                }"
+              >
+              </span>
+            </div>
+          </div>
+          <p class="zt-mb-0">Keep going!</p>
+        </div>
+        <p class="efficiency zt-mb-0">
+          {{ skill_match?.overall_skill_match || 0 }}%
+        </p>
+        <p class="efficiency-label zt-mb-0">Participant Efficiency Achieved</p>
+        <div class="efficiency-list" *ngFor="let efficiency of efficiencyList">
+          <span class="zt-d-inline zt-mr-1">{{ efficiency?.title }}:</span>
+          <span class="zt-d-inline">{{ efficiency?.data || 0 }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="zt-w-per-100 zt-d-flex justify-content-center zt-mt-2">
+    <button
+      type="button"
+      class="zt-w-per-40 btn-create-meeting"
+      [disabled]="selectedTeamMembers.length < 1"
+      (click)="saveTeam()"
+    >
+      Continue
+    </button>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #skillTemplate let-skill="skill">
+  <div class="skill-wrapper" [class.disabled]="!skill">
+    <span class="job-id">
+      <img
+        [src]="iconBaseUrl + (skill ? 'jobid.svg' : 'jobid-dark.svg')"
+        alt=""
+      />
+      skill:
+    </span>
+    <span class="skill">
+      {{ skill }}
+    </span>
+  </div>
+</ng-template>
+<!-- Templates -->

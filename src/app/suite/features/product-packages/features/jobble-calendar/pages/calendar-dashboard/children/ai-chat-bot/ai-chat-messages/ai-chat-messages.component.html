@@ -1,0 +1,47 @@
+<div class="messages-wrapper z-p-1 zt-h-per-100" #chat>
+    <div class="message inter" *ngFor="let message of messages" [class.user-message]="(message.sender || message.sender_name) !== bot">
+        <div class="chat">
+          <span class="ai-image-wrapper" *ngIf="(message.sender || message.sender_name) === bot; else userPicture">
+            <span class="ai_character" [ngStyle]="{'background-image': 'url('+avatarCharacter?.image_url+')' || 'url(assets/images/ai_character.png)'}"></span>
+          </span>
+
+          <ng-template #userPicture>
+            <app-meeting-team-member-avatar class="selected-team-member"
+              [teamMemberName]="tenant?.FirstName + ' ' + tenant?.LastName"
+              [teamMemberImg]="tenant.ProfilePictureUrl"
+              [teamMemberAvatarText]="(tenant?.FirstName + ' ' + tenant?.LastName).substr(0,1)"
+              [dimension]="24">
+            </app-meeting-team-member-avatar>
+          </ng-template>
+          <div style="width: 100%;">
+            <div class="message-body" [innerHTML]="chatFormatService.markDownText(message?.message.text || message?.message[0].text)"></div>
+            <small>{{message?.timestamp | date: 'shortTime'}}</small>
+          </div>
+        </div>
+
+
+        <div *ngIf="message?.event?.other_details?.meeting_created">
+            <ng-container *ngFor="let action of message?.event.actions; trackBy: trackBy">
+                <div class="action-pane">
+                  <ng-container [ngSwitch]="action.toolUse.name">
+                    <ng-container *ngSwitchCase="SCHEDULER_ACTIONS.CREATE_MEETING">
+                      <app-bot-meeting-card
+                        [meeting]="getInput(action)"
+                        [details]="message.event.other_details"
+                      ></app-bot-meeting-card>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="SCHEDULER_ACTIONS.CREATE_TODO">
+                      <app-bot-todo-card [todo]="getInput(action)"></app-bot-todo-card>
+                    </ng-container>
+                  </ng-container>
+                </div>
+            </ng-container>
+        </div>
+
+        <ng-container>
+        </ng-container>
+        <!-- <ng-container *ngSwitchCase="CHAT_BOT_ACTIONS.CREATE_TODO">
+            <app-bot-todo-card [todo]="getInput(action)"></app-bot-todo-card>
+        </ng-container> -->
+    </div>
+</div>

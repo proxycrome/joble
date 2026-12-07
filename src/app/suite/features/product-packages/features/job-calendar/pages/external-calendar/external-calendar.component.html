@@ -1,0 +1,168 @@
+<div
+  class="zt-d-flex justify-content-between align-items-center poppins"
+  style="width: 92%; margin: auto"
+>
+  <div class="top-title">Bookings in Calendar</div>
+
+  <div class="flex-end zt-mt-2">
+    <button
+      mat-stroked-button
+      color="primary"
+      class="mat-submit-stroked-btn"
+      (click)="viewAll()"
+    >
+      <mat-icon>visibility</mat-icon> View Live Page
+    </button>
+  </div>
+</div>
+
+<div
+  class="zt-d-flex zt-column-gap-30 justify-content-between shadow radius poppins zt-p-2"
+  style="width: 92%; margin: 20px auto"
+>
+  <div class="team-section">
+    <div>
+      <mat-form-field class="custom-form-outline" appearance="outline">
+        <div matPrefix><mat-icon>filter_list</mat-icon></div>
+        <mat-select placeholder="Filter by">
+          <mat-option>One on One</mat-option>
+          <mat-option>Round Robin</mat-option>
+          <mat-option>Group</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div style="padding-bottom: 20px" class="flex-el">
+      <app-searchbox
+        (exportSearchTerm)="searchUser($event)"
+        (closeSearch)="searchUpdate($event)"
+        [showClearBtn]="true"
+        [hasBorder]="true"
+        [borderColor]="'#CACACA'"
+        [curvedBorder]="true"
+        [borderRadius]="'8px'"
+      ></app-searchbox>
+      <div class="filter"><mat-icon>filter_list</mat-icon></div>
+    </div>
+
+    <div class="list-wrap">
+      <ng-container *ngFor="let user of userTeamMembers; let i = index">
+        <div class="list">
+          <div class="flex-el">
+            <div *ngIf="user.photoURL">
+              <img
+                [src]="user.photoURL"
+                [ngStyle]="{ 'border-color': user.color }"
+                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                class="img-circle"
+                alt=""
+              />
+            </div>
+            <div
+              *ngIf="!user.photoURL"
+              class="img-circle txt"
+              [ngStyle]="{
+                'background-color': user.color,
+                'border-color': user.color
+              }"
+              id="txt"
+            >
+              {{ user.avatarText }}
+            </div>
+            <div>
+              <div class="topic">{{ user.name }}</div>
+            </div>
+          </div>
+
+          <div>
+            <app-switch
+              (switchStateEmitter)="selectUser($event, user)"
+              [switchState]="user.selected"
+              [tooltip]="''"
+            ></app-switch>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="calendar-section">
+    <!-- Calendar -->
+    <ng-container *ngIf="allCalender$ | async as events; else emptyView">
+      <app-calendar-view
+        [eventsData]="events"
+        [showDate]="goDate"
+        [view]="view"
+        type="external"
+        [isExternalCalendar]="true"
+        (currentViewExternalEmitter)="onViewChanged($event)"
+      >
+        <ng-template calendarViewCustomCellTemplate let-context>
+          <ng-container *ngIf="context?.view == 'month'">
+            <ng-container *ngIf="context?.day as day">
+              <div class="cal-cell-top custom-cell">
+                <span class="cal-day-number">{{
+                  day.date | calendarDate : 'monthViewDayNumber' : locale
+                }}</span>
+              </div>
+              <ng-container
+                *ngFor="let item of day?.events.slice(0, 3); let i = index"
+              >
+                <ng-container *ngIf="item as event">
+                  <ng-container *ngIf="event.selected">
+                    <div
+                      class="schedule-view month-view zt-px-05 zt-py-05 custom-cell"
+                      [title]="
+                        event.meta.CreatedBy.FirstName +
+                        ' ' +
+                        event.meta.CreatedBy.LastName
+                      "
+                      [ngStyle]="{ 'background-color': event.userColor }"
+                    >
+                      <span class="title" style="margin-left: 5px">{{
+                        event.title | titlecase | reduceText : '20'
+                      }}</span>
+                    </div>
+                    <div
+                      *ngIf="i == 2"
+                      class="view-more"
+                      (click)="gotoday(day)"
+                    >
+                      view more
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+
+          <ng-container *ngIf="context?.view == 'week'">
+            <ng-container *ngIf="context?.weekEvent as time">
+              <div
+                class="schedule-view zt-px-05 zt-py-05 custom-cell"
+                [ngStyle]="{ 'background-color': time.event.userColor }"
+                style="position: relative"
+                *ngIf="time.event.type != 'trigger'"
+              >
+                <div>
+                  <span class="title" style="margin-left: 5px">{{
+                    time.event.title | titlecase | reduceText : '20'
+                  }}</span>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-template>
+      </app-calendar-view>
+    </ng-container>
+
+    <ng-template #emptyView>
+      <ng-container>
+        <app-calendar-view [eventsData]="[]" [showDate]="goDate" [view]="view">
+          <ng-template calendarViewCustomCellTemplate let-context>
+          </ng-template>
+        </app-calendar-view>
+      </ng-container>
+    </ng-template>
+  </div>
+</div>

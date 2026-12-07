@@ -1,0 +1,295 @@
+<div class="w-full zt-py-5 zt-d-flex flex-wrap">
+  <div class="zt-d-flex w-full flex-column">
+    <div class="zt-d-flex align-items-start">
+      <button class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()">
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </button>
+      <div class="zt-d-flex flex-column zt-pl-1">
+        <h1 class="zt-fs-28 flex-1">Create {{type == 'work' ? 'Working' : 'Emergency'}} Schedule</h1>
+        <p class="zt-mt-05" *ngIf="type == 'work' ">
+          Set your availability for the week, or month. JobProject user your availability to schedule your meetings and tasks
+        </p>
+        <p class="zt-mt-05" *ngIf="type != 'work' ">
+          Set emergency hours. These are hours outside your working hours that lets JobProject know times you can work on emergency tasks.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="width: 100%;" class="form-cover">
+    <div class="zt-d-flex align-items-stretch justify-content-between zt-mt-1" style="flex-wrap: wrap;">
+      <ng-container *ngFor="let form of scheduleForms; let last = last; let i = index">
+        <div class="zt-p-2 zt-fw-400 w-full zt-d-flex flex-column" style="width: 50%;" [ngStyle]="{'border-bottom': !last ? '1px solid #eee' : 'none'}">
+          <p *ngIf="type == 'work' ">Fill in schedule details</p>
+          <p *ngIf="type != 'work' ">Set Emergency Hours</p>
+
+          <div class="zt-d-flex align-items-center justify-content-between zt-pt-1">
+            <div class="label">Day:</div>
+            <div>
+              <mat-form-field class="custom-form-outline" appearance="outline" style="width: 20vw;">
+                <mat-select placeholder="Select Day" [(ngModel)]="form.day" (selectionChange)="checkTime(form, i)">
+                  <mat-option [value]="day.value" *ngFor="let day of daysOptions">{{day.value}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+    
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1" *ngIf="type == 'work' ">
+            <div class="label">Available?</div>
+            <div>
+              <mat-slide-toggle [(ngModel)]="form.available"></mat-slide-toggle>
+            </div>
+          </div>
+    
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1">
+            <div class="zt-d-flex align-items-center">
+              <div class="label">From: </div>
+              <form-timepicker [config]="{placeholder: ''}" [isGrouped]="true" [myTime]="startDate" (fieldValue)="form.startTime = $event; checkTime(form, i)">
+              </form-timepicker>
+            </div>
+
+            <div class="zt-d-flex align-items-center">
+              <div class="label">To: </div>
+              <form-timepicker [config]="{placeholder: ''}" [isGrouped]="true" [myTime]="endDate" (fieldValue)="form.endTime = $event; checkTime(form, i)">
+              </form-timepicker>
+            </div>
+          </div>
+
+          <div class="error-msg" *ngIf="form.timeError">{{form.timeError}}</div>
+    
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1">
+            <div class="label">Timezone:</div>
+            <div>
+              <mat-form-field class="custom-form-outline" appearance="outline" style="width: 20vw;">
+                <mat-select placeholder="Select Time Zone" [(ngModel)]="form.time">
+                  <input class="dropdown-search" autofocus #searchKey placeholder="Search.." (keyup)="onKey(searchKey.value)">
+                  <mat-option [value]="time" *ngFor="let time of timeZoneList">{{time.id}} {{time.name}} (GMT-{{time.value}})</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1" *ngIf="type != 'work' ">
+            <div class="label">Available For:</div>
+          </div>
+
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1" *ngIf="type != 'work' ">
+            <div class="label">Meetings</div>
+            <div>
+              <mat-slide-toggle [(ngModel)]="form.meetings"></mat-slide-toggle>
+            </div>
+          </div>
+
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1" *ngIf="type != 'work' ">
+            <div class="label">Tasks</div>
+            <div>
+              <mat-slide-toggle [(ngModel)]="form.tasks"></mat-slide-toggle>
+            </div>
+          </div>
+
+          <div class="zt-d-flex align-items-center justify-content-between zt-mt-1" *ngIf="type != 'work' ">
+            <div class="label">Sprints</div>
+            <div>
+              <mat-slide-toggle [(ngModel)]="form.sprints"></mat-slide-toggle>
+            </div>
+          </div>
+        </div>
+  
+        <div *ngIf="type != 'work' " style="width: 50%;" class="zt-pt-2" [ngStyle]="{'border-bottom': !last ? '1px solid #eee' : 'none'}">
+          <p class="zt-mb-05">Permissions</p>
+
+          <div>
+            <div class="zt-d-flex align-items-center justify-content-between zt-mt-1">
+              <div>
+                <div class="label">Teammates can see schedule</div>
+                <div class="sub-label">Teammates will be able to access your schedule</div>
+              </div>
+              <div>
+                <mat-slide-toggle [(ngModel)]="form.teammates"></mat-slide-toggle>
+              </div>
+            </div>
+
+            <div class="zt-d-flex align-items-center justify-content-between zt-mt-1">
+              <div>
+                <div class="label">Schedule is public</div>
+                <div class="sub-label">Everyone will be able to access your schedule</div>
+              </div>
+              <div>
+                <mat-slide-toggle [(ngModel)]="form.public"></mat-slide-toggle>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <div *ngIf="last" style="width: 50%;">
+          <div *ngIf="scheduleForms.length < maxScheduleLength" class="zt-d-flex w-full justify-content-end zt-py-1">
+            <button type="button" class="btn-add-schedule" (click)="addSchedule()">
+              <img [src]="iconBaseUrl + 'add_i.svg'" alt="add icon" />
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="zt-pt-2" style="width: 20em; margin: 0 auto;">
+    <button mat-flat-button color="primary" class="mat-submit-btn" [disabled]="error || saveLoading"  (click)="submitForm()">
+      <span *ngIf="!saveLoading">Create Schedule</span>
+      <mat-progress-spinner *ngIf="saveLoading" diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+    </button>
+  </div>
+
+  <!-- <form id="schedule-form" class="zt-p-2 zt-pt-3 zt-fw-400 w-full zt-d-flex flex-column" [formGroup]="form"
+    (ngSubmit)="submitForm()">
+    <p class="zt-mb-05">Fill in schedule details</p>
+    <form-input [config]="{ label: 'Schedule Name', placeholder: '' }"
+      (fieldValue)="updateFormValue(form, 'name', $event)"></form-input>
+    <div class="schedule-form-wrap w-full zt-d-grid zt-column-gap-40 zt-row-gap-10">
+      <ng-container formArrayName="schedules">
+        <ng-container *ngFor="let ctrl of scheduleFormArray.controls; let i = index">
+          <div *ngIf="scheduleFormArray | formgroupFromFormarray : i as formGroup" class="zt-d-flex flex-column"
+            [formGroup]="formGroup">
+            <div class="zt-d-flex flex-row justify-content-between align-items-center zt-mb-1 zt-pb-05">
+              <span class="label">Day:</span>
+              <ng-container *ngIf="availibleDays$ | async as options">
+                <form-select [config]="{
+                  options
+                }" (fieldValue)="updateFormValue(formGroup, 'day', $event)">
+                </form-select>
+              </ng-container>
+            </div>
+            <div class="zt-d-flex flex-row justify-content-between align-items-center zt-mb-1 zt-pb-05">
+              <span class="label">Available?</span>
+              <app-switch class="availibility-switch" (switchStateEmitter)="
+                  updateFormValue(formGroup, 'isAvailable', $event)
+                "></app-switch>
+            </div>
+            <div class="zt-d-flex flex-row justify-content-between align-items-center zt-mb-1 zt-pb-05">
+              <span class="label">Timezone:</span>
+              <form-select class="select-time-zone" [config]="{
+                  options: timeZones
+                }" (fieldValue)="updateFormValue(formGroup, 'timeZone', $event)" [isGrouped]="true">
+              </form-select>
+            </div>
+            <ng-container *ngIf="formGroup | timesFormArray as timesListFormArray">
+              <ng-container *ngFor="
+                  let groupItem of timesListFormArray.controls;
+                  let j = index
+                ">
+                <div *ngIf="timesListFormArray | formgroupFromFormarray : j as timeFormGroup"
+                  class="zt-d-flex flex-column" [formGroup]="timeFormGroup">
+                  <div class="zt-d-flex flex-wrap flex-row justify-content-between align-items-center time-schedule"
+                    [ngClass]="{ 'time-schedule': j != 0 }">
+                    <div class="zt-d-flex flex-row align-items-center justify-content-start zt-pb-05">
+                      <span class="label">From:</span>
+                      <form-timepicker [config]="{
+                          placeholder: ''
+                        }" [isGrouped]="true" [myTime]="timeFormGroup?.get('startTime')?.value" (fieldValue)="
+                          updateFormValue(timeFormGroup, 'startTime', $event)
+                        "></form-timepicker>
+                    </div>
+                    <div class="zt-d-flex align-items-center">
+                      <div
+                        class="zt-d-flex flex-row align-items-center justify-content-start zt-pb-05 justify-content-xl-end">
+                        <span class="label">To:</span>
+                        <form-timepicker [config]="{
+                            placeholder: ''
+                          }" [isGrouped]="true" [myTime]="timeFormGroup?.get('endTime')?.value" (fieldValue)="
+                            updateFormValue(timeFormGroup, 'endTime', $event)
+                          "></form-timepicker>
+                      </div>
+                      <div *ngIf="timesListFormArray.length > 1" class="time-button-wrapper">
+                        <button type="button" *ngIf="j != 0" (click)="removeTimeSchedule(timesListFormArray, j)">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="form-error-text">
+                      <em *ngIf="
+                          timeFormGroup?.errors
+                            | getFormError : 'durationInvalid'
+                        ">Start Date must be before End Date</em>
+
+                      <em *ngIf="
+                          timeFormGroup?.get('startTime')?.errors
+                            | getFormError : 'startTimeNotUnique'
+                        ">This start time already exist</em>
+                      <em *ngIf="
+                          timeFormGroup?.get('endTime')?.errors
+                            | getFormError : 'endTimeNotUnique'
+                        ">This end time already exist</em>
+                      <em *ngIf="
+                          timeFormGroup?.errors
+                            | getFormError : 'startTimeBeforePreviousEnd'
+                        ">Invalid start time. It's collides with the end time of
+                        another schedule</em>
+                      <em *ngIf="
+                          timeFormGroup?.errors
+                            | getFormError : 'endTimeAffectSucceedingStartTime'
+                        ">Invalid end time. It's collides with the start time of
+                        another schedule</em>
+                    </div>
+                  </div>
+                  <div class="swicth-wrapper">
+                    <label class="label">Set exceptions</label>
+                    <app-switch class="schedule-switch" [switchState]="false" (switchStateEmitter)="
+                        updateFormGroupExceptionState(
+                          timeFormGroup,
+                          'hasException',
+                          $event
+                        )
+                      "></app-switch>
+                  </div>
+                  <ng-container *ngIf="timeFormGroup.get('hasException')?.value">
+                    <form-input [config]="{ label: 'Give reason', placeholder: '' }" (fieldValue)="
+                        updateFormValue(timeFormGroup, 'reason', $event)
+                      "></form-input>
+                    <div class="swicth-wrapper">
+                      <div class="zt-d-flex flex-column">
+                        <label>Teammates can see schedule</label>
+                        <span>Teammates will be able to access your schedule</span>
+                      </div>
+                      <app-switch class="schedule-switch" [switchState]="false" (switchStateEmitter)="
+                          updateFormValue(
+                            timeFormGroup,
+                            'teamMatesCanSee',
+                            $event
+                          )
+                        "></app-switch>
+                    </div>
+                    <div class="swicth-wrapper">
+                      <div class="zt-d-flex flex-column">
+                        <label>Schedule is public</label>
+                        <span>Everyone will be able to access your schedule</span>
+                      </div>
+                      <app-switch class="schedule-switch" [switchState]="false" (switchStateEmitter)="
+                          updateFormValue(timeFormGroup, 'isPublic', $event)
+                        "></app-switch>
+                    </div>
+                  </ng-container>
+                </div>
+              </ng-container>
+            </ng-container>
+            <div class="zt-d-flex flex-wrap flex-row justify-content-between align-items-center">
+              <button type="button" class="btn-add-schedule-time" (click)="addTimeSchedule(formGroup)">
+                Add Time
+              </button>
+              <button type="button" *ngIf="i != 0" class="btn-remove-schedule" (click)="removeScheduleFormGroup(i)">
+                Remove Schedule
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div *ngIf="scheduleFormArray.length < maxScheduleLength" class="zt-d-flex w-full justify-content-end zt-py-1">
+      <button type="button" class="btn-add-schedule" (click)="addScheduleFormGroup()">
+        <img [src]="iconBaseUrl + 'add_i.svg'" alt="add icon" />
+      </button>
+    </div>
+    <div class="zt-d-flex w-full justify-content-center zt-pt-2">
+      <button type="submit" class="btn-create-meeting">Create Schedule</button>
+    </div>
+  </form> -->
+</div>

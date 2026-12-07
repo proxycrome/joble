@@ -1,0 +1,27 @@
+
+.time-stat-card-one-wrap {
+    border-radius: 12px;
+    
+    &.purple {
+        background-color: #C767DF;
+        color: white !important;
+    }
+    &.teal {
+        background-color: #AFD9C1;
+        color: #303030 !important;
+    }
+    &.amber {
+        background-color: #FAB86B;
+        color: #303030 !important;
+    }
+    &.blue {
+        background-color: #80c5feb8;
+        color: #303030 !important;
+    }
+    .layer-two {
+        display: flex;
+        align-items: baseline;
+        column-gap: 2px;
+    }
+}
+

@@ -1,0 +1,41 @@
+<div class="dialog-header">
+  <p>Share</p>
+
+  <button type="button" class="zt-btn btn-close" (click)="close()">
+    <img [src]="iconBaseUrl + 'x-close.svg'" [width]="20" [height]="20" />
+  </button>
+</div>
+
+<div class="dialog-body">
+  <!-- Sharer Options -->
+  <div class="zt-d-flex zt-gap-10 justify-content-between">
+    <ng-container *ngFor="let item of options">
+      <div class="sharer">
+        <button
+          type="button"
+          class="zt-btn social-btn"
+          [style.backgroundColor]="item.color"
+          (click)="share(item.mode)"
+        >
+          <ng-container
+            *ngIf="
+              isDownloading && item.mode === ShareModes.Download;
+              else iconTemplate
+            "
+          >
+            <mat-spinner [mode]="'indeterminate'" [diameter]="20"></mat-spinner>
+          </ng-container>
+          <ng-template #iconTemplate>
+            <img [src]="iconBaseUrl + item.icon" width="20" height="20" />
+          </ng-template>
+        </button>
+        <span>{{ item.title }}</span>
+      </div>
+    </ng-container>
+  </div>
+  <!-- Sharer Options -->
+
+  <div #efficiencyScore>
+    <app-participant-efficiency-score></app-participant-efficiency-score>
+  </div>
+</div>

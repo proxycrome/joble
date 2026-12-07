@@ -1,0 +1,70 @@
+<div class="external-meeting-dashboard-wrap zt-my-2 rubik">
+  <div
+    class="zt-d-flex justify-content-between align-items-center header-wrapper zt-mb-2"
+  >
+    <div
+      class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200"
+    >
+      <div
+        class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()"
+      >
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </div>
+      <div class="zt-fs-18 zt-fw-bold">
+        {{ meetingName }}
+        <ng-container *ngIf="meeting">
+          ({{ meeting.StartDate! | dateFormat : 'Do MMMM YYYY' }})
+        </ng-container>
+      </div>
+    </div>
+    <div class="zt-d-flex align-items-center">
+      <span class="zt-mr-1">
+        {{ memberCount }}&nbsp;{{
+          memberCount > 1 ? 'Participants' : 'Participant'
+        }}
+      </span>
+      <div class="selected-team-members zt-d-flex flex-1 align-items-center">
+        <ng-container *ngFor="let member of members | slice : 0 : 3">
+          <app-meeting-team-member-avatar
+            class="selected-team-member"
+            [teamMemberName]="member.FirstName + member.LastName"
+            [teamMemberImg]="member.ProfilePictureUrl || ''"
+            [teamMemberAvatarText]="
+              (member.FirstName + member.LastName).substr(0, 1)
+            "
+            [dimension]="36"
+          >
+          </app-meeting-team-member-avatar>
+        </ng-container>
+        <!-- <ng-container *ngIf="externalTeamMembers">
+          <app-meeting-team-member-avatar *ngFor="let member of meeting?.Members"
+                        class="selected-team-member" [teamMemberName]="member.FirstName + member.LastName" 
+                        [teamMemberAvatarText]="(member.FirstName + member.LastName).substr(0,1)"
+                    [dimension]="36" [fontSize]="1"></app-meeting-team-member-avatar>
+        </ng-container> -->
+        <span class="avatar-count" *ngIf="members.length - 3 > 0">
+          <span> +{{ members.length - 3 }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="navigation zt-d-flex align-items-center zt-gap-30">
+      <div>
+        <span (click)="goto('summary')" [class.active]="currentUrl == 'summary'"
+          >Meeting Summary</span
+        >
+      </div>
+      <div>
+        <span
+          (click)="goto('analytics')"
+          [class.active]="currentUrl == 'analytics'"
+          >Meeting Analytics</span
+        >
+      </div>
+    </div>
+  </div>
+  <router-outlet (activate)="onRouteActivated($event)"></router-outlet>
+</div>

@@ -1,0 +1,96 @@
+<div class="body">
+    <div class="title">Localization</div>
+
+    <div class="orange-banner">Localize your application experience</div>
+
+
+    <form [formGroup]="localizationForm" class="classic-form">
+        <div class="title">Time Zone & Language</div>
+
+        <div>
+            <div class="label">Timezone</div>
+            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                <mat-select placeholder="Select timezone" formControlName="timezone">
+                    <input matInput placeholder="Search" #timezonekey class="custom-search"
+                        (keyup)="filterLocal(timezonekey.value)" />
+                    <mat-option *ngIf="!timezones.length">Not found</mat-option>
+                    <mat-option *ngFor="let time of timezones" [value]="time.name">(UTC{{time.rawFormat}})</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div>
+            <div class="label">Language Preference</div>
+            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                <mat-select placeholder="Select language" formControlName="language">
+                    <mat-option *ngFor="let lang of languages" [value]="lang">{{lang.name}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <hr>
+
+        <div class="title">Date & Time</div>
+
+        <div>
+            <div class="label">Calendar Week Starts</div>
+            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                <mat-select placeholder="Select day" formControlName="calendar">
+                    <mat-option *ngFor="let day of days" [value]="day">{{day}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="flex-btw">
+            <div class="split-el">
+                <div class="label">Date</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <mat-select placeholder="Select day" formControlName="date">
+                        <mat-option *ngFor="let day of dateFormat" [value]="day">{{day}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="split-el">
+                <div class="label">Time Format</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <mat-select placeholder="Select time format" formControlName="time">
+                        <mat-option *ngFor="let time of times" [value]="time">{{time}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="title">Currency</div>
+
+        <div class="flex-btw">
+            <div class="split-el">
+                <div class="label">Currency</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <mat-select placeholder="Select currency" formControlName="currency">
+                        <input matInput placeholder="Search" #currencykey class="!p-2 custom-search"
+                            (keyup)="filterCurrency(currencykey.value)" />
+                        <mat-option *ngIf="!currencies.length">Not found</mat-option>
+                        <mat-option *ngFor="let curr of currencies" [value]="curr.name">{{curr.symbol}} -
+                            {{curr.name | titlecase}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="split-el">
+                <div class="label">Format</div>
+                <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                    <mat-select placeholder="Select time format" formControlName="time">
+                        <mat-option *ngFor="let time of times" [value]="time">{{time}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="but">
+            <button mat-flat-button color="primary" class="mat-submit-btn zt-mt-1">Update changes</button>
+        </div>
+    </form>
+</div>

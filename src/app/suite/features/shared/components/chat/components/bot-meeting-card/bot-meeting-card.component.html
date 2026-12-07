@@ -1,0 +1,37 @@
+<div class="card-body">
+  <div class="zt-d-flex align-items-center header">
+    <div class="badge">
+      {{ startTime | date : 'EEEE, hh:mm a'
+      }}{{ endTime | date : ' - hh:mm a' }}
+    </div>
+  </div>
+
+  <p class="title">{{ meeting.title }}</p>
+  <div class="zt-d-flex align-items-center group-pane">
+    <app-avatar-stack
+      [teamMembers]="participants"
+      [size]="3"
+      [showStatus]="false"
+    ></app-avatar-stack>
+    <span>{{ participantCount }} meeting participants</span>
+  </div>
+
+  <div class="agenda-pane">
+    <!-- <button type="button" class="zt-btn agenda-cta" (click)="onViewCalendar()">
+      Meeting Agenda
+    </button> -->
+    <button
+      *ngIf="meeting.rtcId"
+      type="button"
+      class="zt-btn agenda-cta"
+      (click)="gotoAgenda(meeting.rtcId)"
+    >
+      Meeting Agenda
+    </button>
+  </div>
+  <ng-container *ngIf="details && details.meeting_created">
+    <button type="button" class="zt-btn join-cta" (click)="join()">
+      Join Meeting
+    </button>
+  </ng-container>
+</div>

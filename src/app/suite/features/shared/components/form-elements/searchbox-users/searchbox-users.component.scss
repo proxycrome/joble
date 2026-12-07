@@ -1,0 +1,50 @@
+.chat-search-pane {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-search-trigger-btn {
+    visibility: visible;
+    height: 0;
+    width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+}
+
+.chat-search-menu {
+    background-color: #ffffff;
+    border-radius: 8px;
+    min-width: 300px;
+    max-width: 300px;
+
+    .search-result-pane {
+        max-height: 20em;
+        overflow: auto;
+    }
+
+    button {
+        min-height: 40px !important;
+
+        .mat-mdc-menu-item-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #444444;
+            font-size: 0.85rem !important;
+        }
+    }
+
+    .search-result-icon {
+        --size: 28px;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background-color: #fafafa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,14 @@
+<div class="priority_container">
+  <!-- <div class="title">Priority</div> -->
+
+  <div class="priorities">
+    <div class="priority_list" *ngFor="let priority of priorityList"
+      (click)="selectPriority(priority)">
+      <div>
+        <!-- {{ priority.name }} -->
+        <i class="fa-regular fa-flag"></i>
+        <span class="priority_text">{{ priority.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+:host {
+  --dialog-height: 450px;
+
+  height: var(--dialog-height);
+  width: 1200px;
+  display: block;
+
+  .pl-0 {
+    padding-left: 0 !important;
+  }
+
+  .dialog-sidebar {
+    height: var(--dialog-height);
+    background-image: url(../../../../../../../assets/icons/app-integration-frame.svg);
+    background-position: center;
+    background-size: cover;
+    box-shadow: 4px 4px 15px 0px #33333340;
+  }
+
+  .dialog-body {
+    height: var(--dialog-height);
+    max-height: 100%;
+    overflow: auto;
+    padding: 2rem 1rem;
+
+    .zt-btn-close {
+      --btn-size: 3em;
+
+      height: var(--btn-size);
+      width: var(--btn-size);
+      background-color: #fcfcfc;
+      box-shadow: 0px 2px 10px 0px #20212114;
+      border-radius: 50%;
+    }
+
+    header {
+      .title {
+        color: #000000;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0;
+      }
+
+      .subtitle {
+        color: #000000;
+        font-size: 0.75rem;
+      }
+    }
+
+    .title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  :host {
+    width: 800px;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  :host {
+    width: 100%;
+  }
+}

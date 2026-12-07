@@ -1,0 +1,10 @@
+<div class="zt-card edit-message-card">
+  <div class="zt-card-body">
+    <app-editor-v2
+      [isEdit]="true"
+      [inputControl]="inputControl"
+      (cancel)="exit()"
+      (save)="save($event)"
+    ></app-editor-v2>
+  </div>
+</div>

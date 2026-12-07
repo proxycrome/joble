@@ -1,0 +1,62 @@
+<div class="contact-card">
+  <div class="contact-card-header">
+    <div class="zt-d-flex align-items-center justify-content-between zt-gap-10">
+      <div
+        class="zt-d-flex align-items-center justify-content-between zt-gap-10"
+      >
+        <button
+          type="button"
+          class="zt-btn zt-btn-primary menu-btn-circle"
+          (click)="onGoBack()"
+          appTestId
+        >
+          <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+        </button>
+
+        <div
+          class="zt-d-flex align-items-center justify-content-between zt-gap-5"
+        >
+          <div class="icon">
+            <app-svg-icon [icon]="'user'" [size]="15"></app-svg-icon>
+          </div>
+
+          <p class="title">Dragnet</p>
+        </div>
+      </div>
+
+      <div class="zt-d-flex align-items-center">
+        <button type="button" class="zt-btn tab-btn" appTestId>
+          <app-svg-icon [icon]="'phone'" [size]="20"></app-svg-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-card-body">
+    <p class="title">Yesterday</p>
+    <app-sms-message [message]="{ userId: 'other' }"></app-sms-message>
+    <app-sms-message [message]="{ userId: 'me' }"></app-sms-message>
+  </div>
+
+  <div class="contact-card-footer">
+    <button class="zt-btn cta-btn" appTestId>
+      <app-svg-icon [icon]="'paper-clip'"></app-svg-icon>
+    </button>
+
+    <div class="input-control">
+      <input type="text" />
+
+      <app-emoji-picker class="cta-btn zt-d-flex align-items-center">
+        <button class="zt-btn cta-btn" appTestId>
+          <app-svg-icon [icon]="'smile'"></app-svg-icon>
+        </button>
+      </app-emoji-picker>
+    </div>
+
+    <div class="zt-d-flex align-ites-center justify-content-center">
+      <button class="zt-btn send-btn" appTestId>
+        <app-svg-icon [icon]="'arrow-up'" [size]="15"></app-svg-icon>
+      </button>
+    </div>
+  </div>
+</div>

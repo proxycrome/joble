@@ -1,0 +1,107 @@
+<div class="add-project-wrap" (click)="closeDialog()" *ngIf="!newProjectCreated; else createSuccessful">
+    <div class="addform-dialog zt-d-flex zt-p-3" (click)="$event.stopPropagation()">
+        <div class="form-container">
+            <div class="add-project-form-wrap zt-fw-400">
+                <div  class="title zt-t-center zt-fs-22 zt-mb-1">
+                    <div class="wrapper">
+                        <div class="left">
+                            <img class="ai-image" src="assets/images/Frame 1686552520.png" alt="">
+                            <div class="middle">Create Project</div>
+                        </div>
+                        <!-- <div class="right">SKIP</div> -->
+                    </div>
+                </div>
+                <div class="todo-text">
+                    To-do's are like the cute babies of sprints, and sprints<br> are the adorable babies of projects. Let's kickstart<br>
+                    our productivity family tree!
+                </div>
+
+                <div class="desktop-left">
+                    <form-input [config]="{label: 'Project Name', placeholder: '', validation: [requireProjectName], valueType: 'text'}"
+                    (fieldValue)="projectName = $event"></form-input>
+
+                    <label class="zt-d-block zt-mb-033">Project Timeline</label>
+
+                    <div class="group-fields zt-d-grid zt-column-gap-40">
+
+                        <div>
+                            <form-datepicker [config]="{label: 'Start Date', placeholder: ''}"
+                            [isGrouped]="true"
+                            [myDateValue]="startDate"
+                            (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+                        </div>
+
+                        <div>
+                            <form-datepicker [config]="{label: 'Due Date', placeholder: '', labelTextRight: true}"
+                            [isGrouped]="true"
+                            [myDateValue]="dueDate"
+                            (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+                        </div>
+
+                    </div>
+
+                    <!-- <div>
+                        <span><mat-icon style="font-size: 18px;" class="material-symbols-outlined make-blue">date_range</mat-icon></span> &nbsp;
+                        <span > - </span>
+                    </div> -->
+
+                    <form-input [config]="{label: 'Project Duration', value: projectDuration ,  valueType: 'text', disabled: true}"
+                    (fieldValue)="projectDuration = $event"></form-input>
+
+                    <form-amount-only-input *ngIf="showFormInputs" [config]="{label: 'Expected Project Value', placeholder: '', valueType: 'number', value: 0 }"
+                        (fieldValue)="amount = $event"
+                        (currencyName)="currencyType = $event">
+                    </form-amount-only-input>
+
+                    <form-rate-input *ngIf="showFormInputs" [config]="{label: 'Project Rate (Universal)', placeholder: '', valueType: 'number', value: 0, disabled: !isBillable }"
+                        [ngStyle]="{'pointer-events': isBillable ? 'auto' : 'none', 'filter': !isBillable ? 'grayscale(1)' : 'none'}"
+                        (fieldValue)="projectRate = $event"
+                        (interval)="billableInterval = $event"
+                        (interval)="frequency = $event">
+                    </form-rate-input>
+
+                    <div class="biilable-wrap zt-d-flex justify-content-between">
+                        <div class="zt-fs-18 zt-mb-2">Billable</div>
+                        <app-switch (switchStateEmitter)="onSwitchStateChange($event)" [switchState]="isBillable"></app-switch>
+                    </div>
+
+                    <!-- <form-select [config]="{label: 'Status', placeholder: '', options: [
+                            {name: 'Active', value: 'Active'},
+                            {name: 'Inactive', value: 'Inactive'},
+                            {name: 'Overdue', value: 'Overdue'}
+                        ]}"
+                        (fieldValue)="status = $event">
+                    </form-select> -->
+
+                    <!-- <div class="zt-mx-2">
+                        previous
+                        <form-button btnText="Create Project" (submit)="onSubmit()"></form-button>
+                    </div> -->
+                    <div class="zt-mx-2" style="display: flex; justify-content: space-between; align-items: center;">
+                        <form-button btnText="Create Project" (submit)="onSubmit()"></form-button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #createSuccessful>
+    <div class="add-project-wrap" (click)="closeDialog()">
+        <div class="created-dialog zt-py-3 zt-px-4" (click)="$event.stopPropagation()">
+            <div class="d-img zt-d-flex justify-content-center">
+                <img class="zt-max-w-350" [src]="imgBaseUrl + 'team-discussing.png'" alt="">
+            </div>
+            <div class="zt-mt-1">
+                <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">Project Created!</div>
+                <div class="zt-t-center zt-fs-14 zt-pb-05">You can now create sprints for you and your team</div>
+            </div>
+            <div class="d-actions zt-d-grid zt-mt-1">
+                <form-button btnText="View all Projects"  (submit)="nextStep('projects')"></form-button>
+                <form-button btnText="Create Sprint" [solidBlue]="true" (submit)="nextStep('sprint')"></form-button>
+            </div>
+        </div>
+    </div>
+</ng-template>

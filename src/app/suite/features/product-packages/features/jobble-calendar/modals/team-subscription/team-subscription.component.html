@@ -1,0 +1,75 @@
+<div class="todo-details-page-wrap" (click)="$event.stopPropagation()">
+  <div class="todo-details-container">
+    <div
+      class="todo-dialog-header zt-d-flex justify-content-between zt-gap-40 align-items-center"
+    >
+      <p class="zt-m-0 zt-p-0">Subscribe to Team member’s calender</p>
+      <div
+        class="close zt-d-flex justify-content-center align-items-center cursor-pointer"
+        (click)="closeDialog()"
+      >
+        <i class="ri-close-line zt-fs-18"></i>
+      </div>
+    </div>
+
+    <div class="scrollable-part">
+      <div class="todo-dialog-content alig">
+        <p class="zt-m-0 zt-p-0">Team Members</p>
+
+        <div
+          class="zt-d-flex justify-content-between zt-gap-20 align-items-center"
+        >
+          <div class="zt-d-flex">
+            <app-searchbox
+              [curvedBorder]="true"
+              [borderColor]="'#CACACA'"
+              [borderRadius]="'10px'"
+              [height]="'38px'"
+              placeHolder="Search for member"
+              (exportSearchTerm)="search($event)"
+            ></app-searchbox>
+          </div>
+
+          <div class="zt-d-flex">
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: 'Filter By',
+                options: filter,
+                z_index: '2001'
+              }"
+              (fieldObject)="onFilter($event)"
+              class="team-subscription-filter"
+            >
+            </form-select>
+          </div>
+
+          <div class="zt-d-flex zt-gap-10">
+            <button
+              class="zt-btn zt-btn-primary"
+              type="button"
+              (click)="subscribeAll()"
+            >
+              Subscribe&nbsp;all
+            </button>
+            <button
+              class="zt-btn zt-btn-danger"
+              type="button"
+              (click)="unSubscribeAll()"
+            >
+              UnSubscribe&nbsp;all
+            </button>
+          </div>
+        </div>
+
+        <div class="list-wrap">
+          <ng-container *ngFor="let member of userTeamMembers; let i = index">
+            <app-team-member-subscription
+              [member]="member"
+            ></app-team-member-subscription>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="pin-message-card">
+  <div class="card-body zt-d-flex justify-content-between">
+    <app-avatar [user]="sender" [filled]="true" [size]="35"></app-avatar>
+    <div class="card-body-content zt-d-flex flex-column">
+      <div class="card-body-header zt-d-flex align-items-center">
+        <span class="zt-d-flex align-items-center gap-1">
+          <span class="title-text">{{ senderName }}</span>
+          <span class="time">{{ message.createdAt! | timeFromNow }}</span>
+        </span>
+
+        <button class="zt-btn" type="button" (click)="togglePin()">
+          <img [src]="iconAssets + 'pin-circle-blue.svg'" alt="" />
+        </button>
+      </div>
+
+      <div class="body-text" [innerHTML]="text | safe : 'html'"></div>
+    </div>
+  </div>
+</div>

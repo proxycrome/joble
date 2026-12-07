@@ -1,0 +1,16 @@
+<div class="team-doughnut-chart-wrap">
+    <ngx-charts-advanced-pie-chart
+        [view]="view" 
+        [scheme]="colorScheme" 
+        [results]="single"
+        [legend]="showLegend" 
+        [legendTitle]="legendTitle" 
+        [explodeSlices]="explodeSlices"
+        [labels]="showLabels" 
+        [doughnut]="doughnut" 
+        [gradient]="gradient" 
+        [legendPosition]="legendPosition"
+        (select)="onSelect($event)" 
+        (window:resize)="onResize($event)">
+    </ngx-charts-advanced-pie-chart> 
+</div>

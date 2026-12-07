@@ -1,0 +1,79 @@
+<div class="chat-file-uploader" appDragDrop (onFileDropped)="selectFiles($event)">
+  <div class="file-uploader__instructions text-white">
+    Drag and drop the file(s) here or click on "Browse Files".
+  </div>
+  <div class=" grid-container" *ngIf="selected_files.length > 0">
+    <mat-expansion-panel *ngFor="let selected_file of selected_files; index as i" class="grid-item" hideToggle disabled
+      expanded="{{!!selected_file.upload_result}}">
+      <mat-expansion-panel-header>
+
+        <div class="preview">
+          <img *ngIf="selected_file.file.type.startsWith('image')" [src]="getObjectURL(selected_file.file)"
+            alt="Image Preview">
+          <video controls *ngIf="selected_file.file.type.startsWith('video')" [src]="getObjectURL(selected_file.file)"
+            alt="Image Preview"></video>
+          <audio controls *ngIf="selected_file.file.type.startsWith('audio')" [src]="getObjectURL(selected_file.file)"
+            alt="Image Preview"></audio>
+
+        </div>
+
+
+        <div class="tool">
+          <div class="file-name">
+            {{selected_file.file.name}}
+          </div>
+
+          <div class="actions">
+            <button mat-button matRipple class="selected_file__upload primary-button" matTooltip="Upload"
+              matTooltipPosition="left" aria-label="Upload File" (click)="uploadFile(i)"
+              [disabled]="selected_file.is_upload_in_progress || selected_file.upload_result=='success'">
+              <mat-icon *ngIf="selected_file.upload_result!='success'" aria-hidden="true"
+                class="material-icons">file_upload</mat-icon>
+              <mat-icon *ngIf="selected_file.upload_result=='success'" aria-hidden="true"
+                class="material-icons">check</mat-icon>
+            </button>
+            <button mat-button matRipple class="selected_file__cancel secondary-button" matTooltip="Cancel"
+              matTooltipPosition="left" aria-label="Cancel File" (click)="inititateFileCancel(i)">
+              <mat-icon aria-hidden="true" class="material-icons">clear</mat-icon>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- <div> -->
+        <mat-progress-bar *ngIf="selected_file.is_upload_in_progress" mode="indeterminate"></mat-progress-bar>
+        <!-- </div> -->
+
+
+      </mat-expansion-panel-header>
+      <div *ngIf="selected_file.upload_result=='success'" class="selected-file__upload-result">
+        The file was uploaded successfully.
+      </div>
+      <div *ngIf="!!selected_file.upload_result && selected_file.upload_result!='success'"
+        class="selected-file__upload--error">
+        {{selected_file.upload_result}}
+      </div>
+    </mat-expansion-panel>
+  </div>
+  <div class="file-upload__options">
+    <form class="file-upload__native-selection" [formGroup]="file_selection_form">
+      <input type="file" #fileSelector formControlName="file_selection" [accept]="config.MIME_types_accepted"
+        multiple="{{config.is_multiple_selection_allowed}}">
+    </form>
+    <button mat-button matRipple class="text-white file-upload__browse primary-button" (click)="fileSelector.click()">
+      Browse Files
+    </button>
+    <ng-container *ngIf="selected_files.length>1">
+      <button mat-button matRipple class="all_file__upload primary-button" matTooltip="Upload All"
+        matTooltipPosition="above" aria-label="Upload All Files" (click)="uploadAll()"
+        [disabled]="!isAnyFileNotUploaded()">
+        <mat-icon aria-hidden="true" class="material-icons">file_upload</mat-icon>
+      </button>
+      <button mat-button matRipple class="all_file__cancel secondary-button" matTooltip="Cancel All"
+        matTooltipPosition="above" aria-label="Cancel All Files" (click)="initiateCancelAll()">
+        <mat-icon aria-hidden="true" class="material-icons">clear</mat-icon>
+      </button>
+    </ng-container>
+
+  </div>
+</div>

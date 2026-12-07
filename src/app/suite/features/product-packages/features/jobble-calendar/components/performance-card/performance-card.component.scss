@@ -1,0 +1,66 @@
+.member-card-container {
+    max-height: 230px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+}
+
+.participant{
+    border-radius: 20px;
+    background: #F9FAFB;
+    width: 168px;
+    padding: 17px;
+
+  .member-avatar {
+    width: 104px;
+    height: 104px;
+    padding: 7px;
+
+    background-image: url(../../../../../../../../assets/images/member-avatar-frame.svg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+    div {
+      background: #276ef1;
+      color: #ffffff;
+      border-radius: 50%;
+      height: 100%;
+    }
+    .avatar-text {
+      font-size: 32px;
+      font-weight: 400;
+    }
+  }
+
+  &.external {
+    .member-avatar {
+      background-image: url(../../../../../../../../assets/images/external-member-avatar-frame.svg);
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .external-flag {
+      position: absolute;
+      bottom: 0;
+      background-color: #dda3ec;
+      color: #ffffff;
+      font-size: 12px;
+      border-radius: 24px;
+      padding: 0px 16px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}

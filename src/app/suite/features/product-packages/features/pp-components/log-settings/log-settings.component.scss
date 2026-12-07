@@ -1,0 +1,76 @@
+//
+
+
+:host {
+    overflow: auto;
+    height: 400px;
+    display: block;
+}
+
+.log-settings-wrap{
+    min-height: 400px;
+    
+    .make-blue {
+        color: var(--blue);
+    }
+    .make-grey {
+        color: #6f6f6f;
+    }
+    .layer1 {
+        border-bottom: 1px solid #F2F2F2;
+        padding: 16px 20px;
+    }
+
+    .layer2 {
+        border-bottom: 1px solid #F2F2F2;
+        padding: 16px 20px;
+    }
+    
+    .layer3 {
+        padding: 18px 20px;
+    }
+
+    .add-grp {
+        .add-btn {
+            border: 1px solid var(--blue);
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    }
+
+    .ctrl-name {
+        color: #515151ed;
+        font-weight: 500;
+    }
+
+   select, input[type=date], .select  {
+        font-size: 14px;
+        font-family: inherit;
+        font-weight: 400 !important;
+        padding:2px;
+        border:none;
+        background-repeat: no-repeat;
+        background-position: right;
+        background-size: 20px;
+        -webkit-appearance: none;
+        outline: none;
+        color: #5b5b5b;
+        color: black;
+
+        option {
+            font-weight: 300 !important;
+        }
+      }
+}
+
+.sendRequest {
+    background-color: var(--blue);
+    color: white;
+    right: 0px;
+    position: absolute;
+    padding: 2px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}

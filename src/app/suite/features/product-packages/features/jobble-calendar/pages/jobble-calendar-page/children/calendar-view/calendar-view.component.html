@@ -1,0 +1,199 @@
+<div id="calendar-container" [ngClass]="{'calender-wrapper': type !== 'external'}">
+  <div
+    class="row calendar-header"
+    [ngStyle]="{ display: showCalendarHeader ? 'block' : 'none' }"
+  >
+    <div class="text-center">
+      <div class="zt-d-flex flex-wrap align-items-center">
+        <ng-content select="[calendarTitle]"></ng-content>
+        <div class="zt-w-per-100" *ngIf="view == 'day'">
+          <ng-container [ngTemplateOutlet]="horizontalCalendar"></ng-container>
+        </div>
+        <div class="zt-w-per-100 zt-d-flex align-items-center justify-content-between flex-row-reverse">
+          <div class="zt-w-per-100" *ngIf="view != 'day'">
+            <div class="flex-1">
+              <div
+                class="zt-d-flex align-items-center justify-content-end zt-mr-0 zt-ml-auto"
+              >
+                <div class="btn-nav-group" role="group">
+                  <span class="zt-d-flex flex-wrap zt-mr-2 align-items-center">
+                    <img
+                      [ngSrc]="iconBaseUrl + 'calendar.png'"
+                      alt="calendar"
+                      width="24"
+                      height="24"
+                      class="zt-mr-05"
+                    />
+                    <span class="date-label">
+                      {{
+                        viewDate
+                          | calendarSchedulerDate
+                            : view + "ViewTitle"
+                            : locale
+                            : weekStartsOn
+                            : excludeDays
+                            : viewDays
+                            : startsWithToday
+                      }}
+                    </span>
+                  </span>
+                  <div class="zt-d-flex flex-wrap">
+                    <button
+                      type="button"
+                      class="btn-nav"
+                      mwlCalendarPreviousView
+                      [view]="view"
+                      [(viewDate)]="viewDate"
+                      [daysInWeek]="viewDays"
+                      [excludeDays]="excludeDays"
+                      (viewDateChange)="dateOrViewChanged()"
+                    >
+                      <span class="valign-center">
+                        <i title="Precedente" class="material-icons md-18"
+                          >keyboard_arrow_left</i
+                        >
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-nav"
+                      mwlCalendarNextView
+                      [view]="view"
+                      [(viewDate)]="viewDate"
+                      [daysInWeek]="viewDays"
+                      [excludeDays]="excludeDays"
+                      [disabled]="nextBtnDisabled"
+                      (viewDateChange)="dateOrViewChanged()"
+                    >
+                      <span class="valign-center">
+                        <i title="Successivo" class="material-icons md-18"
+                          >keyboard_arrow_right</i
+                        >
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="type === 'external'" [ngClass]="{'zt-w-per-100 justify-items-end zt-mt-1': view == 'day'}">
+            <app-calendar-view-selection
+              [externalView]="view"
+              [type]="type"
+              (selectedViewEmitter)="changeExternalView($event)"
+            ></app-calendar-view-selection>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calendar-frame" [ngStyle]="{'height': view == 'day' && type === 'external' ? '36vh' : '85%'}">
+    <ng-container *ngIf="useCustomViewTemplate; else defaultViewTemplate">
+      <ng-container *ngTemplateOutlet="customViewTemplate"></ng-container>
+    </ng-container>
+
+    <ng-template #defaultViewTemplate>
+      <div [ngSwitch]="view">
+        <mwl-calendar-day-view
+          *ngSwitchCase="CalendarView.Day"
+          [viewDate]="viewDate"
+          [events]="eventsData"
+          (eventTimesChanged)="eventTimeChanged($event)"
+          [hourSegments]="hourSegment"
+          [hourSegmentHeight]="hourSegmentHeight"
+          [snapDraggedEvents]="true"
+          [eventSnapSize]="eventSnapSize"
+          [tooltipDelay]="2"
+          [eventTemplate]="customCellTemplate"
+          (hourSegmentClicked)="onEmptySlotClicked($event)"
+          (mousedown)="startDrag($event)"
+          (mousemove)="onMouseMove($event)"
+          (mouseup)="endDrag()"
+          [refresh]="refreshCalendar"
+        >
+        </mwl-calendar-day-view>
+        <!-- [hourSegmentTemplate]="hourSegmentTemplate" -->
+
+        <mwl-calendar-week-view
+          *ngSwitchCase="CalendarView.Week"
+          #calendarWeekView
+          [viewDate]="viewDate"
+          [events]="eventsData"
+          [refresh]="refresh$"
+          [hourSegments]="hourSegment"
+          [hourSegmentTemplate]="hourSegmentTemplate"
+          [hourSegmentHeight]="hourSegmentHeight"
+          (eventTimesChanged)="eventTimeChanged($event)"
+          [snapDraggedEvents]="true"
+          [eventSnapSize]="eventSnapSize"
+          [tooltipDelay]="2"
+          [eventTemplate]="customCellTemplate"
+          (hourSegmentClicked)="onEmptySlotClicked($event)"
+        >
+          <ng-template #hourSegmentTemplate let-segment="segment">
+            <div
+              class="cal-hour-segment cal-hour-start"
+              style="height: 100%"
+              (mousedown)="startWeeklyDrag(segment)"
+              (mousemove)="onWeeklyMouseMove(segment)"
+              (mouseup)="endDrag()"
+            >
+              <div class="cal-time">{{ segment.date | date : "h a" }}</div>
+            </div>
+          </ng-template>
+        </mwl-calendar-week-view>
+
+        <!-- </mwl-calendar-all-day-event> -->
+        <mwl-calendar-month-view
+          *ngSwitchCase="CalendarView.Month"
+          [viewDate]="viewDate"
+          [events]="eventsData"
+          [cellTemplate]="customCellTemplate"
+          (mwlClick)="onEmptySlotClicked($event)"
+        >
+        </mwl-calendar-month-view>
+      </div>
+    </ng-template>
+  </div>
+</div>
+<ng-template
+  #customCellTemplate
+  let-day="day"
+  let-date="date"
+  let-locale="locale"
+  let-event="event"
+  let-weekEvent="weekEvent"
+>
+  <ng-container *ngIf="customCellTemplateContent?.templateRef">
+    <ng-container
+      [ngTemplateOutlet]="customCellTemplateContent.templateRef"
+      [ngTemplateOutletContext]="{
+        $implicit: { day, date, locale, event, weekEvent, view }
+      }"
+    ></ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #customViewTemplate>
+  <ng-container *ngIf="customCellTemplateContent?.templateRef">
+    <ng-container
+      [ngTemplateOutlet]="customCellTemplateContent.templateRef"
+      [ngTemplateOutletContext]="{
+        $implicit: { viewDate }
+      }"
+    ></ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #horizontalCalendar>
+  <app-horizontal-calendar
+    [onStart]="false"
+    [showToday]="true"
+    (selectedDateEmitter)="setCalendarDate($event)"
+    [displayTitle]="false"
+    [numberOfDaysToDisplay]="20"
+    [dateCardWidth]="64"
+    [dateToday]="calendarStartDate"
+  ></app-horizontal-calendar>
+</ng-template>

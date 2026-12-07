@@ -1,0 +1,134 @@
+$call-border-radius: 50px;
+$grey: #90a3bf;
+
+.dm-call-card {
+  background-color: #0e0e15;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+
+  button {
+    &:focus,
+    &:active {
+      box-shadow: 0;
+      outline: 0;
+    }
+  }
+
+  .card-header {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #2b2829;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .title {
+      font-size: 0.85rem;
+      color: $grey;
+      margin-bottom: 0;
+    }
+
+    .menu-action {
+      gap: 0.5rem;
+
+      button {
+        padding: 0rem;
+        background-color: transparent;
+        height: 2rem;
+        width: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+    }
+  }
+
+  .card-body {
+    flex: 1 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+    padding: 1rem 1rem 2rem 1rem;
+
+    .intro-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 1rem;
+      text-align: center;
+
+      .title {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 0;
+        text-transform: capitalize;
+      }
+
+      .subtitle {
+        font-size: 0.75rem;
+        color: #9f9c9c;
+        margin-bottom: 0;
+      }
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      color: $grey;
+      margin-bottom: 1rem;
+    }
+
+    .action-container {
+      gap: 8px;
+
+      button {
+        width: 12em;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        color: #ffffff;
+        font-size: 0.75rem;
+        border-radius: 0;
+      }
+
+      & > :nth-child(1) {
+        background-color: #f43f5f;
+        border-top-left-radius: $call-border-radius;
+        border-bottom-left-radius: $call-border-radius;
+      }
+
+      & > :nth-child(2) {
+        background-color: #12b978;
+        border-top-right-radius: $call-border-radius;
+        border-bottom-right-radius: $call-border-radius;
+      }
+    }
+  }
+
+  &.expanded {
+    height: 100vh;
+    width: 100vw;
+    border-radius: 0px !important;
+
+    .card-body {
+      .intro-container {
+        .title {
+          font-size: 1.5rem;
+        }
+
+        .subtitle {
+          font-size: 0.9rem;
+        }
+      }
+
+      .subtitle {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}

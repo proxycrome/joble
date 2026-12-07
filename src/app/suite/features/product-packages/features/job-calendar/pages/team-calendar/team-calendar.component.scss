@@ -1,0 +1,200 @@
+:host {
+  --base-color: #07c0ea;
+
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+    color: #000000;
+    margin-bottom: 0;
+  }
+  .error-text {
+    color: #d9534f;
+    font-size: 12px;
+  }
+
+  .go-back-btn {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    box-shadow: 0px 2px 10px rgba(32, 33, 33, 0.08);
+    border-radius: 8px;
+    border: transparent;
+  }
+  .team-members-auto-complete-input {
+    $dimension: 1.75rem;
+    height: $dimension;
+    background: #fff;
+    padding: 0.325rem 0.875rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+  }
+
+  .calendar-container {
+    padding-bottom: 10rem;
+  }
+}
+
+::ng-deep {
+  --base-color: #07c0ea;
+
+  $defaultColor: var(--base-color, #07c0ea);
+  .meeting-view {
+    background: var(--meeting-view-background, $defaultColor) !important;
+    cursor: pointer;
+
+    &.month-view {
+      background: transparent !important;
+      padding: 0.125rem 0;
+
+      .event-title {
+        font-size: 14px;
+        color: #000000;
+        max-height: 1.25rem;
+        overflow-y: hidden;
+      }
+
+      .dot {
+        display: block;
+      }
+    }
+  }
+
+  .dot {
+    display: none;
+    background: var(--meeting-view-background, $defaultColor) !important;
+    margin-right: 0.5rem;
+    $dimension: 0.5rem;
+    min-height: $dimension;
+    min-width: $dimension;
+    height: $dimension;
+    width: $dimension;
+    border-radius: 100%;
+  }
+
+  .user-event-menu-options {
+    background: #fff;
+    border-radius: 1.25rem !important;
+    box-shadow: var(--box-shadow);
+    width: 80vw !important;
+    max-width: 502px !important;
+    color: #000000;
+
+    > div {
+      padding: 0.625rem 1.5rem 2.625rem;
+      background: #fff;
+      width: fit-content !important;
+    }
+    span {
+      color: #000000;
+    }
+
+    .meeting-title {
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 36px;
+    }
+
+    .popup-team-members {
+      padding-top: 1.5rem;
+      padding-bottom: 3.5rem;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+
+      .team-member-avatar:not(:first-child) {
+        margin-left: -0.25rem;
+      }
+    }
+
+    .close-btn {
+      border-radius: 100%;
+      box-shadow: var(--box-shadow);
+      border: none;
+      background: #fff;
+      $dimension: 2.5rem;
+      width: $dimension;
+      height: $dimension;
+    }
+
+    .footer-btn {
+      font-size: 14px;
+      border: 1px solid;
+      padding: 0.625rem 1rem;
+      cursor: pointer;
+      border-radius: 8px;
+
+      &.btn-cancel {
+        $color: #d44333;
+        color: $color;
+        border-color: $color;
+        background: #fff;
+
+        span {
+          color: $color;
+        }
+      }
+
+      &.btn-edit {
+        color: #001c33;
+        background: #f6f6f6;
+        border-color: #cacaca;
+        span {
+          color: #001c33;
+        }
+      }
+    }
+  }
+
+  .remind-me-switch {
+    --prop-1: 2rem;
+    --prop-2: 52px;
+    --prop-3: calc(100% - var(--prop-1));
+  }
+
+  .grid-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  // .cdk-overlay-pane:has(.team-members-auto-complete-list) {
+  //   left: unset !important;
+  //   right: 200px;
+  // }
+
+  .team-members-auto-complete-list {
+    background: white;
+    min-width: 20rem;
+  }
+
+  .team-member {
+    padding: 10px 0;
+    width: 100%;
+    border: none;
+    color: #000000;
+    display: flex;
+
+    .team-member-avatar {
+      margin-right: 0.5rem;
+    }
+  }
+
+  .team-member-option {
+    background-color: #fff;
+  }
+}v
+
+::ng-deep .custom-mat-menu {
+  &.mat-mdc-menu-panel.mat-mdc-menu-panel {
+    min-width: 30em !important;
+    max-width: 50em !important;
+    padding: 30px !important;
+    background-color: white !important;
+    color: black !important;
+  }
+}
+
+::ng-deep mwl-calendar-week-view-event {
+  min-width: 13em !important;
+  min-height: 4em !important;
+}

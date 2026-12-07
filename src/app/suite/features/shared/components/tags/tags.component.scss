@@ -1,0 +1,76 @@
+.tag_input {
+  position: absolute;
+  background: #fff;
+  width: 13rem;
+  border: none;
+  border-radius: 10px;
+  top: 3.5rem;
+  left: 0;
+  z-index: 1000000000000;
+  padding: 10px 15px 10px 10px;
+  box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.25);
+
+  .close_tag {
+    color: #aeacb0;
+    font-size: 12px;
+    text-align: right;
+    padding: 5px 0;
+    cursor: pointer;
+  }
+
+  .input_box {
+    width: 100%;
+    border: 1px solid #aeacb0;
+    border-radius: 10px;
+    height: 2rem;
+  }
+
+  .input_box:focus {
+    border-color: #1e90ff !important;
+  }
+
+  input:focus {
+    outline: none; /* Removes the black border */
+    border: 1px solid #aeacb0; /* Optional: Add your custom border if needed */
+  }
+
+  .tag_input-subtitle {
+    width: 100%;
+    color: #aeacb0;
+    text-align: center;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px;
+    font-weight: 500;
+    font-style: italic;
+    padding: 10px 0;
+  }
+}
+
+input{
+  width: 100% !important;
+  padding: 5px !important;
+  border: 1px solid #eee !important;
+}
+
+.todo-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  border-radius: 8px;
+
+  &.selected {
+    background-color: #eee;
+    color: #777;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background-color: #eee;
+  }
+}
+
+.tag-but{
+  cursor: pointer;
+}

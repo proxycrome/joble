@@ -1,0 +1,33 @@
+<div class="job-project-wrap">
+  <div class="zt-d-flex">
+    <!-- <ng-content select="[sidebar]"></ng-content> -->
+    <ng-content select="[sidebar-v2]"></ng-content>
+    <ng-content select="[submenu]"></ng-content>
+    <ng-content select="[main-area]"></ng-content>
+    <ng-content select="[right-submenu]"></ng-content>
+    <ng-content select="[right-sidebar]"></ng-content>
+    <!-- <div *ngIf="showChat && !showFloatingChat">
+      <span *ngIf="alertCount > 0" class="alert-count">{{ alertCount }}</span>
+      <img
+        class="float-chat-btn cursor-pointer"
+        [src]="iconBaseUrl + 'float-chat.png'"
+        alt=""
+        (click)="toggleFloatingchat(true)"
+      />
+    </div> -->
+  </div>
+
+  <div class="pp-side-drawer" [class.opens]="teamAside" (click)="closeDrawer()">
+    <ng-content select="[drawer2]" [teamAside]="teamAside"></ng-content>
+  </div>
+  <div class="pp-side-drawer" [class.opens]="openAside" (click)="closeDrawer()">
+    <ng-content select="[drawer]" [openAside]="openAside"></ng-content>
+  </div>
+  
+</div>
+
+<!-- <app-floating-chat
+  *ngIf="showFloatingChat"
+  (toggleChat)="toggleFloatingchat($event)"
+>
+</app-floating-chat> -->

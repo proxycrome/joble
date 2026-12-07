@@ -1,0 +1,74 @@
+<div class="zt-p-relative">
+  <div class="app-wrap" *ngIf="!generalLoad">
+    <router-outlet>
+      <!-- <rosen-onboarding></rosen-onboarding> -->
+      <tour-step-template></tour-step-template>
+      <!-- <div class="load-cent" *ngIf="loading">
+        <div>
+          <lord-icon
+            src="https://cdn.lordicon.com/ccrlythv.json"
+            trigger="loop"
+            state="loop-machine"
+            colors="primary:#008cfe"
+            style="width: 50px; height: 50px"
+          >
+          </lord-icon>
+          &nbsp;
+          <img src="assets/icons/logos/loader-logo.png" alt="jobpro" />
+        </div>
+        <div style="font-weight: 600; font-size: 16px; margin-top: 20px">
+          {{ loadingMessage }}
+        </div>
+
+        <div style="position: absolute">
+          <div class="left-loader">
+            <img src="assets/standing.png" style="height: 9em" alt="" />
+            <img src="assets/standing.png" style="height: 9em" alt="" />
+          </div>
+
+          <div class="right-loader">
+            <img src="assets/group-walk.png" style="height: 9em" alt="" />
+          </div>
+        </div>
+      </div> -->
+
+      <app-ongoing-call-dialog></app-ongoing-call-dialog>
+    </router-outlet>
+  </div>
+
+  <div class="load-cent" *ngIf="generalLoad">
+    <div>
+      <lord-icon
+        src="https://cdn.lordicon.com/ccrlythv.json"
+        trigger="loop"
+        state="loop-machine"
+        colors="primary:#008cfe"
+        style="width: 50px; height: 50px"
+      >
+      </lord-icon>
+      &nbsp;
+      <!-- <img src="assets/icons/logos/loader-logo.png" alt="jobpro" /> -->
+      <span class="logo-text">Joble</span>
+    </div>
+    <div style="font-weight: 600; font-size: 16px; margin-top: 20px">
+      {{ loadingMessage }}
+    </div>
+
+    <div style="position: absolute">
+      <div class="left-loader">
+        <img src="assets/standing.png" style="height: 9em" alt="" />
+        <img src="assets/standing.png" style="height: 9em" alt="" />
+      </div>
+
+      <div class="right-loader">
+        <img src="assets/group-walk.png" style="height: 9em" alt="" />
+      </div>
+    </div>
+  </div>
+  <div class="backdrop zt-w-100vw zt-h-100vh" *ngIf="showBackdrop"></div>
+
+  <div class="global-loader" [class.loading]="isLoading" *ngIf="isLoading">
+    <i class="ri-refresh-line spin"></i>
+    Loading, please wait!!
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="app-card">
+  <div class="app-card-header">
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <div class="zt-d-flex zt-gap-10 align-items-center">
+        <img [src]="iconBaseUrl + app.icon" class="icon" alt="" />
+        <p class="app-card-title">
+          {{ app.title }}
+        </p>
+      </div>
+
+      <div>
+        <button class="zt-btn zt-btn-primary" type="button" (click)="connect()">
+          Connect
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <p>
+      {{ app.description }}
+    </p>
+  </div>
+</div>

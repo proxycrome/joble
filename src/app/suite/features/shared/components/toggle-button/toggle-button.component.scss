@@ -1,0 +1,63 @@
+:host {
+  $len: var(--zt-toggle-length);
+  $padding: var(--zt-toggle-padding, 0.5rem);
+  $outerPadding: var(--zt-toggle-outer-padding, 0rem);
+  $widthPadding: calc($padding * ($len - 1));
+  $width: calc((100% - ($widthPadding) - (2 * $outerPadding)) / $len);
+  $borderRadius: var(--toggle-btn-border-radius, 1rem);
+  $borderWidth: var(--toggle-btn-border-width, 0);
+  $toggle-btn-wrapper-bg: var(--toggle-btn-wrapper-bg, #fff);
+  $toggle-btn-font-size: var(--toggle-btn-bg, 1rem);
+  $toggle-btn-line-height: var(--toggle-btn-bg, 144.5%);
+  $toggle-btn-bg: var(--toggle-btn-bg, #fff);
+  $toggle-btn-color: var(--toggle-btn-color, #0e8d45);
+  $toggle-btn-border-color: var(--toggle-btn-border-color, #fff);
+  $toggle-btn-active-bg: var(--toggle-btn-active-bg, #0e8d45);
+  $toggle-btn-active-color: var(--toggle-btn-active-color, #fff);
+  $toggle-btn-active-border-color: var(--toggle-btn-active-border-color, #fff);
+
+  .zt-toggle-btn-wrapper {
+    position: relative;
+    justify-content: space-between;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: $toggle-btn-wrapper-bg;
+    border-radius: $borderRadius;
+    padding: $outerPadding;
+  }
+
+  .zt-toggle-btn,
+  .zt-toggle-highlight {
+    width: $width;
+    min-width: $width;
+    border-radius: $borderRadius;
+    border-width: $borderWidth;
+    padding: $padding;
+    transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .zt-toggle-btn {
+    color: $toggle-btn-color;
+    background: $toggle-btn-bg;
+    border-color: $toggle-btn-border-color;
+
+    &.active {
+      color: $toggle-btn-active-color;
+    }
+
+    span {
+      z-index: 4;
+      position: relative;
+      font-size: $toggle-btn-font-size;
+      line-height: $toggle-btn-line-height;
+    }
+  }
+
+  .zt-toggle-highlight {
+    position: absolute;
+    left: calc((($padding + $width) * var(--zt-selected)) + $outerPadding);
+    height: calc(100% - (2 * $outerPadding));
+    background: $toggle-btn-active-bg;
+    border-color: $toggle-btn-active-border-color;
+  }
+}

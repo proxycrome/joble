@@ -1,0 +1,8 @@
+<div class="chat-feed-empty">
+  <img [src]="icon" alt="" *ngIf="icon" />
+
+  <span class="text">{{ text }}</span>
+  <button mat-button class="start-text" (click)="onAdd()">
+    {{ actionText }}
+  </button>
+</div>

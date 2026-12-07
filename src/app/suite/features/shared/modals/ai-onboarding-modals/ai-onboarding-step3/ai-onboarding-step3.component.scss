@@ -1,0 +1,239 @@
+.avatar_customization-modal {
+    margin: 0 auto;
+    width: 64rem;
+    height: 90vh;
+    // top: 1rem;
+    border: none;
+    border-radius: 1.22475rem;
+    background: #FFF;
+    box-shadow: -3.919px 3.919px 3.919px 0px #008CFE;
+    
+
+    .modal_title {
+        display: flex;
+        padding: 0.6rem 1.01656rem 1rem 17.8815rem;
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 17rem;
+        text-align: center;
+        background: #FFD6E9;
+        border: none;
+        border-radius: 1.22475rem 1.22475rem 0 0;
+
+
+
+        .modal_main-heading {
+            color: var(--Colour-White-Neutral-10, #303030);
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.3rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 2.29269rem;
+
+        }
+        .skip {
+            color: var(--Text-color, #333);
+            font-size: 0.8rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            display: flex;
+            padding: 0.61238rem 0.8rem;
+            justify-content: center;
+            align-items: center;
+            gap: 0.61238rem;
+            cursor: pointer;
+        }
+    }
+
+    .customization_steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+
+        .steps {
+            display: flex;
+            // padding: 0.2515rem 7.62888rem 0.23281rem 7.63325rem;
+            justify-content: center;
+            align-items: center;
+            flex: 1 0 0;
+            border: 0.931px solid var(--Colour-White-Neutral-50, #CACACA);
+            color: var(--Text-color, #333);
+            text-align: center;
+            font-size: 0.93081rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 2.21069rem;
+            cursor: pointer;
+        }
+
+        .active_step {
+            background: var(--light-background, #E0E9F4);
+        }
+    }
+
+    .all_steps {
+        height: 83%;
+        overflow: auto;
+    }
+}
+
+
+@media (max-width: 1450px) {
+    .avatar_customization-modal {
+        margin: 1rem auto !important;
+        width: 55rem;
+        height: 37rem;
+        // top: 1rem;
+        border: none;
+        border-radius: 1.22475rem;
+        background: #FFF;
+        box-shadow: -3.919px 3.919px 3.919px 0px #008CFE;
+
+
+
+        .modal_title {
+            display: flex;
+            padding: 0.3rem 1.01656rem 0.5rem 17.8815rem;
+            justify-content: flex-end;
+            align-items: flex-end;
+            gap: 17rem;
+            text-align: center;
+            background: #FFD6E9;
+            border: none;
+            border-radius: 1.22475rem 1.22475rem 0 0;
+
+
+
+            .modal_main-heading {
+                color: var(--Colour-White-Neutral-10, #303030);
+                text-align: center;
+                font-family: 'Rubik', sans-serif;
+                font-size: 0.8rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.8rem;
+
+            }
+            .skip {
+                color: var(--Text-color, #333);
+                font-size: 0.6rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                display: flex;
+                padding: 0.61238rem 0.8rem;
+                justify-content: center;
+                align-items: center;
+                gap: 0.61238rem;
+                cursor: pointer;
+            }
+        }
+
+        .customization_steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+
+            .steps {
+                display: flex;
+                // padding: 0.2515rem 7.62888rem 0.23281rem 7.63325rem;
+                justify-content: center;
+                align-items: center;
+                flex: 1 0 0;
+                border: 0.931px solid var(--Colour-White-Neutral-50, #CACACA);
+                color: var(--Text-color, #333);
+                text-align: center;
+                font-size: 0.6rem;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 1.8rem;
+                cursor: pointer;
+            }
+
+            .active_step {
+                background: var(--light-background, #E0E9F4);
+            }
+        }
+    }
+}
+
+@media (max-width: 1285px) {
+
+}
+
+@media (max-width: 1025px) {
+    .avatar_customization-modal {
+        margin: 1rem auto !important;
+        width: 53rem;
+        height: 35rem;
+        // top: 1rem;
+        border: none;
+        border-radius: 1.22475rem;
+        background: #FFF;
+        box-shadow: -3.919px 3.919px 3.919px 0px #008CFE;
+
+
+        .modal_title {
+            display: flex;
+            padding: 0.3rem 1.01656rem 0.5rem 17.8815rem;
+            justify-content: flex-end;
+            align-items: flex-end;
+            gap: 17rem;
+            text-align: center;
+            background: #FFD6E9;
+            border: none;
+            border-radius: 1.22475rem 1.22475rem 0 0;
+
+
+
+            .modal_main-heading {
+                color: var(--Colour-White-Neutral-10, #303030);
+                text-align: center;
+                font-family: 'Rubik', sans-serif;
+                font-size: 0.8rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.8rem;
+
+            }
+            .skip {
+                color: var(--Text-color, #333);
+                font-size: 0.6rem;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                display: flex;
+                padding: 0.61238rem 0.8rem;
+                justify-content: center;
+                align-items: center;
+                gap: 0.61238rem;
+                cursor: pointer;
+            }
+        }
+
+        .customization_steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+
+            .steps {
+                display: flex;
+                // padding: 0.2515rem 7.62888rem 0.23281rem 7.63325rem;
+                justify-content: center;
+                align-items: center;
+                flex: 1 0 0;
+                border: 0.931px solid var(--Colour-White-Neutral-50, #CACACA);
+                color: var(--Text-color, #333);
+                text-align: center;
+                font-size: 0.6rem;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 1.8rem;
+                cursor: pointer;
+            }
+
+            .active_step {
+                background: var(--light-background, #E0E9F4);
+            }
+        }
+    }
+}

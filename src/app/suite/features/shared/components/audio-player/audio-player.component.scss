@@ -1,0 +1,49 @@
+.player-pane {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .player-btn {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+    background-color: #ffffff;
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      max-width: 2em;
+      -o-object-fit: cover;
+      object-fit: cover;
+      -o-object-position: center;
+      object-position: center;
+    }
+  }
+
+  .progress {
+    background-color: #eeeeee;
+    border-radius: 10px;
+    cursor: pointer;
+    height: 5px;
+    position: relative;
+    width: 100%;
+    min-width: 6.5em;
+
+    .progress-bar {
+      background-color: #007bff;
+      border-radius: 10px;
+      bottom: 0;
+      left: 0;
+      position: absolute;
+      top: 0;
+      transition: all ease-in-out 0.3s;
+      will-change: width;
+    }
+  }
+}

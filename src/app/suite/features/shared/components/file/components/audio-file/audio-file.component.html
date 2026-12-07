@@ -1,0 +1,6 @@
+<div #audioContainer style="width: 15em" *ngIf="showWave"></div>
+<!-- <audio controls #audio [ngClass]="{ mobile: isMobile }">
+  <source [src]="file.url" [type]="file.type" />
+</audio> -->
+
+<app-audio-player [src]="file.url"></app-audio-player>

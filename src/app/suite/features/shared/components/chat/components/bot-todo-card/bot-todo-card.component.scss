@@ -1,0 +1,80 @@
+$bg-color: #ffffff;
+$fg-color: #080815;
+$fg-color-light: #07c0ea;
+
+.bot-todo-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background-color: $bg-color;
+  color: $fg-color;
+  box-shadow: -4px 1px 6px 0px $fg-color-light;
+
+  .card-body {
+    flex: 1 1;
+    width: 100%;
+    padding: 1rem 1rem 0 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    .time-frame {
+      padding: 0.75rem 1.5rem 0.75rem 0;
+      border-right: 1px solid #e6e6e6;
+
+      .title {
+        margin-bottom: 0rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #bc48d9;
+        white-space: nowrap;
+      }
+
+      .subtitle {
+        margin-bottom: 0rem;
+        color: #666666;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+    }
+
+    .content {
+      padding-left: 1rem;
+      gap: 0.75rem;
+      .dot {
+        width: 0.45em;
+        height: 0.45em;
+        border-radius: 50%;
+        background-color: #bc48d9;
+        transform: translateY(-50%);
+        margin-right: 0.35rem;
+        margin: 0;
+      }
+
+      .title {
+        margin-bottom: 0rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.1;
+        display: -webkit-box;
+        line-clamp: 3;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0rem 1rem 1rem 1rem;
+
+    .zt-btn {
+      background-color: transparent;
+      color: #07c0ea;
+      padding: 5px;
+    }
+  }
+}

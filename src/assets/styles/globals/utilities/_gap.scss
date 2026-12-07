@@ -1,0 +1,17 @@
+@for $i from 0 through 100 {
+    .zt-gap-#{$i} {
+        gap: #{$i}px !important;
+    }
+}
+
+@for $i from 0 through 100 {
+    .zt-row-gap-#{$i} {
+        row-gap: #{$i}px !important;
+    }
+}
+
+@for $i from 0 through 100 {
+    .zt-column-gap-#{$i} {
+        column-gap: #{$i}px !important;
+    }
+}

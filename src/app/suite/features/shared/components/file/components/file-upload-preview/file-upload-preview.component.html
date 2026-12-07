@@ -1,0 +1,45 @@
+<div class="preview-pane" [ngStyle]="{ background: bg }">
+  <div style="display: flex; align-items: flex-start">
+    <div>
+      <div class="file-viewer-container" *ngIf="!isOther">
+        <ng-container *ngIf="isImage">
+          <img [src]="file.url" class="file-preview" />
+        </ng-container>
+
+        <ng-container *ngIf="isVideo">
+          <video [src]="file.url" alt="video file" class="file-preview"></video>
+        </ng-container>
+
+        <ng-container *ngIf="isAudio">
+          <div class="file-preview-audio">
+            <app-audio-player [src]="file.url"></app-audio-player>
+          </div>
+        </ng-container>
+
+        <button class="btn cancel-icon-btn" (click)="removeFile()">
+          <img src="assets/icons/x-close.png" alt="" class="close-icon" />
+        </button>
+      </div>
+
+      <!-- Others -->
+      <div class="file-viewer-container" *ngIf="isOther">
+        <app-file-icon [file]="file"></app-file-icon>
+
+        <span class="file-name">{{ file.originalname }}</span>
+        <button class="btn cancel-icon-btn" (click)="removeFile()">
+          <img src="assets/icons/x-close.png" alt="" class="close-icon" />
+        </button>
+      </div>
+      <!-- Others -->
+    </div>
+  </div>
+
+  <div class="progress-container" *ngIf="progress !== null && progress !== 0">
+    <mat-progress-bar
+      class="green-progress"
+      mode="determinate"
+      [value]="progress"
+    ></mat-progress-bar>
+    <span>{{ progress }}%</span>
+  </div>
+</div>

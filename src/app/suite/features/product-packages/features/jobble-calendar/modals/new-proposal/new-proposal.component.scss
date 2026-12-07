@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .dialog-content {
+    padding: 1rem;
+    flex: 1 1;
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .label {
+      text-align: left;
+      font-weight: 500;
+      font-size: 13px;
+    }
+  }
+}

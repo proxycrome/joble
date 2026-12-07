@@ -1,0 +1,124 @@
+<div class="container">
+  <div class="channel-detail">
+    <div class="channel-detail-col">
+      <span class="detail-title">Name</span>
+      <span *ngIf="!showNameEditField" class="detail-value">
+        {{ chat.name ?? channelName }}
+      </span>
+      <input
+        *ngIf="showNameEditField"
+        type="text"
+        [(ngModel)]="channelName"
+        class="detail-value"
+        id="circle-name"
+      />
+    </div>
+    <label
+      *ngIf="canEdit"
+      class="edit-container"
+      for="circle-name"
+      (click)="onEditActionClick('name')"
+    >
+      <img src="assets/icons/edit.png" alt="" class="edit-icon" />
+      <span class="edit-title">Edit</span>
+    </label>
+  </div>
+  <div class="channel-detail">
+    <div class="channel-detail-col">
+      <span class="detail-title">Description</span>
+      <span *ngIf="!showDescriptionField" class="detail-value"
+        >{{ chat.description }}
+      </span>
+      <input
+        *ngIf="showDescriptionField"
+        type="text"
+        [(ngModel)]="channelDescription"
+        class="detail-value"
+        id="circle-discription"
+      />
+    </div>
+    <label
+      *ngIf="canEdit"
+      class="edit-container"
+      for="circle-discription"
+      (click)="onEditActionClick('description')"
+    >
+      <img src="assets/icons/edit.png" alt="" class="edit-icon" />
+      <span class="edit-title">Edit</span>
+    </label>
+  </div>
+  <div class="channel-detail">
+    <div class="channel-detail-col">
+      <span class="detail-title">Created by</span>
+      <span *ngIf="!showCreatedByField" class="detail-value">
+        {{ member?.FirstName ?? '' }} {{ member?.LastName }}
+      </span>
+      <!-- <input
+        *ngIf="showCreatedByField"
+        type="text"
+        [(ngModel)]="createdBy"
+        class="detail-value"
+      /> -->
+    </div>
+  </div>
+  <div class="channel-detail">
+    <div class="channel-detail-col">
+      <span class="detail-title">Files</span>
+      <div class="file-container" *ngIf="files.length > 0">
+        <div
+          *ngFor="let file of files"
+          class="file white"
+          style="cursor: pointer"
+          (click)="downloadFile(file)"
+        >
+          <img
+            src="assets/icons/document-download-white.png"
+            alt=""
+            class="file-icon"
+          />
+          <div class="file-name">
+            {{ file.originalname }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <ng-container *ngIf="files.length === 0">
+        <div class="empty-state">
+          <mat-icon>description</mat-icon>
+          <p>Shared files will show up here</p>
+        </div>
+      </ng-container>
+      <!-- Empty State -->
+    </div>
+  </div>
+
+  <div class="zt-d-flex align-items-center footer">
+    <ng-container *ngIf="chat.createdBy.id !== user?.id && !isGroup">
+      <div class="btn-container">
+        <button
+          class="btn btn-danger"
+          (click)="onLeaveChannel()"
+          *ngIf="!leaving"
+        >
+          Leave <ng-container *ngIf="isCircle">Circle</ng-container
+          ><ng-container *ngIf="!isCircle">Group</ng-container>
+        </button>
+        <mat-spinner *ngIf="leaving" [diameter]="25"></mat-spinner>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="canEdit">
+      <div class="btn-container">
+        <button
+          class="btn save-btn"
+          (click)="updateChannelDetails()"
+          *ngIf="!processing"
+        >
+          Save Changes
+        </button>
+        <mat-spinner *ngIf="processing" [diameter]="25"></mat-spinner>
+      </div>
+    </ng-container>
+  </div>
+</div>

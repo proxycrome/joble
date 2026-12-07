@@ -1,0 +1,237 @@
+.book-meeting-container {
+  width: 100%;
+  max-width: 650px;
+  height: 65vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #07c0ea;
+  border-radius: 50px;
+  padding: 10px;
+  box-sizing: border-box;
+  margin: 0 auto 10px auto;
+
+  .book-meeting-card {
+    --booking-card-radius: 40px;
+
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: var(--booking-card-radius);
+    display: flex;
+    box-sizing: border-box;
+
+    .icon-pane {
+      --pane-size: 20px;
+      width: var(--pane-size);
+      height: var(--pane-size);
+      background-color: #07c0ea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      border: 0;
+    }
+
+    .book-meeting-card-body {
+      flex: 1 1;
+      height: 100%;
+      padding: 1rem;
+
+      &.profile-pane,
+      &.calendar-pane {
+        width: 50%;
+        font-size: 0.65rem;
+      }
+
+      &.profile-pane {
+        display: flex;
+        flex-direction: column;
+
+        header {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: 5px 5px;
+          margin-bottom: 2rem;
+
+          .title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0;
+          }
+
+          .subtitle {
+            font-size: 0.65rem;
+            margin-bottom: 0;
+          }
+        }
+
+        .title {
+          font-size: 0.75rem;
+          font-weight: 600;
+          margin-bottom: 10px;
+        }
+
+        p {
+          margin-bottom: 0;
+        }
+
+        .content {
+          margin-bottom: 2.5rem;
+        }
+      }
+
+      &.calendar-pane {
+        display: flex;
+        flex-direction: column;
+
+        .calendar-pane-header {
+          .title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+          }
+        }
+        .calendar-pane-body {
+          flex: 1 1;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          overflow: auto;
+        }
+
+        .calendar-pane-footer {
+          padding-top: 5px;
+        }
+      }
+
+      &:first-child {
+        border-top-left-radius: var(--booking-card-radius);
+        border-bottom-left-radius: var(--booking-card-radius);
+      }
+
+      &:not(:last-child) {
+        border-right: 1px solid #07c0ea;
+      }
+
+      &:last-child {
+        border-top-right-radius: var(--booking-card-radius);
+        border-bottom-right-radius: var(--booking-card-radius);
+      }
+    }
+  }
+
+  .booking-list {
+    height: 100%;
+    width: 100%;
+    overflow: auto;
+    padding-right: 0.35rem;
+  }
+  .booking-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #07c0ea;
+    border-radius: 20px;
+    cursor: pointer;
+
+    &.active {
+      background-color: #e1f7fc;
+      border-color: #e1f7fc;
+    }
+
+    .booking-card-body {
+      flex: 1 1;
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+.load-container {
+  display: flex;
+  width: 100%;
+  height: 80vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  p {
+    font-weight: 400;
+    color: #303030;
+  }
+}
+
+::ng-deep {
+  app-booking-feed {
+    --mat-datepicker-calendar-date-selected-state-background-color: #07c0ea;
+    --mat-datepicker-calendar-date-in-range-state-background-color: #e1f7fc;
+    --mat-datepicker-calendar-date-in-overlap-range-state-background-color: #e1f7fc;
+
+    .mat-calendar-next-button:not(:disabled),
+    .mat-calendar-previous-button:not(:disabled) {
+      color: #07c0ea;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+    .mat-calendar-controls {
+      margin: 0 !important;
+    }
+    .mat-calendar-header {
+      padding: 0 !important;
+    }
+  }
+
+  .timezone-dropdown-search {
+    padding: 5px;
+    background-color: #fafafa;
+    width: 100%;
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+    box-sizing: border-box;
+    border-radius: 5px;
+
+    input {
+      padding: 10px;
+      background-color: #fff;
+      width: 100%;
+      border: none;
+      box-sizing: border-box;
+      border-radius: 8px;
+
+      &:focus,
+      &:focus-within {
+        outline: 0;
+      }
+    }
+  }
+
+  .timezone-option {
+    font-size: 0.65rem !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :host {
+    .book-meeting-container {
+      height: 100%;
+      width: 100%;
+
+      .book-meeting-card {
+        flex-direction: column;
+        width: 100%;
+
+        .book-meeting-card-body {
+          &.profile-pane,
+          &.calendar-pane {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

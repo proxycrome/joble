@@ -1,0 +1,18 @@
+<div class="score_card">
+  <div class="score_card-icon">
+    <img [src]="imgUrl">
+  </div>
+  <div class="score_card-text">
+    <div class="score_card-title">{{title}}</div>
+    <div class="score_card-figure">
+      <span *ngIf="!rating" class="score_card-result">--</span>
+      <ng-container *ngIf="rating">
+
+        <span class="score_card-result">{{rating.percentage}}</span>
+        <span class="score_card-gain" [ngClass]="{'red': rating.difference < 0, 'green': rating.difference >= 0}">
+          {{rating.difference}}
+        </span>
+      </ng-container>
+    </div>
+  </div>
+</div>

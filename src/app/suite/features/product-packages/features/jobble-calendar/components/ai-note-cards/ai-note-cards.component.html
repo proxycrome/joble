@@ -1,0 +1,37 @@
+<div class="note-card">
+  <div class="zt-d-flex align-items-center">
+    <img
+      height="45px"
+      width="45px"
+      [src]="imgBaseUrl + 'britney.svg'"
+      alt=""
+      class="zt-mr-1"
+    />
+    <p>{{ title }}&nbsp;{{ note.cached_at }}</p>
+  </div>
+
+  <ng-container *ngIf="processing; else actionTemplate">
+    <div class="zt-d-flex align-items-center">
+      <mat-progress-spinner
+        [mode]="'indeterminate'"
+        [diameter]="25"
+      ></mat-progress-spinner>
+    </div>
+  </ng-container>
+
+  <ng-template #actionTemplate>
+    <div class="zt-d-flex zt-gap-12">
+      <div
+        class="btn outline-btn zt-t-center"
+        role="button"
+        (click)="download()"
+      >
+        <span>Download Notes</span>
+      </div>
+
+      <div class="btn normal-btn zt-t-center" role="button">
+        <span>Send as Email</span>
+      </div>
+    </div>
+  </ng-template>
+</div>

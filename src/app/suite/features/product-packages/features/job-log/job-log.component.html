@@ -1,0 +1,29 @@
+<div class="job-project-wrap" (mousemove)="getMousePosition($event)">
+    <product-package-layout>
+        <!-- <div sidebar>
+            <sidebar></sidebar>
+        </div> -->
+        <div sidebar-v2>
+            <sidebar-v2></sidebar-v2>
+        </div>
+        <div submenu>
+            <submenu></submenu>
+        </div>
+        <div main-area [ngStyle]="{'width': widthStyle, 'height': '100vh'}" class="zt-of-y-auto">
+            <router-outlet></router-outlet>
+        </div>
+        <div right-sidebar *ngIf="isShowRightBar">
+            <right-sidebar></right-sidebar>
+        </div>
+        <div right-sidebar *ngIf="!isShowRightBar && showToggle">
+            <div class="right_bar-button" (click)="toggle()" (mouseenter)="changeImageUrl()" 
+            (mouseleave)="resetImageUrl()">
+                <img
+                  class="zt-h-20 zt-w-30 zt-w-auto cursor-pointer zt-txn-05"
+                  [src]="iconBaseUrl + toggleIconUrl"
+                  alt=""
+                />
+            </div>
+        </div>
+    </product-package-layout>
+</div>

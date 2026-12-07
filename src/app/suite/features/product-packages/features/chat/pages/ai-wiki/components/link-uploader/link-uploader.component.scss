@@ -1,0 +1,25 @@
+.link-uploader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 20em;
+  gap: 0.85rem;
+  margin: 0 auto;
+  padding: 5em;
+
+  form-input {
+    display: inline-block;
+    width: 100%;
+  }
+
+  img {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .form-element {
+    padding: 10px 15px !important;
+  }
+}

@@ -1,0 +1,21 @@
+<div class="zt-d-flex flex-column zt-gap-20">
+  <header
+    class="zt-d-flex flex-column justify-content-center align-items-center zt-gap-5"
+  >
+    <app-ai-avatar [size]="70"></app-ai-avatar>
+    <p class="title">{{ aiProfile.username }}</p>
+    <p class="subtitle">How may I help you?</p>
+  </header>
+
+  <div class="zt-d-flex flex-column zt-gap-10">
+    <ng-container *ngFor="let action of actions">
+      <button
+        class="zt-btn action-btn"
+        type="button"
+        (click)="onSelect(action.view)"
+      >
+        {{ action.title }}
+      </button>
+    </ng-container>
+  </div>
+</div>

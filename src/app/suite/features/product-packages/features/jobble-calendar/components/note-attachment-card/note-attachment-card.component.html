@@ -1,0 +1,16 @@
+<div class="file-card" role="button">
+  <div class="align-self-center" role="document">
+    <div class="file-card-icon">
+      <app-file-icon [file]="{ filename: filename }"></app-file-icon>
+    </div>
+  </div>
+  <div class="file-card-body">
+    <p class="title">{{ filename }}</p>
+    <p class="subtitle">{{ filesize }}</p>
+  </div>
+  <div class="align-self-center" role="document">
+    <button type="button" class="zt-btn download-btn" (click)="createPDF()">
+      <img [src]="iconAssets + 'long-arrow-down-grey.svg'" alt="download" />
+    </button>
+  </div>
+</div>

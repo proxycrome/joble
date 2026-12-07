@@ -1,0 +1,107 @@
+.suggestion-card {
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 50px;
+  box-shadow: -6px 6px 6px 0px #07c0ea;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 3.8em;
+  width: 3.8em;
+  padding: 0.65rem;
+  overflow: hidden;
+  transition: width 0.3s ease-in-out;
+  will-change: width;
+
+  &.expand {
+    width: 20em;
+  }
+
+  .title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #3209d7;
+    margin-bottom: 0;
+    height: auto;
+
+    &.error {
+      color: red;
+    }
+
+    &.zt-t-truncate {
+      white-space: nowrap;
+    }
+  }
+
+  .message {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    height: auto;
+    overflow: auto;
+    margin-bottom: 0rem;
+  }
+
+  .loading,
+  .cta-btn {
+    align-items: center;
+    background-color: #2b9ffe;
+    border-radius: 50%;
+    display: flex;
+    height: 2.2em;
+    justify-content: center;
+    width: 2.2em;
+    padding: 0;
+  }
+
+  .loading {
+    gap: 2px;
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      animation: bounce 1s infinite;
+
+      &:nth-child(1) {
+        animation-delay: 100ms;
+      }
+
+      &:nth-child(2) {
+        animation-delay: 200ms;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 300ms;
+      }
+    }
+  }
+
+  .content-pane {
+    gap: 5px;
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0x);
+  }
+  20% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+::ng-deep .cta-btn {
+  .mat-icon {
+    height: auto;
+    width: auto;
+  }
+
+  .material-icons {
+    font-size: 1.3rem;
+    color: #ffffff;
+  }
+}

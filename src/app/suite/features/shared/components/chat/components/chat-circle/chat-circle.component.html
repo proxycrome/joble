@@ -1,0 +1,22 @@
+<div class="menu">
+  <app-searchbox
+    (exportSearchTerm)="search($event)"
+    [curvedBorder]="true"
+  ></app-searchbox>
+
+  <div class="cta-pane">
+    <button class="zt-btn zt-btn-primary" (click)="createCircle()">
+      New Circle
+    </button>
+  </div>
+</div>
+
+<ng-container *ngFor="let chat of chats">
+  <app-chat-item [chat]="chat" (onSelect)="selectChat($event)"></app-chat-item>
+</ng-container>
+
+<ng-container *ngIf="chats.length === 0">
+  <app-chat-empty-state
+    message="Your circle chats will show up here"
+  ></app-chat-empty-state>
+</ng-container>

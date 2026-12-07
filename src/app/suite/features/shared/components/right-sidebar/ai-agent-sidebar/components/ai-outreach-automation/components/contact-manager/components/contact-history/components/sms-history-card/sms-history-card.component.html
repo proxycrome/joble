@@ -1,0 +1,23 @@
+<div
+  class="sms-card"
+  role="button"
+  [attr.data-testid]="testID"
+  (click)="onSelect()"
+>
+  <div class="sms-card-body zt-d-flex align-items-center zt-gap-8">
+    <div>
+      <div class="icon">
+        <app-svg-icon [icon]="'user'" [size]="15"></app-svg-icon>
+      </div>
+    </div>
+
+    <div class="zt-d-flex flex-column zt-w-per-100">
+      <div class="zt-d-flex justify-content-between align-items-center">
+        <p class="title">{{ sms.contact.name }}</p>
+
+        <p class="time">{{ sms.date | timeFromNow }}</p>
+      </div>
+      <p class="content">{{ sms.message }}</p>
+    </div>
+  </div>
+</div>

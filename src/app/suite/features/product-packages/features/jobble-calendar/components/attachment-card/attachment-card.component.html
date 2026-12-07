@@ -1,0 +1,18 @@
+<div class="zt-d-flex align-items-center zt-gap-5">
+  <app-file-card
+    [isDisabled]="isEdit"
+    [showDownload]="!isEdit"
+    [file]="attachment"
+    [showSize]="false"
+  ></app-file-card>
+  <ng-container *ngIf="isEdit">
+    <ng-container *ngIf="!processing; else spinTemplate">
+      <button class="zt-btn zt-btn-danger" (click)="deleteDocument()">
+        <img [src]="iconBaseUrl + 'trash.svg'" alt="" />
+      </button>
+    </ng-container>
+    <ng-template #spinTemplate>
+      <mat-spinner [diameter]="20"></mat-spinner>
+    </ng-template>
+  </ng-container>
+</div>

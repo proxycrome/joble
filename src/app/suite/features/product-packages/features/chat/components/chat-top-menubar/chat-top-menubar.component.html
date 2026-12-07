@@ -1,0 +1,19 @@
+<div class="chat-top-menubar">
+  <p class="title">Chat</p>
+
+  <div class="menu-actions">
+    <app-ai-avatar [size]="17" (click)="openProfileSetting()"></app-ai-avatar>
+
+    <button
+      class="zt-btn menu-btn"
+      type="button"
+      (click)="viewPinnedMessages()"
+    >
+      <img src="assets/icons/pin-white.svg" alt="" />
+    </button>
+
+    <button class="zt-btn menu-btn" type="button" (click)="viewJobIDSettings()">
+      <img src="assets/icons/setting-white.svg" class="setting-icon" alt="" />
+    </button>
+  </div>
+</div>

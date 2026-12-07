@@ -1,0 +1,116 @@
+<div class="contact-card">
+  <div class="contact-card-header">
+    <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+      <button
+        type="button"
+        class="zt-btn zt-btn-primary menu-btn-circle"
+        (click)="onGoBack()"
+      >
+        <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+      </button>
+    </div>
+  </div>
+  <div class="contact-card-body">
+    <div class="zt-d-flex justify-content-center profile mb-3">
+      <app-svg-icon [icon]="'user-circle'" [size]="90"></app-svg-icon>
+    </div>
+
+    <div class="zt-d-flex flex-column zt-gap-15" [formGroup]="contactForm">
+      <div
+        class="contact-form-control"
+        [class.error]="fc['name'].touched && fc['name'].invalid"
+      >
+        <span>
+          <span class="icon">
+            <app-svg-icon [icon]="'user'" [size]="15"></app-svg-icon>
+          </span>
+        </span>
+        <input
+          type="text"
+          placeholder="Name"
+          autocomplete="off"
+          formControlName="name"
+        />
+      </div>
+
+      <div
+        class="contact-form-control"
+        [class.error]="fc['phone'].touched && fc['phone'].invalid"
+      >
+        <span>
+          <span class="icon">
+            <app-svg-icon [icon]="'phone'" [size]="15"></app-svg-icon>
+          </span>
+        </span>
+        <!-- <input
+          type="text"
+          placeholder="Phone"
+          autocomplete="off"
+          formControlName="phone"
+        /> -->
+
+        <app-form-tel-input formControlName="phone"></app-form-tel-input>
+      </div>
+
+      <div
+        class="contact-form-control"
+        [class.error]="fc['email'].touched && fc['email'].invalid"
+      >
+        <span>
+          <span class="icon">
+            <app-svg-icon [icon]="'envelope'" [size]="15"></app-svg-icon>
+          </span>
+        </span>
+        <input
+          type="text"
+          placeholder="Email"
+          autocomplete="off"
+          formControlName="email"
+        />
+      </div>
+
+      <div
+        class="contact-form-control"
+        [class.error]="fc['industry'].touched && fc['industry'].invalid"
+      >
+        <span>
+          <span class="icon">
+            <app-svg-icon [icon]="'briefcase'" [size]="15"></app-svg-icon>
+          </span>
+        </span>
+        <input
+          type="text"
+          placeholder="Industry"
+          autocomplete="off"
+          formControlName="industry"
+        />
+      </div>
+    </div>
+  </div>
+  <div
+    class="contact-card-footer zt-d-flex justify-content-center zt-gap-20 align-items-center"
+  >
+    <button
+      class="zt-btn zt-btn-outline-primary"
+      type="button"
+      (click)="onGoBack()"
+    >
+      Cancel
+    </button>
+    <ng-container *ngIf="processing; else saveBtn">
+      <mat-spinner
+        [diameter]="20"
+        [mode]="'indeterminate'"
+        [color]="'red'"
+      ></mat-spinner>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #saveBtn>
+  <button class="zt-btn zt-btn-primary" type="button" (click)="save()">
+    Save
+  </button>
+</ng-template>
+<!-- Templates -->

@@ -1,0 +1,24 @@
+<div class="favorite-contact">
+  <ng-container *ngIf="false">
+    <app-slider
+      [slideToShow]="'4'"
+      [slideReveal]="true"
+      [mobileShowTwoSlide]="true"
+    >
+      <app-slide>
+        <div>
+          <div class="contact-card" role="button">
+            <div class="card-body">See all</div>
+          </div>
+        </div>
+      </app-slide>
+    </app-slider>
+  </ng-container>
+
+  <!-- Empty State -->
+  <div class="favorite-empty-state">
+    <img [src]="imageAssets + 'team-discussing-the-project.png'" alt="" />
+    <p>No favorites</p>
+  </div>
+  <!-- Empty State -->
+</div>

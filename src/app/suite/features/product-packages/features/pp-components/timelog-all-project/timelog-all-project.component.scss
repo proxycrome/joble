@@ -1,0 +1,367 @@
+//
+
+.table-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.date-wrap {
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    padding: 0.2rem 0.5rem 0rem 0.5rem;
+
+    img {
+        width: auto;
+        height: 15px;
+
+        &:nth-child(2) {
+            transform: rotate(90deg);
+        }
+        &:nth-child(3) {
+            transform: rotate(-90deg);
+        }
+    }
+}
+
+form-button {
+    ::ng-deep .add-project-btn span {
+        font-size: 14px !important;
+        padding-top: 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+    }
+
+    ::ng-deep .add-project-btn {
+        border-radius: 20px;
+    }
+}
+
+.auto-time {
+    gap: 10px;
+    padding: 5px;
+    border-radius: 20px;
+    border: 1px solid #a1a1a1;
+    width: fit-content;
+    font-size: 13px;
+    align-items: center;
+    padding-right: 10px;
+    font-weight: 500;
+
+    .new {
+        background-color: #f9c23c;
+        font-size: 12px;
+        padding: 3px;
+        padding-right: 10px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        color: white;
+    }
+}
+
+.select-btn {
+    background-color: #f2f2f2;
+    font-size: 14px !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+}
+
+.zt-table {
+    display: table;
+    width: 100%;
+
+    .table-rows {
+        display: table-row-group;
+    }
+    .table-row {
+        display: table-row;
+        border-bottom: 1px solid #f2f2f2;
+        padding: 12px;
+        text-transform: capitalize;
+        align-items: center;
+        width: 100%;
+
+        &:nth-child(2n) {
+            background-color: rgb(178 203 255 / 9%);
+        }
+
+        &:nth-child(n) {
+            .key {
+                display: none;
+            }
+        }
+    }
+    .table-header {
+        display: table-row;
+        border-bottom: 1px solid #f2f2f2;
+        padding: 12px;
+        text-transform: capitalize;
+        width: 100%;
+
+        .key {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            white-space: nowrap;
+        }
+    }
+
+    .owner-avatar {
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: var(--blue);
+        font-size: 10px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 0.5rem;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid;
+    }
+
+    .table-cell {
+        text-align: left;
+        display: table-cell;
+        vertical-align: middle;
+        padding: 14px 10px;
+        border-bottom: 1px solid #f2f2f2;
+        font-size: 13px;
+        font-weight: 500;
+
+        img {
+            height: 30px !important;
+            width: 30px !important;
+            border-radius: 50%;
+
+            &.table-img {
+                height: 40px;
+            }
+        }
+
+        .key {
+            color: #a1a1a1;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        i {
+            color: var(--blue);
+            font-size: 22px;
+        }
+
+        .money-input {
+            display: flex;
+            width: 40px;
+            justify-content: center;
+
+            span {
+                display: flex;
+                padding: 4px 8px;
+                background-color: white;
+                color: #cacaca;
+                border: 1px solid #cacaca;
+            }
+
+            span.isBillable {
+                background-color: var(--blue);
+                color: white;
+                border: 1px solid var(--blue);
+            }
+
+            input {
+                border-radius: 0;
+                width: 40px;
+                outline: none;
+                border: 1px solid #cacaca;
+                border-left: 0;
+                padding-left: 6px;
+            }
+        }
+    }
+
+    .status-pill {
+        border: 1px solid;
+        border-radius: 20px;
+        background-color: white;
+        padding: 10px 15px;
+        color: black;
+
+        &.amber {
+            // background-color: #fab86b4a;
+            // color: white;
+            border-color: #f79521;
+        }
+        &.red {
+            // background-color: #ffe4e1;
+            // color: var(--white);
+            border-color: crimson;
+        }
+        &.green {
+            // background-color: #afd9c178;
+            // color: var(--white);
+            border-color: #0e8d45;
+        }
+    }
+}
+
+.date-txt {
+    border: 1px solid #a1a1a1;
+    padding: 7px 5px;
+    border-radius: 8px;
+    outline: none !important;
+}
+
+.timelog-project-single-wrap {
+    ::ng-deep form-button.make-purple .add-project-btn {
+        border-color: #9d3cb5 !important;
+        color: #9d3cb5 !important;
+
+        &:hover {
+            background-color: #9d3cb5 !important;
+            color: white !important;
+        }
+    }
+
+    ::ng-deep form-button.make-red .add-project-btn {
+        border-color: #d44333 !important;
+        color: #d44333 !important;
+
+        &:hover {
+            background-color: #d44333 !important;
+            color: white !important;
+        }
+    }
+    ::ng-deep form-button.make-green .add-project-btn {
+        border-color: #0e8d45 !important;
+        color: white !important;
+        background-color: #0e8d45;
+
+        &:hover {
+            background-color: #0e8d45 !important;
+            color: white !important;
+        }
+    }
+}
+
+.download-options {
+    box-shadow: 0px 1px 10px 0px #07c0ea24;
+    background: white;
+    padding: 15px 20px;
+    gap: 10px;
+    display: grid;
+    bottom: 50px;
+}
+
+.table-pagination {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    margin-left: 4px;
+}
+
+.newDownloadTable {
+    section.one div {
+        border-bottom: 1.5px solid #80c5fe;
+        padding-bottom: 6px;
+        padding-top: 10px;
+        margin-bottom: 40px;
+    }
+
+    section.two {
+        font-size: 16px;
+        margin-bottom: 40px;
+
+        .key {
+            font-weight: 600;
+        }
+
+        .single-file {
+            box-shadow:
+                0px 2px 10px 0px #07c0ea1a,
+                0px 4px 4px 0px #0000000d;
+            padding: 8px;
+            border: 1px solid #eeeeee69;
+            border-radius: 10px;
+        }
+    }
+
+    .value {
+        color: #303030;
+        margin-top: 5px;
+        font-size: 13px;
+
+        &.shell {
+            border: 1px solid;
+            border-radius: 12px;
+            padding: 2px;
+        }
+
+        &.center {
+            text-align: center;
+            align-items: center;
+        }
+    }
+
+    section.three {
+        border: 1.5px solid #80c5fe;
+
+        .export-table-wrap {
+            .export-table-title {
+                background-color: #cce8ff;
+                padding: 15px 20px;
+                font-size: 16px;
+                text-transform: capitalize;
+            }
+
+            .export-table {
+                table {
+                    width: 100%;
+                    text-align: left;
+                    padding: 20px;
+
+                    thead {
+                        tr {
+                            font-size: 16px;
+                            height: 40px;
+                        }
+                    }
+                    tbody {
+                        tr {
+                            font-size: 14px;
+                            height: 40px;
+                            color: #303030;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .make-grey {
+        color: #303030;
+    }
+
+    .zt-fw-600 {
+        font-weight: 600;
+    }
+
+    .zt-fs-12 {
+        font-size: 12px;
+    }
+}
+
+::ng-deep .timer {
+    padding: 20px;
+    color: black;
+    background: white;
+
+    .bs-timepicker-field {
+        width: 20px !important;
+    }
+
+    td {
+        padding-left: 15px !important;
+    }
+}
+
+// DatePicker Style Override

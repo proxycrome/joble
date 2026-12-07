@@ -1,0 +1,22 @@
+::ng-deep .custom-outline {
+  .mdc-text-field {
+    font-size: 0.8rem;
+  }
+
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-outline-width: 1px;
+    --mdc-outlined-text-field-focus-outline-width: 1px;
+    --mdc-outlined-text-field-container-shape: 8px;
+    --mat-form-field-container-text-size: 0.8rem;
+    --mdc-outlined-text-field-outline-color: #e1e1e1;
+    --mdc-outlined-text-field-hover-outline-color: #e1e1e1;
+    --mdc-outlined-text-field-focus-outline-color: #e1e1e1;
+    --mdc-outlined-text-field-focus-outline-width: 1px;
+  }
+
+  .mat-mdc-form-field-infix {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+    min-height: 30px !important;
+  }
+}

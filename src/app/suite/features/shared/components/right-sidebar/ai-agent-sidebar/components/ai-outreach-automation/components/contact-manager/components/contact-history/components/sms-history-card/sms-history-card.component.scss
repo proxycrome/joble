@@ -1,0 +1,51 @@
+.sms-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #fafafa;
+  box-shadow: 0 0 5px 1px #dfe4ea;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+
+  .sms-card-body {
+    flex: 1 1;
+    padding: 0.75rem;
+
+    p {
+      margin-bottom: 0;
+    }
+
+    .title {
+      font-size: 0.8rem;
+      color: #000000;
+    }
+
+    .icon {
+      width: 2em;
+      height: 2em;
+      border-radius: 50%;
+      background-color: #07c0ea;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time {
+      font-size: 0.65rem;
+      color: #6f7d84;
+    }
+
+    .content {
+      font-size: 0.65rem;
+      display: -webkit-box;
+      display: -moz-box;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      -webkit-box-orient: vertical;
+      -moz-box-orient: vertical;
+      box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+}

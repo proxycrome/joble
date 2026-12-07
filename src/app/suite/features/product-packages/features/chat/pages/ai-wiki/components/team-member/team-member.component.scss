@@ -1,0 +1,43 @@
+$grey-dark: #8f90a6;
+
+.member-list-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+
+  .member-detail {
+    gap: 0.5rem;
+
+    .title {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: $grey-dark;
+      line-clamp: 1;
+      -webkit-line-clamp: 1;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      display: -webkit-box;
+      display: -moz-box;
+    }
+  }
+
+  .zt-btn {
+    padding: 6px 10px;
+    background-color: #fafafc;
+    border-radius: 6px;
+  }
+
+  .access-btn {
+    font-size: 0.65rem;
+    white-space: nowrap;
+    display: inline-block;
+    width: 100%;
+  }
+}

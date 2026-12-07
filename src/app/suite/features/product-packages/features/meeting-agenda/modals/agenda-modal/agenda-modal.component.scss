@@ -1,0 +1,23 @@
+:host {
+  overflow: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::ng-deep {
+  .generate-agenda-modal mat-dialog-container {
+    width: 90vw;
+    max-width: 1300px;
+    height: 95vh;
+
+    .mat-mdc-dialog-surface {
+      overflow-y: auto;
+
+      padding: 1rem;
+      .external-meeting-dashboard-wrap {
+        margin-left: 0px;
+      }
+    }
+  }
+}

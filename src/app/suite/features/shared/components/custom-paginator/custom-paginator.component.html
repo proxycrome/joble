@@ -1,0 +1,18 @@
+<ng-container>
+    <div class="zt-d-flex align-items-center justify-content-between zt-py-1 zt-w-per-100">
+        <div class="zt-fw-500" style="color: #807E7C;">Showing {{startNumber}} - {{endNumber}} of {{totalLength}}</div>
+        <div class="zt-d-flex zt-gap-5 align-items-center">
+            <div [ngClass]="{'pag-button': true, 'disabled': start == 0, 'enabled': start >= 1}" (click)="prev()">
+                <mat-icon class="icon">chevron_left</mat-icon>
+            </div>
+            <ng-container *ngFor="let num of numberCards.slice(start, end); let i = index">
+                <div class="num-card" (click)="gotoPage(num)"
+                    [ngClass]="{'active': num == selected, 'inactive': num != selected}">{{num}}</div>
+            </ng-container>
+            <div [ngClass]="{'pag-button': true, 'disabled': end == numberCards.length, 'enabled': end < numberCards.length && numberCards.length > 3}"
+                (click)="next()">
+                <mat-icon class="icon">chevron_right</mat-icon>
+            </div>
+        </div>
+    </div>
+</ng-container>

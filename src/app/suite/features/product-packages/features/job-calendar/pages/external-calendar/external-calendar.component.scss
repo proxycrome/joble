@@ -1,0 +1,156 @@
+.top-title{
+    font-weight: 500;
+    font-size: 17px;
+}
+
+.title{
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 2;
+    color: white;
+}
+
+
+.flex-end{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mat-submit-stroked-btn{
+    width: 20em !important;
+    border-radius: 10px !important;
+}
+::ng-deep{
+    .mat-mdc-form-field-has-icon-prefix .mat-mdc-text-field-wrapper{
+        padding-left: 10px !important;
+    }
+}
+
+.team-section{
+    width: 30%;
+}
+
+.calendar-section{
+    width: 70%;
+    height: 55vh;
+    overflow: auto;
+    padding: 0 10px;
+}
+
+.img-circle{
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background-color: #F2DAF7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid;
+
+    &.txt{
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
+        color: white;
+        // background-color: var(--blue);
+    }
+}
+
+.filter{
+    padding: 5px;
+    border: 1px solid #CACACA;
+    border-radius: 8px;
+    margin-left: 10px;
+    font-size: 18px ;
+    display: flex;
+    align-items: center;
+}
+
+.list-wrap{
+    height: 40vh;
+    overflow: auto;
+    padding-right: 20px;
+
+    .list{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        margin-bottom: 10px;
+        padding: 10px;
+
+        border-radius: 9px;
+        background: #FFF;
+        // box-shadow: 0px 0.75px 7.5px 0px rgba(0, 140, 254, 0.14);
+    }
+}
+
+.topic{
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.det{
+    font-size: 12px;
+}
+
+.flex-el{
+    display: flex;
+    align-items: center;
+}
+
+.view-more{
+    font-size: 11px;
+    margin-top: 10px;
+    color: #07C0EA;
+    cursor: pointer;
+    text-align: right;
+    margin-right: 5px;
+}
+
+.day-view{
+    border-radius: 5px !important;
+    color: black !important;
+    &.todo{
+        background: #CCE8FF !important;
+        border-left: 4px solid #07C0EA !important;
+    }
+
+    &.meeting{
+        border-left: 4px solid #D44333;
+        background: #F6D9D6;
+    }
+}
+
+.month-view{
+    border-radius: 15px !important;
+    color: black !important;
+    padding: 0px 10px !important;
+
+    .title{
+        font-size: 11px !important;
+    }
+
+    .type{
+        padding: 2px 5px !important;
+        font-size: 10px !important;
+    }
+}
+
+::ng-deep .schedule-view,
+.cal-event,
+.cal-week-view .cal-time-events .cal-event-container {
+  background: var(--base-color);
+  width: fit-content !important;
+    border-radius: 7px !important;
+}
+
+::ng-deep .cal-week-view{
+    font-size: 12px;
+    min-width: 5em;
+}
+
+.shadow{
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.05), 0px 2px 10px 0px rgba(0, 140, 254, 0.10);
+}

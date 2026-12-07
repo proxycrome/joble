@@ -1,0 +1,33 @@
+.call-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 12px;
+
+  .call-card-body {
+    padding: 0.75rem;
+
+    .title {
+      color: #6f7d84;
+      font-size: 0.8rem;
+    }
+
+    .card-content {
+      background-color: #fafafa;
+      border-radius: 10px;
+      padding: 0.5rem;
+      box-shadow: 0 0 5px 1px #dfe4ea;
+
+      .title {
+        font-size: 0.8rem;
+        color: #6f7d84;
+        margin-bottom: 0;
+      }
+
+      .subtitle {
+        font-size: 0.65em;
+        margin-bottom: 0;
+      }
+    }
+  }
+}

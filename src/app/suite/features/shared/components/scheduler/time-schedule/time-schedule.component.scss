@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  app-time-picker {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .title {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+::ng-deep .time-schedule {
+  app-time-picker {
+    input {
+      padding: 10px !important;
+    }
+  }
+}

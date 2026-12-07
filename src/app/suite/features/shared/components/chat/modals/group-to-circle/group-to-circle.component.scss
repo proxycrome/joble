@@ -1,0 +1,195 @@
+.dialog-container {
+  width: 31em;
+  min-height: 13em;
+  overflow: auto;
+  background-color: #ffffff;
+  color: #000000 !important;
+  padding: 1rem;
+  font-family: 'Rubik';
+
+  .dialog-header {
+    margin-bottom: 0.75rem;
+    padding: 0 0.5rem;
+
+    .title-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #000000;
+    }
+
+    .subtitle-text {
+      font-size: 0.65rem;
+      font-weight: 300;
+      margin-bottom: 0;
+    }
+
+    .close-btn {
+      width: 2.3rem;
+      height: 2.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      border: 0 !important;
+      background-color: #ffffff;
+      cursor: pointer;
+
+      &:focus,
+      &:active {
+        border: 0 !important;
+        outline: 0;
+      }
+
+      mat-icon {
+        display: flex;
+      }
+    }
+  }
+
+  .dialog-body {
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    label {
+      font-size: 0.8rem;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 0;
+      font-size: 0.65rem;
+    }
+
+    .privacy-pane {
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .dialog-footer {
+    padding: 0 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .zt-btn-block {
+    display: block;
+    width: 100%;
+  }
+
+  .zt-btn-block + .zt-btn-block {
+    margin-top: 0.55rem;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background: #ffffff !important;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+}
+
+::ng-deep .mdc-menu-surface.mat-mdc-select-panel {
+  background: #ffffff !important;
+  min-height: 150px;
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-form-field-flex {
+  height: 40px;
+}
+
+::ng-deep
+  .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+    .mdc-text-field--textarea
+  )
+  .mat-mdc-form-field-infix {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+::ng-deep
+  .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+  .mat-mdc-floating-label {
+  color: #303030;
+}
+
+::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
+  color: #303030;
+}
+
+::ng-deep .mat-pseudo-checkbox-full {
+  color: #303030;
+  position: absolute !important;
+  right: 0;
+  margin-right: 5px;
+}
+
+::ng-deep.dialog-container {
+  input {
+    &.form-element {
+      padding: 10px !important;
+    }
+  }
+}
+
+input:focus {
+  border: 0.1px solid #07c0ea;
+}
+
+.menu {
+  padding: 0 0.5rem;
+}
+
+::ng-deep.menu {
+  .searchbox-wrap {
+    border-radius: 20px !important;
+    .search-input {
+      width: 100% !important;
+      input {
+        width: 86% !important;
+        max-width: 86% !important;
+        padding-left: 0 !important;
+        padding-right: 0.3rem !important;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .member-pane {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full {
+    background-color: #07c0ea !important;
+    border-color: #07c0ea !important;
+
+    &::after {
+      color: #ffffff !important;
+    }
+  }
+
+  .mat-mdc-select {
+    color: #333333 !important;
+    font-size: 0.9rem !important;
+  }
+
+  .dynamic-field {
+    margin-bottom: 0 !important;
+  }
+}

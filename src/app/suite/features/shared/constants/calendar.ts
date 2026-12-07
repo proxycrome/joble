@@ -1,0 +1,4 @@
+export const ISO_DATETIME_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
+export const ISO_DATE_FORMAT = 'YYYY-MM-DD';
+export const ISO_START_OF_DAY_FORMAT = 'YYYY-MM-DDT00:00:00';
+export const ISO_END_OF_DAY_FORMAT = 'YYYY-MM-DDT23:59:00';

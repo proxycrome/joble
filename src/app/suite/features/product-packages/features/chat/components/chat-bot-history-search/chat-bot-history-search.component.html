@@ -1,0 +1,30 @@
+<div class="dialog">
+  <div class="dialog-header">
+    <app-searchbox
+      [hasBorder]="false"
+      [showSearchIcon]="false"
+      (exportSearchTerm)="search($event)"
+    ></app-searchbox>
+
+    <button class="zt-btn" [mat-dialog-close]="true">
+      <app-svg-icon [icon]="'times-circle'"></app-svg-icon>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="action-item" role="button" (click)="newChat()">
+      <app-svg-icon [icon]="'edit'" [size]="20"></app-svg-icon>
+      <span>New Chat</span>
+    </div>
+
+    <ng-container *ngFor="let timestamp of conversationGroupKeys">
+      <div class="result-item">
+        <p class="title">{{ timestamp | timeFromNow : true : true }}</p>
+        <ng-container *ngFor="let item of conversationGroup[timestamp]">
+          <div class="btn" role="button" (click)="goto(item)">
+            <p [innerHTML]="item.title | safe : 'html'"></p>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</div>

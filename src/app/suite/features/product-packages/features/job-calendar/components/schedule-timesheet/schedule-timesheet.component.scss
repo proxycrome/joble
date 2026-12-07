@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .time-sheet-card {
+    border: 1px solid #0075d4;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #ffffff;
+
+    .time-sheet-card-body {
+      height: 50vh;
+      overflow: auto;
+      margin: 10px;
+      border-radius: 10px;
+
+      .title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0;
+      }
+
+      .table {
+        width: 100%;
+        padding: 0;
+
+        .title {
+          font-size: 0.85rem;
+        }
+
+        .slot-item {
+          display: inline-block;
+          width: 100%;
+          padding: 10px;
+          border: 1px solid #000;
+          border-radius: 5px;
+          font-size: 0.8rem;
+          text-align: center;
+          margin: 0 0 10px;
+
+          &.available {
+            color: var(--blue);
+          }
+        }
+
+        thead {
+          position: sticky;
+          top: 0;
+          background-color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .menu-title {
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+}

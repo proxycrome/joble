@@ -1,0 +1,17 @@
+<div class="zt-d-flex justify-content-center zt-gap-30">
+  <button
+    type="button"
+    class="zt-btn zt-btn-primary"
+    (click)="toggleRemoteAudio()"
+  >
+    <app-svg-icon [icon]="speakerIcon"></app-svg-icon>
+  </button>
+
+  <button type="button" class="zt-btn zt-btn-danger" (click)="hangUp()">
+    <app-svg-icon [icon]="'phone-down'"></app-svg-icon>
+  </button>
+
+  <button type="button" class="zt-btn zt-btn-primary" (click)="toggleMute()">
+    <app-svg-icon [icon]="micIcon"></app-svg-icon>
+  </button>
+</div>

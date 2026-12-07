@@ -1,0 +1,441 @@
+<div
+  class="options zt-d-flex zt-max-h-50px justify-content-center align-items-center zt-gap-10"
+  (clickOutside)="showPkgs = false; showProfile = false"
+>
+  <div
+    class="lucid zt-d-flex justify-content-center align-items-center zt-min-w-100"
+    style="width: max-content"
+    *ngIf="userCompany"
+  >
+    <img
+      *ngIf="!defaultImage"
+      [src]="userCompany?.tenant?.LogoUrl"
+      alt=""
+      class="zt-max-h-36 zt-mr-1"
+      (error)="noImage()"
+      [title]="userCompany?.tenant?.CompanyName"
+    />
+    <div
+      *ngIf="defaultImage"
+      class="user-profile zt-d-flex justify-content-center align-items-center zt-p-relative zt-mr-1"
+    >
+      <user-profile-avatar-two
+        [name]="userCompany?.tenant?.CompanyName.split(' ')[0]"
+        [padding]="1"
+        [height]="30"
+        [width]="30"
+        [fontSize]="20"
+        [showTip]="false"
+      >
+      </user-profile-avatar-two>
+    </div>
+    <span
+      class="companyName"
+      [ngClass]="{ 'hide-if-open': isRightOpen }"
+      style="width: max-content"
+      >{{ userCompany?.tenant?.CompanyName }}</span
+    >
+  </div>
+
+  <!-- (click)="invokeModal('notifications', '/suite/pkg/notification/pane')" -->
+  <div
+    class="notification"
+    (click)="showNotification = !showNotification"
+    (clickOutside)="showNotification = false"
+  >
+    <img [src]="iconBaseUrl + 'notification.png'" alt="" />
+    <span class="zt-p-absolute" *ngIf="noticount">{{
+      unreadNotificationCount$ | async
+    }}</span>
+
+    <div *ngIf="showNotification" class="notification-wrap">
+      <app-notification-dialog
+        (close)="showNotification = false"
+      ></app-notification-dialog>
+    </div>
+  </div>
+
+  <!-- <div class="pkg-tray zt-d-flex justify-content-center align-items-center zt-p-relative zt-mr-1 zt-pr-0"
+        (clickOutside)="showPkgs = false">
+        <img [src]="iconBaseUrl + 'group-tray.png'" alt="" class="zt-max-h-14 zt-min-w-14 cursor-pointer"
+            (click)="showPkgs = !showPkgs; showProfile = false">
+
+        <ng-container *ngIf="showPkgs">
+            <app-tray-two (selectionNotifier)="showPkgs = false; pkgSelected($event)"></app-tray-two>
+        </ng-container>
+    </div> -->
+
+  <div *ngIf="isAdmin">
+    <div
+      id="btn-admin-console"
+      matTooltip="Go to Admin"
+      class="zt-max-h-22 zt-min-w-22 cursor-pointer"
+      (click)="selectionMade(adminConsole)"
+    >
+      <svg
+        _ngcontent-ng-c4156847906=""
+        viewBox="0 0 51 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="ng-star-inserted"
+      >
+        <g _ngcontent-ng-c4156847906="" clip-path="url(#clip0_1065_72664)">
+          <path
+            _ngcontent-ng-c4156847906=""
+            d="M29.8731 47.5195C29.8731 45.7774 29.9021 44.2635 29.8669 42.7495C29.8067 40.1924 28.5748 39.0061 26.0032 38.9978C25.269 38.9958 24.512 38.9377 23.8069 39.0911C22.3095 39.4168 21.285 40.7918 21.2436 42.455C21.2021 44.0685 21.2353 45.682 21.2353 47.4967C20.1195 47.4967 19.0929 47.6066 18.1099 47.4428C17.7075 47.3764 17.1019 46.7232 17.0978 46.3291C17.0356 41.3725 16.9609 36.4137 17.1123 31.4612C17.1973 28.6552 19.7545 26.3635 22.8633 26.1333C24.8086 25.9902 26.7933 26.0462 28.7345 26.2515C31.5032 26.546 33.7534 28.7402 33.855 31.4944C34.0355 36.3951 33.9836 41.3061 33.9235 46.2109C33.9172 46.6506 33.2038 47.335 32.7061 47.4594C31.8786 47.6709 30.9619 47.5195 29.8731 47.5195ZM28.3363 34.0515C28.3778 32.4194 27.2621 31.2476 25.6402 31.2186C24.0205 31.1916 22.7762 32.3509 22.7534 33.9064C22.7326 35.4265 23.9998 36.7767 25.4909 36.8244C26.9904 36.8741 28.2969 35.5987 28.3363 34.0515Z"
+            fill="url(#paint0_linear_1065_72664)"
+          ></path>
+          <path
+            _ngcontent-ng-c4156847906=""
+            d="M25.501 0.959961C11.7157 0.959961 0.5 12.1757 0.5 25.961C0.5 33.8336 4.15631 40.8641 9.85957 45.4496H9.86165C10.1084 45.6507 10.3573 45.8436 10.6124 46.0323L10.6145 46.0344C10.8447 46.1319 11.0998 46.1879 11.3673 46.1879C12.4229 46.1879 13.2774 45.3334 13.2774 44.2778C13.2774 43.7842 13.0907 43.3363 12.7838 42.9982L12.7817 42.9961C12.6054 42.8634 12.4292 42.7286 12.257 42.5896C7.3688 38.6907 4.23305 32.6846 4.23305 25.961C4.23305 14.233 13.7731 4.69301 25.501 4.69301C37.2269 4.69301 46.7669 14.233 46.7669 25.961C46.7669 32.6514 43.6602 38.6326 38.8135 42.5336H38.8114C38.5625 42.7369 38.3095 42.9318 38.0503 43.1185L37.7102 43.8008V44.7859C37.7765 45.0369 37.8927 45.265 38.0461 45.4641H38.0482C38.2432 45.7171 38.5024 45.9183 38.799 46.0469L38.801 46.0489C39.0312 46.1464 39.2863 46.2024 39.5539 46.2024C39.8899 46.2024 40.2072 46.1153 40.4809 45.9618C40.6302 45.8498 40.7796 45.7358 40.9268 45.6196C46.7524 41.0404 50.5 33.929 50.5 25.961C50.5 12.1757 39.2863 0.959961 25.501 0.959961Z"
+            fill="url(#paint1_linear_1065_72664)"
+          ></path>
+          <path
+            _ngcontent-ng-c4156847906=""
+            d="M25.5004 8.04688C15.6224 8.04688 7.58594 16.0833 7.58594 25.9613C7.58594 29.0784 8.38647 32.011 9.79051 34.566C9.79258 34.5681 9.79258 34.5702 9.79466 34.5722C9.88798 34.7402 9.98131 34.9061 10.0788 35.07C10.0788 35.0721 10.0809 35.0741 10.0829 35.0762C10.4334 35.5138 10.9706 35.7938 11.5741 35.7938C12.3269 35.7938 12.9781 35.3583 13.2892 34.7257C13.4136 34.4727 13.4841 34.1865 13.4841 33.8858C13.4841 33.7074 13.4593 33.5332 13.4136 33.3694C13.3701 33.3009 13.3286 33.2325 13.2892 33.1641C13.1731 32.9691 13.0611 32.7804 12.9677 32.5792C12.9636 32.5751 12.9594 32.5709 12.9574 32.5688C11.91 30.5945 11.319 28.3463 11.319 25.9613C11.319 18.1406 17.6797 11.7799 25.5004 11.7799C33.3191 11.7799 39.6798 18.1406 39.6798 25.9613C39.6798 28.5289 38.9912 30.9408 37.7925 33.021C37.7655 33.0686 37.7386 33.1164 37.7095 33.1641V35.4454C37.7137 35.4537 37.7199 35.4599 37.7261 35.4682C37.7261 35.4702 37.7282 35.4723 37.7303 35.4744C38.0808 35.912 38.6179 36.192 39.2214 36.192C39.7503 36.192 40.2314 35.9763 40.5757 35.6279C40.7375 35.3748 40.893 35.1198 41.0423 34.8605C42.5501 32.237 43.4128 29.1987 43.4128 25.9613C43.4128 16.0833 35.3764 8.04688 25.5004 8.04688Z"
+            fill="url(#paint2_linear_1065_72664)"
+          ></path>
+          <path
+            _ngcontent-ng-c4156847906=""
+            d="M25.4714 15.4541C29.4741 15.5723 32.5621 17.2397 34.7522 20.5145C35.6067 21.792 35.4262 23.082 34.3602 23.7975C33.2196 24.5627 32.0126 24.2351 31.1083 22.914C28.2422 18.7247 22.7608 18.7496 19.8698 22.9658C19.0029 24.2309 17.8353 24.5399 16.6843 23.812C15.612 23.1317 15.3839 21.8936 16.1907 20.641C18.3766 17.248 21.5248 15.5661 25.4714 15.4541Z"
+            fill="url(#paint3_linear_1065_72664)"
+          ></path>
+        </g>
+        <defs _ngcontent-ng-c4156847906="">
+          <linearGradient
+            _ngcontent-ng-c4156847906=""
+            id="paint0_linear_1065_72664"
+            x1="17.0234"
+            y1="26.0537"
+            x2="38.5847"
+            y2="32.755"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="0.296875"
+              stop-color="#BE2F55"
+            ></stop>
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="1"
+              stop-color="#D55D78"
+            ></stop>
+          </linearGradient>
+          <linearGradient
+            _ngcontent-ng-c4156847906=""
+            id="paint1_linear_1065_72664"
+            x1="0.5"
+            y1="0.959961"
+            x2="59.0888"
+            y2="26.4989"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="0.296875"
+              stop-color="#BE2F55"
+            ></stop>
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="1"
+              stop-color="#D55D78"
+            ></stop>
+          </linearGradient>
+          <linearGradient
+            _ngcontent-ng-c4156847906=""
+            id="paint2_linear_1065_72664"
+            x1="7.58594"
+            y1="8.04687"
+            x2="47.4858"
+            y2="28.0797"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="0.296875"
+              stop-color="#BE2F55"
+            ></stop>
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="1"
+              stop-color="#D55D78"
+            ></stop>
+          </linearGradient>
+          <linearGradient
+            _ngcontent-ng-c4156847906=""
+            id="paint3_linear_1065_72664"
+            x1="15.707"
+            y1="15.4541"
+            x2="31.0542"
+            y2="29.004"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="0.296875"
+              stop-color="#BE2F55"
+            ></stop>
+            <stop
+              _ngcontent-ng-c4156847906=""
+              offset="1"
+              stop-color="#D55D78"
+            ></stop>
+          </linearGradient>
+          <clipPath _ngcontent-ng-c4156847906="" id="clip0_1065_72664">
+            <rect
+              _ngcontent-ng-c4156847906=""
+              width="50"
+              height="46.6112"
+              fill="white"
+              transform="translate(0.5 0.959961)"
+            ></rect>
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <div
+    class="user-profile zt-d-flex justify-content-center align-items-center zt-p-relative"
+    (clickOutside)="showProfile = false"
+  >
+    <div
+      (click)="showProfile = !showProfile; showPkgs = false"
+      style="cursor: pointer"
+    >
+      <user-profile-avatar-two
+        [imgUrl]="currentUser?.ProfilePictureUrl"
+        [name]="currentUser?.FirstName + ' ' + currentUser?.LastName"
+        [padding]="1"
+        [height]="30"
+        [width]="30"
+        [fontSize]="12"
+        [showTip]="false"
+      >
+      </user-profile-avatar-two>
+    </div>
+
+    <div
+      class="profile zt-p-absolute zt-d-grid zt-grid-col-1"
+      *ngIf="showProfile"
+    >
+      <div
+        class="zt-d-flex justify-content-between align-items-center"
+        style="background-color: #f9f9f9; padding: 15px; border-radius: 15px"
+      >
+        <div class="zt-d-flex">
+          <div (click)="openId()">
+            <user-profile-avatar-two
+              [imgUrl]="currentUser?.ProfilePictureUrl"
+              style="cursor: pointer"
+              [name]="currentUser?.FirstName + ' ' + currentUser?.LastName"
+              [padding]="1"
+              [height]="44"
+              [width]="44"
+              [fontSize]="20"
+              [showTip]="false"
+            >
+            </user-profile-avatar-two>
+          </div>
+
+          <div class="zt-ml-05">
+            <div class="profile-name" (click)="openId()">
+              <!-- {{ profile?.user?.first_name + ' ' + profile?.user?.last_name | titlecase | reduceText :'20'}} -->
+              {{
+                currentUser?.FirstName + ' ' + currentUser?.LastName
+                  | titlecase
+                  | reduceText : '20'
+              }}
+            </div>
+            <div class="profile-role">
+              <span class="profile-jobid">JobID No:</span>
+              <!-- <span *ngIf="!show">{{profile?.user?.job_id || "NULL"}}</span> -->
+              <span *ngIf="!show">{{ authUser?.JobProId || 'NULL' }}</span>
+              <span *ngIf="show">****</span>
+              &nbsp;
+              <span
+                style="position: relative; top: 3px; cursor: pointer"
+                (click)="show = !show"
+              >
+                <svg
+                  width="17"
+                  height="16"
+                  viewBox="0 0 17 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    opacity="0.4"
+                    d="M13.7632 6.36808L13.7631 6.3679C12.2927 4.05735 10.1831 2.78613 8.01823 2.78613C6.93196 2.78613 5.86865 3.10283 4.88748 3.70497C3.90578 4.31409 3.01105 5.21058 2.27328 6.36808H13.7632ZM13.7632 6.36808C14.0343 6.79375 14.1849 7.38331 14.1849 7.99863C14.1849 8.6141 14.0343 9.20131 13.764 9.62297L13.7633 9.62406C13.0255 10.7816 12.1308 11.6781 11.1491 12.2872C10.1679 12.8894 9.10454 13.2061 8.01823 13.2061C5.85277 13.2061 3.74357 11.941 2.27373 9.62489L2.27328 9.62419M13.7632 6.36808L2.27328 9.62419M2.27328 9.62419C2.00203 9.19831 1.85156 8.61032 1.85156 7.99613M2.27328 9.62419L1.85156 7.99613M1.85156 7.99613C1.85156 7.38201 2.002 6.79407 2.2732 6.3682L1.85156 7.99613ZM4.8249 7.99947C4.8249 9.76147 6.24795 11.1928 8.01823 11.1928C9.78851 11.1928 11.2116 9.76147 11.2116 7.99947C11.2116 6.23746 9.78851 4.80613 8.01823 4.80613C6.24795 4.80613 4.8249 6.23746 4.8249 7.99947Z"
+                    fill="#596780"
+                    stroke="#596780"
+                  />
+                  <path
+                    d="M6.62109 7.99944C6.62109 7.22111 7.25171 6.59277 8.02109 6.59277C8.79162 6.59277 9.42776 7.22892 9.42776 7.99944C9.42776 8.76769 8.7939 9.39944 8.02109 9.39944C7.25057 9.39944 6.62109 8.76996 6.62109 7.99944Z"
+                    fill="#596780"
+                    stroke="#596780"
+                  />
+                </svg>
+              </span>
+            </div>
+            <!-- <div class="profile-role">{{ currentUser.Profession || "User"}}</div> -->
+          </div>
+        </div>
+
+        <div class="bar-code">
+          <img src="assets/icons/bar-code.png" width="45px" />
+        </div>
+      </div>
+
+      <!-- <div class="zt-px-05">
+                <div class="manage-btn zt-mx-1 cursor-pointer" routerLink="/suite/pkg/project/settings">Manage profile
+                </div>
+            </div> -->
+
+      <!-- <div class="zt-divider"><span></span></div> -->
+
+      <div
+        class="workspaces"
+        [class.showWorkspaceOptions]="showWorkspaceOptions"
+      >
+        <div
+          class="workspace-title zt-d-flex justify-content-between align-items-center"
+          (click)="showWorkspaceOptions = !showWorkspaceOptions; setWorkspace()"
+        >
+          <span class="zt-fs-13 zt-fw-400">Your Workspaces</span>
+
+          <svg
+            class="chevron"
+            width="19"
+            height="18"
+            viewBox="0 0 19 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4.6897 11.25L9.1897 6.75L13.6897 11.25"
+              stroke="black"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          class="workspace-selection zt-d-flex justify-content-between align-items-center"
+        >
+          <div class="workspace">
+            <img
+              [src]="selectedWorkspace.imgUrl"
+              (error)="$any($event.target).src = iconBaseUrl + 'lucid-icon.png'"
+              alt=""
+            />
+            <span>{{ selectedWorkspace.name | reduceText : '20' }}</span>
+          </div>
+
+          <svg
+            class="zt-mr-05 cursor-pointer"
+            width="33"
+            height="33"
+            viewBox="0 0 33 33"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="16.3794" cy="16.6895" r="16" fill="white" />
+            <path
+              d="M21.7128 12.6895L14.3795 20.0228L11.0461 16.6895"
+              stroke="#0E8D45"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          class="workspace-options zt-d-grid zt-gap-10"
+          *ngIf="showWorkspaceOptions"
+        >
+          <ng-container *ngFor="let workspaceOption of workspaceOptions">
+            <div
+              class="workspace zt-mx-1 cursor-pointer"
+              *ngIf="selectedWorkspace.Id != workspaceOption?.Id"
+              (click)="updateWorkspaceSelection(workspaceOption)"
+            >
+              <img
+                [src]="workspaceOption?.imgUrl"
+                (error)="
+                  $any($event.target).src = iconBaseUrl + 'lucid-icon.png'
+                "
+                alt=""
+              />
+              <span>{{ workspaceOption?.name }}</span>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div
+        style="background-color: #f9f9f9; padding: 15px; border-radius: 15px"
+      >
+        <div class="dashed-button">
+          <div style="position: relative; top: 3px">
+            <svg
+              width="25"
+              height="24"
+              viewBox="0 0 25 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.5 18V6"
+                stroke="#008CFE"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M16.5 12H18.5"
+                stroke="#008CFE"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6.5 12H12.16"
+                stroke="#008CFE"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.5 18V6"
+                stroke="#008CFE"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>Create Company</div>
+        </div>
+        <div class="dashed-button zt-mt-1">
+          <div (click)="resetPass()">Settings</div>
+        </div>
+      </div>
+
+      <!-- <div class="zt-divider"><span></span></div> -->
+
+      <!-- <div class="zt-px-05">
+                <div class="free-trial zt-mx-1 zt-mb-05 zt-d-flex">
+                    <span>{{plan.PlanName + ' Plan' || 'Free Trial'}}</span>
+                </div>
+                <div class="upgrade-acc-btn zt-mx-1 zt-d-flex justify-content-center align-items-center">
+                    <span>Upgrade Your Account</span>
+                </div>
+            </div> -->
+    </div>
+  </div>
+</div>

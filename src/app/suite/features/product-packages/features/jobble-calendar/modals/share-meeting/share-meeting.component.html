@@ -1,0 +1,27 @@
+<div class="zt-p-1">
+    <div class="zt-d-flex justify-content-between zt-mb-1">
+        <div class="zt-d-flex flex-column">
+            <h1 class="zt-fs-24">Share</h1>
+        </div>
+      <div>
+      <div (click)="close()" style="cursor: pointer;"><mat-icon>close</mat-icon></div>
+      </div>
+    </div>
+    <div class="zt-d-flex justify-content-between zt-gap-10">
+      <div class="zt-t-center social-icon-card" *ngFor="let social of socials" (click)="shareCampaign(social.type)">
+        <img [src]="social?.img" [attr.alt]="social?.title">
+        <p>{{social?.title}}</p>
+      </div>
+    </div>
+    <div class="zt-my-1 input-body">
+      <div class="input-container align-items-center">
+        <div style="max-width: 70%; overflow-x: hidden;"><span (click)="copyMeetingLink()" class="cursor-pointer">{{updateLink}}</span></div>
+        <!-- <input id="meeting-id" type="text" disabled [value]="updateLink" (click)="copyMeetingLink()" class="zt-p-1"/> -->
+        <div style="max-width: 30%;"><span class="copy" (click)="copyMeetingLink()">Copy</span></div>
+      </div>
+    </div>
+      <div class="zt-d-flex justify-content-end footer">
+        <!-- <button class="btn-share">Generate Agenda</button> -->
+        <button class="btn-copy" (click)="gotoMeeting()">Start Meeting</button>
+      </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="settings-page-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+
+    <div class="zt-d-flex" style="justify-content: space-between; align-items: stretch;">
+        <div style="width: 20%; padding: 10px;">
+            <app-settings-sidebar (selectedMenu)="currentMenu = $event"></app-settings-sidebar>
+        </div>
+
+        <div style="width: 78%;">
+            <ng-container *ngIf="currentMenu == 'User Profile' ">
+                <app-job-id></app-job-id>
+            </ng-container>
+            <ng-container *ngIf="currentMenu == 'Security' ">
+                <app-security></app-security>
+            </ng-container>
+            <ng-container *ngIf="currentMenu == 'Localization' ">
+                <app-localization></app-localization>
+            </ng-container>
+            <ng-container *ngIf="currentMenu == 'Activity Log' ">
+                <app-activity-log></app-activity-log>
+            </ng-container>
+        </div>
+    </div>
+</div>

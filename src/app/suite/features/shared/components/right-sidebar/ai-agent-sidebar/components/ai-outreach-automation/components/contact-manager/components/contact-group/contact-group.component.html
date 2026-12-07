@@ -1,0 +1,48 @@
+<app-collapse [isCollapsed]="isCollapsed">
+  <div class="collapse-header" collapse-header>
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <span>{{ group.Name }}</span>
+      <app-svg-icon
+        [icon]="'chevron-down'"
+        class="icon"
+        [size]="20"
+      ></app-svg-icon>
+    </div>
+  </div>
+  <div class="collapse-body" collapse-body>
+    <ng-container *ngFor="let contact of contacts(); trackBy: trackContactById">
+      <!-- <button class="zt-btn" type="button" (click)="onViewContact(contact)">
+        {{ contact.Name }}
+      </button> -->
+
+      <div
+        class="zt-d-flex align-items-center justify-content-between contact-btn"
+      >
+        <button
+          class="zt-btn zt-w-per-100"
+          type="button"
+          (click)="onViewContact(contact)"
+        >
+          {{ contact.Name }}
+        </button>
+
+        <div class="zt-d-flex align-items-center">
+          <button
+            class="zt-btn icon-btn"
+            type="button"
+            (click)="onViewContactSms(contact)"
+          >
+            <app-svg-icon [icon]="'comment-dot-solid'"></app-svg-icon>
+          </button>
+          <button
+            class="zt-btn icon-btn"
+            type="button"
+            (click)="onMakeCall(contact)"
+          >
+            <app-svg-icon [icon]="'phone-solid'"></app-svg-icon>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</app-collapse>

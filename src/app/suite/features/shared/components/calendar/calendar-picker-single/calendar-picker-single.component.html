@@ -1,0 +1,58 @@
+<button
+  type="button"
+  class="zt-btn calendar-picker-trigger"
+  [matMenuTriggerFor]="calendarPicker"
+  (click)="init()"
+>
+  <ng-content select></ng-content>
+</button>
+
+<mat-menu
+  #calendarPicker="matMenu"
+  [hasBackdrop]="true"
+  class="calendar-picker-menu"
+>
+  <ng-template matMenuContent>
+    <div
+      class="calendar-picker-pane"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+    >
+      <!-- DateTime Input -->
+      <div class="calendar-picker-input-pane">
+        <app-datetime-input
+          [placeHolder]="'Start date'"
+          [dateControl]="fc.startDate"
+          [active]="focusedInput.startDate"
+          (focus)="onStartDateFocus()"
+        ></app-datetime-input>
+        <!-- <app-datetime-input
+          [placeHolder]="'Due date'"
+          [dateControl]="fc.dueDate"
+          [active]="focusedInput.dueDate"
+          (focus)="onDueDateFocus()"
+        ></app-datetime-input> -->
+      </div>
+      <!-- DateTime Input -->
+
+      <div class="calendar-picker-action-pane">
+        <!-- Quick Option -->
+        <div class="quick-date-option-pane">
+          <app-quick-date-options
+            (select)="onSelectQuickOption($event)"
+          ></app-quick-date-options>
+        </div>
+        <!-- Quick Option -->
+
+        <!-- Calendar Pane -->
+        <div class="calendar-pane">
+          <mat-calendar
+            [selected]="selectedValue"
+            (selectedChange)="selectedChange($event)"
+          ></mat-calendar>
+        </div>
+        <!-- Calendar Pane -->
+      </div>
+    </div>
+  </ng-template>
+</mat-menu>

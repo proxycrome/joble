@@ -1,0 +1,34 @@
+<div class="todo-card" role="button" (click)="openTodoDetails()">
+  <div class="todo-card-header">
+    <!-- Status -->
+    <span class="todo-badge todo-badge-warning">
+      {{ priority | titlecase }}
+    </span>
+    <!-- Status -->
+
+    <!-- ID -->
+    <span class="todo-badge todo-badge-primary">
+      {{ todo.TodoId | uppercase }}
+    </span>
+    <!-- ID -->
+  </div>
+  <div class="todo-card-body">
+    <div class="content">
+      <p class="title">{{ todo.TodoName }}</p>
+      <p class="subtitle">{{ todo.TodoSummary }}</p>
+    </div>
+  </div>
+  <div class="todo-card-footer">
+    <!-- Comment and Notes -->
+    <div class="action-pane zt-ml-auto">
+      <button class="zt-btn" type="button">
+        <img [src]="iconBaseUrl + 'document-text-8x9.svg'" />
+      </button>
+
+      <button class="zt-btn" type="button">
+        <img [src]="iconBaseUrl + 'comment-8x9.svg'" />
+      </button>
+    </div>
+    <!-- Comment and Notes -->
+  </div>
+</div>

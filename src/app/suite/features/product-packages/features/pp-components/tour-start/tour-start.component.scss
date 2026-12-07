@@ -1,0 +1,40 @@
+:host {
+  display: block;
+
+  .end{
+    display: flex;
+    align-self: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+
+    #icon{
+      cursor: pointer;
+    }
+  }
+
+  .cover{
+    width: 20em !important;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .title{
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 20px;
+  }
+
+  .details{
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 2;
+  }
+
+  i{
+    font-size: 13px;
+  }
+
+  .mat-submit-btn{
+    border-radius: 20px !important;
+  }
+}

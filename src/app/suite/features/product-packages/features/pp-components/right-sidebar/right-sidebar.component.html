@@ -1,0 +1,160 @@
+<div class="zt-d-flex">
+  <!-- Active Menu -->
+  <ng-container *ngIf="!hideRighBar">
+    <div class="active-menu-pane" *ngIf="activeMenu">
+      <ng-container [ngSwitch]="activeMenu.name">
+        <ng-container *ngSwitchCase="'Britney'">
+          <app-ai-agent-sidebar></app-ai-agent-sidebar>
+        </ng-container>
+        <ng-container *ngSwitchCase="'Chat'">
+          <app-floating-chat-main
+            (onClose)="clearMenuSelection()"
+          ></app-floating-chat-main>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'Calendar'">
+          <app-calendar-dashboard
+            (onClose)="clearMenuSelection()"
+          ></app-calendar-dashboard>
+        </ng-container>
+      </ng-container>
+    </div>
+  </ng-container>
+  <!-- Active Menu -->
+
+  <div *ngIf="hideRighBar" class="right_bar-button" (click)="toggleSidebar()">
+    <img
+      class="zt-h-30 zt-w-40 zt-w-auto cursor-pointer zt-txn-05"
+      [src]="iconBaseUrl + 'right-sidebar-arrow.png'"
+      alt=""
+    />
+  </div>
+  <div
+    *ngIf="!hideRighBar"
+    class="sidebar-wrap zt-box-shadow-4 zt-d-flex zt-p-relative"
+  >
+    <section>
+      <!-- <section class="zt-d-block zt-p-1">
+        <div
+          class="menu-toggle zt-d-flex justify-content-center align-items-center zt-p-1 zt-py-05"
+        >
+          <img
+            class="zt-h-30 zt-w-40 zt-w-auto cursor-pointer zt-txn-05"
+            [src]="iconBaseUrl + 'right-sidebar-arrow.png'"
+            alt=""
+            (click)="toggleSidebar()"
+          />
+        </div>
+      </section> -->
+
+      <section class="">
+        <div class="right_toggle-icon">
+          <img
+            class=""
+            [src]="iconBaseUrl + 'right-sidebar-arrow.png'"
+            alt=""
+            (click)="toggleSidebar()"
+          />
+        </div>
+      </section>
+
+      <section>
+        <div class="side-menu-nav zt-p-0">
+          <ul class="navlist zt-d-block zt-unstyle zt-m-0">
+            <ng-container *ngFor="let menu of rightMenuItems">
+              <li
+                class="zt-t-center mt-1"
+                [ngClass]="{ active: activeMenu?.name === menu.name }"
+                [matTooltip]="getTooltipText(menu.name)"
+                role="button"
+                (click)="selectMenu(menu)"
+              >
+                <div
+                  class="zt-h-32 zt-w-32 zt-rounded-circle right_sidebar-icon"
+                  [ngClass]="{
+                    'bg-purple': menu.name === 'Calendar',
+                    'bg-blue': menu.name === 'Chat',
+                    'bg-white': menu.name === 'Britney'
+                  }"
+                >
+                  <ng-container *ngIf="menu.name === 'Chat'">
+                    <div class="badge-pane">
+                      <app-unread-message-count-badge></app-unread-message-count-badge>
+                    </div>
+                  </ng-container>
+                  <div *ngIf="!avatarCharacter">
+                    <img
+                      class="nav-icon active-icon zt-h-14 zt-w-14 cursor-pointer"
+                      [ngClass]="{
+                        'zt-h-32': menu.name === 'Britney',
+                        'zt-w-32': menu.name === 'Britney'
+                      }"
+                      [src]="iconBaseUrl + menu.icon"
+                      alt=""
+                    />
+                  </div>
+                  <div *ngIf="avatarCharacter">
+                    <img
+                      *ngIf="menu.name === 'Britney'"
+                      class="nav-icon active-icon zt-h-14 zt-w-14 cursor-pointer zt-rounded-circle"
+                      [ngClass]="{
+                        'zt-h-32': menu.name === 'Britney',
+                        'zt-w-32': menu.name === 'Britney',
+                        avatar_image: menu.name === 'Britney'
+                      }"
+                      [src]="avatarCharacter.image_url"
+                      (error)="onImageError($event)"
+                      alt=""
+                    />
+                    <img
+                      *ngIf="menu.name != 'Britney'"
+                      class="nav-icon active-icon zt-h-14 zt-w-14 cursor-pointer"
+                      [ngClass]="{
+                        'zt-h-32': menu.name === 'Britney',
+                        'zt-w-32': menu.name === 'Britney'
+                      }"
+                      [src]="iconBaseUrl + menu.icon"
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </li>
+            </ng-container>
+
+            <!-- <ng-container>
+              <li class="zt-t-center mt-3">
+                <div
+                  class="zt-h-32 zt-w-32 zt-rounded-circle right_sidebar-icon bg-grey"
+                >
+                  <span class="zt-t-white cursor-pointer">+</span>
+                </div>
+              </li>
+            </ng-container> -->
+
+            <li class="zt-t-center mt-1" [matTooltip]="'Apps'">
+              <button
+                class="zt-btn zt-btn-icon"
+                type="button"
+                (click)="openIntegration()"
+              >
+                <img [src]="iconBaseUrl + 'add-circle-grey.svg'" class="icon" />
+              </button>
+            </li>
+          </ul>
+        </div>
+        <div class="call-minimised">
+          <app-call-minimised></app-call-minimised>
+        </div>
+        <div class="call-minimised">
+          <app-mini-call></app-mini-call>
+        </div>
+      </section>
+    </section>
+
+    <section class="pin-bottom">
+      <app-web-version></app-web-version>
+    </section>
+  </div>
+</div>
+
+<app-ai-onboarding></app-ai-onboarding>

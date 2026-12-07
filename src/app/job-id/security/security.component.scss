@@ -1,0 +1,244 @@
+.top {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+
+    .but {
+        font-size: 13px;
+        line-height: 2;
+        font-weight: 500;
+    }
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 20px 0;
+    color: #7E94B4;
+
+    &.active {
+        background-color: #07C0EA1A;
+        color: #07C0EA !important;
+        border: 1px solid #b1ebff;
+    }
+
+    &:hover {
+        background-color: #07C0EA1A;
+        color: #07C0EA !important;
+    }
+
+    .text {
+        font-size: 13px;
+        font-weight: 500;
+    }
+}
+
+.orange-banner {
+    background: linear-gradient(270deg, #FEC456 -9.55%, #FE8C01 50%);
+    width: 100%;
+    padding: 24px;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.body {
+    // display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+    min-width: 35em;
+    margin-top: 10px;
+
+    .cont {
+        // width: 30em;
+        // display: flex;
+        // flex-direction: column;
+        // gap: 10px;
+
+        .topic {
+            background-color: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .t {
+                font-size: 13px;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+.banner {
+    font-size: 12px;
+    font-size: 500;
+    padding: 10px;
+    border-radius: 12px;
+    background-color: #21965326;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.banner-two {
+    font-size: 12px;
+    font-size: 500;
+    padding: 10px;
+    border-radius: 12px;
+    background-color: #fafafa;
+    border: 1px solid #E1E4EA;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.field {
+    height: 50px;
+    width: 100%;
+    padding-top: 10px;
+    background-color: #f2f2f2;
+    // border-radius: 12px 12px 0 0 !important;
+}
+
+.modal-body {
+    padding: 40px 20px;
+    background: white;
+    height: 100%;
+    width: 30em;
+}
+
+.error-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.sub-message {
+    color: #777;
+    font-size: 12px;
+}
+
+.main-message {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.pass-icon {
+    position: relative;
+    top: 0px;
+    cursor: pointer;
+    right: 10px;
+    color: #666666;
+}
+
+.check {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 10px;
+}
+
+.label {
+    font-size: 13px;
+    padding: 10px 0;
+    font-weight: 500;
+}
+
+.req {
+    display: flex;
+    gap: 15px;
+    font-weight: 500;
+}
+
+.popup-cover {
+    position: absolute;
+    width: 100%;
+    height: 98vh;
+    top: 0;
+    left: 0;
+    background: #5454544a;
+}
+
+.popup-edit {
+    position: relative;
+    top: 30%;
+    left: 30%;
+
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 1px 4px 1px #dfdfdf;
+    width: 25em;
+    // height: 50vh;
+    padding: 20px;
+
+    .popup-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+
+        .close {
+            cursor: pointer;
+
+        }
+    }
+}
+
+.search-loader {
+    height: 30vh;
+    display: flex;
+    justify-content: center;
+    margin-top: 20%;
+}
+
+.send-btn {
+    color: white;
+    border-radius: 25px;
+    margin-right: 20px;
+    background-color: #024688;
+    font-size: 12px;
+}
+
+.cancel-btn-sm {
+    color: #EA3970 !important;
+    border-radius: 25px;
+    margin-right: 20px;
+    background-color: #FBD7E2 !important;
+    font-size: 12px;
+}
+
+.cancel-btn {
+    color: #EA3970 !important;
+    width: 100%;
+    border-radius: 8px;
+    margin-right: 20px;
+    background-color: #FBD7E2 !important;
+    font-size: 12px;
+    height: 48px !important;
+}
+
+.enabled {
+    color: white;
+    background-color: #024688;
+    border-radius: 25px;
+    margin-right: 10px;
+    font-size: 10px;
+    padding: 5px 10px;
+}

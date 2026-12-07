@@ -1,0 +1,113 @@
+.message-pane {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: #333333;
+
+  .message {
+    align-self: flex-start;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 18px;
+    margin-left: 20px;
+    min-width: 100px;
+    max-width: 548px;
+    margin-bottom: 20px;
+    background-color: #171717;
+    border: 3px solid #e0e9f459;
+
+    .message-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: row;
+      height: 29px;
+
+      .name-label {
+        position: relative;
+        right: 26px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: 0em;
+        text-align: end;
+        align-self: center;
+        margin-right: 10px;
+      }
+
+      .avatar-pane {
+        border-radius: 50%;
+        position: absolute;
+        top: -15px;
+        left: -5px;
+        background-color: #171717;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-top: 3px solid #e0e9f459;
+        border-left: 3px solid #e0e9f459;
+      }
+    }
+
+    .message-body {
+      align-self: flex-start;
+      font-size: 14px;
+      letter-spacing: 0em;
+      text-align: left;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      width: 100%;
+      font-weight: 400;
+      line-height: 24px;
+
+      p {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .message-footer {
+      .message-time {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0em;
+        text-align: end;
+        align-self: center;
+        margin-right: 10px;
+      }
+    }
+  }
+}
+
+.action-pane {
+  margin-left: 20px;
+  max-width: 22em;
+  margin-bottom: 20px;
+}
+
+.event-message-pane {
+  gap: 10px;
+  margin-bottom: 0.65rem;
+
+  .message-body {
+    align-self: flex-start;
+    font-size: 13px;
+    letter-spacing: 0em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    width: 100%;
+    font-weight: 400;
+
+    p {
+      margin-bottom: 0 !important;
+    }
+  }
+}

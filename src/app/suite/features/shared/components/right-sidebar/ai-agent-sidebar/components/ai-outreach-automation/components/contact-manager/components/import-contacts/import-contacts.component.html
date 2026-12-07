@@ -1,0 +1,151 @@
+<div class="contact-card">
+  <div class="contact-card-header">
+    <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+      <button
+        type="button"
+        class="zt-btn zt-btn-primary menu-btn-circle"
+        (click)="onGoBack()"
+      >
+        <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+      </button>
+
+      <p class="title">Import Contacts</p>
+    </div>
+  </div>
+  <div class="contact-card-body">
+    <div class="zt-d-flex flex-column zt-gap-10">
+      <ng-container [ngSwitch]="view">
+        <ng-container *ngSwitchCase="ImportContactViews.Main">
+          <ng-container [ngTemplateOutlet]="mainTemplate"></ng-container>
+          <ng-container [ngTemplateOutlet]="alertInfoTemplate"></ng-container>
+        </ng-container>
+
+        <ng-container
+          *ngSwitchCase="ImportContactViews.Success"
+          [ngTemplateOutlet]="successTemplate"
+        ></ng-container>
+
+        <ng-container *ngSwitchCase="ImportContactViews.Failure">
+          <ng-container [ngTemplateOutlet]="failureTemplate"></ng-container>
+          <ng-container [ngTemplateOutlet]="alertInfoTemplate"></ng-container>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+  <div
+    class="contact-card-footer zt-d-flex zt-gap-15"
+    [class.justify-content-end]="view !== ImportContactViews.Failure"
+    [class.justify-content-between]="view === ImportContactViews.Failure"
+  >
+    <ng-container *ngIf="view === ImportContactViews.Failure">
+      <button
+        class="zt-btn zt-btn-primary"
+        type="button"
+        (click)="backToMain()"
+      >
+        Try Again
+      </button>
+    </ng-container>
+
+    <button
+      class="zt-btn zt-btn-outline-primary"
+      type="button"
+      (click)="onGoBack()"
+    >
+      Cancel
+    </button>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #mainTemplate>
+  <div
+    class="drop-box zt-d-flex flex-column align-items-center justify-content-center zt-t-center"
+  >
+    <app-svg-icon [icon]="'export'"></app-svg-icon>
+    <p class="zt-fw-500">Upload Contact List</p>
+    <p>
+      Upload CSV or Excel files with your contacts. Make sure to include name,
+      email, phone, and company.
+    </p>
+
+    <ng-container *ngIf="processing; else chooseFileBtn">
+      <mat-spinner [mode]="'indeterminate'" [diameter]="22"></mat-spinner>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #successTemplate>
+  <div
+    class="drop-box zt-d-flex flex-column align-items-center justify-content-center zt-t-center"
+  >
+    <app-svg-icon [icon]="'export'"></app-svg-icon>
+    <p class="zt-fw-500">File Upload Successful</p>
+    <app-svg-icon [icon]="'progress-spinner'" [size]="70"></app-svg-icon>
+    <p class="title-lg">New Joble contacts.csv</p>
+    <p class="foot-note">Syncing contacts...</p>
+  </div>
+</ng-template>
+
+<ng-template #failureTemplate>
+  <div
+    class="drop-box zt-d-flex flex-column align-items-center justify-content-center zt-t-center"
+  >
+    <app-svg-icon [icon]="'export'"></app-svg-icon>
+    <p class="title">Oops</p>
+    <p class="title">Missing fields</p>
+    <div class="zt-t-danger">
+      <app-svg-icon [icon]="'exclamation-circle'" [size]="35"></app-svg-icon>
+      <p class="zt-t-small">Please try again</p>
+    </div>
+    <button
+      type="button"
+      (click)="viewErrors()"
+      class="zt-btn zt-btn-primary zt-d-flex justify-content-center align-items-center zt-gap-10"
+    >
+      <span>Check Errors</span>
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #alertInfoTemplate>
+  <div class="alert-info zt-d-flex flex-column">
+    <p>Supported Formats</p>
+    <ul>
+      <li>CSV files (.csv)</li>
+      <li>Excel files (.xlsx, .xls)</li>
+      <li>Google Contacts export</li>
+    </ul>
+
+    <div class="zt-d-flex justify-content-center">
+      <button
+        type="button"
+        class="zt-btn zt-btn-primary zt-d-flex justify-content-center align-items-center zt-gap-10"
+        (click)="downloadTemplate()"
+      >
+        <app-svg-icon [icon]="'import'" [size]="15"></app-svg-icon>
+        <span>Download Template</span>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #chooseFileBtn>
+  <button
+    type="button"
+    class="zt-btn zt-btn-primary zt-d-flex justify-content-center align-items-center zt-gap-10"
+    (click)="uploader.click()"
+  >
+    <app-svg-icon [icon]="'export'" [size]="15"></app-svg-icon>
+    <span>Choose file</span>
+  </button>
+</ng-template>
+<!-- Templates -->
+
+<input
+  type="file"
+  [hidden]="true"
+  (change)="onSelectFile($event)"
+  accept=".csv,.xlsx"
+  #uploader
+/>

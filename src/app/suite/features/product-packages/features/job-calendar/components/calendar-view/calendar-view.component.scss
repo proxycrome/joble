@@ -1,0 +1,113 @@
+:host {
+  .calendar-header {
+    margin-bottom: var(--calendar-header-margin-bottom, 2rem);
+  }
+  .btn-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    // max-width: 377px;
+    max-width: 400px;
+    padding-left: 1rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+    margin-right: 0;
+    margin-left: 1rem;
+  }
+
+  .btn-select-today {
+    $dimension: 2.5rem;
+    height: $dimension;
+    background: #fff;
+    padding: 0.325rem 0.875rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+    margin-left: 1rem;
+  }
+
+  .btn-nav {
+    $dimension: 2.5rem;
+    width: $dimension;
+    height: $dimension;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #cacaca;
+    background: transparent;
+    border-top: none;
+    border-bottom: none;
+
+    &:first-child {
+      border-top-left-radius: 0.5rem;
+      border-bottom-left-radius: 0.5rem;
+      border-right: none;
+    }
+
+    &:last-child {
+      border-top-right-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+    }
+  }
+
+  .date-label {
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+}
+
+::ng-deep {
+  #calendar-container {
+    --base-color: #55B2FE;
+    .cal-scheduler-time.unselectable {
+      display: none;
+    }
+
+    mwl-calendar-month-cell {
+      max-width: calc((100% / 7) - 1px);
+    }
+
+    .schedule-view,
+    .cal-event,
+    .cal-week-view .cal-time-events .cal-event-container {
+      background: var(--base-color);
+      border-radius: 4px;
+      border: 0.5px solid #d8edff;
+      color: #fff;
+      width: 100%;
+    }
+  }
+
+  calendar-scheduler-event {
+    display: flex;
+    width: 100%;
+  }
+
+  mwl-calendar-week-view-event {
+    height: 100%;
+    display: flex;
+  }
+
+  .cal-scheduler-view
+    .cal-scheduler
+    .cal-scheduler-cols
+    .cal-scheduler-col
+    .cal-scheduler-hour
+    .cal-scheduler-hour-segments
+    :not(:last-child)
+    .cal-scheduler-hour-segment {
+    border-color: #cacaca;
+  }
+}
+
+::ng-deep .custom-mat-menu{
+  &.mat-mdc-menu-panel.mat-mdc-menu-panel {
+      min-width: 30em !important;
+      max-width: 50em !important;
+      padding: 30px !important;
+      background-color: white !important;
+      color: black !important;
+  }
+}

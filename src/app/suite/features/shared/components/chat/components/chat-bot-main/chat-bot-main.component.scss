@@ -1,0 +1,26 @@
+.empty-chat-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  height: 67vh;
+
+  .chat-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .image-pane {
+      width: 120px;
+      height: 90px;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-chat {
+      font-weight: 500;
+      font-size: 14px;
+      color: black;
+    }
+  }
+}

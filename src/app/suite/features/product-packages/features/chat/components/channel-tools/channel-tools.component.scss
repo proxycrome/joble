@@ -1,0 +1,93 @@
+.container {
+  background: #ffffff;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  // padding: 10px;
+  background-color: white;
+  justify-content: space-between;
+  max-width: 100%;
+}
+
+.page-title {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  margin-right: 0.5rem;
+  max-width: 100%;
+
+  &.zt-t-truncate {
+    height: 20px;
+    white-space: nowrap;
+  }
+}
+
+.page-title-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-self: center;
+  width: 90%;
+}
+
+.cancel-icon-btn {
+  background: #fcfcfc;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+  border: 1px solid transparent;
+  text-align: center;
+  background: #fcfcfc;
+  box-shadow: 0px 1px 10px 0px #07c0ea24;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.tool-tabs {
+  display: flex;
+  justify-content: flex-start;
+  padding: 3px;
+}
+
+.tool-tab {
+  border-right: 1px solid #a1a1a1;
+  color: #303030;
+  font-family: 'Rubik';
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  padding-right: 20px;
+  display: flex;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.tool-icon {
+  height: 17px;
+  width: 17px;
+}
+
+.last-tab {
+  border: none;
+}
+
+.tool-divider {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+.tab-panel {
+  min-height: 28em;
+}

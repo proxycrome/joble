@@ -1,0 +1,44 @@
+<div class="table-filters-wrap zt-d-flex zt-gap-20 justify-content-between flex-wrap">
+
+    <div>Filter by:</div>
+
+    <select name="entries" id="entries" 
+    [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '100px'}">
+        <option value="all" disabled>View Type</option>
+        <option value="all" selected>By Projects</option>
+        <option value="all">By Sprints</option>
+    </select>
+
+    <select name="entries" id="entries" 
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '100px'}">
+        <option value="all" disabled>Todo Status</option>
+        <option value="all" selected>All Todos</option>
+        <option value="all">In Progress</option>
+        <option value="all">Completed</option>
+        <option value="all">Overdue</option>
+    </select>
+
+    <div class="select zt-p-relative">
+        <span *ngIf="!startingDate" class="date-label zt-p-absolute">Starting Date </span>
+        <span *ngIf="startingDate">SD:</span>
+        <input name="entries" id="entries" type="date" placeholder="Start Date" 
+            (change)="startingDate = $event"
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '110px'}"/>
+    </div>
+
+
+    <div class="select zt-p-relative">
+        <span *ngIf="!overDate" class="date-label zt-p-absolute">Overdue Date </span>
+        <span *ngIf="overDate">ODD:</span>
+        <input name="entries" id="entries" type="date" placeholder="OverdueDate" 
+            (change)="overDate = $event"
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '110px'}"/>
+    </div>
+
+    <select name="entries" id="entries" 
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '120px'}">
+        <option value="all" disabled>Assigned To</option>
+        <option value="all" selected>All Member</option>
+    </select>
+
+</div>

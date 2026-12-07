@@ -1,0 +1,116 @@
+//
+
+.make-blue {
+    color: var(--blue);
+}
+
+.mark {
+    :hover {
+        text-decoration: underline;
+    }
+}
+
+.notification-dialog-wrap {
+    color: black;
+    background-color: #FAFAFC;
+    width: 30em;
+    border-radius: 12px;
+    box-shadow: 0 0 10px -1px #ddd;
+}
+
+.notif-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 12px 12px 0 0;
+    box-shadow: -6.67px 6.67px 66.67px 0px #00000014;
+    width: 100%;
+}
+
+.notif-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+
+    .notif {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        padding: 10px;
+        background-color: #daf7fe7a;
+    }
+}
+
+.read-all{
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover{
+        text-decoration: underline;
+        color: #aad9ff;
+    }
+}
+
+.notif-body{
+    margin-top: 10px; 
+    max-height: 60vh; 
+    overflow: auto;
+    padding: 20px;
+}
+
+::ng-deep .mat-mdc-menu-panel.mat-mdc-menu-panel {
+    max-width: 100% !important;
+    border-radius: 20px;
+}
+
+.today-marker,
+.other-days-marker {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100px;
+    align-items: center;
+
+    .marker {
+        background-color: #bc48d9;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px 20px;
+        border-radius: 50px;
+
+        &.make-orange {
+            background-color: #f79521;
+        }
+    }
+    .line {
+        background-color: #bc48d9;
+        height: 30px;
+        width: 1.5px;
+
+        &.make-orange {
+            background-color: #f79521;
+        }
+    }
+}
+
+.other-days-marker {
+    .marker,
+    .line {
+        background-color: #f79521;
+    }
+}
+
+.view-all {
+    &:active,
+    &:focus,
+    &:focus-visible {
+        border: none;
+    }
+}

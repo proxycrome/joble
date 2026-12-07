@@ -1,0 +1,240 @@
+$app-blue: #0085ff;
+$grey-light: #ebebf0;
+$grey-dark: #8f90a6;
+$dark: #40454a;
+
+.roles-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 7em);
+  width: 100%;
+  overflow: hidden;
+
+  .panel-header {
+    align-items: center;
+    border-bottom: 1px solid #e0e9f4;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem;
+    width: 100%;
+    height: 4.5em;
+
+    .avatar-container {
+      margin-right: 0.35rem;
+    }
+
+    .title-container {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .title-pane {
+      display: flex;
+      flex-direction: column;
+
+      .title {
+        font-weight: 500;
+        font-size: 1rem;
+        margin-bottom: 0rem;
+        max-width: 100%;
+      }
+
+      .subtitle {
+        color: $dark;
+        font-size: 0.75rem;
+        font-weight: 400;
+        height: 20px;
+        line-clamp: 1;
+        margin-bottom: 0;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        -webkit-line-clamp: 1;
+        display: -webkit-box;
+        display: -moz-box;
+      }
+    }
+
+    .back-btn {
+      padding: 0rem 0.5rem 0rem 0rem !important;
+    }
+
+    .cta-pane {
+      gap: 10px;
+
+      .zt-btn {
+        border-radius: 60px;
+        padding: 8px 16px;
+        font-size: 12px;
+
+        &.zt-btn-primary {
+          transition: all ease-in 200ms;
+        }
+
+        &.zt-btn-primary:hover {
+          background-color: #0db7dd;
+        }
+
+        &.zt-btn-primary:active {
+          background-color: #0297b8;
+        }
+
+        &.zt-btn-primary:focus {
+          background-color: #1ac3e9;
+        }
+      }
+    }
+  }
+
+  .panel-body {
+    flex: 1 1;
+    padding: 0.65rem 0.35rem 0.35rem 0.35rem;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow: auto;
+
+    .access-btn {
+      font-size: 0.75rem;
+    }
+
+    .search-pane {
+      margin-bottom: 0.75rem;
+
+      .searchbox-wrap {
+        border-radius: 10px !important;
+        .search-input {
+          width: 100% !important;
+          input {
+            width: 86% !important;
+            max-width: 86% !important;
+            padding-left: 0 !important;
+            padding-right: 0.3rem !important;
+          }
+        }
+      }
+    }
+
+    .title-text {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #40454a;
+    }
+
+    .empty-chat-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      height: 50vh;
+    }
+
+    .menu {
+      gap: 5px;
+      padding: 0 0.75rem;
+      .menu-header {
+        gap: 0.5rem;
+      }
+    }
+
+    .group-action-pane {
+      gap: 5px;
+      padding: 0 0.75rem;
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 0;
+
+      .title {
+        margin-bottom: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .zt-btn {
+        padding: 5px 10px;
+        border: 1px solid #0297b8;
+        font-size: 0.75rem;
+      }
+    }
+
+    .member-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: auto;
+      // gap: 0.5rem;
+
+      li:not(:last-child) {
+        border-bottom: 1px solid $grey-light;
+        width: 100%;
+      }
+    }
+  }
+  .panel-footer {
+    width: 100%;
+    padding: 0.75rem 1.05rem;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e0e3e6;
+
+    .zt-btn-sm {
+      padding: 8px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .zt-pl-0 {
+    padding-left: 0 !important;
+  }
+
+  .zt-t-truncate {
+    height: auto;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .zt-btn {
+    img {
+      vertical-align: middle;
+    }
+  }
+
+  .zt-btn-chat-cta {
+    margin-right: 0.45rem;
+    padding: 0px;
+    transition: all ease-in-out 0.3s;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    img {
+      height: 24px;
+      max-width: 24px;
+      transform: scale(0.8);
+    }
+  }
+
+  .zt-btn-chat-cta:hover {
+    background-color: #d8dcfd78;
+  }
+
+  .zt-close-btn {
+    align-items: center;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 0px;
+  }
+
+  .btn-transparent {
+    background-color: transparent !important;
+  }
+}

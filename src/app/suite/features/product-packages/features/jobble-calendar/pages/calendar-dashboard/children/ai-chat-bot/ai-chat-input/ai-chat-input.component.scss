@@ -1,0 +1,55 @@
+::ng-deep{
+    .input-wrapper{
+        position: relative;
+    
+        .input{
+            border-radius: 20px;
+            border: 1px solid #80C5FE;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 300;
+            padding: 20px 60px 20px 20px;
+            box-sizing: border-box;
+        }
+
+        .send-icon{
+            position: absolute;
+            right: 19px;
+            top: 9px;
+            height: 40px;
+            width: 40px;
+        }
+    }
+}
+
+.type-pane {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+  
+    .is-typing,
+    .typing-user {
+      font-size: 0.75rem !important;
+    }
+  
+    .typing-user {
+      max-width: 100%;
+      height: inherit;
+  
+      .zt-t-truncate {
+        height: inherit;
+        white-space: no-wrap;
+      }
+    }
+  }
+
+  .selected-team-members {
+    .selected-team-member {
+      margin-right: -.5rem;
+    }
+    
+    .team-count{
+      font-size: 10px;
+    }
+  }

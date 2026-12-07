@@ -1,0 +1,19 @@
+<div class="time-stat-card-one-wrap zt-w-200 zt-box-shadow-4 zt-p-1" [ngClass]="cardColor ? cardColor: ''">
+    <div class="layer-one zt-d-flex justify-content-between align-items-center">
+        <span class="zt-t-uppercase zt-fs-13 zt-fw-400">{{cardTitle}}</span>
+        <img [src]="iconBaseUrl + cardIcon" alt="" class="zt-w-18 zt-h-18">
+    </div>
+
+    <div class="layer-two time-card" *ngIf="cardType == 'time-card'">
+        <span class="zt-fs-20 zt-fw-500">{{cardTimeHrs | discardDecimal | doubledigit }}</span>
+        <span class="zt-fs-12">hrs</span>
+        <span class="zt-fs-20 zt-fw-500">{{convert(cardTimeMins) | preserveDecimal | date: 'mm':'1.2-2'}}</span>
+        <span class="zt-fs-12">mins</span>
+    </div>
+    <div class="layer-two amount-card" *ngIf="cardType == 'amount-card'">
+        <span class="zt-fs-20 zt-fw-500"><span class="zt-fs-14">$</span>{{(cardAmount | number: '1.2-2') || 0}}</span>
+    </div>
+    <div class="layer-two todo-card" *ngIf="cardType == 'todo-card'">
+        <span class="zt-fs-20 zt-fw-500">{{cardTodoCount || 0}}</span>
+    </div>
+</div>

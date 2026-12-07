@@ -1,0 +1,31 @@
+<ng-container *ngIf="callData && isMinimised">
+  <div class="call-minimised-card">
+    <div class="avatar-wrapper">
+      <ng-container *ngIf="teamMembers$ | async as teamMembers">
+        <ng-container *ngFor="let member of teamMembers.slice(0, 1)">
+          <app-avatar
+            [user]="member"
+            [size]="35"
+            [filled]="true"
+            [showStatus]="false"
+          ></app-avatar>
+        </ng-container>
+
+        <span class="member-count" *ngIf="teamMembers.length - 1 > 0">
+          +{{ teamMembers.length - 1 }}
+        </span>
+      </ng-container>
+      <button class="zt-btn mic-btn" type="button" (click)="toggleMic()">
+        <img [src]="iconAssets + 'microphone-white.svg'" alt="" />
+      </button>
+    </div>
+
+    <button class="zt-btn end-call-btn" type="button" (click)="hangUp()">
+      <img [src]="iconAssets + 'call-light-180.svg'" alt="" />
+    </button>
+
+    <button class="zt-btn maximize-call-btn" type="button" (click)="restore()">
+      <img [src]="iconAssets + 'maximize-grey.svg'" alt="" />
+    </button>
+  </div>
+</ng-container>

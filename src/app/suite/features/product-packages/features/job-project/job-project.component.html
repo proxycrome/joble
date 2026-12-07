@@ -1,0 +1,37 @@
+<div class="job-project-wrap" (mousemove)="getMousePosition($event)">
+    <product-package-layout>
+        <!-- <rosen-onboarding-button title="ONBOARDING"></rosen-onboarding-button> -->
+        <!-- <div sidebar>
+            <sidebar></sidebar>
+        </div> -->
+        <div sidebar-v2>
+            <sidebar-v2></sidebar-v2>
+        </div>
+        <div submenu>
+            <submenu></submenu>
+        </div>
+        <div main-area [ngStyle]="{'width': widthStyle, 'height': '100vh'}" class="zt-of-y-auto">
+            <router-outlet></router-outlet>
+        </div>
+        <div right-submenu [ngStyle]="{'width': rightBar, 'height': '100vh'}" class="zt-of-y-auto"></div>
+        <div right-sidebar *ngIf="isShowRightBar">
+            <right-sidebar></right-sidebar>
+        </div>
+        <div right-sidebar *ngIf="!isShowRightBar && showToggle">
+            <div class="right_bar-button" (click)="toggle()" (mouseenter)="changeImageUrl()" 
+            (mouseleave)="resetImageUrl()">
+                <img
+                  class="zt-h-20 zt-w-30 zt-w-auto cursor-pointer zt-txn-05"
+                  [src]="iconBaseUrl + toggleIconUrl"
+                  alt=""
+                />
+            </div>
+        </div>
+        <div drawer>
+            <todo-details-page [openAside]="openAside"></todo-details-page>
+        </div>
+        <!-- <div drawer>
+            <app-todo-details></app-todo-details>
+          </div> -->
+    </product-package-layout>
+</div>

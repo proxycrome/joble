@@ -1,0 +1,125 @@
+
+
+.external-meeting-card-wrap {
+    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.05), 0px 1.5px 7.5px rgba(0, 140, 254, 0.1);
+    // max-width: 260px;
+    min-width: 18em;
+    padding: 20px;
+    border-radius: 9px;
+
+    &.activate {
+        border: 1px solid var(--blue);
+    }
+
+    .user-selection {
+        .radio-btn {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            color: var(--white);
+            transition: .3s ease-in-out all;
+            background-color: var(--white);
+            border: 2px solid #52555A;
+
+            i {
+                font-size: 12px;
+            }
+            
+            &.selected {
+                background-color: var(--blue);
+                border-color: var(--blue);
+            }
+        }
+    }
+
+    .One-on-One {
+        color: #F79521;
+    }
+
+    .Group {
+        color: #0E8D45;
+    }
+
+    .Round-Robin {
+        color: #BC48D9;
+    }
+
+    .details {
+        display: grid;
+        gap: 6px;
+        margin: 6px 0;
+    }
+
+    .stat {
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        color: #515151;
+    }
+
+    .activate {
+        color: var(--blue);
+    }
+
+    .lock{
+        pointer-events: none;
+    }
+
+    .copy-btn {
+        color: #A1A1A1;
+        border: 1px solid #A1A1A1;
+        
+        &.activate {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+    }
+
+    .off-on {
+        color: white;
+        border: 1px solid #A1A1A1;
+        background-color: #A1A1A1;
+        
+        &.activate {
+            border-color: var(--blue);
+            background-color: var(--blue);
+        }
+    }
+
+    .copy-btn, .off-on {
+        padding: 10px 20px;
+        border-radius: 7px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+}
+
+::ng-deep .edit{
+    &.mat-mdc-menu-item {
+        min-height: 30px !important;
+    }
+    .mdc-list-item__primary-text {
+        font-size: 12px !important;
+    }
+}
+
+::ng-deep .del{
+    &.mat-mdc-menu-item {
+        min-height: 30px !important;
+    }
+    .mdc-list-item__primary-text {
+        color: crimson !important; 
+        font-size: 12px !important;
+    }
+}
+
+
+.overflow-x-ellipsis {
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+  }

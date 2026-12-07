@@ -1,0 +1,96 @@
+.reaction-pane {
+  position: relative;
+}
+
+.reactions-container {
+  background: #daf7fe;
+  border: 1px solid #b4effd;
+  border-radius: 50px;
+  gap: 5px;
+  align-items: center;
+  padding: 2px 8px;
+  height: 1.5rem;
+  display: flex;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  justify-content: space-between;
+  color: #06a3c7;
+  font-size: 0.75rem;
+
+  .reaction-emoji {
+    font-size: 0.8rem;
+  }
+
+  &.reacted {
+    background-color: #9aebff;
+  }
+}
+
+.reaction-count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease-out;
+}
+
+.reaction-dialog-trigger {
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.reaction-dialog-menu {
+  max-height: 100%;
+  min-height: 5em;
+  background-color: #ffffff;
+}
+
+::ng-deep .reaction-dialog-menu {
+  border: 1px solid #80c5fe;
+
+  .mat-mdc-menu-content {
+    padding: 0 !important;
+    background-color: #ffffff;
+    max-width: 210px;
+
+    .usernames-pane {
+      strong {
+        word-break: break-word;
+      }
+    }
+  }
+}
+
+.users-reaction-container {
+  min-width: 15em;
+  padding: 1rem;
+  text-align: center;
+  color: #000000;
+  font-size: 0.85rem;
+
+  .reaction-pane {
+    font-size: 3.5rem;
+    width: 8rem;
+    height: 5rem;
+    padding: 1rem;
+    background-color: #000000;
+    border-radius: 10px;
+    display: inline-block;
+    position: relative;
+
+    span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}

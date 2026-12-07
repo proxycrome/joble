@@ -1,0 +1,96 @@
+<div class="chat-feed">
+  <div class="chat-feed-main">
+    <app-chat-top-menubar></app-chat-top-menubar>
+    <div class="chat-feed-content" [ngClass]="{'zt-feed-scroll': isScrollable}" (mousemove)="checkScrollable($event)">
+      <h5 class="title">Ai Assistance & Activities</h5>
+      <app-chat-ai-feed></app-chat-ai-feed>
+      <!-- TODO: Favorite contacts -->
+      <!-- <h5 class="title">Pinned/ Favorite Contacts</h5>
+      <app-favorite-contact-feed></app-favorite-contact-feed> -->
+      <!-- TODO: Activity -->
+      <!-- <app-chat-item-activity></app-chat-item-activity> -->
+
+      <!-- Search -->
+      <app-chat-searchbar></app-chat-searchbar>
+      <!-- Search -->
+
+      <!-- Direct Message Feed -->
+      <div class="collapse" #directMessageCollapse>
+        <div
+          class="zt-d-flex align-items-center justify-content-between feed-tab"
+        >
+          <h5 class="title">Messages</h5>
+
+          <div class="zt-d-flex align-items-center feed-tab-action">
+            <button class="zt-btn zt-btn-circle" (click)="onContacts()">
+              <img [src]="iconAssets + 'add-dark.svg'" alt="" />
+            </button>
+            <button
+              class="zt-btn zt-btn-circle toggle-collapse"
+              (click)="toggleCollapse(directMessageCollapse)"
+            >
+              <img [src]="iconAssets + 'arrow-down-grey.svg'" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="collapse-body">
+          <app-chat-feed-direct-messages></app-chat-feed-direct-messages>
+        </div>
+      </div>
+
+      <!-- Circle Feed -->
+      <div class="collapse" #circleCollapse>
+        <div
+          class="zt-d-flex align-items-center justify-content-between feed-tab"
+        >
+          <h5 class="title">Circles</h5>
+
+          <div class="zt-d-flex align-items-center feed-tab-action">
+            <button class="zt-btn zt-btn-circle" (click)="onCreateCircle()">
+              <img [src]="iconAssets + 'add-dark.svg'" alt="" />
+            </button>
+            <button
+              class="zt-btn zt-btn-circle toggle-collapse"
+              (click)="toggleCollapse(circleCollapse)"
+            >
+              <img [src]="iconAssets + 'arrow-down-grey.svg'" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="collapse-body">
+          <app-chat-feed-circles></app-chat-feed-circles>
+        </div>
+      </div>
+
+      <!-- Scheduled Message Feed -->
+      <div class="collapse" #scheduleCollapse>
+        <div
+          class="zt-d-flex align-items-center justify-content-between feed-tab"
+        >
+          <h5 class="title">Schedule Messages</h5>
+
+          <div class="zt-d-flex align-items-center feed-tab-action">
+            <button class="zt-btn zt-btn-circle" (click)="onScheduleMessage()">
+              <img [src]="iconAssets + 'add-dark.svg'" alt="" />
+            </button>
+            <button
+              class="zt-btn zt-btn-circle toggle-collapse"
+              (click)="toggleCollapse(scheduleCollapse)"
+            >
+              <img [src]="iconAssets + 'arrow-down-grey.svg'" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="collapse-body">
+          <app-chat-feed-scheduled-messages></app-chat-feed-scheduled-messages>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="chat-feed-invite">
+    <app-invite-external-button></app-invite-external-button>
+  </div> -->
+</div>

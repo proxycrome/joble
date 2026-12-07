@@ -1,0 +1,7 @@
+<div class="event-card">
+  <p class="subtitle">
+    {{ event.start | date : 'shortTime' }} -
+    {{ event.end | date : 'shortTime' }}
+  </p>
+  <p class="title">{{ event.title }}</p>
+</div>

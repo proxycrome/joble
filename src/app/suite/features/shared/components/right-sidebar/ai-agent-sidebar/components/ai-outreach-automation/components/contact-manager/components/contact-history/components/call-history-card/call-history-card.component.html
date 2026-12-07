@@ -1,0 +1,82 @@
+<div class="call-card">
+  <div class="call-card-body zt-d-flex flex-column zt-gap-10">
+    <div class="title">{{ timestamp | timeFromNow }}</div>
+    <ng-container *ngFor="let call of calls">
+      <div class="card-content zt-d-flex zt-gap-5 align-items-center">
+        <div class="zt-d-flex align-items-center">
+          <ng-container
+            [ngTemplateOutlet]="iconTemplate"
+            [ngTemplateOutletContext]="{
+              direction: call.Direction,
+              status: call.Status
+            }"
+          ></ng-container>
+        </div>
+        <div class="zt-d-flex flex-column">
+          <p class="subtitle">{{ call.StartTime | date : 'hh:mm a' }}</p>
+          <p class="title">
+            <ng-container
+              [ngTemplateOutlet]="directionTemplate"
+              [ngTemplateOutletContext]="{ direction: call.Direction }"
+            ></ng-container>
+            call/<app-call-duration [call]="call"></app-call-duration>
+          </p>
+        </div>
+      </div>
+    </ng-container>
+    <!-- <div class="card-content zt-d-flex zt-gap-5 align-items-center">
+      <div class="zt-d-flex align-items-center">
+        
+      </div>
+      <div class="zt-d-flex flex-column">
+        <p class="subtitle">{{ '2025-07-10T13:39' | date : 'hh:mm a' }}</p>
+        <p class="title">Outgoing call/0 mins 20 secs</p>
+      </div>
+    </div> -->
+
+    <!-- <div class="card-content zt-d-flex zt-gap-5 align-items-center">
+      <div class="zt-d-flex align-items-center">
+        
+      </div>
+      <div class="zt-d-flex flex-column">
+        <p class="subtitle">{{ '2025-07-10T13:39' | date : 'hh:mm a' }}</p>
+        <p class="title">Outgoing call/0 mins 20 secs</p>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #directionTemplate let-direction="direction">
+  <ng-container [ngSwitch]="direction">
+    <ng-container *ngSwitchCase="CallDirection.Inbound">
+      <span>Incoming</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="CallDirection.Outbound">
+      <span>Outgoing</span>
+    </ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #iconTemplate let-direction="direction" let-status="status">
+  <ng-container *ngIf="status === CallStatus.NoAnswer">
+    <app-svg-icon [icon]="'call-incoming'" [color]="'#FF4242'"></app-svg-icon>
+  </ng-container>
+
+  <ng-container
+    *ngIf="
+      direction === CallDirection.Inbound && status !== CallStatus.NoAnswer
+    "
+  >
+    <app-svg-icon [icon]="'call-incoming'" [color]="'#F9A44B'"></app-svg-icon>
+  </ng-container>
+
+  <ng-container
+    *ngIf="
+      direction === CallDirection.Outbound && status !== CallStatus.NoAnswer
+    "
+  >
+    <app-svg-icon [icon]="'call-outgoing'" [color]="'#5B9FFE'"></app-svg-icon>
+  </ng-container>
+</ng-template>
+<!-- Templates -->

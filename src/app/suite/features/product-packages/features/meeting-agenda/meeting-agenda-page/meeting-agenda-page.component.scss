@@ -1,0 +1,144 @@
+.external-meeting-dashboard-wrap {
+  // margin-left: 64px;
+  .tabs {
+    column-gap: 24px;
+
+    .tab {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 70px;
+      text-align: center;
+      padding-bottom: 6px;
+      letter-spacing: normal;
+      padding: 10px 10px 7px;
+
+      &:hover {
+        background: rgb(102 51 153 / 7%);
+      }
+
+      &.selected {
+        color: var(--purple);
+        border-bottom: 2px solid var(--purple);
+      }
+    }
+  }
+
+  .recent-meetings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media screen and (max-width: 1600px) {
+    .recent-meetings {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 1200px) {
+    .recent-meetings {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .sub-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 28px;
+  }
+
+  .label {
+    color: #07c0ea;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .agenda-header {
+    display: flex;
+    border-bottom: 1px solid #eaecf0;
+    padding: 24px;
+    margin-bottom: 10px;
+
+    .header-content {
+      width: 50%;
+      display: flex;
+      align-items: center;
+
+      p {
+        margin-bottom: 0;
+      }
+    }
+
+    .header-buttons {
+      width: 50%;
+      display: flex;
+      align-items: center;
+
+      .action-button {
+        padding: 10px;
+        border-radius: 8px;
+        border: 0.5px solid #cacaca;
+        display: inline-flex;
+        cursor: pointer;
+
+        img {
+          height: 24px;
+          width: 24px;
+        }
+
+        &.primary {
+          background: #07c0ea;
+          color: #ffffff;
+          border-color: #07c0ea;
+        }
+      }
+    }
+  }
+
+  .no-agenda {
+    margin-top: 40px;
+    text-align: center;
+
+    p {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 0px;
+    }
+  }
+}
+
+.preview-agenda {
+  // transform: scale(0.5);
+  object-fit: contain;
+  max-height: 200px;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+  }
+
+  .external-meeting-dashboard-wrap {
+    margin-left: 0px !important;
+  }
+}
+
+.ai_character {
+  display: inline-flex;
+  width: 58px;
+  height: 58px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 52.2px;
+  border: 3.277px solid #07c0ea;
+  background: #f4c790;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}

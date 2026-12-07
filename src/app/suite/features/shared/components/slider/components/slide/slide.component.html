@@ -1,0 +1,8 @@
+<ng-template #slideTemplate>
+  <li>
+    <ng-content></ng-content>
+    <ng-container *ngIf="template">
+      <ng-container *[ngTemplateOutlet]="template"></ng-container>
+    </ng-container>
+  </li>
+</ng-template>

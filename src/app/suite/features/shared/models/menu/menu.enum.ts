@@ -1,0 +1,5 @@
+export enum menuConstants {
+    PKG_SIDEBAR_FULL_WIDTH_PX = 240,
+    PKG_SIDEBAR_COLLAPSED_WIDTH_PX = 70,
+    PKG_SUBMENU_TRAY_WIDTH_PX = 300,
+}

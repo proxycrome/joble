@@ -1,0 +1,132 @@
+<div id="schedule-page">
+  <div calendarTitle class="zt-d-flex flex-wrap align-items-start">
+    <button class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+      (click)="goBack()">
+      <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+    </button>
+    <div class="zt-d-flex flex-column zt-pl-1">
+      <h1 class="zt-fs-28 flex-1 team-member-name">
+        {{ userName | titlecase }} Schedule
+      </h1>
+    </div>
+  </div>
+
+  <div class="dates">
+    <div class="date">
+      <div *ngFor="let date of weekArray" style="height: 100%; width: 13%;">
+        <div style="text-align: center;">
+          <div class="day">{{date.day | uppercase}}</div>
+        </div>
+
+        <div class="days">
+          <div [ngClass]="{'day-card': true, 'selected': num.s}" *ngFor="let num of date.time">
+            <div style="padding-bottom: 10px;">{{num.t | timeFilter}}</div>
+            <div [ngClass]="{'crd': true, 'work': crd.ScheduleName == 'Work', 'emer': crd.ScheduleName == 'Emergency'}"
+              *ngFor="let crd of num.data" (click)="event = crd" [matMenuTriggerFor]="meetingMenu">
+              <span class="dot"></span>
+              <span>{{crd.ScheduleName}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-menu class="meeting-event-menu-options creating-meeting-menu-options" #meetingMenu="matMenu"
+      [hasBackdrop]="true">
+      <div (click)="$event.stopPropagation()" class="zt-d-flex flex-column" *ngIf="event">
+        <div class="zt-d-flex zt-mb-033 justify-content-between align-items-center zt-mb-1 zt-pb-05">
+          <span class="event-title">{{ event?.ScheduleName }}</span>
+          <button type="button" class="close-btn" (click)="trigger()">
+            <img height="24" width="24" src="{{ iconBaseUrl }}x-close.svg" alt="more actions" />
+          </button>
+        </div>
+        <div *ngIf="event as schedule" class="zt-d-flex flex-column w-full">
+          <span class="zt-d-flex align-items-center zt-mb-1">
+            <img ngSrc="{{ iconBaseUrl }}calendar-2.svg" class="zt-mr-05 key-icon" width="18" height="18" alt="time" />
+            <span class="value">{{ schedule?.Day }} </span>
+          </span>
+          <span class="zt-d-flex align-items-center zt-mb-1">
+            <span><b> Available </b></span>:
+            <span class="value">{{ schedule?.Available ? "Yes" : "No" }}
+            </span>
+          </span>
+          <span class="zt-d-flex align-items-center zt-mb-1">
+            <span><b> Public Schedule </b></span>:
+            <span class="value">{{ schedule?.ScheduleIsPublic }}
+            </span>
+          </span>
+          <span class="zt-d-flex align-items-center zt-mb-1">
+            <span><b> Visible to Team Mates </b></span>:
+            <span class="value">{{ schedule?.TeamMatesCanSee ? "Yes" : "No" }}
+            </span>
+          </span>
+          <span class="zt-d-flex align-items-center zt-mb-1">
+            <img ngSrc="{{ iconBaseUrl }}timer.svg" class="zt-mr-05 key-icon" width="18" height="18" alt="time" />
+            <span class="zt-d-flex align-items-center">
+              {{ schedule?.StartTime | date : "mediumTime"}}
+              &dash;
+              {{ schedule?.EndTime | date : "mediumTime" }}
+            </span>
+          </span>
+        </div>
+        <div class="w-full">
+          <div class="zt-d-flex justify-content-end align-items-center">
+            <button type="button" class="footer-btn cancel" (click)="trigger()">Okay</button>
+            <!-- <button type="submit" class="footer-btn" (click)="gotoedit(event?.ScheduleName)">Edit</button> -->
+          </div>
+        </div>
+      </div>
+    </mat-menu>
+  </div>
+</div>
+
+<!-- <div class="calendar-container zt-mt-3" *ngIf="schedule$ | async as events">
+  <app-calendar-view
+    [eventsData]="events"
+    [view]="view"
+    (currentDateEmitter)="setDate($event)"
+  >
+    <div calendarTitle class="zt-d-flex flex-wrap align-items-start">
+      <button
+        class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+        (click)="goBack()"
+      >
+        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+      </button>
+      <div class="zt-d-flex flex-column zt-pl-1">
+        <h1 class="zt-fs-28 flex-1 team-member-name">
+          {{ userName | titlecase }} Schedule
+        </h1>
+      </div>
+    </div>
+    <ng-template calendarViewCustomCellTemplate let-context>
+      <ng-container *ngIf="context?.day as day">
+        <div class="cal-cell-top">
+          <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{
+            day.badgeTotal
+          }}</span>
+          <span class="cal-day-number">{{
+            day.date | calendarDate : "monthViewDayNumber" : locale
+          }}</span>
+        </div>
+        <ng-container *ngFor="let item of day.events">
+          <ng-container *ngIf="item as event">
+            <p
+              #meetingMenuTrigger="matMenuTrigger"
+              [matMenuTriggerFor]="meetingMenu"
+              style="margin: 5px"
+            >
+              {{ event.title | titlecase }} -
+              {{ event?.meta?.Day | titlecase }}
+              <small>
+                {{ event?.meta?.StartTime | date : "HH:MM:SS" }} to
+                {{ event?.meta?.EndTime | date : "HH:MM:SS" }}
+              </small>
+            </p>
+
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-template>
+  </app-calendar-view>
+</div> -->

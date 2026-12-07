@@ -1,0 +1,59 @@
+<ng-container *ngIf="!pageLoading">
+    <app-layout style="position: absolute; z-index: -1;"></app-layout>
+
+    <div class="cover">
+        <ng-container *ngIf="step == 1">
+            <div class="booking-body">
+                <div style="padding: 20px;">
+                    <div class="zt-d-flex">
+                        <div class="title">{{currentBooking.MeetingName}}</div>
+                    </div>
+                
+                    <div class="grid">
+                        <div class="sub-txt"><b>DATE: </b> {{booking.SelectedDateAndTime | date : 'fullDate'}}</div>
+                        <div class="sub-txt"><b>DURATION: </b> {{booking.DurationInMinutes}} Mins</div>
+                        <div class="sub-txt"><b>TIME: </b> {{booking.SelectedDateAndTime | date : 'shortTime'}}</div>
+                        <div class="sub-txt"><b>LOCATION: </b> {{booking.Location}}</div>
+                    </div>
+                
+                    <div class="txt">Canceling Details</div>
+                
+                    <div class="form">
+                        <div>
+                            <div class="label">Reason for Cancelling</div>
+                            <mat-form-field class="custom-form-outline" appearance="outline">
+                                <textarea rows="4  " matInput placeholder="Enter Reason" [formControl]="reason" [value]="reason"></textarea>
+                            </mat-form-field>
+                        </div>
+                
+                        <div class="zt-pt-2 zt-mt-1 zt-d-flex" style="justify-content: flex-end;">
+                            <div>
+                                <button mat-flat-button color="primary" class="mat-submit-btn" [disabled]="reason.invalid || saveLoading"  (click)="onSubmit()">
+                                  <span *ngIf="!saveLoading">Update Meeting</span>
+                                  <mat-progress-spinner *ngIf="saveLoading" diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="step ==2">
+            <div class="booking-body question">
+                <div class="title">Meeting Cancelled</div>
+            
+                <div class="txt">{{currentBooking.MeetingName}}</div>
+            
+                <div class="sub-txt strike"><b>DATE: </b> {{booking.SelectedDateAndTime | date : 'fullDate'}}</div>
+                <div class="sub-txt strike"><b>TIME: </b>  {{booking.SelectedDateAndTime | date : 'shortTime'}}</div>
+                <div class="sub-txt strike"><b>DURATION: </b> {{booking.DurationInMinutes}} Mins</div>
+                <div class="sub-txt strike"><b>LOCATION: </b> {{booking.Location}}</div>
+                <div class="sub-txt strike"><b>TIMEZONE: </b> {{booking.TimeZone}}</div>
+                <div class="sub-txt strike"><b>ATTENDEES: </b> {{booking.GuestEmails}}</div>
+
+                <div class="txt" style="text-align: center;">Meeting details have been sent to your email</div>
+            </div> 
+        </ng-container>
+    </div>
+</ng-container>

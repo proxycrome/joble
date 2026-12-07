@@ -1,0 +1,22 @@
+<ng-container
+  *ngIf="headerPosition === 'before'"
+  [ngTemplateOutlet]="collapseHeaderTemplate"
+></ng-container>
+<div class="collapse-body" [@collapse]="!isCollapsed">
+  <ng-content select="[collapse-body]"></ng-content>
+</div>
+<ng-container
+  *ngIf="headerPosition === 'after'"
+  [ngTemplateOutlet]="collapseHeaderTemplate"
+></ng-container>
+
+<ng-template #collapseHeaderTemplate>
+  <button
+    class="collapse-toggle"
+    [attr.ariaExpanded]="!isCollapsed"
+    type="button"
+    (click)="toggle($event)"
+  >
+    <ng-content select="[collapse-header]"></ng-content>
+  </button>
+</ng-template>

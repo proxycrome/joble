@@ -1,0 +1,61 @@
+<div class="menu-pane">
+  <p class="zt-text-muted label-text">Hi! What can I help you with?</p>
+
+  <div
+    class="zt-d-flex justify-content-between align-items-center menu"
+    [ngClass]="{ disabled: isStreaming }"
+  >
+    <div class="zt-w-per-50">
+      <ng-container *ngFor="let item of leftMenuItems">
+        <button
+          type="button"
+          class="zt-btn menu-btn"
+          (click)="select(item.title)"
+        >
+          <div class="zt-d-flex align-items-center zt-gap-5">
+            <span>
+              <span class="icon {{ item.icon.name }}">
+                <img [src]="imageUrl + item.icon.url" alt="" />
+              </span>
+            </span>
+            <span>{{ item.title }}</span>
+          </div>
+        </button>
+      </ng-container>
+    </div>
+
+    <!-- Recorder -->
+    <div class="mic-pane">
+      <button
+        class="zt-btn mic-btn"
+        [ngClass]="{
+          active: recordMode === RecordModes.Paused
+        }"
+        type="button"
+        (click)="action()"
+      >
+        <img [src]="iconBaseUrl + micIcon" alt="" />
+      </button>
+    </div>
+    <!-- Recorder -->
+
+    <div class="zt-w-per-50">
+      <ng-container *ngFor="let item of rightMenuItems">
+        <button
+          type="button"
+          class="zt-btn menu-btn"
+          (click)="select(item.title)"
+        >
+          <div class="zt-d-flex align-items-center zt-gap-5">
+            <span>
+              <span class="icon {{ item.icon.name }}">
+                <img [src]="imageUrl + item.icon.url" alt="" />
+              </span>
+            </span>
+            <span>{{ item.title }}</span>
+          </div>
+        </button>
+      </ng-container>
+    </div>
+  </div>
+</div>

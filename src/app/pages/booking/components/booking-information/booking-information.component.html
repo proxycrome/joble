@@ -1,0 +1,145 @@
+<div class="info-container">
+  <div class="info-card">
+    <header
+      [class.strike-through]="status === BookingInformationStatus.Cancelled"
+    >
+      <p class="title">Meeting {{ status }}</p>
+      <p class="title">{{ meeting?.MeetingName }}</p>
+
+      <div class="zt-row">
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-4 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div class="icon-pane">
+              <app-svg-icon [icon]="'calendar'" [size]="15"></app-svg-icon>
+            </div>
+
+            <span class="small">{{
+              selectedDate | dateFormat : 'dddd MMMM Do YYYY'
+            }}</span>
+          </div>
+        </div>
+
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-8 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div class="icon-pane">
+              <app-svg-icon
+                [icon]="'globe-timezone'"
+                [size]="15"
+              ></app-svg-icon>
+            </div>
+
+            <span class="small">{{ selectedTimezone }}</span>
+          </div>
+        </div>
+
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-4 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div class="icon-pane">
+              <app-svg-icon [icon]="'clock'" [size]="15"></app-svg-icon>
+            </div>
+
+            <span class="small">{{ selectedTime }} - {{ endTime }}</span>
+          </div>
+        </div>
+
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-8 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div>
+              <div class="icon-pane">
+                <app-svg-icon [icon]="'location'" [size]="15"></app-svg-icon>
+              </div>
+            </div>
+
+            <span class="small">{{ location }}</span>
+          </div>
+        </div>
+
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-4 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div class="icon-pane">
+              <app-svg-icon [icon]="'timer'" [size]="15"></app-svg-icon>
+            </div>
+
+            <span class="small">{{ meeting?.MeetingDuration }} mins</span>
+          </div>
+        </div>
+
+        <div class="zt-col-12 zt-col-md-5 zt-lg-col-8 mb-2">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div>
+              <div class="icon-pane">
+                <app-svg-icon [icon]="'people'" [size]="15"></app-svg-icon>
+              </div>
+            </div>
+
+            <span class="small">{{ guestEmails || 'No guest invited' }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mb-3">
+      <ng-container *ngIf="status !== BookingInformationStatus.Cancelled">
+        <div
+          class="zt-d-flex zt-flex-column zt-md-flex-row align-items-center zt-gap-10 mb-2 link-pane"
+        >
+          <p class="link-label">Meeting&nbsp;link</p>
+
+          <div
+            class="copy-control zt-d-flex align-items-center justify-content-between"
+          >
+            <p>{{ meeting?.MeetingLink }}</p>
+            <button
+              (click)="onCopy()"
+              [cdkCopyToClipboard]="meeting?.MeetingLink || ''"
+              class="zt-btn zt-btn-primary zt-d-flex align-items-center justify-content-center zt-gap-5"
+            >
+              <div>
+                <app-svg-icon [icon]="'copy'" [size]="20"></app-svg-icon>
+              </div>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </ng-container>
+
+      <p>Event details have been sent to your email</p>
+    </div>
+  </div>
+</div>
+
+<div class="promotion-card">
+  <div class="zt-row">
+    <div class="zt-col-12 zt-col-lg-8 zt-d-flex flex-column zt-gap-15">
+      <p class="title">
+        Now It's Your Turn - <span>Let Others Book You on Joble.</span>
+      </p>
+
+      <p>
+        Schedule your own meetings in minutes with
+        <a href="https://joble.app/" target="_blank">Joble</a> & stay ahead with
+        AI-driven suggestions during meetings, making every conversation more
+        productive.
+      </p>
+
+      <div>
+        <button
+          type="button"
+          class="zt-btn zt-btn-primary zt-d-flex align-items-center justify-content-center zt-gap-10"
+          (click)="getStarted()"
+        >
+          <span>Get started for free</span>
+          <app-svg-icon [icon]="'arrow-right'"></app-svg-icon>
+        </button>
+      </div>
+    </div>
+    <div class="zt-col-12 zt-col-lg-4">
+      <img
+        [src]="imageAssets + 'lock-investment.png'"
+        alt="Joble: Productivity tool"
+        width="300"
+        height="300"
+      />
+    </div>
+  </div>
+</div>

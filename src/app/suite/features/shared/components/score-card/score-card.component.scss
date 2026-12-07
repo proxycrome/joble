@@ -1,0 +1,128 @@
+.score_card {
+  display: flex;
+  // width: 275px;
+  // height: 78px;
+  border: 1px solid #F2F2F5;
+  border-radius: 12px;
+  padding: 10px;
+  // margin-right: 5px;
+
+  .score_card-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #FAFAFC;
+    border: none;
+    border-radius: 50%;
+    align-content: center;
+    margin-right: 10px;
+    text-align: center;
+
+    img {
+      width: 22px;
+      height: 22px;
+      // margin: 0 11.5px;
+    }
+  }
+
+  .score_card-text .score_card-title {
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    line-height: 22px;
+    color: #596780;
+  }
+
+  .score_card-figure .score_card-result {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: #555770;
+    margin-right: 3px;
+  }
+
+  .score_card-figure .score_card-gain {
+    width: 60px;
+    height: 25px;
+    // padding: 1px 2px 2px 2px;
+    padding: 4px, 8px, 4px, 8px;
+    border: none;
+    border-radius: 20px;
+    background-color: #E3FFF1;
+
+    font-size: 10px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    line-height: 10px;
+    
+    &.red{
+      color: #d44333;
+    }
+
+    &.green{
+      color: #27AA7B;
+    }
+
+    span {
+
+    }
+  }
+}
+
+@media (max-width: 1400px) {
+  .score_card {
+    // width: 300px;
+    // height: 78px;
+
+    padding: 10px;
+    // margin-right: 5px;
+
+    .score_card-icon {
+      width: 45px;
+      height: 45px;
+      margin-right: 8px;
+      text-align: center;
+
+      img {
+        width: 18px;
+        height: 18px;
+        // margin: 0 11.5px;
+      }
+    }
+
+    .score_card-text .score_card-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+    .score_card-figure .score_card-result {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 30px;
+      margin-right: 3px;
+    }
+
+    .score_card-figure .score_card-gain {
+      width: 60px;
+      height: 25px;
+      // padding: 1px 2px 2px 2px;
+      padding: 4px, 8px, 4px, 8px;
+      border: none;
+      border-radius: 20px;
+      background-color: #E3FFF1;
+
+      font-size: 10px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      line-height: 10px;
+      color: #27AA7B;
+
+      span {
+
+      }
+    }
+  }
+
+}

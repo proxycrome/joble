@@ -1,0 +1,49 @@
+<ng-container *ngIf="!isEdit">
+  <div
+    class="message-wrapper"
+    [ngStyle]="wrapperStyle"
+    *ngIf="!message?.isDeleted && !isCall"
+  >
+    <div
+      class="pin-container"
+      *ngIf="
+        message.isPinned && message.senderJobProUserId !== user?.jobProUserId
+      "
+    >
+      <app-pinned-message-log
+        [message]="message"
+        [chat]="chat!"
+        [style]="pinContainerStyle"
+      ></app-pinned-message-log>
+    </div>
+
+    <app-chat-message
+      [chat]="chat"
+      [message]="message"
+      [showAvatar]="showAvatar"
+      (emitParent)="openParentMessage($event)"
+      (emitReply)="replyMessage()"
+      (emitDelete)="deleteMessage()"
+      (emitEdit)="toggleEdit()"
+    ></app-chat-message>
+  </div>
+
+  <ng-container *ngIf="isCall">
+    <app-call-log [message]="message"></app-call-log>
+  </ng-container>
+
+  <div class="call-ended-container" *ngIf="message.isDeleted && !isCall">
+    <div class="call-ended-body">
+      <div class="call-ended-body-content">
+        <span class="call-ended-text">Message deleted by its author </span>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="isEdit">
+  <app-edit-message-card
+    [message]="message"
+    (close)="toggleEdit(true)"
+  ></app-edit-message-card>
+</ng-container>

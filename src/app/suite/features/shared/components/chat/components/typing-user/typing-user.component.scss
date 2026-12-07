@@ -1,0 +1,20 @@
+.type-pane {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+
+  .is-typing,
+  .typing-user {
+    font-size: 0.75rem !important;
+  }
+
+  .typing-user {
+    max-width: 100%;
+    height: inherit;
+
+    .zt-t-truncate {
+      height: inherit;
+      white-space: no-wrap;
+    }
+  }
+}

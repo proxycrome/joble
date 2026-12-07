@@ -1,0 +1,173 @@
+<div class="todo-dashboard-wrap">
+    <div class="top-bar">
+        <dashboard-topbar></dashboard-topbar>
+        <!-- <add-project-topbar></add-project-topbar> -->
+    </div>
+
+    <div class="dashboard-content">
+        <div class="zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-grid align-items-center justify-content-between zt-gap-18 zt-fw-200 zt-mt-3">
+
+                <div class="zt-d-flex align-items-center zt-gap-10 mt-6">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+    
+                    <div class="zt-fs-24 zt-t-nowrap fw-400">Create New Sprint</div>
+                </div>
+
+                <div class="card-container">
+                    <!-- <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end card">
+                        <div class="grid-container zt-d-flex justify-content-around">
+                            <div>
+                                <img class="zt-h-50 zt-w-50" src="assets/icons/AI_icon.png" alt="">
+                            </div>
+                            <div>
+                                <p class="cl-2">
+                                    Welcome To Sprint Central - where
+                                </p>
+                            </div>
+                            <div>
+                                <p class="cl-3">
+                                    STEP 8 OF 12
+                                </p>
+                            </div>
+                        </div>
+                
+                        <div class="grid-container zt-d-flex justify-content-center">
+                            <div>
+                                <p class="rw2-col">
+                                    What kind of sprint do you want to create?
+                                </p>
+                            </div>
+                        </div>
+                
+                        <div class="grid-container zt-d-flex justify-content-around">
+                            <div>
+                                <button>
+                                    Marketing sprint
+                                </button>
+                                    
+                            </div>
+                            <div>
+                                <button>
+                                    Design sprint
+                                </button>
+                            </div>
+                            <div>
+                                <button>
+                                    Software Development Sprint
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+                
+            </div>
+            <div class="custom-content">
+                <div class="split-content">
+                    <div class="left-content">
+                        <div class="todo-container">
+                            <div class="form-fields">
+                                <div class="rm-24">
+                                    <form-input [config]="{label: 'Summary', placeholder: '', value: sprintSummary}"
+                                    (fieldValue)="sprintSummary = $event">
+                                    </form-input> 
+                                </div>
+                                <div class="rm-24">
+                                    <form-textarea [rows]="3" [config]="{label: 'Sprint Description', placeholder: '', value: sprintDescription}"
+                                    (fieldValue)="sprintDescription = $event">
+                                </form-textarea>
+                                </div>
+                                <div class="rm-24">
+                                    <div class="group-fields">
+                                        <div class="calendar-input">
+                                            <label class="zt-fw-400" for="start-date">Start Date</label>
+                                            <form-datepicker [config]="{ placeholder: ''}" [isGrouped]="true" [myDateValue]="startDate"
+                                                (fieldValue)="startDate = $event; onDateChange()" id="start-date"></form-datepicker>
+                                        </div>
+                                        <div class="calendar-input">
+                                            <label class="zt-fw-400" for="due-date">End Date(Optional)</label>
+                                            <form-datepicker [config]="{placeholder: '', labelTextRight: true}" [isGrouped]="true"
+                                                [myDateValue]="dueDate" (fieldValue)="dueDate = $event; onDateChange()" id="due-date"></form-datepicker>
+                                        </div>
+                                        <div class="image-container">
+                                            <img src="assets/images/Component 482.png" alt="Image">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-content">
+                        <div class="todo-container">
+                            
+                            <div class="additional-fields">
+                                <!-- Add Participants -->
+                                <div class="group-fields zt-d-flex justify-content-between align-items-center">
+                                    <div class="member-group">
+                                        <ng-container *ngIf="!userLists.length; else foundMembers">
+                                            <form-input style="width: 100%;" [config]="{label: 'Add Participants (Optional)', placeholder: 'Click to view team members'}"
+                                                (click)="openMembersDialog()"></form-input>
+                                        </ng-container>
+                        
+                                        <ng-template #foundMembers>
+                                            <label class="zt-d-block zt-mb-033 zt-mt-1 zt-fw-400">Add Participants (Optional)</label>
+                                            <div class="member-container">
+                                                <stacked-avatars-two style="margin-left: 5px;" [padding]=1 [height]=40 [width]=40 [imagesAndIds]="selectedTeamMemberAvatars"
+                                                [fontSize]="15">
+                                                </stacked-avatars-two>
+                        
+                                                <div style="margin-right: 5px;" class="add-members" (click)="openMembersDialog()" title="Add More Members or Teams">
+                                                    <mat-icon>add_circle</mat-icon>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                        
+                                        <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                                            <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                                            <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                                                <span *ngFor="let exEmails of selectedExternalMemberAvatars">{{ exEmails }}</span>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                    
+                                    <div class="image-container2">
+                                        <img src="assets/images/Component 482.png" alt="Image">
+                                    </div>
+                                </div>
+                                <button class="add-button">Add tags</button>
+                                <div class="mat-form">
+                                    <mat-form-field appearance="outline" class="custom-form" appearance="outline" style="width: 100%;">
+                                        <mat-chip-grid #chipGrid aria-label="Enter Tag">
+                                            <ng-container *ngFor="let tag of todoTagsFromApi">
+                                                <mat-chip-row (removed)="remove(tag)" [editable]="true" (edited)="edit(tag, $event)"
+                                                    [aria-description]="'press enter to edit ' + tag.value">
+                                                    {{tag.value}}
+                                                    <button matChipRemove [attr.aria-label]="'remove ' + tag.value">
+                                                        <mat-icon>cancel</mat-icon>
+                                                    </button>
+                                                </mat-chip-row>
+                                            </ng-container>
+                                            <input placeholder="Enter Tag" [matChipInputFor]="chipGrid"
+                                                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                                (matChipInputTokenEnd)="add($event)" style="padding-top: 10px; padding-bottom: 10px;" />
+                                        </mat-chip-grid>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="centered-button">
+                    <button class="save-todo-button" (click)="onSubmit()">Save Sprint</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<router-outlet></router-outlet>
+

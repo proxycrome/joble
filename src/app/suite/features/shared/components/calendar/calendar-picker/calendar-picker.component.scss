@@ -1,0 +1,101 @@
+$black: #2a2e34;
+$grey: #e8eaed;
+$primary: #07c0ea;
+$border-size: 1px;
+$gap: 10px;
+
+.calendar-picker-trigger {
+  background-color: transparent;
+  padding: 0;
+  height: auto;
+  width: 100%;
+
+  &:focus-visible {
+    outline: none !important;
+  }
+}
+
+.date-picker-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 6.28px;
+  // border: 0.78px solid;
+  // border-image: linear-gradient(180deg, #EC1450 0%, #9900CC 100%);
+  padding: 1px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #ec1450 0%,
+    #9900cc 100%
+  ); /* Gradient for the border */
+
+  .content {
+    background: #fafafa; /* Background color for inner content */
+    border-radius: 6.28px; /* Match the outer border radius */
+    padding: 12px;
+    width: 100%;
+  }
+}
+
+.calendar-picker-menu {
+  background-color: #ffffff;
+  width: 550px;
+  max-width: 550px;
+  // z-index: 5000000 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  --mat-datepicker-calendar-date-text-color: $black;
+  --mat-datepicker-calendar-date-selected-state-background-color: #07c0ea;
+  --mat-datepicker-calendar-date-selected-state-text-color: #ffffff;
+  --mdc-text-button-label-text-color: $black;
+  --mat-datepicker-calendar-body-label-text-color: $black;
+
+  .mat-mdc-menu-content {
+    padding: 0;
+  }
+
+  .calendar-picker-pane {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    // z-index: 5000000 !important;
+
+    .calendar-picker-input-pane {
+      display: flex;
+      justify-content: space-between;
+      gap: $gap;
+      padding: 8px;
+      border-bottom: $border-size solid $grey;
+    }
+
+    .calendar-picker-action-pane {
+      display: flex;
+      justify-content: flex-start;
+      gap: $gap;
+      border-right: $border-size solid $grey;
+
+      .quick-date-option-pane {
+        width: 45%;
+      }
+
+      .calendar-pane {
+        width: 55%;
+
+        .mat-mdc-button.mat-unthemed {
+          --mdc-text-button-label-text-color: $black;
+        }
+
+        .mat-calendar-body-label {
+          visibility: hidden;
+        }
+
+        .mat-calendar-body-label[colspan='7'] {
+          display: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<div class="chat-scheduled-message-feed">
+  <!-- <app-chat-menu-header
+    [title]="'Schedule Messages'"
+    (add)="addScheduledMessage()"
+    (search)="search($event)"
+  ></app-chat-menu-header> -->
+
+  <ng-container *ngIf="!hasMessages">
+    <!-- Empty -->
+    <app-chat-feed-empty
+      text="No Scheduled Messages Yet"
+      actionText="Schedule a message"
+      [icon]="icon"
+      (add)="addScheduledMessage()"
+    ></app-chat-feed-empty>
+    <!-- Empty -->
+  </ng-container>
+
+  <ng-container *ngIf="hasMessages">
+    <div class="chat-scheduled-message-feed-list-connections">
+      <ng-container *ngFor="let message of messages">
+        <app-scheduled-message [message]="message"></app-scheduled-message>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

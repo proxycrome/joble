@@ -1,0 +1,63 @@
+<button
+  class="zt-btn zt-btn-primary menu-btn-circle"
+  type="button"
+  [matMenuTriggerFor]="menu"
+>
+  <app-svg-icon [icon]="'filter'" [size]="15"></app-svg-icon>
+</button>
+
+<mat-menu
+  #menu="matMenu"
+  xPosition="before"
+  yPosition="below"
+  class="filter-menu"
+>
+  <div class="search-pane" (click)="$event.stopPropagation()">
+    <app-searchbox
+      borderRadius="10px"
+      [curvedBorder]="true"
+      (exportSearchTerm)="search($event)"
+    ></app-searchbox>
+    <button
+      class="zt-btn"
+      type="button"
+      (click)="clearFilters()"
+      *ngIf="selectedUserIds().length"
+    >
+      Clear Filters
+    </button>
+  </div>
+  <div class="filter-list" (click)="$event.stopPropagation()">
+    <ng-container *ngFor="let member of members; trackBy: trackById">
+      <div
+        mat-menu-item
+        class="zt-btn menu-btn"
+        [class.active]="selectedUserIds().includes(member.Id)"
+        (click)="toggleUserSelect(member)"
+      >
+        <app-avatar
+          [user]="{
+            username: member.FirstName + ' ' + member.LastName,
+            profilePictureUrl: member.ProfilePictureUrl
+          }"
+          [size]="25"
+        ></app-avatar>
+        <ng-container
+          *ngIf="currentUser()?.Id === member.Id; else usernameTemplate"
+        >
+          <span>Me</span>
+        </ng-container>
+
+        <ng-template #usernameTemplate>
+          <span class="menu-text"
+            >{{ member.FirstName }} {{ member.LastName }}</span
+          >
+        </ng-template>
+      </div>
+    </ng-container>
+  </div>
+</mat-menu>
+
+<!-- Templates -->
+
+<!-- Templates -->

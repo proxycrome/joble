@@ -1,0 +1,25 @@
+<div class="ai-action-card inter" [class.todo]="action.type == 'To-do'">
+    <div class="zt-d-flex">
+        <div>
+            <img height="25px" width="25px" [src]="imgBaseUrl + 'britney.svg'" alt="" class="zt-mr-1">
+        </div>
+        <p>{{action?.start_date}}</p>
+    </div>
+    <div class="content">
+        <p>{{action?.comment}}</p>
+    </div>
+    <div class="zt-d-flex justify-content-between zt-w-per-100 footer">
+        <div class="button danger zt-d-flex align-items-center justify-content-center zt-gap-7">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M8.24856 2.76126C8.50518 3.01787 8.50518 3.43393 8.24856 3.69054L6.38975 5.54885L8.2482 7.40759C8.50482 7.66421 8.50482 8.08026 8.2482 8.33687C7.99159 8.59349 7.57554 8.59349 7.31892 8.33687L5.46047 6.47813L3.60186 8.33724C3.34525 8.59385 2.9292 8.59385 2.67258 8.33724C2.41597 8.08063 2.41597 7.66457 2.67258 7.40796L4.53119 5.54885L2.67295 3.6909C2.41634 3.43429 2.41634 3.01823 2.67295 2.76162C2.92957 2.50501 3.34562 2.50501 3.60223 2.76162L5.46047 4.61957L7.31928 2.76126C7.5759 2.50465 7.99195 2.50465 8.24856 2.76126Z" fill="#D44333"/>
+            </svg>
+            <span>Decline</span>
+        </div>
+        <div class="button primary zt-d-flex align-items-center justify-content-center zt-gap-7">
+            <span>Accept</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M8.53138 3.1875L4.31498 7.40389L2.39844 5.48735" stroke="#07C0EA" stroke-width="1.3142" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+</div>

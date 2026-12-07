@@ -1,0 +1,67 @@
+<div class="chat-panel">
+  <!-- Chat Panel Header -->
+  <div class="chat-panel-header zt-d-flex flex-column zt-gap-5">
+    <div class="header">
+      <!-- Chat Head -->
+      <div class="zt-d-flex align-items-center">
+        <app-ai-avatar></app-ai-avatar>
+        <span class="username-label">{{ agent.username }}</span>
+      </div>
+      <!-- Chat Head -->
+    </div>
+    <div class="title-pane">
+      <p [innerHTML]="conversation?.title | safe : 'html'"></p>
+    </div>
+  </div>
+  <!-- Chat Panel Header -->
+
+  <!-- Chat Panel Body -->
+  <div class="chat-panel-body" #scrollContainer>
+    <ng-container *ngFor="let message of messages()">
+      <ng-container [ngSwitch]="message.role">
+        <ng-container *ngSwitchCase="'user'">
+          <app-user-message [message]="message"></app-user-message>
+        </ng-container>
+        <ng-container *ngSwitchCase="'assistant'">
+          <app-agent-message [message]="message"></app-agent-message>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <div id="anchor"></div>
+  </div>
+  <!-- Chat Panel Body -->
+
+  <!-- Chat Panel Footer -->
+  <div class="chat-panel-footer">
+    <app-editor-v2
+      [mode]="'agent'"
+      [showAddLink]="false"
+      [showAlign]="false"
+      [showEmoji]="false"
+      [showList]="false"
+      [showMention]="false"
+      [showFormat]="false"
+      [actionMenuTemplate]="actionTemplate"
+      [placeholderText]="'Ask Anything'"
+      [inputControl]="inputControl"
+      [resetEditor$]="resetEditor"
+      (emitSend)="prompt($event.text)"
+    ></app-editor-v2>
+  </div>
+  <!-- Chat Panel Footer -->
+</div>
+
+<!-- Templates -->
+<ng-template #actionTemplate>
+  <button
+    type="button"
+    class="zt-btn zt-btn-primary action-btn"
+    (click)="onSend()"
+  >
+    <app-svg-icon
+      [icon]="processing ? 'stop-circle' : 'paper-plane'"
+    ></app-svg-icon>
+  </button>
+</ng-template>
+
+<!-- Templates -->

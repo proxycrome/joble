@@ -1,0 +1,41 @@
+:host {
+  display: block;
+
+  .option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid #dbeefd;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 30em;
+    width: 100%;
+    margin-top: 10px;
+    user-select: none;
+
+    &:hover {
+      background-color: #dbeefd1a;
+    }
+
+    &.selected {
+      background-color: #dbeefd;
+      color: var(--blue);
+    }
+  }
+
+  .icn {
+    width: 20px;
+    margin-right: 10px;
+    position: relative;
+    top: 3px;
+  }
+
+  .mat-icon {
+    --size: 18px;
+    font-size: var(--size) !important;
+    width: var(--size);
+    height: var(--size);
+    position: relative !important;
+  }
+}

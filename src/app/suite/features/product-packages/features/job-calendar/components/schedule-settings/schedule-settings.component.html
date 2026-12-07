@@ -1,0 +1,201 @@
+<div class="zt-d-flex align-items-center">
+  <!-- <div class="back">
+        <img [src]="iconBaseUrl + 'arrow-left.png'" width="20" alt="" (click)="selectedType == ''">
+    </div> -->
+</div>
+
+<div class="zt-mt-2 zt-d-flex align-items-start justify-content-between">
+  <div>
+    <div class="title">Schedule Settings</div>
+    <div class="sub-title">
+      Choose your schedule to enable Joble automatically reschedule your tasks
+      and meetings
+    </div>
+  </div>
+  <div>
+    <a class="action-button zt-d-flex zt-mr-1" (click)="gotoCalendar()">
+      <span class="zt-d-flex flex-wrap align-items-center">
+        <i class="ri-eye-line zt-fs-16"></i> &nbsp;
+        <span>View Calendar Dashboard</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="title">Schedule Details</div>
+
+<div class="zt-d-flex justify-content-end align-items-center">
+  <a
+    class="action-button zt-mr-1"
+    (click)="createSchedule('work')"
+    *ngIf="!workingSchedule.length"
+  >
+    <span class="zt-d-flex flex-wrap align-items-center">
+      <img class="icon" src="assets/icons/add.svg" alt="action icon" />
+      <span>Create Working Schedule</span>
+    </span>
+  </a>
+  &nbsp; &nbsp;
+  <a
+    class="action-button zt-mr-1"
+    (click)="createSchedule('emergency')"
+    *ngIf="!emergencySchedule.length"
+  >
+    <span class="zt-d-flex flex-wrap align-items-center">
+      <img class="icon" src="assets/icons/add.svg" alt="action icon" />
+      <span>Create Emergency Schedule</span>
+    </span>
+  </a>
+</div>
+
+<div class="zt-d-flex justify-content-between align-items-start zt-mt-2">
+  <div class="schedule-card" *ngIf="workingSchedule.length">
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="sub-txt">Working Hours</div>
+      <div><app-switch [color]="'#7270A2'"></app-switch></div>
+    </div>
+
+    <div class="txt">
+      Set your working hours. Joble uses your availability to schedule your
+      meetings and tasks
+    </div>
+
+    <div class="time" *ngFor="let time of workingSchedule">
+      <span>
+        {{ time?.StartTime | date : 'shortTime' }} -
+        {{ time?.EndTime | date : 'shortTime' }}
+      </span>
+      <span>{{ time?.Day }}</span>
+    </div>
+
+    <div
+      class="make-blue cursor-pointer sub-txt"
+      style="text-align: right"
+      (click)="editSchedule('Work', 'id')"
+    >
+      Edit
+    </div>
+  </div>
+
+  <div class="schedule-card" *ngIf="emergencySchedule.length">
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="sub-txt">Emergency Hours</div>
+      <div><app-switch></app-switch></div>
+    </div>
+
+    <div class="txt">
+      Set your Emergency hours. These are hours outside your working hours in
+      which you only work on emergency tasks.
+    </div>
+
+    <div class="time" *ngFor="let time of emergencySchedule">
+      <span>
+        {{ time?.StartTime | date : 'shortTime' }} -
+        {{ time?.EndTime | date : 'shortTime' }}
+      </span>
+      <span>{{ time?.Day }}</span>
+    </div>
+
+    <div
+      class="make-blue cursor-pointer sub-txt"
+      style="text-align: right"
+      (click)="editSchedule('Emergency', 'id')"
+    >
+      Edit
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="zt-d-flex justify-content-between menu switch zt-mt-2">
+    <div>
+      <div class="menu-name">Set Rescheduling Limitations</div>
+      <div class="menu-sub">Joble cannot reschedule meetings/Tasks within</div>
+    </div>
+    <div>
+      <div>
+        <button
+          class="btn-select-view"
+          mat-button
+          [matMenuTriggerFor]="viewSelectionMenu"
+        >
+          <span class="zt-d-flex justify-content-center align-items-center">
+            <span class="zt-mr-1" style="color: #807e7c">12 hours</span>
+            <img
+              height="24"
+              width="24"
+              src="{{ iconBaseUrl }}chevron-down.svg"
+              alt="more actions"
+            />
+          </span>
+        </button>
+        <mat-menu
+          #viewSelectionMenu="matMenu"
+          class="mat-menu calendar-event-page"
+        >
+          <div class="hours" *ngFor="let time of timeList; let last = last">
+            <div class="time">{{ time }}</div>
+            <div *ngIf="!last">
+              <mat-checkbox color="primary" class="mat-check"></mat-checkbox>
+            </div>
+          </div>
+        </mat-menu>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="zt-d-flex justify-content-between menu switch zt-mt-2">
+        <div>
+            <div class="menu-name">Set Overdue To-do Waiting Period</div>
+            <div class="menu-sub">Set the number of hours or days in which a todo can be overdue before Joble automatically reschedule it</div>
+        </div>
+        <div>
+            <button class="btn-select-view" mat-button [matMenuTriggerFor]="viewSelectionMenu2">
+                <span class="zt-d-flex justify-content-center align-items-center">
+                    <span class="zt-mr-1" style="color: #807e7c;">12 hours</span>
+                    <img height="24" width="24" src="{{ iconBaseUrl }}chevron-down.svg" alt="more actions" />
+                </span>
+            </button>
+            <mat-menu #viewSelectionMenu2="matMenu" class="mat-menu calendar-event-page">
+                <div class="hours" *ngFor="let time of timeList; let last = last">
+                    <div class="time">{{time}}</div>
+                    <div *ngIf="!last"><mat-checkbox color="primary" class="mat-check"></mat-checkbox></div>
+                </div>
+            </mat-menu>
+        </div>
+    </div> -->
+
+  <div class="zt-d-flex justify-content-between menu switch zt-mt-2">
+    <div>
+      <div class="menu-name">Out of Office</div>
+      <div class="menu-sub">
+        In out of office mode, Joble will not reschedule any of your tasks or
+        meetings until you turn it off
+      </div>
+    </div>
+    <div>
+      <button
+        class="btn-select-view"
+        mat-button
+        [matMenuTriggerFor]="viewSelectionMenu3"
+      >
+        <span class="zt-d-flex justify-content-center align-items-center">
+          <span class="zt-mr-1" style="color: #807e7c">ON</span>
+          <img
+            height="24"
+            width="24"
+            src="{{ iconBaseUrl }}chevron-down.svg"
+            alt="more actions"
+          />
+        </span>
+      </button>
+      <mat-menu
+        #viewSelectionMenu3="matMenu"
+        class="mat-menu calendar-event-page"
+      >
+        <button mat-menu-item>ON</button>
+        <button mat-menu-item>OFF</button>
+      </mat-menu>
+    </div>
+  </div>
+</div>

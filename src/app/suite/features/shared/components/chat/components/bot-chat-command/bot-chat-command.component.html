@@ -1,0 +1,35 @@
+<div class="message-pane">
+  <ng-container *ngIf="user">
+    <!-- Message Header -->
+    <div class="message-header">
+      <app-avatar
+        [user]="profile"
+        [backgroundColor]="'#FFFFFF'"
+        [centered]="true"
+        [size]="40"
+        [showStatus]="false"
+      ></app-avatar>
+    </div>
+    <!-- Message Header -->
+  </ng-container>
+
+  <div class="message" [style.backgroundColor]="cardColor">
+    <!-- Message Body -->
+    <ng-container *ngFor="let text of textMessages">
+      <span
+        class="message-body"
+        [innerHTML]="text | safe : 'html'"
+        [style.color]="color"
+      ></span>
+    </ng-container>
+    <!-- Message Body -->
+
+    <!-- Message Footer -->
+    <div class="message-footer">
+      <span class="message-time" [style.color]="color">
+        {{ message.timestamp | date : 'shortTime' }}
+      </span>
+    </div>
+    <!-- Message Footer -->
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<div class="panel">
+  <div class="panel-header">
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <div>
+        <button class="zt-btn btn-transparent back-btn" (click)="goBack()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+      </div>
+
+      <div class="zt-d-flex align-items-center">
+        <!-- Avatar -->
+        <div class="avatar-pane">
+          <!-- Group or DM -->
+          <ng-container *ngIf="!isCircle">
+            <app-avatar-stack
+              [shapeSize]="30"
+              [teamMembers]="teamMembers"
+              [marginLeft]="0"
+              [statusSize]="8"
+            ></app-avatar-stack>
+          </ng-container>
+          <!-- Group or DM -->
+
+          <!-- Circle -->
+          <ng-container *ngIf="isCircle">
+            <img
+              *ngIf="!chat.isPrivate"
+              src="assets/icons/hash-circle-grey.svg"
+              class="icon"
+              alt=""
+            />
+            <img
+              *ngIf="chat.isPrivate"
+              src="assets/icons/lock-circle-grey.svg"
+              class="icon"
+            />
+          </ng-container>
+          <!-- Circle -->
+        </div>
+        <!-- Avatar -->
+
+        <!-- Chat Name -->
+        <div class="title-pane">
+          <p class="title zt-t-truncate">{{ name }}</p>
+          <ng-container *ngIf="canChat">
+            <p class="subtitle" *ngIf="isGroup || isCircle">
+              {{ memberCount }} Members
+            </p>
+          </ng-container>
+        </div>
+        <!-- Chat Name -->
+      </div>
+    </div>
+
+    <!-- Audio and Video Call -->
+    <div class="zt-d-flex align-items-start justify-content-center">
+      <ng-container *ngIf="canChat">
+        <button class="zt-btn zt-btn-chat-cta" (click)="startAudioCall()">
+          <img src="assets/icons/audio-call.svg" alt="" />
+        </button>
+
+        <button class="zt-btn zt-btn-chat-cta" (click)="startVideoCall()">
+          <img src="assets/icons/video-call.svg" alt="" />
+        </button>
+      </ng-container>
+
+      <button class="zt-btn zt-close-btn" (click)="goToMain()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <!-- Audio and Video Call -->
+  </div>
+  <div class="panel-body" #scrollPane [ngClass]="{ column: !canChat }">
+    <ng-container *ngIf="!isRefreshing">
+      <ng-container *ngIf="canChat">
+        <!-- Empty State -->
+        <div
+          *ngIf="!hasMessages; else messageContainer"
+          class="empty-chat-container"
+        >
+          <app-chat-empty-state
+            message="Start the conversation"
+          ></app-chat-empty-state>
+        </div>
+        <!-- Empty State -->
+
+        <!-- Messages -->
+        <ng-template #messageContainer>
+          <app-chat-messages
+            [chat]="chat"
+            [activeChatId]="chat.id!"
+            [addMessage$]="addMessage$"
+            [fixScroll$]="fixScroll$"
+            [fixScrollToBottom$]="fixScrollToBottom$"
+            [messageCount]="messageCount"
+            [reload$]="reload$"
+            [totalMessageCount]="totalMessageCount"
+            (scrollToBottom)="scrollToBottom()"
+            (reply)="reply($event)"
+            (itemCount)="itemCount = $event"
+            (isEndOfPage)="isEndOfPage = $event"
+          ></app-chat-messages>
+        </ng-template>
+        <!-- Messages -->
+      </ng-container>
+
+      <ng-container *ngIf="!canChat">
+        <app-join-chat [chat]="chat" class="join-chat"></app-join-chat>
+      </ng-container>
+    </ng-container>
+  </div>
+  <div class="panel-footer" *ngIf="canChat">
+    <app-chat-status-bar [chat]="chat"></app-chat-status-bar>
+    <app-editor-v2
+      [chat]="chat"
+      [showJoin$]="showJoin$"
+      [selectedMessage]="selectedMessage"
+      [setText$]="setText$"
+      [canShow]="canShow"
+      [isMobile]="true"
+      [showSchedule]="false"
+      [draftFiles]="draftFiles"
+      (emitCancel)="cancelReply($event)"
+      (emitSend)="onSendMessage($event)"
+      (emitMentions)="setMentions($event)"
+      (emitEmojiToggle)="emitEmojiToggle($event)"
+      (emitTyping)="typingEvent($event)"
+    ></app-editor-v2>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="w-full py-0">
+  <div class="zt-d-flex flex-column">
+    <p *ngIf="displayTitle" class="cl-title">
+      {{ dateToday | date : 'MMMM' }}’s Calendar
+    </p>
+    <ng-container *ngIf="CalendarType == 'day' ">
+      <div class="zt-d-flex flex-wrap flex-row align-items-center">
+        <div class="cl-nav-button" (click)="onMoveLeft()">
+          <img width="40" height="40" src="assets/icons/chevron-left.svg" alt="navigation icon" />
+        </div>
+        <div class="zt-d-flex flex-1 zt-of-hidden cl-date-scroll-bar">
+          <div #dateWrapper class="cl-date-wrapper zt-d-flex w-full">
+            <div *ngFor="let date of calendarDates; trackBy: trackFnBy" class="cl-date-btn-wrapper">
+              <button class="cl-date poppins" [style]="{ '--card-width': dateCardWidth + 'px' }"
+                [ngClass]="{ today: dateToday.toString() == date.toString() }" (click)="selectedDate(date)">
+                <span *ngIf="
+                  !(showToday && currentDate.toString() == date.toString())
+                " style="display: flex; flex-direction: column">
+                  <span>{{ date | date : 'd' }}</span>
+                  <span class="day">{{ date | date : 'EE' }}</span>
+                </span>
+                <span *ngIf="showToday && currentDate.toString() == date.toString()">Today</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="cl-nav-button" (click)="onMoveRight()">
+          <img width="40" height="40" src="assets/icons/chevron-right.svg" alt="navigation icon" />
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="CalendarType == 'week' ">
+      <div class="zt-d-flex flex-wrap flex-row align-items-center">
+        <div class="cl-nav-button" (click)="onWeekLeft()">
+          <img width="40" height="40" src="assets/icons/chevron-left.svg" alt="navigation icon" />
+        </div>
+        <div class="zt-d-flex flex-1 zt-of-hidden cl-date-scroll-bar">
+          <div #dateWrapper class="cl-date-wrapper zt-d-flex w-full">
+            <div *ngFor="let week of calendarWeeks; trackBy: trackFnBy" class="cl-date-btn-wrapper">
+              <button class="cl-date poppins" [style]="{ '--card-width': '100px' }"
+                [ngClass]="{ today: startWeek.toString() == week.start.toString()}" (click)="selectedWeek(week)">
+                <span *ngIf="
+                  !(currentWeek.toString() == week.start.toString())
+                " style="display: flex; flex-direction: column">
+                  <span style="font-size: 10px;">{{week.start | date : 'dd MMM'}} to {{week.end | date : 'dd MMM'}}</span>
+                  <span class="day">{{ week.week }}</span>
+                </span>
+                <span *ngIf="currentWeek.toString() == week.start.toString()">This Week</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="cl-nav-button" (click)="onWeekRight()">
+          <img width="40" height="40" src="assets/icons/chevron-right.svg" alt="navigation icon" />
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

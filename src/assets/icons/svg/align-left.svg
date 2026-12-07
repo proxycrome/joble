@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 24 24"
+   fill="none"
+   version="1.1"
+   id="svg2"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <path
+     id="path3"
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:currentColor;stroke-width:1.14404;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+     d="m 3.4196732,13.525019 a 0.85803269,0.85803269 0 0 0 -0.8580327,0.858032 0.85803269,0.85803269 0 0 0 0.8580327,0.858033 h 9.0294548 a 0.85803269,0.85803269 0 0 0 0.858033,-0.858033 0.85803269,0.85803269 0 0 0 -0.858033,-0.858032 z m 0,-4.7661028 c -0.4738777,0 -0.8580327,0.3841538 -0.8580327,0.8580327 0,0.4738771 0.384155,0.8580321 0.8580327,0.8580321 H 20.580327 c 0.473879,0 0.858033,-0.384155 0.858033,-0.8580321 0,-0.4738789 -0.384154,-0.8580327 -0.858033,-0.8580327 z" />
+</svg>

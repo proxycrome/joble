@@ -1,0 +1,14 @@
+<div class="quick-date-picker-pane">
+  <ng-container *ngFor="let option of options">
+    <button
+      type="button"
+      class="zt-btn quick-option-btn"
+      (click)="onSelect(option)"
+    >
+      <span>{{ option.title }}</span>
+      <span class="zt-text-light">
+        {{ option.date | dateFormat : option.format }}
+      </span>
+    </button>
+  </ng-container>
+</div>

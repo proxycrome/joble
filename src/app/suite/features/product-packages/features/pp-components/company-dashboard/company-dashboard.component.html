@@ -1,0 +1,207 @@
+<div class="company-dashboard-wrap zt-my-2 zt-mx-2">
+    <div class="dashboard-wrap zt-mr-2 zt-p-relative">
+
+        <section class="company-title">
+            <div class="zt-fs-26 zt-">
+                <span *ngIf="userCompany?.tenant">{{userCompany?.tenant?.CompanyName}}'s</span>
+                Dashboard
+            </div>
+        </section>
+
+        <section class="project-stats zt-d-flex zt-gap-14 zt-mt-2 flex-wrap align-items-stretch">
+
+            <div class="project-timer">
+                <div class="card zt-p-1 zt-d-grid zt-row-gap-8 zt-min-w-300" *ngIf="activeTodo.Id; else noActiveTodo">
+                    <div class="row-1 zt-d-flex justify-content-between">
+                        <div class="time-left">
+                            <div class="zt-fs-12">Time Left</div>
+                            <div class="zt-fs-26 zt-fw-600" [innerHTML]="activeTodo.TimeSpent">
+                                <!-- 00:01:10 -->
+                            </div>
+                        </div>
+                        <div class="">
+                            <div class="status">{{activeTodo.TodoStatus}}</div>
+                        </div>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="zt-t-uppercase zt-fs-10">ONGOING TO-DO</div>
+                        <div class="current-task-desc zt-fs-14 zt-fw-500 wrap">{{activeTodo.TodoSummary}}</div>
+                    </div>
+
+                    <div class="row-2 zt-d-flex justify-content-between">
+                        <div class="current-project">
+                            <div class="zt-t-uppercase zt-fs-10">PROJECT</div>
+                            <div class="current-task-desc zt-fs-14 zt-fw-500">{{activeTodoProject.Name}}</div>
+                        </div>
+                        <div class="pause-play">
+                            <i *ngIf="isPaused; else pauseTimerRef" class="ri-play-line" (click)="playTimer(activeTodo);"></i>
+
+                            <ng-template #pauseTimerRef>
+                                <i class="ri-pause-line" (click)="pauseTimer()"></i>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+                <ng-template #noActiveTodo>
+                    <div class="card zt-p-1 zt-d-grid zt-row-gap-8 zt-min-w-300 justify-content-center align-items-center zt-h-per-100 zt-t-uppercase">
+                        No Active Todo
+                    </div>
+                </ng-template>
+            </div>
+
+            <div class="latest-project" *ngIf="projects.length && projects[0].Name">
+                <div class="card zt-p-1 zt-d-grid zt-row-gap-18 zt-min-w-300 zt-max-w-320 zt-h-per-100 zt-max-w-200 cursor-pointer" [routerLink]="'/suite/pkg/project/project-dashboard/'+projects[0].Id">
+                    <div class="row-1 zt-d-flex justify-content-between">
+                        <div class="zt-d-flex">
+                            <div class="project-name zt-t-uppercase zt-mr-05 zt-fw-500">{{mostRecentProject.name}}</div>
+
+                            <div class="project-status">
+                                <!-- <span>{{ projects[0].Status}}</span> -->
+                                <span class="status-pill"
+                                [class.green]="mostRecentProject.status == 'Active'"
+                                [class.amber]="mostRecentProject.status == 'In Progress'"
+                                [class.red]="mostRecentProject.status == 'Overdue'"
+                                >{{ mostRecentProject.status}}</span>
+                            </div>
+                        </div>
+                        <three-dots *ngIf="checkPerm(permissions.PROJECTS)" (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24" [width]="24" name="Projects" [id]="projects[0].Id"></three-dots>
+                    </div>
+
+                    <div class="row-2">
+                        <span class="per-completion zt-fs-32 zt-fw-600 zt-mr-033">{{mostRecentProject.perCompletion}}</span>
+                        <span class="zt-fs-14 zt-fw-500">Completed</span>
+                    </div>
+
+                    <div class="row-3 zt-d-flex justify-content-between align-items-end">
+                        <div class="team-members zt-ml-05 zt-fs-12 make-blue">
+                            <!-- Has {{mostRecentProject.totalTodos || 0}} Todos -->
+                            <stacked-avatars [padding]=1 [height]=30 [width]=30 [imagesAndIds]="mostRecentProject.members" [fontSize]="14"></stacked-avatars>
+                        </div>
+                        <div class="days-left zt-fs-12" style="color: #4164AD;">{{ timeDiff(mostRecentProject.endDate) }}</div>
+                    </div>
+                </div>
+            </div>
+            <!-- *ngIf="checkPerm(permissions.PROJECTS)" -->
+            <div class="add-project" *ngIf="checkPerm(permissions.PROJECTS)">
+                <div class="card zt-d-flex justify-content-center align-items-center zt-min-w-300 zt-h-per-100 cursor-pointer" *ngIf="checkPerm(permissions.PROJECTS)"
+                (click)="openCreateProject()">
+                    <div class="zt-t-center" tourAnchor="add-project">
+                        <i class="ri-add-line zt-w-per-100 zt-fs-24"></i>
+                        <div class="zt-fs-12">Add new project</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="completed-projects" >
+                <div class="card zt-p-1 zt-min-w-250 zt-max-w-280 zt-d-grid zt-row-gap-8" [ngStyle]="{'background-image': 'url(' + imageBaseUrl + '10.png)'}">
+                    <div class="zt-fs-11">MONTHLY TARGET</div>
+                    <div class="zt-fs-18 zt-fw-600">0 Sprint Completed</div>
+                    <div class="zt-fs-11">Yay! you have just 10 more projects to
+                        reach this month’s target.</div>
+                    <div>
+                        <div class="zt-d-flex justify-content-between zt-fs-11 zt-fw-600">
+                            <span>Progress Completion</span>
+                            <span>0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" [ngStyle]="{'width':'40%'}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+        </section>
+
+        <section class="recent-analytics zt-d-flex zt-mt-3 zt-w-per-100 zt-column-gap-20 zt-row-gap-60">
+            <div class="recent-projects" [ngStyle]="{'width': isRightOpen ? '100%': '60%'}">
+                <div class="raised-bar zt-d-flex justify-content-between align-items-center zt-py-1 zt-px-2">
+                    <span class="zt-fs-16 zt-fw-500">Recent Projects</span>
+                    <span class="zt-fs-12 make-blue cursor-pointer" tourAnchor="see-all" routerLink="/suite/pkg/project/all">See All</span>
+                </div>
+
+                <div class="zt-table zt-mt-2 zt-of-x-auto zt-h-per-100"  *ngIf="projects.length && projects[0].Name">
+                    <div class="table-row cursor-pointer" *ngFor="let project of projects" [routerLink]="'/suite/pkg/project/project-dashboard/'+project.Id">
+                        <div class="table-cell" style="min-width: 50px;">
+                            <!-- <initials-widget [fullname]="project.Name"></initials-widget> -->
+                            <app-meeting-team-member-avatar [teamMemberName]="project.Creator?.FirstName + ' ' + project.Creator?.LastName "
+                            [teamMemberImg]="project.Creator?.ProfilePictureUrl" [teamMemberAvatarText]="project.Creator?.FirstName.slice(0, 1) + project.Creator?.LastName.slice(0,1)" [showTip]="false"
+                            [dimension]="50"></app-meeting-team-member-avatar>
+                        </div>
+                        <div class="table-cell">
+                            <div class="key">Project Name</div>
+                            <div class="value wrap">{{project.Name}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="key">Started out</div>
+                            <div class="value">{{ project?.StartDate ? (project?.StartDate | date) : ""}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="key">Deadline</div>
+                            <div class="value">{{ project?.EndDate ? (project?.EndDate | date) : ""}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="key">Members</div>
+                            <div>
+                                <stacked-avatars  [padding]=1 [height]=20 [width]=20 [imagesAndIds]="project?.members || []" [fontSize]="12"></stacked-avatars>
+                            </div>
+                            <!-- <div class="value"> -->
+                                <!-- <div class="value">{{ project.Duration }}</div> -->
+                            <!-- </div> -->
+                        </div>
+                        <div class="table-cell">
+                            <div class="key">Project status</div>
+                            <div class="value">
+                                <span class="status-pill"
+                                [class.green]="project.Status == 'Active'"
+                                [class.amber]="project.Status == 'In Progress'"
+                                [class.red]="project.Status == 'Overdue'"
+                                >{{project.Status || 'No Status'}}</span>
+                            </div>
+                        </div>
+                        <div class="table-cell zt-d-flex align-items-center">
+                            <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24" [width]="24" name="Projects" [id]="project.Id"></three-dots>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics flex-grow-1" *ngIf="!isRightOpen">
+                <div class="raised-bar zt-d-flex justify-content-between align-items-center zt-p-1">
+                    <span class="zt-fs-16 zt-fw-500">Analytics</span>
+                </div>
+
+                <div class="graph-filters zt-mt-2 zt-d-flex justify-content-between">
+
+                    <div style="width: 100%;">
+                        <div class="title zt-fw-600">Projects</div>
+
+                        <div class="control">
+                            <graph-select class="" [width]="100" [config]="{ options: selectProjects }"
+                                (fieldValue)="graphProject = $event" (fieldOption)="changeGraphData($event)">
+                            </graph-select>
+
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-2 zt-min-w-120"> -->
+                        <!-- <div class="title zt-fw-600 zt-t-nowrap ">Date Range</div> -->
+
+                        <!-- <div class="control">
+                            <graph-date [config]="{labelTextRight: true, placeholder: 'Select range'}"
+                            (fieldValue)="graphDateRange = $event"></graph-date>
+                        </div> -->
+
+                    <!-- </div> -->
+                </div>
+
+                <div class="graph">
+                    <zt-multi-line-area-chart [analyticsData]="graphData"></zt-multi-line-area-chart>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,86 @@
+:root {
+  --box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);
+}
+
+.calandar-dashboard-wrap {
+  min-height: 100vh;
+  position: relative;
+  // padding-top: 80px;
+  background: #fcfcfc;
+  background: #fff;
+}
+
+.calandar-dashboard-container {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// .mx-auto {
+//   margin-left: auto;
+//   margin-right: auto;
+// }
+
+$dimension: (
+  "full": 100%,
+);
+@each $name, $dimensionValue in $dimension {
+  .w-#{$name} {
+    width: $dimensionValue;
+  }
+
+  .h-#{$name} {
+    height: $dimensionValue;
+  }
+
+  .min-w-#{$name} {
+    min-width: $dimensionValue;
+  }
+
+  .min-h-#{$name} {
+    min-height: $dimensionValue;
+  }
+
+  .max-w-#{$name} {
+    max-width: $dimensionValue;
+  }
+
+  .max-h-#{$name} {
+    max-height: $dimensionValue;
+  }
+}
+
+.zt-mt-auto {
+  margin-top: auto !important;
+}
+
+.zt-mb-auto {
+  margin-bottom: auto !important;
+}
+
+.right_bar-button {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  align-content: center;
+  text-align: center;
+  border-radius: 18.75rem;
+  border-right: 1px solid #e0e9f4;
+  background: #fefefe;
+  box-shadow: 0px 4px 4px 0px #dbe7f1;
+  margin: 0.5rem 0.5rem 0 0;
+
+  img {
+      transform: rotate(180deg);
+  }
+}
+
+.right_bar-button:hover {
+  background-color: #07c0ea !important;
+  color: #fff;
+  align-items: center;
+  align-content: center;
+}

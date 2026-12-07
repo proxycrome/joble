@@ -1,0 +1,176 @@
+
+.cursor{
+    cursor: pointer;
+}
+
+.disable{
+    background: #F4F4F4;
+    color: #797979;
+}
+
+.menu-cover{
+    background-color: white;
+    color: black;
+    font-family: "Rubik", sans-serif;
+    font-optical-sizing: auto;
+
+    .pop-title{
+        color: #000;
+        font-size: 22.325px;
+    }
+
+    .mat-submit-btn{
+        border-radius: 70px;
+    }
+
+    .meeting-details-icon{
+        display: inline-block;
+        margin-right: 20px;
+        height: 23px;
+        width: 23px;
+    }
+
+    .member-list-container{
+        max-height: 170px;
+        overflow-y: auto;
+        font-size: 13.023px;
+
+        & > div{
+            margin-bottom: 10px;
+        }
+        p{
+            margin: 0px;
+        }
+        .avatar-container{
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            .avatar-pop-icon{
+                border-radius: 50%;
+                width: 33.487px;
+                height: 33.487px;
+            }
+
+            .name-tag{
+                background-color: #276EF1;
+                color: #ffffff;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 10px;
+                height: 100%;
+            }
+        }
+    }
+
+
+.option{
+    border-radius: 11.162px;
+    width: fit-content;
+    border: 1px solid #F2F2F2;
+    padding: 5px 0px;
+
+    span{
+        font-size: 13px;
+        font-weight: 500;
+        padding: 10px;
+        
+        &:first-child{
+            border-top-left-radius: 11.162px;
+            border-bottom-left-radius: 11.162px;
+        }
+        
+        &:last-child{
+            border-top-right-radius: 11.162px;
+            border-bottom-right-radius: 11.162px;
+        }
+
+        border-right: 1px solid #F2F2F2;
+
+        &.act{
+            background-color: #07C0EA;
+            color: white;
+        }
+    }
+
+    span:last-child{
+        border-right: none !important;
+    }
+}
+
+.block-option{
+    border-radius: 27.241px;
+    width: 100%;
+    border: 1px solid #797979;
+    // padding: 8px 0px;
+    display: flex;
+
+    span{
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 0px;
+        display: inline-block;
+        border-right: 1px solid #797979;
+        width: 100%;
+        text-align: center;
+        line-height: 31.301px;
+
+        
+        &:first-child{
+            border-top-left-radius: 27.241px;
+            border-bottom-left-radius: 27.241px;
+        }
+        
+        &:last-child{
+            border-top-right-radius: 27.241px;
+            border-bottom-right-radius: 27.241px;
+        }
+
+
+        &.act{
+            background-color: #07C0EA;
+            color: white;
+        }
+    }
+
+    span:last-child{
+        border-right: none !important;
+    }
+}
+
+    button.agender{
+        ::ng-deep{
+            .mat-mdc-button:not(:disabled){
+                color: #090817 !important;
+            }        
+            color: #090817 !important;
+            box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.05), 0px 2px 10px 0px rgba(0, 140, 254, 0.10);
+            border-radius: 12px;
+            padding: 20px 12px;
+        }
+        img:first-child{
+            width: 11.5px;
+            height: 15.333px;
+            object-fit: cover;
+        }
+        img:last-child{
+            width: 18px;
+            height: 18px;
+            object-fit: cover;
+        }
+    }
+}
+
+.meeting-details-footer{
+    background: #F4F4F4;
+    text-align: end;
+    padding: 20px 37px;
+    span{
+        margin-right: 30px;
+        cursor: pointer;
+        &:last-child{
+            margin-right: 0;
+        }
+    }
+}

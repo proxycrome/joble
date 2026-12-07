@@ -1,0 +1,60 @@
+//
+
+.select-wrap {
+        cursor: pointer;
+
+        .select-active-item {
+            gap: 6px;
+            padding: 5px 10px;
+            background-color: var(--gray-bg-200);
+
+            .chevron-down img {
+                height: 16px;
+                max-width: 46px;
+            }
+
+            .active-item {
+                white-space: nowrap;
+            }
+
+        }
+
+        .select-list {
+            position: absolute;
+            left: 0px;
+            min-width: 160px;
+            overflow-y: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 8px 0 rgb(0 35 90 / 8%), 0 0 2px 0 rgb(0 35 90 / 6%);
+            background-color: #fff;
+            // padding: 10px 0;
+            z-index: 9999;
+            white-space: nowrap;
+
+            max-width: 250px;
+            overflow: auto;
+            max-height: 60vh;
+        }
+
+        .select-item {
+            position: relative;
+            width: auto;
+            text-align: left;
+            padding: 0 25px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            line-height: 40px;
+            
+            text-overflow: ellipsis;
+            overflow: hidden;
+
+            &:hover {
+                background-color: var(--gray-100);
+            }
+
+            &.add-new {
+                color: var(--purple);
+            }
+        }
+}

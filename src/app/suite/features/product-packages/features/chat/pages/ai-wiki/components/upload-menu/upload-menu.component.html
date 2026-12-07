@@ -1,0 +1,25 @@
+<!-- Menu Tigger -->
+<div [matMenuTriggerFor]="uploadMenuRef">
+  <ng-content></ng-content>
+</div>
+<!-- Menu Tigger -->
+
+<mat-menu
+  class="mat-menu-content upload-menu"
+  #uploadMenuRef="matMenu"
+  x-position="before"
+  y-position="below"
+  [overlapTrigger]="false"
+>
+  <ul class="menu-list">
+    <ng-container *ngFor="let option of options">
+      <li>
+        <button (click)="onSelect(option)">
+          <img [src]="option.icon" alt="menu icon" />
+          {{ option.name }}
+        </button>
+      </li>
+    </ng-container>
+  </ul>
+</mat-menu>
+<!-- Menu -->

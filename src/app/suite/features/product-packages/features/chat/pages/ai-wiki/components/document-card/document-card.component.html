@@ -1,0 +1,50 @@
+<div class="document-card">
+  <div class="document-card-body">
+    <div class="zt-d-flex align-items-center zt-gap-8 content-pane">
+      <app-file-icon [file]="{ filename: filename }"></app-file-icon>
+      <div class="document-content">
+        <p class="title">{{ name }}</p>
+        <mat-progress-bar
+          [value]="document.progress"
+          *ngIf="
+            document.uploadStatus === UploadStatus.Uploading ||
+            document.uploadStatus === UploadStatus.Completed
+          "
+        ></mat-progress-bar>
+        <div class="zt-d-flex justify-content-between foot-note">
+          <span>{{ size }}</span>
+          <span>{{ statusText }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-gap-5">
+      <app-document-type-menu (select)="setDocumentType($event)">
+        <button type="button" class="zt-btn action-btn">
+          <span>{{ documentType }}</span
+          >&nbsp;<img
+            [src]="iconAssets + 'triangle-down.svg'"
+            alt="document action"
+          />
+        </button>
+      </app-document-type-menu>
+
+      <ng-container
+        *ngIf="
+          document.uploadStatus === UploadStatus.Uploading;
+          else removeDocumentTemplate
+        "
+      >
+        <button class="cta-btn" type="button" (click)="onCancel()">
+          <img [src]="iconAssets + 'close-dark.svg'" alt="document action" />
+        </button>
+      </ng-container>
+
+      <ng-template #removeDocumentTemplate>
+        <button class="cta-btn danger" type="button" (click)="onRemove()">
+          <img [src]="iconAssets + 'trash-red.svg'" alt="document action" />
+        </button>
+      </ng-template>
+    </div>
+  </div>
+</div>

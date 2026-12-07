@@ -1,0 +1,280 @@
+<div style="background: white; padding: 20px; margin-top: 20px; border-radius: 12px;">
+    <div class="top">
+        <div *ngFor="let button of filterButtons" [ngClass]="{'active': button.name == activeFilterParam}"
+            (click)="filterList(button.name)" class="menu">
+            <div class="text">{{button.name}}</div>
+        </div>
+    </div>
+
+    <div class="orange-banner" *ngIf="activeFilterParam == 'Change Password' ">Your current password expires in 7 days,
+        you would be required to set a new password.</div>
+    <div class="orange-banner" *ngIf="activeFilterParam == 'Two-Factor Authentication (2FA)' ">
+        <div>Enable and set up both an Authenticator App and SMS-based authentication.</div>
+        <div><mat-slide-toggle [(ngModel)]="isTwoFact" (click)="check2fa()"></mat-slide-toggle></div>
+    </div>
+
+    <div class="body">
+        <div class="cont">
+            <ng-container *ngIf="activeFilterParam == 'Change Password' ">
+                <!-- <div class="topic">
+                    <div class="t">Change Password</div>
+                    <div><img src="assets/icons/security.png" alt=""></div>
+                </div>
+
+                <div class="banner">
+                    You will be signed out to confirm your changes...
+                </div> -->
+
+                <!-- <hr class="zt-my-1" style="border-color: #fafafa;"> -->
+
+                <form [formGroup]="passwordForm">
+                    <div>
+                        <div class="label">Old Password</div>
+                        <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                            <!-- <mat-label>Password</mat-label> -->
+                            <input type="password" #pass matInput placeholder="Old password" formControlName="old">
+                            <div matSuffix class="pass-icon"
+                                (click)="pass.type = pass.type == 'password' ? 'text':'password'; $event.preventDefault()">
+                                <mat-icon matToolTip="Show Password" *ngIf="pass.type == 'password'"
+                                    class="prefix-color">visibility</mat-icon>
+                                <mat-icon matToolTip="Hide Password" *ngIf="pass.type == 'text'"
+                                    class="prefix-color">visibility_off</mat-icon>
+                            </div>
+                        </mat-form-field>
+                    </div>
+
+                    <div>
+                        <div class="label">New Password</div>
+                        <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                            <!-- <mat-label>Password</mat-label> -->
+                            <input type="password" #pass1 matInput placeholder="New password" formControlName="new">
+                            <div matSuffix class="pass-icon"
+                                (click)="pass1.type = pass1.type == 'password' ? 'text':'password'; $event.preventDefault()">
+                                <mat-icon matToolTip="Show Password" *ngIf="pass1.type == 'password'"
+                                    class="prefix-color">visibility</mat-icon>
+                                <mat-icon matToolTip="Hide Password" *ngIf="pass1.type == 'text'"
+                                    class="prefix-color">visibility_off</mat-icon>
+                            </div>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="label">
+                        <div>Confirm Password</div>
+                        <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                            <!-- <mat-label>Password</mat-label> -->
+                            <input type="password" #pass2 matInput placeholder="Confirm New password"
+                                formControlName="confirm">
+                            <div matSuffix class="pass-icon"
+                                (click)="pass2.type = pass2.type == 'password' ? 'text':'password'; $event.preventDefault()">
+                                <mat-icon matToolTip="Show Password" *ngIf="pass2.type == 'password'"
+                                    class="prefix-color">visibility</mat-icon>
+                                <mat-icon matToolTip="Hide Password" *ngIf="pass2.type == 'text'"
+                                    class="prefix-color">visibility_off</mat-icon>
+                            </div>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="check">
+                        <div>Your password must contain:</div>
+                        <div *ngFor="let req of passwordRequirements" class="req" [class.valid]="req.isValid">
+                            <img [src]="req.isValid ? 'assets/icons/check-right.svg' : 'assets/icons/check-wrong.svg'"
+                                alt="" style="width : 15px" />
+                            <span>{{ req.message }}</span>
+                        </div>
+                    </div>
+
+                    <div class="error-style zt-mt-1" *ngIf="codeError">{{codeError}}</div>
+                    <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="changePassword()"
+                        [disabled]="passwordForm.invalid">
+                        <div *ngIf="loading">
+                            <mat-progress-spinner diameter="18" color="accent"
+                                mode="indeterminate"></mat-progress-spinner>
+                        </div>
+                        <span *ngIf="!loading">Verify</span>
+                    </button>
+                </form>
+            </ng-container>
+
+            <ng-container *ngIf="activeFilterParam == 'Two-Factor Authentication (2FA)' ">
+                <!-- <div class="topic">
+                    <div class="t">Two-Factor Aunthentication (2FA)</div>
+                    <div><img src="assets/icons/security.png" alt=""></div>
+                </div> -->
+
+                <!-- <div class="banner">
+                    <div>Enable and set up both an Authenticator App and SMS-based authentication.</div>
+                    <div><mat-slide-toggle [(ngModel)]="isTwoFact"></mat-slide-toggle></div>
+                </div> -->
+
+                <!-- <hr class="zt-my-1" style="border-color: #fafafa;"> -->
+
+                <div *ngIf="isTwoFact">
+                    <ng-container *ngIf="faloading">
+                        <div class="search-loader">
+                            <img src="assets/loader/search-loader.gif" width="80" height="80" alt="loader" />
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="step == 1 && !faloading">
+                        <div class="banner-two" (click)="setup2fa(2)" *ngIf="[2, 7, 8, 4].includes(companytwofa)">
+                            <div>Set Up Authenticator App</div>
+                            <div class="zt-d-flex align-items-center">
+                                <div class="enabled" *ngIf="[2, 7, 8, 4].includes(option)">enabled</div>
+                                <div><mat-icon>chevron_right</mat-icon></div>
+                            </div>
+                        </div>
+
+                        <div class="banner-two" (click)="setup2fa(3)" *ngIf="[3, 6, 8, 4].includes(companytwofa)">
+                            <div>Set Up Email Authentication</div>
+                            <div class="zt-d-flex align-items-center">
+                                <div class="enabled" *ngIf="[3, 6, 8, 4].includes(option)">enabled</div>
+                                <div><mat-icon>chevron_right</mat-icon></div>
+                            </div>
+                        </div>
+
+                        <div class="banner-two" (click)="setup2fa(1)" *ngIf="[1, 6, 7, 4].includes(companytwofa)">
+                            <div>Set Up SMS Authentication</div>
+                            <div class="zt-d-flex align-items-center">
+                                <div class="enabled" *ngIf="[1, 6, 7, 4].includes(option)">enabled</div>
+                                <div><mat-icon>chevron_right</mat-icon></div>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="step == 2 && !faloading">
+                        <div>
+                            <div style="font-weight: 500;">TOTP Code</div>
+                            <div style="font-size: 13px; padding: 20px 0;">Enter the 6-digit code from your app</div>
+                        </div>
+                        <div class="label">
+                            <div>TOTP code</div>
+                            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                                <input type="text" matInput placeholder="Enter code" [(ngModel)]="totp">
+                                <div matSuffix *ngIf="totp.length > 5">
+                                    <button 
+                                        class="send-btn" 
+                                        mat-flat-button 
+                                        [disabled]="otpLoading"
+                                        (click)="enabletotp()"
+                                    >
+                                        <div class="center" *ngIf="otpLoading">
+                                            <mat-progress-spinner diameter="18" color="accent"
+                                                mode="indeterminate"></mat-progress-spinner>
+                                        </div>
+                                        <span *ngIf="!otpLoading">Verify</span>
+                                    </button>
+                                </div>
+                            </mat-form-field>
+                            <div *ngIf="otpError" class="make-red">{{otpError}}</div>
+                            <button class="mt-5 cancel-btn-sm" mat-flat-button (click)="step = 1">
+                                <span>Back</span>
+                            </button>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="twoFAtype == 'App' && authenticatorApp && !faloading && step == 0">
+                        <div style="font-weight: 500;">Change Authenticator App</div>
+                        <div style="font-size: 12px; line-height: 2; margin-top: 10px; white-space: pre-wrap;">
+                            {{authenticatorApp.SetupInstructions}}</div>
+                        <div style="margin: 20px 0;"><img [src]="authenticatorApp.QrCodeImageUrl" alt=""></div>
+                        <div class="banner">
+                            <div>
+                                Can't Scan? Use the manual key <b>{{authenticatorApp.ManualEntryKey}}
+                                </b> <mat-icon style="font-size: 16px;">content_copy</mat-icon>
+                            </div>
+                        </div>
+                        <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="step = 2">
+                            <span>Next</span>
+                        </button>
+                        <button mat-flat-button class="cancel-btn zt-mt-1" (click)="step = 1">
+                            <span>Back</span>
+                        </button>
+                    </ng-container>
+
+                    <ng-container *ngIf="(twoFAtype == 'SMS' || twoFAtype == 'Email') && !faloading && step == 0">
+                        <div style="font-weight: 500;">{{twoFAtype}} setup</div>
+                        <div style="font-size: 12px; line-height: 2; margin-top: 10px;">Enter the 4-digit code sent to
+                            your {{twoFAtype == 'SMS' ? 'phone number' : 'Email'}}</div>
+
+                        <div class="label">
+                            <div>Verification code</div>
+                            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                                <input type="text" matInput placeholder="Enter code" [(ngModel)]="smsotp">
+                            </mat-form-field>
+                        </div>
+                        <div class="banner">
+                            <div class="zt-d-flex align-items-center" style="gap: 20px;">
+                                <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500 make-blue">Resend in</div>
+                                <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="!timerComplete">
+                                    {{timer}}</div>
+                                <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-600 make-blue cursor-pointer"
+                                    *ngIf="timerComplete" (click)="sendAgain()">Resend</div>
+                            </div>
+                        </div>
+                        <!-- <div *ngIf="otpError" class="zt-fs-12 make-red">{{otpError}}</div> -->
+                        <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="verifyCode()"
+                            [disabled]="otpLoading || smsotp.length < 4">
+                            <div *ngIf="otpLoading">
+                                <mat-progress-spinner diameter="18" color="accent"
+                                    mode="indeterminate"></mat-progress-spinner>
+                            </div>
+                            <span *ngIf="!otpLoading">Verify</span>
+                        </button>
+                        <button mat-flat-button class="cancel-btn zt-mt-1" (click)="step = 1">
+                            <span>Back</span>
+                        </button>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+
+<div class="popup-cover" *ngIf="enterpassword">
+    <div class="popup-edit">
+        <div class="popup-top">
+            <div><img src="assets/icons/Padlock.png" alt=""></div>
+            <div class="close" (click)="enterpassword = false"><mat-icon>close</mat-icon></div>
+        </div>
+
+        <div>Please enter your password to proceed</div>
+
+        <div>
+            <div class="label">Password</div>
+            <mat-form-field class="zt-w-per-100 custom-form-outline" appearance="outline">
+                <input type="password" #pass1 matInput placeholder="Enter password">
+                <div matSuffix class="pass-icon"
+                    (click)="pass1.type = pass1.type == 'password' ? 'text':'password'; $event.preventDefault()">
+                    <mat-icon matToolTip="Show Password" *ngIf="pass1.type == 'password'"
+                        class="prefix-color">visibility</mat-icon>
+                    <mat-icon matToolTip="Hide Password" *ngIf="pass1.type == 'text'"
+                        class="prefix-color">visibility_off</mat-icon>
+                </div>
+            </mat-form-field>
+            <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="enterpassword = false; step = 2">
+                <span>Proceed</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="popup-cover" *ngIf="authsucess">
+    <div class="popup-edit">
+        <div class="popup-top">
+            <div><img src="assets/images/auth-success.png" alt=""></div>
+            <div class="close" (click)="authsucess = false"><mat-icon>close</mat-icon></div>
+        </div>
+
+        <div style="padding: 20px 0; font-size: 16px; font-weight: 500;">Two-Factor Authentication Set Up Successful
+        </div>
+
+        <div style="font-size: 13px; line-height: 2; color: #303030;">
+            You have successfully enabled both an Authenticator App and SMS verification for your account. Going
+            forward, you will be asked to verify your identity using one of these methods during login or sensitive
+            account actions.
+        </div>
+        <button mat-flat-button class="mat-submit-btn zt-mt-1" (click)="success()">
+            <span>OK</span>
+        </button>
+    </div>
+</div>

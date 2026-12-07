@@ -1,0 +1,23 @@
+<div
+  class="zt-d-flex align-items-center"
+  role="button"
+  [matMenuTriggerFor]="menu"
+  aria-label="emoji picker"
+>
+  <ng-content></ng-content>
+</div>
+
+<mat-menu class="emoji-picker-menu" #menu="matMenu">
+  <ng-template matMenuContent>
+    <!-- <emoji-mart
+      (emojiClick)="onSelect($event)"
+      [darkMode]="false"
+      [showPreview]="true"
+      [useButton]="true"
+      [color]="'#07c0ea'"
+      set="apple"
+      (click)="onClick($event)"
+    ></emoji-mart> -->
+    <emoji-picker class="light" (click)="onClick($event)"></emoji-picker>
+  </ng-template>
+</mat-menu>

@@ -1,0 +1,16 @@
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="AiOutreachAutomationViews.Main">
+    <app-outreach-automation-quick-actions
+      (select)="setView($event)"
+      (goBack)="onGoBack()"
+    ></app-outreach-automation-quick-actions>
+  </ng-container>
+  <ng-container *ngSwitchCase="AiOutreachAutomationViews.Contacts">
+    <app-contact-manager (goBack)="backToMain()"></app-contact-manager>
+  </ng-container>
+  <ng-container *ngSwitchCase="AiOutreachAutomationViews.OutboundCalls">
+    <app-outbound-call-manager
+      (goBack)="backToMain()"
+    ></app-outbound-call-manager>
+  </ng-container>
+</ng-container>

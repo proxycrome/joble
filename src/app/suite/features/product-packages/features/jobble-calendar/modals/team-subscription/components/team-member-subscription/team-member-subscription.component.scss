@@ -1,0 +1,43 @@
+.color-picker-pane {
+  .color-picker {
+    visibility: hidden;
+    margin: 0;
+    padding: 0;
+    height: 0;
+    width: 0;
+  }
+
+  span {
+    font-size: 0.75rem;
+  }
+
+  img {
+    --icon-size: 15px;
+    height: var(--icon-size);
+    width: var(--icon-size);
+  }
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 10px;
+  padding: 10px;
+  position: relative;
+
+  border-radius: 9px;
+  background: #fff;
+
+  .subscribe-btn {
+    color: #07c0ea;
+    border-radius: 8px;
+    border: 0.8px solid #cacaca;
+    padding: 10px 16px;
+
+    &.activated {
+      color: #d44333;
+    }
+  }
+}

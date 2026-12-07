@@ -1,0 +1,70 @@
+<div class="table-filters-wrap zt-d-flex zt-gap-90 flex-wrap">
+    <div>Filter by:</div>
+    <!-- <select name="entries" id="entries"
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '90px'}">
+        <option value="all" selected>All Entries</option>
+    </select> -->
+
+    <app-multi-select [options]="[
+        {name: 'To-do', id: 'to-do'},
+        {name: 'Completed', id: 'completed'},
+        {name: 'Overdue', id: 'overdue'},
+    ]" name="Status" (exportSelectedIds)="filterStatus($event)">
+    </app-multi-select>
+
+    <app-multi-select [options]="teams" name="Teams" (exportSelectedIds)="selectedTeams($event)">
+    </app-multi-select>
+
+    <select name="Team Members" [(ngModel)]="selectedTeamMember"
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)'}"
+        (change)="selectedTeamMembers()">
+        <option value="">Team member</option>
+        <option [value]="mem.id" *ngFor="let mem  of teamMembers">{{mem.name}}</option>
+    </select>
+
+    <!-- <app-multi-select [options]="sprints" name="Sprint"
+                (exportSelectedIds)="selectedSprints($event)">
+        </app-multi-select> -->
+
+    <!-- <select name="entries" id="entries"
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '60px'}">
+        <option value="all" selected>Tags</option>
+    </select> -->
+
+    <app-multi-select [options]="[
+                    { name: 'True', id: 'true', url: '', svg: '' },
+                    { name: 'False', id: 'false', url: '', svg: '' },
+                ]" name="Is Billable" (exportSelectedIds)="selectedBillableOption($event)">
+    </app-multi-select>
+
+    <!-- <select name="entries" id="entries" 
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '70px'}">
+            <option value="all" selected>Team</option>
+        </select> -->
+
+    <!-- <select name="entries" id="entries" 
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '120px'}">
+            <option value="all" selected>Team Member</option>
+        </select> -->
+
+    <!-- <select name="entries" id="entries" 
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '100px'}">
+            <option value="all" selected>Approved</option>
+        </select>
+
+        <!-- <select name="entries" id="entries" 
+            [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '130px'}">
+            <option value="all" selected>Billable Hours</option>
+        </select> -->
+
+    <!-- <div class="select zt-p-relative">
+            <span *ngIf="!startingDate" class="date-label zt-p-absolute">Starting Date </span>
+            <span *ngIf="startingDate">SD:</span>
+            <input name="entries" id="entries" type="date" placeholder="Start Date" 
+                (change)="startingDate = $event"
+                [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '110px'}"/>
+
+                {{showDate()}}
+        </div> -->
+
+</div>

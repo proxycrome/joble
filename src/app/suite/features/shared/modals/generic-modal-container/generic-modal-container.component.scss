@@ -1,0 +1,65 @@
+ /* Dialog Styles */
+ 
+ ::ng-deep .cdk-overlay-dark-backdrop {
+    // background: rgba(255, 255, 255, .7);
+    background-color: #00000054;
+}
+
+// ::ng-deep .cdk-overlay-pane,
+// ::ng-deep .cdk-global-overlay-wrapper .cdk-overlay-pane,
+// ::ng-deep .mat-sidenav-container {
+//     max-width: auto !important;
+//     width: auto !important;
+//     height: auto !important;
+//     position: relative !important;
+// }
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+    box-shadow: var(--mdc-dialog-container-elevation, 
+    0px 11px 15px -7px rgba(0, 0, 0, 0.2), 
+    0px 24px 38px 3px rgb(0 0 0 / 6%), 
+    0px 9px 46px 8px rgb(0 0 0 / 8%)) !important;
+}
+
+::-webkit-scrollbar {
+    width: 0px !important;
+    background: transparent !important;
+}
+
+
+.generic-modal-container-wrap { 
+    min-width: 380px;
+    min-height: 300px;
+    padding: 5px 0;
+    background-color: white;
+    background: white;
+    overflow: hidden;
+}
+
+.dialog-wrapper {
+    overflow-x: hidden;
+}
+
+
+.close-btn {
+    width: 34px;
+    height: 34px;
+    right: 15px;
+    top: 20px;
+    border-radius: 50px;
+    // box-shadow: 0px 1px 10px rgba(0, 140, 254, 0.14);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    // border: 1px solid #d9d9d92e;
+}
+
+@media (max-width: 576px) {
+    .dialog-wrapper {
+        display: block;
+        overflow-y: auto;
+        height: 100vw;
+    }
+
+}

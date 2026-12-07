@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="header">
+    <div class="page-title-container">
+      <div class="page-title zt-t-truncate">
+        <ng-container *ngIf="isCircle">#</ng-container>
+        {{ chatName }}
+      </div>
+    </div>
+    <div>
+      <button class="btn cancel-icon-btn" (click)="close()">
+        <img src="assets/icons/x-close.png" alt="" class="close-icon" />
+      </button>
+    </div>
+  </div>
+  <div class="tool-tabs">
+    <div *ngFor="let tab of tabs">
+      <button
+        class="tool-tab"
+        (click)="toggleTab(tab.title)"
+        [ngClass]="tab.title === 'Settings' ? 'last-tab' : ''"
+      >
+        <img
+          src="{{ tab.icon }}"
+          alt=""
+          class="tool-icon"
+          *ngIf="tab.icon !== ''"
+        />
+        <span>{{ tab.title }}</span>
+      </button>
+    </div>
+  </div>
+  <hr class="tool-divider" />
+  <div class="tab-panel">
+    <div *ngIf="activeTab === 'About'">
+      <app-Channel-detail
+        [chat]="chat"
+        [teamMembers]="teamMembers"
+        (onExitChannel)="onExitChannel()"
+      ></app-Channel-detail>
+    </div>
+    <div *ngIf="activeTab === 'Members'">
+      <app-channel-members-v2
+        [chat]="chat"
+        [teamMembers]="teamMembers"
+        (inviteMember)="invitePeople()"
+      ></app-channel-members-v2>
+    </div>
+
+    <div *ngIf="activeTab === 'Settings'">
+      <app-channel-settings-v2 [chat]="chat"></app-channel-settings-v2>
+    </div>
+  </div>
+</div>

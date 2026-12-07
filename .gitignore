@@ -1,0 +1,64 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# Compiled output
+
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+/dist
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.yml
+.classpath
+/.github
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.git/
+.github/
+.dist
+.dist/
+docker/docker
+Dockerfile
+/k8s
+k8s
+.github
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+/k8s/deployment.yml
+k8s/deployment.yml
+
+.rlib
+# System files
+.DS_Store
+Thumbs.db
+.pdb
+/src-tauri
+# Env
+/src/environments/*
+src-tauri/
+bundle
+/app
+/release

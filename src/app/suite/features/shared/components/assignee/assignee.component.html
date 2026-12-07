@@ -1,0 +1,26 @@
+<div class="assignee_container">
+  <app-searchbox [placeHolder]="'Enter name or email'" [height]="'1.7rem'" [curvedBorder]="true" [borderRadius]="'7px'"
+    [imgHeight]="'12px'" [imgWidth]="'12px'" (exportSearchTerm)="searchUser($event)">
+  </app-searchbox>
+
+  <div class="title">{{title}}</div>
+
+  <div *ngIf="userNotFoundMessage" class="title">{{ userNotFoundMessage }}</div>
+
+  <div class="assignees" *ngIf="!userNotFoundMessage">
+    <div class="assigness_profile" *ngFor="let teamMember of searchResults.length > 0 ? searchResults : teams"
+      (click)="selectMember(teamMember)">
+      <div class="center">
+        <user-profile-avatar-two [imgUrl]="teamMember.profilePicURL"
+          [name]="teamMember.firstName + ' ' + teamMember.lastName" [padding]="1" [height]="35" [width]="35"
+          [fontSize]="12" [showTip]="false">
+        </user-profile-avatar-two>
+        <div *ngIf="this.loggedInUser.id === teamMember.id" class="user">Me</div>
+        <div *ngIf="this.loggedInUser.id !== teamMember.id">{{ teamMember.firstName }} {{ teamMember.lastName }}</div>
+      </div>
+
+      <div *ngIf="teamMember.selected"><i class="ph ph-check-circle make-blue"></i></div>
+    </div>
+  </div>
+
+</div>

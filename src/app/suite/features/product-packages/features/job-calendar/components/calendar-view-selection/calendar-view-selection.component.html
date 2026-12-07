@@ -1,0 +1,21 @@
+<ng-container *ngIf="type != 'general'">
+  <div class="zt-d-flex">
+    <ng-container *ngFor="let option of ViewOnlyOptions; trackBy: trackFnBy">
+      <div [ngClass]="{'option': true, 'selected': option.value == view}" (click)="setView(option.value)">{{option.label}}</div>
+    </ng-container>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="type == 'general'">
+  <button class="btn-select-view" mat-button [matMenuTriggerFor]="viewSelectionMenu">
+    <span class="zt-d-flex justify-content-center align-items-center">
+      <span class="zt-mr-1" style="color: black;"> {{ view | titlecase }}</span>
+      <img height="24" width="24" src="{{ iconBaseUrl }}chevron-down.svg" alt="more actions" />
+    </span>
+  </button>
+  <mat-menu class="mat-menu calendar-event-page" #viewSelectionMenu="matMenu">
+    <button *ngFor="let option of ViewOptions; trackBy: trackFnBy" mat-menu-item (click)="setView(option.value)">
+      {{ option.label }}
+    </button>
+  </mat-menu>
+</ng-container>

@@ -1,0 +1,141 @@
+<div class="event">
+  <div class="zt-d-flex justify-content-between">
+    <div>
+      <span class="time-schedule">{{ startDate | date : 'medium' }}</span>
+    </div>
+    <div class="zt-d-flex justify-content-end align-items-center">
+      <div class="bit-icons">
+        <div class="icon-cards zt-d-flex justify-content-between">
+          <span
+            class="edit-icon"
+            *ngIf="isOwner"
+            [routerLink]="editMeetingLink"
+          >
+            <img src="{{ iconBaseUrl }}edit-calendar.svg" alt="edit meeting" />
+          </span>
+          <app-meeting-team-member-avatar
+            class="selected-team-member"
+            [teamMemberName]="ownerName"
+            [teamMemberImg]="ownerProfilePicture"
+            [teamMemberAvatarText]="ownerName.substr(0, 1)"
+            [dimension]="18"
+          >
+          </app-meeting-team-member-avatar>
+        </div>
+      </div>
+      <div
+        class="zt-d-flex align-items-center cursor-pointer"
+        [matMenuTriggerFor]="menu"
+      >
+        <img
+          height="20"
+          src="{{ iconBaseUrl }}bold-menu.svg"
+          alt="more actions"
+        />
+      </div>
+      <mat-menu class="mat-menu calendar-event-page" #menu="matMenu">
+        <button mat-menu-item [routerLink]="editMeetingLink" *ngIf="isOwner">
+          <span class="zt-d-flex align-items-center justify-content-center">
+            <img
+              src="{{ iconBaseUrl }}edit-02.svg"
+              class="zt-mr-05 key-icon"
+              width="14"
+              height="14"
+              alt="time"
+            />
+            <span>Edit</span>
+          </span>
+        </button>
+        <button mat-menu-item (click)="deleteMeeting()" *ngIf="!isOwner">
+          <span class="zt-d-flex align-items-center justify-content-center">
+            <img
+              src="{{ iconBaseUrl }}trash.png"
+              class="zt-mr-05 key-icon"
+              width="14"
+              height="14"
+              alt="time"
+            />
+            <span>Delete</span>
+          </span>
+        </button>
+        <button mat-menu-item (click)="cancelMeeting()" *ngIf="isOwner">
+          <span class="zt-d-flex align-items-center justify-content-center">
+            <img
+              src="{{ iconBaseUrl }}trash.png"
+              class="zt-mr-05 key-icon"
+              width="14"
+              height="14"
+              alt="time"
+            />
+            <span>Cancel</span>
+          </span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  <div class="">
+    <p class="frequency">
+      <small>{{ frequency }}</small>
+    </p>
+    <div class="title-container">
+      <p
+        class="title inter cursor-pointer"
+        (click)="openMeetingDetails(meeting)"
+      >
+        {{ name }}
+      </p>
+    </div>
+  </div>
+  <div>
+    <div
+      class="selected-team-members zt-d-flex flex-wrap flex-1 align-items-center"
+    >
+      <div class="zt-d-flex align-items-center">
+        <ng-container
+          *ngFor="let member of members | slice : 0 : 3; trackBy: trackByIndex"
+        >
+          <app-meeting-team-member-avatar
+            class="selected-team-member"
+            [teamMemberName]="member?.FirstName + ' ' + member?.LastName"
+            [teamMemberImg]="member?.ProfilePictureUrl || ''"
+            [teamMemberAvatarText]="
+              (member?.FirstName + ' ' + member?.LastName).substr(0, 1)
+            "
+            [dimension]="24"
+          ></app-meeting-team-member-avatar>
+        </ng-container>
+      </div>
+      <ng-container *ngFor="let member of externalTeamMembers | slice : 0 : 3">
+        <app-meeting-team-member-avatar
+          class="selected-team-member"
+          [teamMemberName]="member.FullName"
+          [teamMemberAvatarText]="member.FullName.substr(0, 1)"
+          [dimension]="24"
+        ></app-meeting-team-member-avatar>
+      </ng-container>
+
+      <div [class.zt-ml-1]="members.length" class="team-count">
+        {{ members.length ? members.length : 'No' }}
+        meeting participant<ng-container *ngIf="members.length > 1"
+          >s</ng-container
+        >
+      </div>
+    </div>
+  </div>
+  <div class="agenda-btn zt-mb-1">
+    <button class="agender" mat-button (click)="gotoAgenda()">
+      <div class="zt-d-flex align-items-center">
+        <img src="{{ iconBaseUrl }}agenda.svg" alt="" />
+        <span class="zt-mx-1 inter">Meeting Agenda</span>
+        <img src="{{ iconBaseUrl }}forward-arrow.svg" alt="" />
+      </div>
+    </button>
+  </div>
+  <button
+    class="zt-mt-auto join-meeting inter"
+    mat-button
+    (click)="joinMeeting()"
+  >
+    <span>Join Meeting</span>
+  </button>
+</div>

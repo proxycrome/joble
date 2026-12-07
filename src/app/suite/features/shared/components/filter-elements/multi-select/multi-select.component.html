@@ -1,0 +1,33 @@
+<div class="multi-select-wrap" [style.font-size]="fontSize">
+    <div class="zt-p-relative" (clickOutside)="showOptions = false">
+        <div name="entries" id="entries" class="cursor-pointer zt-p-relative" (click)="showOptions = true">
+            <!-- <img [src]="iconBaseUrl + 'chevron_down_small.png'" [alt]="name" class="zt-p-absolute"> -->
+            <span [style.font-size]="fontSize">{{ name }}</span>
+        </div>
+
+        <div class="multi-select-options zt-p-absolute" *ngIf="showOptions" (click)="$event.stopPropagation()">
+            <div class="multi-select-options-scroll">
+                <div class="multi-select-option" 
+                    *ngFor="let option of options; 
+                    let i=index;
+                    trackBy: trackByMethod" 
+                    (click)="exportSelection(option, i); selectAll = false">
+                    <span style="white-space: nowrap; margin-right: 10px; max-width: 160px; text-overflow: ellipsis; overflow: hidden;">{{option.name}}</span>
+    
+                    <i class="ri-checkbox-blank-line cursor-pointer" 
+                        *ngIf="!selectedOptions.includes(option.id)">
+                    </i>
+                    <i *ngIf="selectedOptions.includes(option.id)" class="ri-checkbox-line cursor-pointer"></i>
+                </div>
+            </div>
+
+            <div class="multi-select-option" style="border-top: 1px solid #eee;" (click)="togglesSelectAll();">
+                <span style="white-space: nowrap; margin-right: 10px; max-width: 160px; text-overflow: ellipsis; overflow: hidden;">Select All</span>
+                <i class="ri-checkbox-blank-line cursor-pointer" *ngIf="!selectAll; else selected"></i>
+                <ng-template #selected>
+                    <i class="ri-checkbox-line cursor-pointer"></i>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+//
+
+.add-project-btn {
+    background-color: var(--white);
+    color: var(--blue);
+    border-radius: 8px;
+    border: 1px solid var(--blue);
+    white-space: nowrap;
+
+    &.solid {
+        background-color: var(--blue);
+        color: var(--white);
+    }
+    
+    &:hover {
+        background-color: var(--blue);
+        color: var(--white);
+    }
+    &.valid {
+        background-color: var(--blue);
+        color: var(--white);
+    }
+    span {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        font-size: 13px;
+    }
+}

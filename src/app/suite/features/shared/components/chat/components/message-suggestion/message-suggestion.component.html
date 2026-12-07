@@ -1,0 +1,61 @@
+<div
+  class="suggestion-card"
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".chat-layout"
+  cdkDragHandle
+  (cdkDragStarted)="toggleDrag(true)"
+  (cdkDragEnded)="toggleDrag()"
+  [ngClass]="{ expand: expanded, rightSidebar: isRightSidebarOpen }"
+>
+  <div class="content-pane zt-d-flex align-items-center">
+    <app-ai-avatar [size]="35" (click)="toggle()"></app-ai-avatar>
+    <div *ngIf="expanded">
+      <p
+        class="title"
+        [ngClass]="{
+          error: hasError,
+          'zt-t-truncate': isLoading
+        }"
+      >
+        <ng-container *ngIf="isLoading">
+          Analyzing past conversations...
+        </ng-container>
+        <ng-container *ngIf="!isLoading && hasError">
+          Message suggestion failed
+        </ng-container>
+        <ng-container *ngIf="!isLoading && !hasError">
+          SUGGESTED MESSAGE
+        </ng-container>
+      </p>
+
+      <ng-container *ngIf="!isLoading && !hasError">
+        <p class="message">
+          {{ message }}
+        </p>
+      </ng-container>
+    </div>
+  </div>
+
+  <div *ngIf="expanded">
+    <ng-container *ngIf="!isLoading && hasError">
+      <button class="zt-btn cta-btn" (click)="getMessageSuggestions()">
+        <mat-icon>replay</mat-icon>
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="!isLoading && !hasError">
+      <button class="zt-btn cta-btn" (click)="selectMessage()">
+        <mat-icon>check</mat-icon>
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="isLoading">
+      <span class="loading">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </span>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="activity-log-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="activity-log zt-mx-3 zt-my-2">
+        <div class="zt-d-flex justify-content-between align-items-center">
+            <div>
+                <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                        (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+                    <div class="zt-fs-24 zt-fw-300">Activity Log</div>
+                </div>
+                <div class="logjam-desc zt-fs-14 zt-fw-300">
+                    Today - {{ today | date }}
+                </div>
+            </div>
+
+            <div class="share-btn zt-d-flex justify-content-center align-items-center zt-fs-13 zt-gap-5"
+                (click)="invokeModal('log-share')">
+                <img [src]="iconBaseUrl + 'direct-send.png'" alt="" class="zt-w-18">
+                <span>Share</span>
+            </div>
+        </div>
+
+        <div class="zt-d-flex justify-content-between align-items-center">
+            <div>
+                <span class="log-name" *ngIf="shareUser != 'Own' ">Activity Log for <b>{{shareUser | titlecase}}</b></span>
+            </div>
+
+            <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end">
+                <app-searchbox (exportSearchTerm)="fetchActivityData($event)"
+                    placeHolder="Search for activities..."></app-searchbox>
+    
+                <div class="filter-by zt-d-flex justify-content-center align-items-center">
+                    <app-multi-select [options]="filterOptions" name="Filter By" [selectedOptions]="selectedFilterOptions"
+                        (exportSelectedIds)="selectedFilters($event)">
+                    </app-multi-select>
+                </div>
+    
+                <!-- <div class="settings-btn zt-d-flex justify-content-center align-items-center zt-fs-13 zt-gap-5"
+                    (click)="invokeModal('log-settings')">
+                    <img [src]="iconBaseUrl + 'setting-2-new.png'" alt="" class="zt-w-18">
+                    <span>Settings</span>
+                </div> -->
+            </div>
+        </div>
+
+        <div class="zt-d-flex justify-content-between align-items-center zt-mt-3 zt-gap-10"
+            *ngIf="selectedFilterOptions.length">
+            <activities-filter (memberIds)="memberIds($event)" (validDateRange)="validDateRange($event)"
+                [selectedFilterOptions]="selectedFilterOptions" (activityType)="activityType($event)">
+            </activities-filter>
+
+            <div class="clear-all zt-d-flex justify-content-center align-items-center zt-fs-13 zt-gap-5"
+                (click)="selectedFilterOptions = []; resetFilter()">
+                <span>Clear Filters</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-ctrls zt-d-flex justify-content-between align-items-center zt-mx-3 zt-mb-1">
+        <!-- <div>{{ today | date:'EEEE, MMMM d' }} </div> -->
+        <div class="fils">
+            <span  (click)="selectedFilter = 'year'; selectFilter('')">{{today | date : 'YYYY'}}</span>
+            <span (click)="selectedFilter = 'month'; selectFilter(this.selectedMonth)" *ngIf="selectedFilter == 'day' || selectedFilter == 'time' ">, {{selectedMonth.name}}</span>
+            <span *ngIf="selectedFilter == 'time' "> {{selectedDay}}</span>
+        </div>
+        <!-- <div class="cursor-pointer zt-d-flex align-items-center zt-gap-6 ">
+            <i class="ri-eye-line zt-fs-16"></i><span>View All</span>
+        </div> -->
+    </div>
+
+    <div class="activities zt-mx-3 zt-mb-2">
+        <div class="zt-d-flex align-items-center zt-gap-10 zt-mb-1">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="4" fill="#FDEAD3" />
+                <path d="M18 14.6667V18.8334" stroke="#F79521" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M15.5 9.66675H20.5" stroke="#F79521" stroke-width="1.5" stroke-miterlimit="10"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M12.1654 14.6667C11.2487 15.8833 10.707 17.4 10.707 19.0417C10.707 23.0667 13.9737 26.3333 17.9987 26.3333C22.0237 26.3333 25.2904 23.0667 25.2904 19.0417C25.2904 15.0167 22.0237 11.75 17.9987 11.75C16.9487 11.75 15.957 11.9667 15.057 12.3667"
+                    stroke="#F79521" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div class="fils">
+                <span *ngIf="selectedFilter =='month' ">{{today | date : 'YYYY'}}</span>
+                <span *ngIf="selectedFilter == 'day' " >{{selectedMonth.name}}</span>
+                <span *ngIf="selectedFilter == 'time' ">Day {{selectedDay}}</span>
+            </div>
+        </div>
+
+        <ng-container *ngIf="selectedFilter != 'time' ">
+            <div class="accordion-wrap" *ngFor="let fil of filterList; let i = index">
+                <div class="accordion zt-d-flex justify-content-between" (click)="selectFilter(fil)"
+                    [ngStyle]="{'border-color': borderColors[i % borderColors.length]}">
+                    <div class="activity-time">{{selectedFilter == 'month' ? fil.name : 'Day ' + fil}}</div>
+                    <div class="zt-d-flex align-items-center zt-gap-10">
+                        <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="">
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="selectedFilter == 'time' ">
+            <div class="accordion-wrap" *ngFor="let activity of activities;let i = index;">
+                <div class="accordion zt-d-flex justify-content-between"
+                    [ngStyle]="{'border-color': borderColors[i % borderColors.length]}"
+                    (click)="toggleAccordian($event, i)">
+                    <div class="activity-time">{{activity?.time}}</div>
+                    <div class="zt-d-flex align-items-center zt-gap-10">
+                        <span>[{{ activity?.activity?.length || 0}}]</span>
+                        <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="">
+                    </div>
+                </div>
+    
+                <div class="panel" hide="!activity.isActive">
+                    <!-- <p *ngFor="let item of activity.activity"> {{item}} </p> -->
+                    <div *ngFor="let item of activity.activity">
+                        <log-comment-widget [data]="item"></log-comment-widget>
+                    </div>
+                    <!-- <div class="zt-d-block zt-h-5"></div>
+                  <log-video-widget></log-video-widget>
+                  <div class="zt-d-block  zt-h-5"></div>
+                  <log-recording-widget></log-recording-widget> -->
+                </div>
+            </div>
+        </ng-container>
+    </div>
+
+
+</div>

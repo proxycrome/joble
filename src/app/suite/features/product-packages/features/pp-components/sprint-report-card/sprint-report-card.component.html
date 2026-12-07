@@ -1,0 +1,46 @@
+<div class="sprint-card cursor-pointer">
+    <div class="section1 zt-d-flex justify-content-between">
+        <span class="status-pill" [ngClass]="getStatusClass()">
+            {{getStatusText(Sprint.Status || 'No Status')}}
+        </span>
+
+        <div class="zt-d-flex align-items-center" (click)="$event.stopPropagation()">
+            <three-dots (onDelete)="onDelete($event)" [editBtn]="false" [height]="24" [width]="24" name="Sprints" [id]="Sprint.Id"></three-dots>
+        </div>
+    </div>
+    <div class="section2 zt-mt-1 zt-pt-05">
+        <div class="card-title zt-fs-16 zt-fw-400 zt-t-capitalize wrap">
+            {{Sprint.SprintName}} 
+            <!-- <ng-container *ngIf="Sprint?.Id">(#{{Sprint.Id}})</ng-container> -->
+        </div>
+        <div class="zt-d-flex justify-content-between">
+            <div class="card-text zt-fs-12 zt-mt-05">
+                <span class="zt-fw-600">From: </span> {{Sprint.StartDate | date }}
+            </div>
+            <div class="card-text zt-fs-12 zt-mt-05">
+                <span class="zt-fw-600">To: </span> {{Sprint.EndDate | date }}
+            </div>
+
+        </div>
+    </div>
+    <div class="section3 zt-mt-1">
+        <div class="zt-d-flex justify-content-between zt-fs-11 zt-fw-200">
+            <span>Progress</span>
+            <span>{{Sprint.PercentageCompleted || '0%' }} </span>
+        </div>
+
+        <div class="progress-bar" [ngClass]="getProgressClass()">
+            <div class="progress" [ngStyle]="{'width': getProgressWidth()}"></div>
+        </div>
+    </div>
+    <div class="section4 zt-mt-1 zt-d-flex justify-content-between">
+        <div class="calendar zt-d-flex align-items-end zt-column-gap-5">
+            <img class="zt-w-22" [src]="iconBaseUrl + 'calendar.png'" alt="">
+            <span class="zt-fs-12">{{timeDiff(Sprint.EndDate)}}</span>
+        </div>
+
+        <div class="">
+            <stacked-avatars-two [padding]=1 [height]=28 [width]=28 [imagesAndIds]="avatars" [fontSize]="12"></stacked-avatars-two>
+        </div>
+    </div>
+</div>

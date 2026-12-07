@@ -1,0 +1,50 @@
+.anim-cover{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.cover {
+    // box-shadow: -2.22px 2.22px 2.22px 0px #FFFFFF40 inset;
+    // box-shadow: 2.22px -2.22px 4.44px 0px #008CFE1F inset;
+    transform: skew(-20deg);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: linear-gradient(0deg, #d1d1d1 -0.02%, #dadada 20.4%, #e7e7e7 61.06%, #ebebeb 100%);
+    // border: 2px solid #008CFE1F;
+}
+
+.active {
+    box-shadow: 2.22px -2.22px 4.44px 0px #008cfe1f inset;
+    // box-shadow: -2.22px 2.22px 2.22px 0px #FFFFFF40 inset;
+}
+
+.bar {
+    // transform: skew(-10deg);
+    max-width: 60px;
+    height: 25px;
+    min-width: 18%;
+    border: 1px solid #008cfe1f;
+    background-color: white;
+    margin: 5px 3px;
+    // box-shadow: 2.22px -2.22px 4.44px 0px #008cfe1f inset;
+    box-shadow: -2.22px 2.22px 2.22px 0px #FFFFFF40 inset;
+}
+
+.txt{
+    font-size: 10px;
+    text-align: right;
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    height: 100%;
+    padding-right: 20px;
+}
+
+@media screen and (max-width: 1200px) {
+    .txt{
+        padding: 0px !important;
+    }
+}

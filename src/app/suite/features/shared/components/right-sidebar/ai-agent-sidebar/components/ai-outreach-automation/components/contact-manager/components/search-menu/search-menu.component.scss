@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .menu-pane {
+    overflow: auto;
+    scrollbar-width: none;
+
+    > * {
+      width: max-content;
+    }
+  }
+
+  button {
+    border-color: #99a0ae29;
+    background-color: #99a0ae29;
+    border-radius: 20px;
+    color: #99a0ae;
+    font-weight: 500;
+    padding: 8px 10px;
+    width: max-content;
+
+    &.active {
+      border-color: #07c0ea;
+      background-color: #f5fdff;
+      color: #07c0ea;
+    }
+  }
+}

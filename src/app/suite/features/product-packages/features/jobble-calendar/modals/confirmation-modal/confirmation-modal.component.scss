@@ -1,0 +1,46 @@
+.menu-cover {
+  font-family: 'Poppins', sans-serif;
+
+  .question {
+    font-size: 17px;
+    font-weight: 650;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    font-weight: 350;
+  }
+
+  .footer {
+    button {
+      border-radius: 70px;
+      cursor: pointer;
+      border: none;
+
+      &.btn-copy {
+        color: #ffffff;
+        background: #d44333;
+        padding: 15px 10px;
+        min-width: 10em;
+      }
+
+      &.btn-share {
+        background: #ecf0f1;
+        color: #515151;
+        margin-right: 1rem;
+        padding: 10px 20px;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .confirmation-modal mat-dialog-container {
+    .mat-mdc-dialog-surface {
+      background: #fff;
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 520px;
+    }
+  }
+}

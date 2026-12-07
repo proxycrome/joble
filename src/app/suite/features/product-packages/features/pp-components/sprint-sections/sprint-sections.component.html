@@ -1,0 +1,92 @@
+<div class="sprint-sections">
+    <div cdkDropListGroup class="zt-d-flex zt-of-y-hidden zt-of-x-auto" #scrollLeft>
+        <div class="section-container zt-p-relative" *ngFor="let section of sections; let sectionIndex=index" >
+
+          <div class="zt-d-flex justify-content-center" >
+            <div class="title-action-btn zt-box-shadow-4" *ngIf="cacheProposedTitle && cachedSectionId == section.Id">
+              <div class="btn save" (click)="update_CachedSectionName(sectionTitle, section.Id, $event)">
+                <i class="ri-check-line"></i>
+              </div>
+              <div class="btn cancel" (click)="clear_CachedSectionName(sectionTitle, section.Status);">
+                <i class="ri-close-line"></i>
+              </div>
+            </div>
+          </div>
+          <div class="section-title zt-d-flex align-items-center justify-content-around">
+            <span class="title" [ngStyle]="{'display': statusArray.includes(section.Status) ? 'none' : 'block'}"
+              [innerHTML]="section.Status.toUpperCase()| safe: 'html'" 
+              contentEditable="true"  
+              #sectionTitle
+              (keyup)="cacheSectionName(sectionTitle, section.Status.toUpperCase(), section.Id)"
+              style="outline: none;"></span>
+
+              <span contentEditable="true" class="title" *ngIf="statusArray.includes(section.Status)">
+                {{ section.Status.toLowerCase().includes('todo') ? 'TO-DO' : section.Status.toUpperCase() }}
+              </span>
+
+            <svg *ngIf="section.Status.toLowerCase() == 'to-do' || section.Status.toLowerCase() == 'todo'; else showThreeDots"
+              class="cursor-pointer" 
+              (click)="shouldCreateTodo()"
+              width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 24V8" stroke="#2659BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21.3333 16H24" stroke="#2659BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 16H15.5467" stroke="#2659BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 24V8" stroke="#2659BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <ng-template #showThreeDots>
+              <div class="zt-d-flex align-items-center">
+                  <three-dots [id]="section.Id" (onDelete)="deleteSection($event)" [editBtn]="true" (onEdit)="update_CachedSectionName(sectionTitle, section.Id, $event)" [height]="20" [width]="20" name="to-do"></three-dots>
+              </div>
+            </ng-template>
+          </div>
+      
+          <div
+          cdkDropList
+          [cdkDropListData]="section.todoIds"
+          class="section-list"
+          (cdkDropListDropped)="drop($event, section.Status)">
+
+              <todo-card class="section-box" 
+                *ngFor="let todoId of section.todoIds; let todoIndex = index" 
+                [Todo]="resolveTodo(todoId, todoIndex, sectionIndex)" 
+                (removeCard)="removeCardFromSection($event, todoIndex, sectionIndex)"
+                [sections]="sections.length"
+                [status]="section.Status"
+                [sectionIndex]="sectionIndex"
+                [sprint]="sprintId"
+                (click)="todoDetails(todoId, section)"
+                [cdkDragData]="todoId"
+                cdkDrag>
+              </todo-card>
+
+              <div *ngIf="section.Status.toLowerCase() == 'to-do' || section.Status.toLowerCase() == 'todo'" 
+                class="add-todo-bg zt-d-grid align-items-center justify-content-center cursor-pointer" (click)="shouldCreateTodo()">
+                <div class="" >
+                  <div class="zt-d-grid align-items-center justify-content-center">
+
+                    <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 24V8" stroke="#9594B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M21.3333 16H24" stroke="#9594B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M8 16H15.5467" stroke="#9594B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M16 24V8" stroke="#9594B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="zt-fs-16">Add To-do</div>
+                </div>
+              </div>
+
+          </div>
+        </div>
+
+        <div class="add-section">
+          <div class="zt-d-flex justify-content-center align-items-center zt-gap-10 zt-max-h-80 cursor-pointer" (click)="addSection()">
+            <div class="plus-btn">
+              <span>+</span>
+            </div>
+            <div>Add Section</div>
+          </div>
+        </div>
+     
+    </div>
+</div>

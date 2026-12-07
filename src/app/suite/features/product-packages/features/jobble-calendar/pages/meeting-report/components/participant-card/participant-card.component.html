@@ -1,0 +1,21 @@
+<div class="participant-card">
+  <div class="participant-card-body">
+    <div class="avatar-container">
+      <app-meeting-team-member-avatar
+        [dimension]="50"
+        [teamMemberImg]="participant.ProfilePictureUrl"
+        [teamMemberName]="name"
+      ></app-meeting-team-member-avatar>
+    </div>
+
+    <div class="badge">
+      <span>Participation</span>
+      <span>{{ participationScore || 0 }}%</span>
+    </div>
+
+    <div class="badge">
+      <span>Skill Match</span>
+      <span>{{ skillMatchScore || 0 }}%</span>
+    </div>
+  </div>
+</div>

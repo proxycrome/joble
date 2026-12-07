@@ -1,0 +1,85 @@
+
+// ================== Heights ================
+// HEIGHT IN PX
+@for $i from 0 through 500 {
+    .zt-h-#{$i} {
+        height: #{$i}px !important;
+    }
+}
+
+// MAX HEIGHT IN PX
+@for $i from 0 through 500 {
+    .zt-max-h-#{$i} {
+        max-height: #{$i}px !important;
+    }
+}
+
+// MIN HEIGHT IN PX
+@for $i from 0 through 500 {
+    .zt-min-h-#{$i} {
+        min-height: #{$i}px !important;
+    }
+}
+
+// HEIGHT IN %
+@for $i from 0 through 10 {
+    [zt-h-per-#{$i * 10}],
+    .zt-h-per-#{$i * 10} {
+        height: #{$i * 10}#{"%"} !important;
+    }
+}
+
+.zt-h-100vh,
+[zt-h-100vh] {
+    min-height: 100vh;
+}
+
+.zt-h-auto {
+    height: auto !important;
+}
+
+// ================== Widths ================
+
+// WIDTH IN PX
+@for $i from 0 through 500 {
+    .zt-w-#{$i} {
+        width: #{$i}px !important;
+    }
+}
+
+// MAX WIDTH IN PX
+@for $i from 0 through 500 {
+    .zt-max-w-#{$i} {
+        max-width: #{$i}px !important;
+    }
+}
+
+// MIN WIDTH IN PX
+@for $i from 0 through 500 {
+    .zt-min-w-#{$i} {
+        min-width: #{$i}px !important;
+    }
+}
+
+// WIDTH IN %
+@for $i from 0 through 10 {
+    [zt-w-per-#{$i * 10}],
+    .zt-w-per-#{$i * 10} {
+        width: #{$i * 10}#{"%"} !important;
+    }
+}
+
+.zt-w-100vw,
+[w-100vw] {
+    min-width: 100vw;
+}
+
+.zt-w-auto {
+    width: auto !important;
+}
+
+@media (max-width: 767px) {
+    .zt-w-sm-100 {
+        width: 100% !important;
+    }
+}

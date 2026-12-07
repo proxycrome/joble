@@ -1,0 +1,70 @@
+<div class="dialog-content" [formGroup]="proposeForm">
+  <h4>Propose New Date And Time</h4>
+  <div class="zt-d-flex flex-column">
+    <div class="label">Select Proposed time:</div>
+    <!-- <app-calendar-picker
+      [selectedRangeValue]="fc.date.value"
+      (selectedRangeValueChange)="setDate($event)"
+    >
+      <mat-form-field appearance="outline" class="zt-w-per-100">
+        <input
+          matInput
+          autocomplete="off"
+          placeholder="Select new proposed time"
+          type="text"
+          [value]="selectedProposedDate"
+          style="font-size: 0.85rem"
+          readonly
+        />
+      </mat-form-field>
+    </app-calendar-picker> -->
+    <app-calendar-picker-single
+      [selectedValue]="fc.date.value.start"
+      [activeSelection]="0"
+      (selectedValueChange)="setSelectedDate($event)"
+    >
+      <mat-form-field appearance="outline" class="zt-w-per-100">
+        <input
+          matInput
+          autocomplete="off"
+          placeholder="Select new proposed time"
+          type="text"
+          [value]="selectedProposedDate"
+          style="font-size: 0.85rem"
+          readonly
+        />
+      </mat-form-field>
+    </app-calendar-picker-single>
+  </div>
+
+  <div>
+    <div class="label">Reason</div>
+    <mat-form-field appearance="outline" class="zt-w-per-100">
+      <textarea
+        matInput
+        placeholder="Write you reason"
+        row="2"
+        formControlName="reason"
+      ></textarea>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <ng-container *ngIf="processing">
+      <div class="zt-d-flex justify-content-center">
+        <mat-spinner [diameter]="20"></mat-spinner>
+      </div>
+    </ng-container>
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="mat-submit-btn zt-btn"
+      [disabled]="processing"
+      (click)="proposeNewDateTime()"
+      *ngIf="!processing"
+    >
+      Propose
+    </button>
+  </div>
+</div>

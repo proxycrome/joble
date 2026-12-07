@@ -1,0 +1,74 @@
+:host {
+  display: flex;
+  flex-direction: column-reverse;
+  height: auto;
+  max-height: 10em;
+  overflow: auto;
+  scrollbar-width: none;
+  width: 3em;
+  background: linear-gradient(180deg, #07c0ea 0%, #4a96fc 100%);
+  border: 1px solid #0587a4;
+  border-radius: 30px;
+  gap: 10px;
+  align-items: center;
+  padding: 5px;
+  box-sizing: border-box;
+
+  .icon-pane {
+    --size: 32px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    position: relative;
+
+    button {
+      position: absolute;
+      right: -3px;
+      bottom: 3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: #fff;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .disabled {
+    position: relative;
+    user-select: none;
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      border: 1px dashed #fff;
+      position: absolute;
+      border-radius: 50%;
+      box-sizing: border-box;
+      z-index: 1;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #e0e9f49b;
+      position: absolute;
+      border-radius: 50%;
+    }
+  }
+}

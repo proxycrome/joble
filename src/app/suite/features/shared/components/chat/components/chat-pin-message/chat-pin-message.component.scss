@@ -1,0 +1,79 @@
+$grey: #93a6b6;
+
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-1 {
+  gap: 5px;
+}
+
+.gap-2 {
+  gap: 10px;
+}
+
+.pin-message-card {
+  display: flex;
+  flex-direction: column;
+
+  .card-body {
+    flex: 1 1;
+    padding: 0.8rem;
+    flex-wrap: nowrap;
+    gap: 10px;
+
+    .zt-btn {
+      padding: 0;
+      background-color: transparent;
+
+      img {
+        --size: 20px;
+        width: var(--size);
+        height: var(--size);
+      }
+    }
+
+    .card-body-content {
+      width: 100%;
+
+      .card-body-header {
+        justify-content: space-between;
+        gap: 3px;
+
+        .title-text {
+          font-size: 0.8rem;
+          font-weight: 500;
+          height: auto;
+          white-space: nowrap;
+          color: #485a69;
+        }
+
+        .time {
+          font-size: 0.65rem;
+          color: $grey;
+          white-space: nowrap;
+        }
+      }
+
+      .body-text {
+        font-size: 0.75rem;
+        color: #394753;
+
+        p {
+          margin: 0;
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .pin-message-card .card-body-content {
+  .body-text {
+    p {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}

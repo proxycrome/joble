@@ -1,0 +1,100 @@
+<div class="dialog-content">
+  <div class="dialog-header zt-d-flex justify-content-between">
+    <div class="zt-d-flex flex-column">
+      <h4>External Booking</h4>
+      <p>Add internal team members to this meeting</p>
+    </div>
+
+    <button class="zt-btn zt-btn-close" autofocus="true" (click)="close()">
+      <img
+        alt=""
+        [src]="iconBaseUrl + 'close.svg'"
+        [style.width.px]="12"
+        [style.height.px]="12"
+      />
+    </button>
+  </div>
+
+  <div class="dialog-body">
+    <div class="mb-3">
+      <app-calendar-picker-single
+        [selectedValue]="selectedDate"
+        [activeSelection]="0"
+        (selectedValueChange)="setSelectedDate($event)"
+      >
+        <div class="date-picker-container">
+          <div
+            class="zt-d-flex align-items-center justify-content-between content"
+          >
+            <span>
+              {{ selectedDate | date : 'EE, d MMM, y h:mm a' }} -
+              {{ endDate | date : 'shortTime' }}
+            </span>
+            <img
+              src="assets/icons/calendar-2-two.svg"
+              alt="Single Todo Icon"
+              style="margin-right: 1px"
+            />
+          </div>
+        </div>
+      </app-calendar-picker-single>
+    </div>
+    <mat-form-field [appearance]="'outline'">
+      <mat-label>Participants</mat-label>
+      <input
+        #input
+        matInput
+        type="text"
+        placeholder="Add participant"
+        [autofocus]="'false'"
+        [formControl]="inputControl"
+        [matAutocomplete]="auto"
+        (input)="filter()"
+        (focus)="filter()"
+        (click)="reset()"
+      />
+      <mat-autocomplete
+        requireSelection
+        #auto="matAutocomplete"
+        (optionSelected)="selectTeamMember($event)"
+      >
+        <mat-option *ngFor="let option of filteredOptions" [value]="option">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <app-meeting-team-member-avatar
+              [teamMemberImg]="option.ProfilePictureUrl"
+              [dimension]="35"
+              [teamMemberName]="
+                option.FirstName || '' + ' ' + option.LastName || ''
+              "
+              [teamMemberAvatarText]="
+                (option.FirstName || '' + ' ' + option.LastName || '')[0]
+              "
+            ></app-meeting-team-member-avatar>
+            <span> {{ option.FirstName }} {{ option.LastName }}</span>
+          </div>
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <div class="content-list">
+      <div class="zt-row">
+        <ng-container *ngFor="let member of selectedTeamMembers$ | async">
+          <div class="zt-col-4 mb-3">
+            <app-team-member-card
+              [member]="member"
+              (remove)="remove($event)"
+            ></app-team-member-card>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-footer zt-d-flex justify-content-end zt-gap-10">
+    <button class="zt-btn zt-btn-light" (click)="close()">Cancel</button>
+    <button class="zt-btn zt-btn-primary" *ngIf="!processing" (click)="save()">
+      Save
+    </button>
+    <mat-spinner [diameter]="22" *ngIf="processing"></mat-spinner>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+._dot {
+    width: 5px;
+    height: 5px;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+._inline-dot {
+    display: inline-block;
+}
+
+._round-button {
+    border-radius: 50%!important;
+}
+
+.progress--height-2 {
+    height: 5px;
+}
+
+.rounded-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: inline-block;
+    line-height: 45px;
+    text-align: center;
+}
+
+.zt-unstyle {
+    @include list-unstyled
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+blockquote {
+    border-left: 2px solid $gray-200;
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.01625rem;
+}
+
+.make-red{  
+    color: $red;
+}
+
+.error-style{
+    color: $red;
+    background-color: #fd0b3734;
+    padding: 5px;
+    font-size: 12px;
+}

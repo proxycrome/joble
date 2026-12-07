@@ -1,0 +1,53 @@
+<div class="panel" role="button" (click)="select()">
+  <div class="panel-header"></div>
+  <div class="panel-body">
+    <div class="zt-d-flex align-items-center zt-w-per-70">
+      <!-- Avatar -->
+      <div class="zt-d-flex align-items-center">
+        <ng-container *ngIf="!isCircle">
+          <app-avatar-stack
+            [shapeSize]="20"
+            [teamMembers]="teamMembers"
+            [marginLeft]="0"
+            [statusSize]="4"
+          ></app-avatar-stack>
+        </ng-container>
+
+        <ng-container *ngIf="isCircle">
+          <img
+            *ngIf="!chat.isPrivate"
+            src="assets/icons/hash-circle-grey.svg"
+            class="icon"
+            alt=""
+          />
+          <img
+            *ngIf="chat.isPrivate"
+            src="assets/icons/lock-circle-grey.svg"
+            class="icon"
+          />
+        </ng-container>
+      </div>
+      <!-- Avatar -->
+
+      <!-- Content -->
+      <div class="panel-content">
+        <p class="title zt-t-truncate">{{ name }}</p>
+        <p class="subtitle" *ngIf="text" [innerHTML]="text | safe : 'html'"></p>
+      </div>
+      <!-- Content -->
+    </div>
+
+    <!-- Count and Time -->
+    <div class="zt-d-flex align-items-end flex-column">
+      <div *ngIf="canShowCount" class="dialog-badge filled-dialog-badge">
+        {{ unReadCount > 9 ? '+9' : unReadCount }}
+      </div>
+
+      <div class="zt-t-small" *ngIf="lastMessage">
+        <span [innerHTML]="time"></span>
+      </div>
+    </div>
+    <!-- Count and Time -->
+  </div>
+  <div class="panel-footer"></div>
+</div>

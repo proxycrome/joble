@@ -1,0 +1,22 @@
+.chat-feed-empty {
+  display: flex;
+  gap: 11px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 0.8rem;
+
+  img {
+    max-width: 32px;
+  }
+
+  .start-text {
+    color: #07c0ea !important;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+  }
+}

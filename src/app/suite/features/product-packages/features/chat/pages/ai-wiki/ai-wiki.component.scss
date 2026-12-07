@@ -1,0 +1,229 @@
+$app-blue: #0085ff;
+$grey-light: #ebebf0;
+
+:host {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-container {
+  display: flex;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%; //calc(100vh - 7em);
+    width: 100%;
+    overflow: hidden;
+
+    .panel-header {
+      align-items: center;
+      border-bottom: 1px solid #e0e9f4;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem;
+      width: 100%;
+      height: 4.5em;
+      gap: 0.5rem;
+
+      .avatar-pane {
+        margin-right: 0.35rem;
+      }
+
+      .title-pane {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        .badge {
+          background-color: #0085ff1a;
+          color: $app-blue;
+          border-radius: 4px;
+          font-size: 0.7rem;
+          font-weight: 500;
+          padding: 0.1rem 0.2rem;
+        }
+      }
+
+      .title {
+        font-weight: 500;
+        font-size: 0.9rem;
+        margin-bottom: 0rem;
+        max-width: 100%;
+      }
+
+      .subtitle {
+        color: #90a3bf;
+        height: 20px;
+        line-clamp: 1;
+        margin-bottom: 0;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        -webkit-line-clamp: 1;
+      }
+
+      .back-btn {
+        padding: 0rem 0.5rem 0rem 0rem !important;
+      }
+
+      .cta-pane {
+        gap: 10px;
+
+        .zt-btn {
+          border-radius: 60px;
+          padding: 8px 16px;
+          overflow: hidden;
+
+          &.zt-btn-primary {
+            transition: all ease-in 200ms;
+          }
+
+          &.zt-btn-primary:hover {
+            background-color: #0db7dd;
+          }
+
+          &.zt-btn-primary:active {
+            background-color: #0297b8;
+          }
+
+          &.zt-btn-primary:focus {
+            background-color: #1ac3e9;
+          }
+        }
+      }
+    }
+
+    .panel-body {
+      flex: 1 1;
+      padding: 0 0.35rem 0.35rem 0.35rem;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column-reverse;
+      max-height: 100%;
+      overflow: auto;
+      gap: 1.25rem;
+
+      &.column {
+        flex-direction: column !important;
+      }
+
+      .empty-chat-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        height: 100%;
+      }
+
+      .date-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin: 15px 0;
+
+        span {
+          font-family: 'Inter';
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 18px;
+          letter-spacing: 0em;
+          text-align: center;
+          color: #332419;
+          width: auto;
+          min-width: 8rem;
+        }
+
+        .date-demarcation {
+          border: 1px solid #ece2e2;
+          width: 44%;
+        }
+      }
+    }
+    .panel-footer {
+      width: 100%;
+      padding: 0.35rem;
+      position: relative;
+    }
+
+    .zt-pl-0 {
+      padding-left: 0 !important;
+    }
+
+    .zt-t-truncate {
+      height: auto;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .zt-btn {
+      &.collapsed {
+        padding: 8px !important;
+        padding: 0px !important;
+        border-radius: 50% !important;
+        width: 3em;
+        height: 3em;
+      }
+
+      &.cta-btn {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 0.3rem;
+      }
+
+      img {
+        vertical-align: middle;
+      }
+    }
+  }
+
+  .side-pane {
+    border-left: 1px solid $grey-light;
+    height: 100%; //calc(100vh - 7em);
+    width: 33em;
+  }
+}
+
+::ng-deep {
+  .panel-footer {
+    .editor-box {
+      position: relative !important;
+      width: 100% !important;
+    }
+
+    .wiki-action-menu-pane {
+      .zt-btn {
+        border-radius: 20px;
+        border: 1px solid #c3d4e9;
+        width: max-content;
+        padding: 8px 15px;
+        height: auto;
+        color: #596780;
+
+        &:hover,
+        &:focus {
+          color: #596780;
+        }
+      }
+
+      .zt-btn-primary {
+        background-color: #1ac3e9;
+        border-color: #1ac3e9;
+        color: #fff;
+
+        &:hover,
+        &:focus {
+          color: #fff;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+.chat-document-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  &.shadow {
+    box-shadow: -5.94px 5.94px 5.94px 0px #8787874f;
+  }
+
+  .divider-pipe {
+    border-left: 1px solid #e4e4eb;
+    display: inline-block;
+  }
+
+  .chat-document-card-body {
+    flex: 1 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.85rem;
+
+    .card-content-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 50%;
+
+      .card-content {
+        display: flex;
+        flex-direction: column;
+        width: calc(100% - 30px);
+
+        .title {
+          font-size: 0.85rem;
+          font-weight: 500;
+          margin-bottom: 0;
+          height: auto;
+          display: -webkit-box;
+          line-clamp: 1;
+          height: 1.3rem;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .foot-note {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 0.25rem;
+          font-size: 0.75rem;
+          color: #8f90a6;
+
+          .divider-pipe {
+            height: 12px;
+          }
+        }
+      }
+    }
+
+    .zt-t-truncate {
+      height: auto;
+      white-space: nowrap;
+    }
+
+    .card-action {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow: hidden;
+      width: 50%;
+
+      button {
+        border: 1px solid #28293d;
+        color: #555770;
+        padding: 8px 13px;
+        border-radius: 60px;
+        background-color: transparent;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.25rem;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow: hidden;
+
+        img {
+          vertical-align: middle;
+          height: 1.2em;
+          width: 1.2em;
+        }
+      }
+    }
+  }
+}

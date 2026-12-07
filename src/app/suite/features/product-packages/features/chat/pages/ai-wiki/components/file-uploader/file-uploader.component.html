@@ -1,0 +1,36 @@
+<div
+  class="file-uploader"
+  [ngClass]="{ 'upload-only': uploadOnly }"
+  appDragDrop
+  (onFileDropped)="selectFiles($event)"
+>
+  <div class="upload-card">
+    <button
+      class="zt-btn upload-btn"
+      type="button"
+      (click)="fileUploader.click()"
+    >
+      <img
+        [src]="iconAssets + 'document-upload-orange.svg'"
+        alt="upload document"
+        aria-hidden="true"
+      />
+      Upload
+    </button>
+    <span> or drag and drop </span>
+  </div>
+
+  <div *ngIf="!uploadOnly">
+    <p class="title-lg">Upload Document</p>
+    <p class="subtitle">Upload one or more Document</p>
+  </div>
+</div>
+
+<input
+  #fileUploader
+  type="file"
+  hidden
+  (change)="onChange($event)"
+  [accept]="accept"
+  [multiple]="multiple"
+/>

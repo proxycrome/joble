@@ -1,0 +1,147 @@
+<div class="all-projects-wrap zt-h-100vh">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <dashboard-topbar></dashboard-topbar>
+    </div>
+
+    <div class="projects-content">
+
+        <div style="overflow: hidden;" class="all-projects-wrap zt-mx-3 zt-my-2">
+            <div class="zt-d-flex justify-content-between align-items-center">
+                <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                        (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+                    <div class="zt-fs-28 zt-fw-600 make-blue">All Projects</div>
+                </div>
+
+                <form-button btnText="+ New Project" [solidBlue]="true" (submit)="openProject()"
+                    *ngIf="checkPerm(permissions.PROJECTS)"></form-button>
+            </div>
+
+            <div class="table-container">
+                <div class="filters zt-mt-3 zt-d-flex justify-content-between">
+                    <div class="sortBy zt-d-flex align-items-center">
+                        <div class="zt-fw-500  zt-fs-15">Filter By</div>
+
+                        <!-- <graph-select class="" [config]="{ options: [
+                                {name: 'All Entries', value: 'All Entries'}, 
+                                {name: 'Active', value: 'Active'}, 
+                                {name: 'Overdue', value: 'Overdue'}
+                            ]}" (fieldValue)="filter($event)">
+                        </graph-select> -->
+
+                        <graph-select *ngIf="checkPerm(permissions.ALL_PROJECTS)" class="" [config]="{ options: [
+                                {name: 'All Projects', value: 'All Projects'}, 
+                                {name: 'Created by Me', value: 'Personal'}, 
+                            ]}" (fieldValue)="getProjects($event)">
+                        </graph-select>
+
+                        <graph-select *ngIf="checkPerm(permissions.ALL_PROJECTS)" class=""
+                            [config]="{ options: filterUsers}" (fieldValue)="filterByUsers($event)">
+                        </graph-select>
+
+                        <graph-date (fieldValue)="filterbyDate($event)" [hasBorder]="true"
+                            [config]="{ labelTextRight: true, placeholder: 'Select date range' }"></graph-date>
+                    </div>
+
+                    <div class="tableSize zt-d-flex zt-column-gap-20 align-items-center">
+                        <div>Show</div>
+                        <table-size [currentSize]="pageSize" (exportSize)="updatePageSize($event)"></table-size>
+                    </div>
+                </div>
+
+                <!-- <div>{{projects}}</div> -->
+
+                <ng-container [ngSwitch]="projects.length && projects[0].Name">
+                    <div>
+                        <div class="zt-table zt-mt-1 zt-of-x-auto zt-p-relative">
+                            <!-- Backdrop -->
+                            <backdrop-one *ngIf="isLoading"></backdrop-one>
+                            <!--/End Backdrop -->
+
+                            <div class="table-row cursor-pointer" *ngFor="let project of projects; let i = index"
+                                style="border-left: 3px solid;" [ngStyle]="{'border-color' : i < 4 ? colors[i] : colors[i % 4]}"
+                                [routerLink]="'/suite/pkg/project/project-dashboard/'+project.Id">
+                                <div class="table-cell">
+                                    <app-meeting-team-member-avatar
+                                        [teamMemberName]="project?.Creator?.FirstName + ' ' + project?.Creator?.LastName "
+                                        [teamMemberImg]="project?.Creator?.ProfilePictureUrl"
+                                        [teamMemberAvatarText]="project?.Creator?.FirstName.slice(0, 1) + project?.Creator?.LastName.slice(0,1)"
+                                        [showTip]="false" [dimension]="50"></app-meeting-team-member-avatar>
+                                </div>
+                                <div class="table-cell">
+                                    <div class="key">Project Name</div>
+                                    <div class="value">{{project.Name}}</div>
+                                </div>
+                                <div class="table-cell">
+                                    <div class="key">Project Status</div>
+                                    <div class="value">{{project.Status || 'No Status'}}</div>
+                                </div>
+                                <div class="table-cell">
+                                    <div class="key">Project Timeline</div>
+                                    <div class="value">{{ project.Duration || 'N/A' }}</div>
+                                </div>
+                                <!-- <div class="table-cell">
+                                    <div class="key">Duration</div>
+                                    <div class="value">
+                                        <div class="value">{{ project.Duration }}</div>
+                                    </div>
+                                </div> -->
+                                <div class="table-cell">
+                                    <div class="key">Project completion</div>
+                                    <div class="value zt-d-flex">
+                                        <!-- <span class="status-pill" [class.green]="project.Status == 'Active'"
+                                            [class.amber]="project.Status == 'In Progress'"
+                                            [class.red]="project.Status == 'Overdue'">{{project.Status || 'No Status'}}</span> -->
+                                            <div class="bar-progress">
+                                                <mat-progress-bar mode="determinate" [value]="0" color="primary"></mat-progress-bar>
+                                            </div> <div>0%</div>
+                                    </div>
+                                </div>
+                                <div class="table-cell zt-d-flex align-items-center">
+                                    <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24"
+                                        [width]="24" name="Projects" [id]="project.Id"></three-dots>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="zt-table empty  zt-mt-1 zt-of-x-auto zt-p-relative" *ngIf="false">
+                            <div class="zt-t-center mb-1-5">
+                                <img src="assets/images/Animation - 1712230308880.gif" alt="" />
+                                <div>
+                                    <p class="roboto">You have no projects</p>
+                                    <p class="productivity">Create a new project and track your productivity</p>
+                                </div>
+                                <div *ngIf="message401" class="message401">{{message401}}</div>
+                                <form-button btnText="+ Create Project" [solidBlue]="true"
+                                    (submit)="fetchProjectsAgain()"></form-button>
+
+                                <!--  <div class="retry" (click)="fetchProjectsAgain()">Create Project</div> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-pagination zt-d-flex justify-content-end"
+                        *ngIf="projects.length && projects[0].Name">
+                        <table-pagination [totalResults]="totalResults" [pageNumber]="pageNumber" [pageSize]="pageSize"
+                            (exportPageNumber)="updatePageNumber($event)">
+                        </table-pagination>
+                    </div>
+                </ng-container>
+
+                <div *ngIf="!projects.length">
+                    <div class="image-placeholder zt-pt-1 zt-d-flex justify-content-center">
+                        <!-- <img class="zt-max-h-270" [src]="imageBaseUrl + 'dashboard_placeholder_pmgt.png'" alt=""> -->
+                        <img class="zt-max-h-270" style="height: 256px; width: 256px;"src="assets/images/jobproject.gif" alt="" />
+                        <div>No project found</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="chat-search-pane">
+    <app-searchbox (exportSearchTerm)="search($event)" placeHolder="Select user" [curvedBorder]="true" borderRadius="8" [height]="'2.5rem'"
+        #searchBox></app-searchbox>
+    <button class="chat-search-trigger-btn" [matMenuTriggerFor]="searchMenu" (menuOpened)="menuOpened()"></button>
+</div>
+
+<!-- Search Results -->
+<mat-menu #searchMenu="matMenu" class="chat-search-menu" [yPosition]="'below'"
+    [hasBackdrop]="false" (clickOutside)="closeMenu()">
+    <div class="search-result-pane">
+        <ng-container *ngFor="let result of results">
+            <button mat-menu-item (click)="select(result)">
+                <ng-container>
+                    <app-avatar [user]="{
+                  username: result.FirstName + ' ' + result?.LastName,
+                  profilePictureUrl: result?.ProfilePictureUrl
+                }" [size]="28" [filled]="true"></app-avatar>
+                    <span>{{ result?.FirstName }} {{ result?.LastName }}</span>
+                </ng-container>
+            </button>
+        </ng-container>
+    </div>
+</mat-menu>
+<!-- Search Results -->

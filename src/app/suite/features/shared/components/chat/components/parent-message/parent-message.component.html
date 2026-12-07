@@ -1,0 +1,24 @@
+<ng-container *ngIf="message">
+  <div class="parent-message" (click)="onScrollTo()">
+    <div class="parent-message-header">
+      <span class="parent-message-name zt-t-truncate" [style.color]="fgColor">
+        {{ senderName }}
+      </span>
+      <span class="parent-message-time" [style.color]="fgColor">
+        {{ message.createdAt | date : 'shortTime' }}
+      </span>
+    </div>
+    <span
+      class="parent-message-content"
+      [innerHTML]="text | safe : 'html'"
+    ></span>
+    <!-- TODO: hide files for now -->
+    <!-- <ng-container *ngIf="files.length > 0">
+      <app-file-layout
+        [files]="files"
+        [color]="fgColor"
+        [isMobile]="isMobile"
+      ></app-file-layout>
+    </ng-container> -->
+  </div>
+</ng-container>

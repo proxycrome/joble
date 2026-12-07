@@ -1,0 +1,67 @@
+$black: #2a2e34;
+$grey: #e8eaed;
+$primary: #07c0ea;
+$border-size: 1px;
+$gap: 10px;
+
+.time-picker-trigger {
+  background-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+  line-height: inherit;
+}
+
+.time-picker_input {
+  font-size: 0.8rem;
+  background-color: inherit;
+  border: 1px solid transparent;
+  width: 100%;
+  border-radius: 5px;
+  padding: 0;//2px 0.25rem;
+  text-align: center;
+
+  &:active,
+  &:focus,
+  &:focus-visible {
+    border: 1px solid #fafafa !important;
+    box-shadow: none !important;
+    outline: 0;
+  }
+
+  &.error {
+    border-color: red !important;
+  }
+}
+
+.time-picker-menu {
+  background-color: #ffffff;
+  min-width: 3rem;
+  border-radius: 10px !important;
+
+  .time-picker-pane {
+    max-height: 15em;
+    overflow: auto;
+    padding: 0 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .time {
+    color: $black;
+    font-size: 12px;
+    padding: 1px 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $grey;
+    }
+
+    &.active {
+      background-color: $grey;
+    }
+  }
+}

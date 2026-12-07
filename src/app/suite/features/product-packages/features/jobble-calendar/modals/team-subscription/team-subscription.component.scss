@@ -1,0 +1,123 @@
+// //
+
+.todo-details-container {
+  height: 100vh;
+  background-color: white;
+  width: 635px;
+  position: fixed;
+  right: 0;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+
+  .make-txt-blue {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .make-txt-purple {
+    color: #9d3cb5;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .make-txt-grey {
+    color: #797979;
+  }
+
+  .todo-dialog-header {
+    box-shadow: 0px 2px 10px 0px #20212114;
+    padding: 10px 15px;
+
+    p {
+      color: #303030;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fcfcfc;
+      // border: 1px solid #cce8ff8a;
+      // filter: drop-shadow(0px 0.75px 7.5px rgba(0, 140, 254, 0.14));
+      border: 1px solid rgb(225 225 225 / 54%);
+      // filter: drop-shadow(0px 0.75px 7.5px rgba(0, 140, 254, 0.14));
+      box-shadow: 0px 2px 10px 0px rgba(32, 33, 33, 0.0784313725);
+    }
+
+    .header-btn {
+      box-shadow: 0px 2px 10px 0px rgba(32, 33, 33, 0.0784313725);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 6px;
+      cursor: pointer;
+
+      svg {
+        height: 16px;
+        width: auto;
+      }
+    }
+  }
+
+  .todo-dialog-content {
+    box-shadow: 0px 2px 10px 0px #20212114;
+    padding: 40px;
+    padding-bottom: 10px;
+    padding-top: 20px;
+
+    .list-wrap {
+      height: 80vh;
+      overflow: auto;
+      padding-right: 20px;
+
+      .list {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        margin-bottom: 10px;
+        padding: 10px;
+        position: relative;
+
+        border-radius: 9px;
+        background: #fff;
+        // box-shadow: 0px 0.75px 7.5px 0px rgba(0, 140, 254, 0.14);
+
+        .subscribe-btn {
+          color: #07c0ea;
+          border-radius: 8px;
+          border: 0.8px solid #cacaca;
+          padding: 10px 16px;
+
+          &.activated {
+            color: #d44333;
+          }
+        }
+      }
+    }
+  }
+}
+
+.color-picker {
+  position: relative;
+}
+
+.zt-btn {
+  font-size: 0.75rem;
+}
+
+::ng-deep .team-subscription-filter {
+  .dynamic-field {
+    margin-bottom: 0 !important;
+    row-gap: 0 !important;
+
+    input {
+      padding-right: 0 !important;
+      width: auto;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<div *ngIf="config.multiple">
+    <div class="pill-form" [matMenuTriggerFor]="menu" 
+    [ngStyle]="{'background': config.background_color ? config.background_color : '#fff', 'border-color': config.border_color ? config.border_color : '#C3D4E9'}">
+
+        <i class="search ri-search-2-line zt-fs-20 zt-mx-05" [ngStyle]="{'color' : '#A1A1A1', 'visibility': search ? 'visible' : 'hidden'}"></i>
+
+        <div matPrefix class="placeholder">{{config.placeholder}}</div>
+
+        <div matSuffix class="pills">
+            <div *ngFor="let pill of config.value; let i = index" >
+                <div class="pill"
+                [ngStyle]="{'background': config.colors ? config.colors[i] + '3A' : '#07C0EA1A', 'color': config.colors ? config.colors[i] : '#07C0EA' }" *ngIf="i <= 1">
+                    <div class="dot"></div>
+                    <div>{{pill}}</div>
+                </div>
+            </div>
+
+            <div *ngIf="config.value">
+                <div *ngIf="config.value.length > 2" style="font-size: 12px; color: #A1A1A1;">
+                    + {{config.value.length - 2}} more
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <mat-menu #menu="matMenu">
+        <div *ngIf="config.multiple">
+            <button mat-menu-item *ngFor="let pill of config.options; let i = index" 
+            (click)="selectOption(pill); $event.stopPropagation()" [ngClass]="{'option': true}">
+                <span *ngIf="isSelected(pill)"><mat-icon class="check">done</mat-icon></span>
+                <span style="font-size: 12px;">{{pill}}</span>
+            </button>
+        </div>
+    </mat-menu>
+</div>
+
+<div *ngIf="!config.multiple">
+    <div class="pill-form" [matMenuTriggerFor]="menu" 
+    [ngStyle]="{'background': config.background_color ? config.background_color : '#fff', 'border-color': config.border_color ? config.border_color : '#C3D4E9'}">
+
+        <i class="search ri-search-2-line zt-fs-20 zt-mx-05" [ngStyle]="{'color' : '#A1A1A1', 'visibility': search ? 'visible' : 'hidden'}"></i>
+
+        <div matPrefix class="placeholder">{{config.placeholder}}</div>
+
+        <div matSuffix class="pills">
+            <div *ngIf="config.value">
+                <div class="pill"
+                [ngStyle]="{'background': config.colors ? config.colors[0] + '3A' : '#07C0EA1A', 'color': config.colors ? config.colors[0] : '#07C0EA' }">
+                    <div class="dot"></div>
+                    <div>{{config.value}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <mat-menu #menu="matMenu">
+        <div >
+            <button mat-menu-item *ngFor="let pill of config.options; let i = index" 
+            (click)="selectOptionSingle(pill); $event.stopPropagation()" [ngClass]="{'option': true}">
+                <span *ngIf="pill == config.value"><mat-icon class="check">done</mat-icon></span>
+                <span style="font-size: 12px;">{{pill}}</span>
+            </button>
+        </div>
+    </mat-menu>
+</div>

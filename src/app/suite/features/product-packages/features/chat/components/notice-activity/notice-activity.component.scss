@@ -1,0 +1,114 @@
+$avatar-space: 0.55rem;
+$avatar-size: 40px;
+
+.activity-panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid #fafafa;
+  font-weight: 400;
+  background-color: #ffffff;
+  padding: 10px;
+  gap: 10px;
+
+  .gap-1 {
+    gap: 3px;
+  }
+
+  .gap-2 {
+    gap: 6px;
+  }
+
+  .btn-outline {
+    border-radius: 20px;
+    border: 1px solid #c3d4e9;
+    padding: 7px 14px;
+  }
+
+  .reaction-pane {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-top: 0.55rem;
+  }
+
+  .add-reactions-container {
+    background: transparent;
+    border-radius: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 0px;
+    display: flex;
+    cursor: pointer;
+
+    img {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+  }
+
+  .activity-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    .profile-title {
+      font-size: 0.85rem;
+    }
+
+    .action-text {
+      color: #726c6c;
+      font-size: 0.75rem;
+    }
+  }
+
+  .activity-panel-body {
+    background-color: #fafafa;
+    flex: 1 1;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    border-radius: 12px;
+    border-bottom: 1px solid #eaedf1;
+
+    .title-text {
+      color: #485a69;
+      font-size: 0.9rem;
+    }
+
+    .time-text {
+      color: #93a6b6;
+      font-size: 0.75rem;
+    }
+
+    .content-body {
+      font-size: 0.85rem;
+    }
+  }
+
+  .cta-btn {
+    background: linear-gradient(#ffffff 0 0) padding-box,
+      linear-gradient(145.51deg, #ac5dd9 7.21%, #004fc4 94.47%) border-box;
+    color: #313149;
+    padding: 5px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 0;
+
+    span {
+      background: linear-gradient(145.51deg, #ac5dd9 7.21%, #004fc4 94.47%);
+      color: transparent;
+      background-clip: text;
+    }
+  }
+}
+
+::ng-deep {
+  .content-body {
+    p {
+      margin-bottom: 0;
+    }
+  }
+}

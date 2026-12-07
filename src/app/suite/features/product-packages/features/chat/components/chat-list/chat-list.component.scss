@@ -1,0 +1,20 @@
+.list-connections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  will-change: height;
+  transition: all ease-in 0.3s;
+}
+
+.more-btn {
+  padding: 8px 10px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid #daf7fe;
+  color: #44d8f9;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+}

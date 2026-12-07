@@ -1,0 +1,48 @@
+<div class="activities-filter-wrap zt-d-flex zt-gap-20 justify-content-between flex-wrap">
+
+    <div style="align-self: center;">Filter by:</div>
+
+    <app-multi-select *ngIf="selectedFilterOptions.includes('team-member')" [options]="teamMembers" name="Team Members"
+                (exportSelectedIds)="selectedMembers($event)">
+    </app-multi-select>
+
+
+    <select *ngIf="selectedFilterOptions.includes('activity-type')"  name="entries" id="entries" 
+        (change)="activityType.emit($any($event.target).value)"
+        [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '120px'}">
+        <option value="" disabled selected>Activity Type</option>
+        <option value="All">All Activities</option> 
+        <option value="Project">Project</option> 
+        <option value="Sprint">Sprint</option> 
+        <option value="Todo">Todo</option> 
+        <option value="Calendar">Calendar</option> 
+        <option value="TeamSheet">TeamSheet</option> 
+        <option value="Trigger">Trigger</option> 
+        <option value="User">User</option> 
+        <option value="Admin">Admin</option> 
+        <option value="Message">Message</option> 
+        <option value="Call">Call</option> 
+        <option value="Application">Application</option> 
+        <option value="Activity">Activity</option> 
+    </select>
+
+    <ng-container *ngIf="selectedFilterOptions.includes('date')">
+        <div class="select zt-p-relative">
+            <span *ngIf="!startingDate" class="date-label zt-p-absolute">Log Start Date</span>
+            <span *ngIf="startingDate">SD:</span>
+            <input name="entries" id="entries" type="date" placeholder="Start Date" 
+                (change)="!$any($event.target)?.value ? startingDate = null : startingDate = $any($event.target)?.value; onDateChange() "
+                [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '120px'}"/>
+        </div>
+    
+        <div class="select zt-p-relative">
+            <span *ngIf="!overDate" class="date-label zt-p-absolute">Log End Date</span>
+            <span *ngIf="overDate">ED:</span>
+            <input name="entries" id="entries" type="date" placeholder="OverdueDate" 
+                (change)="!$any($event.target)?.value ? overDate = null : overDate = $any($event.target)?.value; onDateChange() "
+                [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '110px'}"/>
+        </div>
+    </ng-container>
+
+
+</div>

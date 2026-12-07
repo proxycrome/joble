@@ -1,0 +1,125 @@
+.circle-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  user-select: none;
+
+  .typing-user {
+    font-size: 0.65rem;
+  }
+
+  .circles {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+
+    .heading-pane {
+      max-width: 80%;
+
+      &.unread {
+        max-width: 70%;
+      }
+
+      .heading-2 {
+        display: inline-block;
+        line-height: 24px;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 0.78rem;
+        color: inherit;
+        min-width: 100px;
+        max-width: 100%;
+
+        &.zt-t-truncate {
+          height: auto;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .icon-pane {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: auto;
+      max-width: 100%;
+
+      .icon {
+        height: 20px;
+        width: 20px;
+      }
+    }
+
+    .count-pane {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .content {
+      margin-left: 0.5rem;
+    }
+
+    .dialog-badge {
+      border-radius: 8px;
+      padding: 2px 7px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      // line-height: 17px;
+      letter-spacing: 0em;
+
+      &.filled-dialog-badge {
+        background: #d44333;
+      }
+    }
+
+    .empty-dialog-badge {
+      background: #ffffff;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      background-color: #f2f2f2;
+      border: 0;
+      outline: 0;
+      transition: all ease-in 0.3s;
+      cursor: pointer;
+
+      img {
+        height: 20px;
+        width: 20px;
+        transition: all ease-in 0.3s;
+      }
+
+      &:hover {
+        img {
+          height: 10px;
+          width: 10px;
+        }
+      }
+    }
+  }
+}
+
+.cta-pane {
+  gap: 5px;
+}
+
+.count-badge {
+  border-radius: 8px;
+  padding: 5px 10px 5px 10px;
+  color: #ffffff;
+  background: #d44333;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0em;
+}

@@ -1,0 +1,156 @@
+<ng-container *ngIf="!pageLoading">
+    <app-layout style="position: absolute; z-index: -1;"></app-layout>
+
+    <div class="cover">
+        <ng-container *ngIf="step == 1">
+            <ng-container *ngIf="!child">
+                <div class="booking-body small">
+                    <div class="company-logo">
+                        <img [src]="companyUser?.tenant?.LogoUrl" onerror="this.onerror = null; this.src='assets/icons/lucid-icon.png' " style="width: 5em;"></div>
+                    <div class="company-name">{{companyUser?.tenant.CompanyName}}</div>
+    
+                    <div class="title">Book a session with our Team</div>
+    
+                    <div class="sessions">
+                        <ng-container *ngFor="let sess of sessionList">
+                            <div class="session" (click)="selectSession(sess)">
+                                <div class="flex-el">
+                                    <div *ngIf="sess.photoURL"><img [src]="sess.photoURL" 
+                                        onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                                        class="img-circle" alt=""></div>
+                                    <div *ngIf="!sess.photoURL" class="img-circle txt" id="txt">{{sess.avatarText | uppercase}}</div>
+                                    <div>
+                                        <div class="topic">{{sess.name}}</div>
+                                        <div class="det">{{sess.role || 'User'}}</div>
+                                    </div>
+                                </div>
+    
+                                <div>
+                                    <div class="det"><b>{{sess.meetings.length}}</b> Available Sessions</div>
+                                    <div class="det">{{getTime(sess, 'min')}} &dash; {{getTime(sess, 'max')}}</div>
+                                </div>
+    
+                                <div><mat-icon>chevron_right</mat-icon></div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </ng-container>
+    
+            <ng-container *ngIf="child">
+                <div class="booking-body">
+                    <div class="left-side">
+                        <div class="profile-pic">
+                            <div *ngIf="child.photoURL"><img [src]="child.photoURL"
+                                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                                class="img-circle-2" alt=""></div>
+                            <div *ngIf="!child.photoURL" class="img-circle-2 txt" id="txt">{{child.avatarText | uppercase}}</div>
+                        </div>
+
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div class="txt">{{child.name}}</div>
+                            <div class="sub-txt">{{child.role || 'Initiator'}}</div>
+                        </div>
+    
+                        <div style="text-align: center; margin-bottom: 20px;" class="txt">Book a session of your choosing with me</div>
+    
+                        <div class="meetings">
+                            <ng-container *ngFor="let sess of child.meetings">
+                                <div class="meeting" *ngIf="!sess.IsLocked" [ngClass]="{'active': currentBooking == sess, 'lock': sess.IsLocked}" (click)="selectMeeting(sess)">
+                                    <div>
+                                        <div class="zt-d-flex">
+                                            <div class="topic">{{sess.MeetingName}}</div>
+                                            <span class="tag-lock" *ngIf="sess.IsLocked">Locked</span>
+                                        </div>
+                                        <div class="stat">
+                                            <img class="zt-max-h-17 zt-mr-05" [src]="iconBaseUrl + 'timer.png'" alt="">
+                                            <span class="">{{sess.MeetingDuration}} mins </span>
+                                        </div>
+                                        <div class="stat">
+                                            <img class="zt-max-h-17 zt-mr-05" [src]="iconBaseUrl + 'location.png'" alt="">
+                                            <span class="">{{sess.Location}}</span>
+                                        </div>
+                                    </div>
+    
+                                    <div><mat-icon>chevron_right</mat-icon></div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+    
+                    <div class="right-side" [ngClass]="{'expand': date}">
+                        <div class="select-date">
+                            <div>
+                                <div class="title" style="text-align: center; margin-top: 0px;">{{currentBooking.MeetingName}}</div>
+                                <div class="txt zt-mb-2" style="text-align: center;">Please select date and time</div>
+                                
+                                <div style="position: relative; top: -50px;">
+                                    <input autocomplete="off" #keepOpen style="visibility: hidden;"
+                                    [max]="currentBooking.CanBookEndDate" [matDatepickerFilter]="myFilter"
+                                    [min]="checkMinDate(currentBooking.CanBookStartDate)" [(ngModel)]="date"
+                                    [matDatepicker]="picker" placeholder="Enter Date of Birth" (click)="picker.select(date)">
+                                    <mat-datepicker [opened]="true" (closed)="openCalendar(picker)"
+                                        (click)="openCalendar(picker); $event.stopPropagation()" #picker></mat-datepicker>
+                                </div>
+                            </div>
+    
+                            <div>
+                                <div class="zt-d-flex align-items-center zt-mt-1">
+                                    <div class="label">TIMEZONE:</div>
+                                    <div>
+                                        <mat-form-field class="custom-form-outline" appearance="outline" style="width: 15vw;">
+                                            <mat-select placeholder="Select Time Zone" [(ngModel)]="timezone">
+                                                <input class="dropdown-search" autofocus #searchKey placeholder="Search.."
+                                                    (keyup)="onKey(searchKey.value)">
+                                                <mat-option [value]="time" *ngFor="let time of timeZoneList">{{time.id}}
+                                                    {{time.name}} (GMT-{{time.value}})</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+        
+                                <div class="zt-mt-1">
+                                    <div class="sub-txt"><b>DURATION: </b> {{currentBooking.MeetingDuration}} Mins</div>
+                                    
+                                    <div class="sub-txt zt-mt-1"><b>LOCATION: </b> {{currentBooking.Location}}</div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div *ngIf="date" style="width: 40%;">
+                            <div class="txt zt-mb-2" style="text-align: center;">Select time on {{date | date : 'fullDate'}}
+                            </div>
+    
+                            <div class="zt-mx-1">
+                                <ng-container *ngFor="let tm of timePeriod">
+                                    <div class="zt-d-flex">
+                                        <div class="time-card" (click)="time = tm">{{tm}} </div>
+                                        <button *ngIf="time == tm " mat-flat-button color="primary" class="mat-submit-btn" style="width: fit-content; border-radius: 10px;" (click)="step = step + 1">Confirm</button>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </ng-container>
+        
+        <ng-container *ngIf="step == 2">
+            <div class="booking-body question">
+                <app-questionnaire style="width: 100%;" [data]="currentBooking" [date]="date" [time]="time" (next)="next($event)" (back)="step = step - 1" [timezone]="timezone"></app-questionnaire>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="step == 3">
+            <div class="booking-body question">
+                <app-confirm-summary style="width: 100%;" [data]="currentBooking" [date]="date" [time]="time" [guests]="guests" [timezone]="timezone"></app-confirm-summary>
+            </div>
+        </ng-container>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="pageLoading">
+    <div class="pageloading" *ngIf="pageLoading">
+        <app-page-loading [logo]="'joble.png'" text="Getting All Bookings... Please wait."></app-page-loading>
+    </div>
+</ng-container>

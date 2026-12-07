@@ -1,0 +1,59 @@
+<div class="call-container">
+  <div class="title-pane">
+    <div class="attendee-list" fxLayout="row" fxLayoutAlign="center center">
+      <!-- <ng-container *ngFor="let item of jobProUserIds$ | async">
+        <div
+          class="avatar-stack"
+          *ngIf="item != chatSocketService.user.jobProUserId"
+        >
+          <ng-container
+            *ngIf="
+              chatSocketService.teamMembers.get(item)?.profilePictureUrl;
+              else initialsBlock
+            "
+          >
+            <img
+              src="{{
+                chatSocketService.teamMembers.get(item)?.profilePictureUrl
+              }}"
+              alt="{{ chatSocketService.teamMembers.get(item)?.username }}"
+              class="avatar"
+            />
+          </ng-container>
+          <ng-template #initialsBlock>
+            <span class="avatar-initials">
+              {{
+                chatSocketService.teamMembers
+                  .get(item)
+                  ?.username?.substring(0, 2)
+                  ?.toUpperCase()
+              }}
+            </span>
+          </ng-template>
+        </div>
+      </ng-container> -->
+
+      <app-avatar-stack
+        [teamMembers]="teamMembers"
+        [shapeSize]="45"
+        [midSize]="60"
+        [size]="3"
+        [showStatus]="false"
+      ></app-avatar-stack>
+    </div>
+
+    <div class="cancel-icon-btn" (click)="reject()">
+      <img src="assets/icons/x-close.svg" alt="" class="close-icon" />
+    </div>
+  </div>
+  <div class="body">
+    <span class="call-name zt-t-truncate">{{ title }}</span>
+    <span class="call-description">
+      {{ callData.callerName }} is inviting you to this meeting
+    </span>
+    <span class="call-time">Happening Now</span>
+  </div>
+  <div class="footer">
+    <div class="accept-btn" (click)="accept()">Join Meeting</div>
+  </div>
+</div>

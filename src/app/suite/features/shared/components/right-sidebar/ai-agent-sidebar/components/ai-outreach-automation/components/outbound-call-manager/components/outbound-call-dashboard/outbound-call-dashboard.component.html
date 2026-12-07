@@ -1,0 +1,91 @@
+<div
+  class="outbound-manager-card"
+  [hidden]="view !== OutboundDashboardViews.Main"
+  [class.zt-d-flex]="view === OutboundDashboardViews.Main"
+>
+  <div class="outbound-manager-card-header">
+    <header class="zt-d-flex zt-gap-10 flex-column">
+      <div class="zt-d-flex zt-gap-10 justify-content-between">
+        <div class="zt-d-flex align-items-center zt-gap-10">
+          <button
+            type="button"
+            class="zt-btn zt-btn-primary menu-btn-circle"
+            (click)="onGoBack()"
+          >
+            <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+          </button>
+          <p class="title">AI Outbound Call</p>
+        </div>
+
+        <button
+          class="zt-btn zt-btn-primary menu-btn-circle"
+          type="button"
+          (click)="toggleSearch()"
+        >
+          <app-svg-icon [icon]="'search'" [size]="15"></app-svg-icon>
+        </button>
+      </div>
+
+      <ng-container *ngIf="showSearch">
+        <app-searchbox
+          [borderRadius]="'30px'"
+          [borderColor]="'#E6E6E6'"
+          [curvedBorder]="true"
+          [placeHolder]="'Search'"
+          [height]="'35px'"
+          (exportSearchTerm)="search($event)"
+        ></app-searchbox>
+      </ng-container>
+    </header>
+
+    <div class="menu zt-d-flex align-items-center justify-content-between">
+      <button
+        class="zt-btn"
+        type="button"
+        [class.active]="filter === 'Active'"
+        (click)="filterBy('Active')"
+      >
+        Active Campaign
+      </button>
+      <button
+        class="zt-btn"
+        type="button"
+        [class.active]="filter === 'Completed'"
+        (click)="filterBy('Completed')"
+      >
+        Past Campaign
+      </button>
+    </div>
+  </div>
+  <div class="outbound-manager-card-body" #scrollContainer>
+    <ng-container *ngFor="let campaign of campaigns; trackBy: trackById">
+      <app-outbound-call-card
+        [campaign]="campaign"
+        (edit)="onEdit($event)"
+      ></app-outbound-call-card>
+    </ng-container>
+
+    <!-- Empty -->
+    <ng-container *ngIf="!campaigns.length">
+      <div
+        class="zt-d-flex flex-column align-items-center justify-content-center empty-state"
+      >
+        <app-svg-icon [icon]="'list-square'" [size]="50"></app-svg-icon>
+        <p class="text zt-small">No Campaigns Found</p>
+      </div>
+    </ng-container>
+    <!-- Empty -->
+  </div>
+  <button class="zt-btn zt-btn-primary floating-btn" (click)="onCreate()">
+    <app-svg-icon [icon]="'plus'" [size]="20"></app-svg-icon>
+  </button>
+</div>
+
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="OutboundDashboardViews.Edit">
+    <app-outbound-call-form
+      [campaign]="selectedCampaign!"
+      (goBack)="backToMain()"
+    ></app-outbound-call-form>
+  </ng-container>
+</ng-container>

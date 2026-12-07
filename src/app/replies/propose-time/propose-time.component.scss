@@ -1,0 +1,59 @@
+:host {
+  display: block;
+
+  .cover {
+    margin: auto;
+    width: 30em;
+    margin-top: 5%;
+  }
+
+  h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+    line-height: 1.5;
+  }
+
+  .box {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 20px;
+  }
+
+  .desig {
+    text-align: center;
+  }
+
+  .label {
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+  }
+}
+
+::ng-deep .date {
+  width: 100%;
+
+  // .mdc-text-field--outlined .mdc-notched-outline {
+  //   border: 1px solid !important;
+  // }
+
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    border: none !important;
+  }
+
+  .mat-datepicker-toggle {
+    color: var(--blue);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :host {
+    .cover {
+      width: 100%;
+    }
+  }
+}

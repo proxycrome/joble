@@ -1,0 +1,52 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  border-radius: 10px;
+  transition: all 200ms ease-in;
+  padding: 5px;
+
+  &:hover {
+    background-color: #fafafa;
+  }
+
+  .message-card {
+    display: flex;
+    flex-direction: column;
+    background-color: inherit;
+
+    .message-card-body {
+      .content {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  .action-btn {
+    padding: 2px;
+    background-color: transparent;
+  }
+}
+
+::ng-deep app-agent-message {
+  .message-card {
+    .message-card-body {
+      .content {
+        * {
+          font-family: 'Inter', sans-serif;
+        }
+
+        strong,
+        b {
+          font-weight: 700;
+        }
+
+        code {
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<div
+  class="circle-item"
+  role="button"
+  [ngClass]="{ 'active-channel': isActive }"
+  (click)="onSelectChat()"
+>
+  <div class="circles">
+    <div class="icon-pane">
+      <app-ai-wiki-avatar [size]="25"></app-ai-wiki-avatar>
+
+      <div class="heading-pane">
+        <span class="heading-2">
+          {{ name }}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <button class="cta-btn" type="button">
+        <img
+          [src]="iconAssets + 'document-upload-black.svg'"
+          alt=""
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  </div>
+</div>

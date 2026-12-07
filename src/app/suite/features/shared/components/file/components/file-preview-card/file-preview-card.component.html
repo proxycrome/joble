@@ -1,0 +1,25 @@
+<div class="file-card" role="button" [class.disabled]="isDisabled">
+  <div class="align-self-center" role="document">
+    <div class="file-card-icon">
+      <ng-container *ngIf="!showPlayer">
+        <app-file-icon [file]="{ filename: file.name }"></app-file-icon>
+      </ng-container>
+      <ng-container *ngIf="showPlayer">
+        <app-audio-player
+          [src]="src"
+          [showProgress]="false"
+          [autoPlay]="true"
+        ></app-audio-player>
+      </ng-container>
+    </div>
+  </div>
+  <div class="file-card-body">
+    <p class="title">{{ filename }}</p>
+    <p class="subtitle" *ngIf="showSize">{{ filesize }}</p>
+  </div>
+  <div class="align-self-center" role="document" *ngIf="showDownload">
+    <button type="button" class="zt-btn download-btn" (click)="deleteFile()">
+      <img [src]="iconAssets + 'trash.svg'" alt="Delete file" />
+    </button>
+  </div>
+</div>

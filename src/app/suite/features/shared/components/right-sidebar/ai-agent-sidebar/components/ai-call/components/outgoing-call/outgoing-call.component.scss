@@ -1,0 +1,76 @@
+:host {
+  * {
+    box-sizing: border-box;
+  }
+
+  .call-card {
+    --call-card-border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--call-card-border-radius);
+    background-color: #fafafa;
+
+    .call-card-header {
+      border-top-left-radius: var(--call-card-border-radius);
+      border-top-right-radius: var(--call-card-border-radius);
+      padding: 1rem;
+      min-height: 5em;
+      background: url('../../../../../../../../../../../assets/images/bubble-effect.svg'),
+        linear-gradient(180deg, #07c0ea 0%, #4a96fc 100%);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+
+      .call-badge {
+        color: #5b9ffe;
+        background-color: #e1f7fc;
+        border-radius: 20px;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.65rem;
+      }
+
+      .timer {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+      }
+    }
+
+    .call-card-body {
+      flex: 1 1;
+      padding: 1rem 1rem 2em 1rem;
+
+      .call-state {
+        color: #008cfe;
+      }
+
+      .user-profile {
+        color: #008cfe;
+
+        .title {
+          font-weight: 500;
+          font-size: 1.1rem;
+        }
+      }
+
+      .error {
+        color: #db6255;
+        font-size: 0.65rem;
+        text-align: center;
+      }
+
+      .mute-btn {
+        &.muted {
+          background-color: #8ee4f8;
+        }
+      }
+    }
+
+    .call-card-footer {
+      border-bottom-left-radius: var(--call-card-border-radius);
+      border-bottom-right-radius: var(--call-card-border-radius);
+      padding: 0 1rem 1rem 1rem;
+    }
+  }
+}

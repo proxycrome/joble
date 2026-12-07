@@ -1,0 +1,19 @@
+<div class="player-pane">
+  <div class="zt-d-flex align-items-center justify-content-center flex-column">
+    <button type="button" class="player-btn" (click)="play()">
+      <ng-container *ngIf="!isLoading">
+        <img [src]="iconBaseUrl + 'play.svg'" *ngIf="!isPlaying" />
+        <img [src]="iconBaseUrl + 'pause.svg'" *ngIf="isPlaying" />
+      </ng-container>
+
+      <ng-container *ngIf="isLoading">
+        <app-bounce-loading [color]="'#ffffff'"></app-bounce-loading>
+      </ng-container>
+    </button>
+  </div>
+  <ng-container *ngIf="showProgress">
+    <div class="progress" (click)="seek($event)">
+      <div class="progress-bar" [style.width]="progress + '%'"></div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,46 @@
+<div class="preview-pane" [ngStyle]="{ background: bg }">
+  <div class="file-viewer-container" *ngIf="!isOther">
+    <ng-container *ngIf="isImage">
+      <img [src]="filePreview" class="file-preview" />
+    </ng-container>
+
+    <ng-container *ngIf="isVideo">
+      <video [src]="filePreview" alt="video file" class="file-preview"></video>
+    </ng-container>
+
+    <ng-container *ngIf="isAudio">
+      <div class="file-preview-audio">
+        <app-audio-player [src]="audioURL"></app-audio-player>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Others -->
+  <div class="file-viewer-container file-preview-other" *ngIf="isOther">
+    <div>
+      <div class="file-icon">
+        <app-file-icon [file]="getFile(originalFile)"></app-file-icon>
+      </div>
+    </div>
+
+    <span class="file-name zt-t-truncate">{{ fileName }}</span>
+  </div>
+  <!-- Others -->
+
+  <!-- Close/Progress -->
+  <button class="zt-btn btn-close" (click)="removeFile()">
+    <img
+      [src]="iconAssets + 'close-dark.svg'"
+      alt="close"
+      *ngIf="!hasProgress"
+    />
+
+    <mat-progress-spinner
+      mode="determinate"
+      [diameter]="18"
+      [value]="progress"
+      *ngIf="hasProgress"
+    ></mat-progress-spinner>
+  </button>
+  <!-- Close/Progress -->
+</div>

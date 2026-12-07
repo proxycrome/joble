@@ -1,0 +1,55 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .collapse-toggle {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+
+    &:focus,
+    &:active {
+      border: 0;
+      box-shadow: none;
+    }
+  }
+
+  .collapse-body {
+    display: flex;
+    flex-direction: column;
+    transition: all;
+    will-change: height;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+::ng-deep {
+  .collapse-toggle {
+    [data-collapse='no'],
+    [data-collapse='false'] {
+      position: relative;
+
+      &:not([data-collapse-overlay='no']) {
+        &::after {
+          content: '';
+          display: block;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: transparent;
+          position: absolute;
+          z-index: 5;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+.panel {
+  border-bottom: 1px solid #e0e9f4;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  cursor: pointer;
+
+  .panel-footer,
+  .panel-header {
+    width: 100%;
+  }
+
+  .panel-body {
+    display: flex;
+    align-items: center;
+    flex: 1 1;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 1rem;
+    padding: 0.5rem 0.35rem;
+
+    div + div {
+      margin-left: 0.55rem;
+    }
+
+    .icon {
+      width: 24px;
+      height: auto;
+      max-height: 24px;
+    }
+
+    .panel-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      .title {
+        font-weight: 400;
+        margin-bottom: 0;
+        font-size: 0.8rem;
+      }
+
+      .subtitle {
+        color: #90a3bf;
+        height: 20px;
+        line-clamp: 1;
+        margin-bottom: 0;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        -webkit-line-clamp: 1;
+        font-size: 0.8rem !important;
+      }
+    }
+
+    .dialog-badge {
+      border-radius: 8px;
+      padding: 2px 7px;
+      margin-bottom: 0rem;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 500;
+
+      &.filled-dialog-badge {
+        background: #d44333;
+      }
+    }
+
+    .zt-t-truncate {
+      height: auto;
+      white-space: nowrap;
+      max-width: 80%;
+    }
+  }
+}

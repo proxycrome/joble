@@ -1,0 +1,13 @@
+audio {
+  max-width: 100%;
+  &.mobile {
+    display: block;
+    width: 12em;
+  }
+}
+
+canvas {
+  max-width: 100%;
+  width: 250px;
+  height: 3em;
+}

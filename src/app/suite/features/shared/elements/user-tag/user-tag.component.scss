@@ -1,0 +1,77 @@
+:host {
+  display: inline-flex;
+}
+
+.tag {
+  font-weight: 500;
+  background-color: transparent;
+  border: 0;
+  appearance: none;
+  font-size: inherit;
+
+  &:active,
+  &:focus {
+    border: 0;
+    outline: 0;
+  }
+}
+
+::ng-deep {
+  .user-profile-dialog {
+    background-color: #ffffff !important;
+    border-radius: 10px;
+    color: #333333;
+    min-width: 15em !important;
+    min-height: 5em;
+
+    .profile-body {
+      padding: 0rem 1rem 0.65rem 1rem;
+      border-bottom: 1px solid #eeeeee;
+
+      &.current {
+        padding: 0.5rem 1rem;
+        border-bottom: 0px;
+      }
+
+      .menu-header {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+
+        .title {
+          font-size: 0.8rem;
+          font-weight: 500;
+          margin-bottom: 0rem;
+        }
+
+        .subtitle {
+          font-size: 0.75rem;
+          font-weight: 400;
+          margin-bottom: 0rem;
+        }
+      }
+    }
+
+    .profile-footer {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 1rem 0 1rem;
+      gap: 5px;
+
+      .cta-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        gap: 5px;
+        padding: 5px;
+
+        img {
+          height: 18px;
+          width: 18px;
+        }
+      }
+    }
+  }
+}

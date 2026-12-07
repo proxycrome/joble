@@ -1,0 +1,307 @@
+<div class="cover" *ngIf="!createSuccessful">
+    <div class="top">
+        <div class="flex-el">
+            <div>
+                <div class="flex-el">
+                    <div *ngIf="step == 2" (click)="step = 1" style="margin-right: 10px; cursor: pointer;">
+                        <mat-icon>chevron_left</mat-icon>
+                    </div>
+                    <div class="topic">{{data.edit ? 'Edit To-do' : 'New To-do'}}</div>
+                </div>
+                <!-- <div class="det">Select and Reassign your todo members</div> -->
+            </div>
+        </div>
+        <div (click)="close()" class="close-icon">
+            <mat-icon>close</mat-icon>
+        </div>
+    </div>
+
+    <div class="body" *ngIf="step == 1">
+        <div class="zt-mb-2 zt-d-flex align-items-center justify-content-between" *ngIf="this.data.type != 'free' ">
+            <div *ngIf="this.data.project">
+                <div class="label">Project</div>
+                <div class="det">{{this.data.project}}</div>
+            </div>
+            <div>
+                <div class="label">Sprint</div>
+                <div class="det">{{selectedSprint?.Name}}</div>
+            </div>
+        </div>
+
+        <div [formGroup]="todoForm">
+            <div>
+                <div class="entry-field">
+                    <input type="text" formControlName="todo_title" placeholder="Enter Todo Title">
+                </div>
+            </div>
+
+            <div>
+                <div class="entry-field">
+                    <input type="text" formControlName="todo_description" placeholder="Enter Todo Description"
+                        maxlength="200">
+                </div>
+            </div>
+
+            <!-- <form-input [config]="{label: 'To-do Title', placeholder: '', value: todoSummary}"
+                (fieldValue)="todoSummary = $event"></form-input>
+
+            <form-textarea [rows]="3" [config]="{label: 'To-do Description', placeholder: '', value: todoDescription}"
+                (fieldValue)="todoDescription = $event"></form-textarea> -->
+
+            <div class="entry-field cursor-pointer" (click)="showAssignee(); $event.stopPropagation()">
+                <app-assignee (selectedMember)="selectMember($event)" *ngIf="showAssigneeComponent"
+                    (closeAssigneeComponent)="closeAssigneeComponent()">
+                </app-assignee>
+
+                <div *ngIf="!selectedTeamMemberAvatars.length" class="artif-placeholder">Select a Team Member</div>
+
+                <div *ngIf="selectedTeamMemberAvatars.length > 0">
+                    <div class="assigned-profile"
+                        [ngClass]="{ 'assigness_profile-floatingchart-open': isFloatingChartOpen }"
+                        *ngFor=" let teamMember of selectedTeamMemberAvatars">
+                        <user-profile-avatar-two [imgUrl]="teamMember?.image" [name]="teamMember?.name" [padding]="1"
+                            [height]="assigneeProfileHeight" [width]="assigneeProfileWidth"
+                            [fontSize]="assigneeProfileFontSize" [showTip]="false">
+                        </user-profile-avatar-two>
+                        <div class="assignee_text-container"
+                            [ngClass]="{ 'assignee_name-floatingchart-open': isFloatingChartOpen }"
+                            [attr.data-tooltip]="teamMember.name">
+                            {{ teamMember.name }}
+                        </div>
+                    </div>
+                </div>
+
+                <img src="assets/icons/profile-circle.svg" alt="Single Todo Icon" class="todo-icon" />
+            </div>
+
+            <div class="entry-field zt-d-block" (click)="openTag = true">
+                <div style="width: 100%;" class="tag_container" *ngIf="tags.length > 0">
+                    <span class="todo_tag" *ngFor="let tag of tags; let idx = index" (mouseenter)="hoverIndex = idx"
+                        (mouseleave)="hoverIndex = null" (click)="openEditTag(tag, $event)"
+                        [ngClass]="{ 'todo_tag-floatingchart-open': isFloatingChartOpen }">
+                        {{ tag.name | slice:0:23 }}<ng-container *ngIf="tag.length > 26">...</ng-container>
+                        <span *ngIf="hoverIndex === idx" (click)="removeTagByIndex(tags, idx)"
+                            [ngClass]="{ 'cancel_tag-floatingchart-open': isFloatingChartOpen }">
+                            x
+                        </span>
+                    </span>
+                </div>
+                <input type="text" [(ngModel)]="searchTag" [ngModelOptions]="{standalone: true}" placeholder="Enter Tag" (keyup)="pressEnter($event)" style="width: fit-content;">
+                <div class="dropdown-container" [ngClass]="{'hide-display': !searchTag || !openTag}">
+                    <app-tags (closeTag)="closeTag()" (selectedTag)="onTagEnter($event)" [searchTag]="searchTag" [addaTag]="addaTag"
+                        (selectedTags)="onTagEnter($event)" [editTag]="editingTag" [editTagValue]="tagInputText"
+                        (editSelectedTag)="onEditTagEnter($event)">
+                    </app-tags>
+                </div>
+                <img class="todo-icon" src="assets/icons/tag-2.svg" alt="Single Todo Icon">
+            </div>
+
+            <div class="entry-field" (click)="openPriorityDropdown()">
+                <div class="relative inline-block text-left">
+                    <ng-container *ngIf="!priority; else prioritySelected">
+                        <img src="assets/icons/flag.svg" alt="Priority Icon" class="h-5 w-5 todo-icon">
+                    </ng-container>
+
+                    <ng-template #prioritySelected>
+                        <div class="priority_selected"
+                            [ngClass]="{ 'priority_selected-floatingchart-open': isFloatingChartOpen }">
+                            <i [ngClass]="getPriorityClass(priority)" class="fa-regular fa-flag todo-icon"></i>
+                            <!-- <img [src]="getFlagIcon(todo.priority)" [alt]="todo.priority + ' priority'"> -->
+                            <span [ngClass]="getPriorityClass(priority)">
+                                {{ priority }}
+                            </span>
+                        </div>
+                    </ng-template>
+
+                    <div class="dropdown-container" *ngIf="isPriorityDropdownOpen">
+                        <div style="padding: 10px;">
+                            <div *ngFor="let pri of ['Low', 'Medium', 'High']" class="priority-select"
+                                (click)="priority = pri">
+                                <div class="priority_dropdown-container">
+                                    <i class="fa-regular fa-flag todo-icon" [ngClass]="getPriorityClass(pri)"></i>
+                                    <span [ngClass]="getPriorityClass(pri)">{{ pri }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry-field" (click)="showTimeEstimate = true; $event.stopImmediatePropagation()">
+                <!-- [ngClass]="{'invalid': invalidDuration}" -->
+                <!-- <ng-container *ngIf="invalidDuration || !showTimeEstimate">
+                    <input type="text" formControlName="time" placeholder="Enter Time Estimate" #timeDur
+                        (change)="formatDuration(timeDur.value)">
+                </ng-container> -->
+
+                <!-- <div *ngIf="!invalidDuration && showTimeEstimate">{{estimatedDuration | timeEstimate}}</div> -->
+
+                <div *ngIf="duration">
+                    <div *ngIf="duration.hours > 0 && duration.minutes < 1">
+                        {{ duration.hours }} hour<span *ngIf="duration.hours > 1">s</span>
+                    </div>
+                    <div *ngIf="duration.hours < 1 && duration.minutes > 0">
+                        {{ duration.minutes }} minute<span
+                            *ngIf="duration.minutes > 1">s</span>
+                    </div>
+                    <div *ngIf="duration.hours > 0 && duration.minutes > 0">
+                        {{ duration.hours }} hour<span *ngIf="duration.hours > 1">s</span>
+                        {{duration.minutes}} minute<span *ngIf="duration.minutes > 1">s</span>
+                    </div>
+                </div>
+                <div *ngIf="showTimeEstimate">
+                    <app-custom-time-estimate
+                        (closeComponent)="closeTimeEstimate()"
+                        (timeFinalized)="onTimeEstimateFinalized($event)"></app-custom-time-estimate>
+                </div>
+            </div>
+            <div class="hint"><span>Note:</span> Enter time using: m(minutes), h(hours), d(days), w(weeks) <br> Example:
+                5m (5 minutes), 1hr 30m (1 hour 30 minutes)</div>
+
+            <div class="entry-field">
+                <app-calendar-picker [selectedRangeValue]="getStartandDueDateRange(startDate, dueDate)"
+                    [activeSelection]="0" (selectedRangeValueChange)="setStartandDueDate($event)">
+                    <div class="zt-d-flex align-items-center">
+                        <img *ngIf="!startDate" src="assets/icons/calendar-2-two.svg" alt="Single Todo Icon"
+                            style="margin-right: 1px;" />
+                        <span *ngIf="startDate" class="todo_date"
+                            [ngClass]="{ 'todo_date-floatingchart-open': isFloatingChartOpen }">
+                            {{startDate | date : 'd MMM y, h:mm a'}} to {{dueDate | date : 'd MMM y, h:mm a'}}
+                        </span>
+                    </div>
+                    <img src="assets/icons/calendar-2-two.svg" alt="Date Icon" class="todo-icon" />
+                </app-calendar-picker>
+            </div>
+        </div>
+
+        <div class="but">
+            <button mat-flat-button [disabled]="submitLoading" class="mat-submit-btn small" style="color: white" (click)="onSubmit()">
+                <span *ngIf="!submitLoading">Create To-do</span>
+                <mat-progress-spinner *ngIf="submitLoading" diameter="18" color="accent" mode="indeterminate">
+                </mat-progress-spinner>
+            </button>
+        </div>
+    </div>
+
+    <div class="body" *ngIf="step == 2">
+        <div class="zt-mt-2 zt-d-flex align-items-center justify-content-between">
+            <ng-container *ngIf="!userLists.length; else foundMembers">
+                <form-input style="width: 100%;"
+                    [config]="{label: 'Choose a Team Member', placeholder: 'Click to view team members'}"
+                    (click)="openMembersDialog()"></form-input>
+            </ng-container>
+
+            <!-- <ng-template #foundMembers>
+                <stacked-avatars-two 
+                [padding]=1 
+                [height]=40 
+                [width]=40 
+                [imagesAndIds]="selectedTeamMemberAvatars" 
+                [fontSize]="15">
+                </stacked-avatars-two>
+
+                <div (click)="openMembersDialog()" title="Add More Members or Teams">
+                    <mat-icon>add_circle</mat-icon>
+                </div>
+            </ng-template> -->
+            <ng-template #foundMembers>
+                <div class="found-members-container">
+                    <label class="label">Team Members</label>
+                    <div class="zt-d-flex align-items-center justify-content-between">
+                        <stacked-avatars-two [padding]=1 [height]=40 [width]=40
+                            [imagesAndIds]="selectedTeamMemberAvatars" [fontSize]="15">
+                        </stacked-avatars-two>
+
+                        <div class="add-members" (click)="openMembersDialog()" title="Add More Members or Teams">
+                            <mat-icon>add_circle</mat-icon>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+
+            <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                    <span *ngFor="let exEmails of selectedExternalMemberAvatars">{{ exEmails }}</span>
+                </div>
+            </ng-container>
+        </div>
+
+        <div class="zt-d-flex align-items-center justify-content-between">
+            <ng-container *ngIf="!teamLists.length; else foundTeams">
+                <form-input style="width: 100%;" [config]="{label: 'Choose a Team', placeholder: 'Click to view teams'}"
+                    (click)="openTeamsDialog()"></form-input>
+            </ng-container>
+
+            <ng-template #foundTeams>
+                <stacked-avatars-two [padding]=1 [height]=40 [width]=40 [imagesAndIds]="selectedTeamsAvatars"
+                    [fontSize]="15">
+                </stacked-avatars-two>
+
+                <div (click)="openTeamsDialog()" title="Add More Members or Teams">
+                    <mat-icon>add_circle</mat-icon>
+                </div>
+            </ng-template>
+        </div>
+
+
+
+        <ng-container>
+            <label class="zt-d-block zt-mb-033 zt-mt-1">Enter Tag</label>
+            <mat-form-field appearance="outline" class="custom-form" appearance="outline" style="width: 100%;">
+                <mat-chip-grid #chipGrid aria-label="Enter Tag">
+                    <ng-container *ngFor="let tag of todoTagsFromApi">
+                        <mat-chip-row (removed)="remove(tag)" [editable]="true" (edited)="edit(tag, $event)"
+                            [aria-description]="'press enter to edit ' + tag.value">
+                            {{tag.value}}
+                            <button matChipRemove [attr.aria-label]="'remove ' + tag.value">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                    </ng-container>
+                    <input placeholder="Enter Tag" [matChipInputFor]="chipGrid"
+                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="add($event)" />
+                </mat-chip-grid>
+            </mat-form-field>
+        </ng-container>
+
+        <form-input [config]="{label: '', placeholder: '', valueType: 'file'}" (fieldFiles)="recieveFiles($event)">
+        </form-input>
+
+        <div class="but">
+            <button mat-flat-button [disabled]="submitLoading" *ngIf="data.edit" class="mat-submit-btn"
+                (click)="update()">
+                <span *ngIf="!submitLoading">Update To-do</span>
+                <mat-progress-spinner *ngIf="submitLoading" diameter="18" color="accent" mode="indeterminate">
+                </mat-progress-spinner>
+            </button>
+            <button mat-flat-button [disabled]="submitLoading" *ngIf="!data.edit" class="mat-submit-btn"
+                (click)="onSubmit()">
+                <span *ngIf="!submitLoading">Complete To-do Creation</span>
+                <mat-progress-spinner *ngIf="submitLoading" diameter="18" color="accent" mode="indeterminate">
+                </mat-progress-spinner>
+            </button>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="createSuccessful">
+    <!-- <ng-template #finishTodo> -->
+    <div class="add-sprint-wrap created-dialog-wrap zt-p-absolute" (click)="close()">
+        <div class="created-dialog zt-pb-3 zt-pt-1 zt-px-4" (click)="$event.stopPropagation()">
+            <div class="d-img zt-d-flex justify-content-center">
+                <img class="zt-max-w-180" [src]="imgBaseUrl + 'todo.png'" alt="">
+            </div>
+            <div class="">
+                <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">To-do Saved!</div>
+                <div class="zt-t-center zt-fs-14 zt-pb-05">Kick start your productivity now</div>
+            </div>
+            <div class="d-actions zt-d-grid zt-mt-1">
+                <form-button btnText="Go To Project" [solidBlue]="true" (submit)="nextStep('goToProject')">
+                </form-button>
+                <form-button btnText="To-Dos in Sprint" (submit)="nextStep('backToTodos')"></form-button>
+            </div>
+        </div>
+    </div>
+    <!-- </ng-template> -->
+</ng-container>

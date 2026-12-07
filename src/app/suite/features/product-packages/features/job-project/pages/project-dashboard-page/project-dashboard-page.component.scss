@@ -1,0 +1,86 @@
+// // 
+
+.tabs-wrap {
+    .tabs {
+        column-gap: 24px;
+        flex-flow: wrap;
+        background-color: #eff8ff;
+
+        .tab {
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 70px;
+            text-align: center;
+            padding-bottom: 6px;
+            letter-spacing: normal;
+            padding: 10px 10px 7px;
+
+            &:hover {
+                background: rgb(102 51 153 / 7%);
+            }
+
+            &.selected {
+                color: var(--purple);
+                border-bottom: 2px solid var(--purple);
+            }
+        }
+    }
+}
+.tab-body-wrap {
+    .tab-body {
+      .sprint-wrap {
+        flex-wrap: wrap;
+      }
+    }
+}
+
+.stats-wrap {
+    border: 1px solid #F2F2F2;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #001C33;
+    
+    ::ng-deep form-button span {
+        font-size: 14px !important;
+    }
+}
+
+.project-dashboard-wrap ::ng-deep form-button.make-purple .add-project-btn {
+    background-color: #9D3CB5 !important;
+    border-color: #9D3CB5 !important;
+}
+
+.project-action-pane {
+    box-shadow: 0px 2px 10px 0px #20212114;
+    padding: 10px 15px;
+
+    .header-btn {
+        box-shadow: 0px 2px 10px 0px rgb(112 112 112 / 16%);
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 1px solid rgb(239 239 239 / 49%);
+
+        svg {
+            height: 16px;
+            width: auto;
+        }
+    }
+
+    .make-txt-blue {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .make-txt-purple {
+        color: #9D3CB5;
+        font-size: 13px;
+        font-weight: 500;
+    }
+}

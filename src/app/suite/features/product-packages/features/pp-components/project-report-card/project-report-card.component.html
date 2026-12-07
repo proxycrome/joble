@@ -1,0 +1,30 @@
+
+<div class="card zt-p-1 zt-d-grid zt-row-gap-18 zt-min-w-300 cursor-pointer">
+    <div class="row-1 zt-d-flex justify-content-between">
+        <div class="zt-d-flex">
+            <div class="project-name zt-t-uppercase zt-mr-05">{{ project.ProjectName }}</div>
+            
+            <div class="project-status">
+                <span class="status-pill">REPORT</span>
+                <!-- <span class="status-pill"
+                [class.green]="projects[0].Status == 'Active'"
+                [class.amber]="projects[0].Status == 'In Progress'"
+                [class.red]="projects[0].Status == 'Over Due'"
+                >{{ projects[0].Status}}</span> -->
+            </div>
+        </div>
+        <three-dots (onDelete)="onDelete($event)" [editBtn]="false" [height]="22" [width]="22" name="Projects" [id]="'1'"></three-dots>
+    </div>
+    <div class="row-2">
+        <span class="per-completion zt-fs-32 zt-fw-600 zt-mr-033">{{ project.StartDate | date }}</span>
+        <!-- <span class="zt-fs-14">Completed</span> -->
+    </div>
+    <div class="row-3 zt-d-flex justify-content-between align-items-end">
+        <div class="team-members zt-ml-05">
+            <stacked-avatars-two [padding]=1 [height]=30 [width]=30 [imagesAndIds]="avatars" [fontSize]="13"></stacked-avatars-two>
+        </div>
+        <div class="delete zt-fs-12 make-blue">
+            <img class="zt-w-18 zt-max-h-26 cursor-pointer" (click)="onDelete(project.Id);$event.stopPropagation()" [src]="iconBaseUrl + 'trash.png'" alt="">
+        </div>
+    </div>
+</div>

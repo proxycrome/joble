@@ -1,0 +1,28 @@
+<div class="zt-row time-schedule">
+  <div class="zt-col-7">
+    <div class="zt-d-flex align-items-center zt-gap-10">
+      <app-switch
+        [switchState]="enabled"
+        (switchStateEmitter)="setEnabled($event)"
+      ></app-switch>
+      <span class="title">{{ dayOfWeek }}</span>
+    </div>
+  </div>
+
+  <div class="zt-col-5">
+    <div class="zt-row">
+      <div class="zt-col-6">
+        <app-time-picker
+          [time]="start"
+          (selectedTime)="setStartTime($event)"
+        ></app-time-picker>
+      </div>
+      <div class="zt-col-6">
+        <app-time-picker
+          [time]="end"
+          (selectedTime)="setEndTime($event)"
+        ></app-time-picker>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="profile-widget cursor-pointer">
+    <input hidden type="file" accept=".png,.jpg" class="zt-p-absolute" #uploadLogo
+    (change)="uploadClick($any($event.target).files)">
+    
+    <div class="zt-p-relative" (click)="uploadLogo.click()">
+        <div class="picture-profile">
+            <img [src]="base64String" alt="">
+        </div>
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="14" fill="#F79521"/>
+            <path d="M17.8178 12.7268L15.2723 10.1814M7.9541 20.045L10.1078 19.8057C10.3709 19.7765 10.5025 19.7619 10.6255 19.7221C10.7346 19.6867 10.8384 19.6368 10.9341 19.5737C11.042 19.5026 11.1356 19.409 11.3228 19.2217L19.7268 10.8178C20.4298 10.1148 20.4298 8.97521 19.7268 8.2723C19.0239 7.56939 17.8843 7.56939 17.1814 8.2723L8.77738 16.6763C8.59018 16.8635 8.49657 16.9571 8.42542 17.065C8.36229 17.1607 8.31238 17.2646 8.27706 17.3737C8.23726 17.4966 8.22264 17.6282 8.1934 17.8913L7.9541 20.045Z" stroke="white" stroke-width="1.27273" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+            
+    </div>
+</div>

@@ -1,0 +1,178 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background-color: #fafafa;
+    height: 100%;
+
+    .contact-card-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e0e0e0;
+
+      .menu-btn-circle {
+        --btn-size: 30px;
+        width: var(--btn-size);
+        height: var(--btn-size);
+        border-radius: 50%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        --tab-bg-color: transparent;
+        --tab-border-color: transparent;
+        --tab-color: #596780;
+
+        display: inline-block;
+        border-radius: 30px;
+        background-color: var(--tab-bg-color);
+        border-color: var(--tab-border-color);
+        color: var(--tab-color);
+
+        &.active {
+          --tab-bg-color: #f5fdff;
+          --tab-border-color: #b4effd;
+          --tab-color: #1ac3e9;
+        }
+      }
+
+      .icon {
+        --icon-size: 2em;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #07c0ea;
+        color: #fff;
+      }
+
+      .title {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+        color: #28293d;
+        font-weight: 500;
+      }
+    }
+
+    .contact-card-body {
+      flex: 1 1;
+      padding: 1rem;
+      overflow: auto;
+      height: 100%;
+      gap: 10px;
+      flex-direction: column;
+      display: flex;
+
+      .profile {
+        color: #008cfe;
+
+        .title {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: #0e121b;
+        }
+      }
+
+      .details-pane {
+        padding: 1rem;
+        background-color: #fff;
+        border-radius: 10px;
+
+        .details-card {
+          background-color: #fafafa;
+          padding: 0.5rem;
+          border-radius: 10px;
+          font-size: 0.8rem;
+          color: #07c0ea;
+
+          p {
+            margin-bottom: 0;
+          }
+
+          .title {
+            font-size: 0.65rem;
+            color: #000;
+          }
+
+          .icon-btn {
+            padding: 0;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: inherit;
+          }
+        }
+      }
+
+      .title {
+        color: #90a3bf;
+        font-size: 0.75rem;
+        margin-bottom: 0;
+        text-align: center;
+      }
+    }
+
+    .contact-card-footer {
+      padding: 0.75rem 1rem;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+
+      .input-control {
+        display: flex;
+        align-items: center;
+        border: 1px solid #d6ddeb;
+        border-radius: 9px;
+        width: calc(100% - calc(24px + 2em));
+        padding: 5px;
+
+        input {
+          width: 100%;
+          border: 0;
+          outline: 0;
+          background-color: inherit;
+
+          &:focus {
+            border: 0;
+            outline: 0;
+            box-shadow: none;
+          }
+        }
+      }
+
+      .cta-btn {
+        padding: 0;
+        background-color: transparent;
+        border: 0;
+        color: #96a6c2;
+      }
+
+      .send-btn {
+        --btn-size: 2em;
+        width: var(--btn-size);
+        height: var(--btn-size);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #07c0ea;
+        color: #ffffff;
+        padding: 0;
+      }
+    }
+  }
+}

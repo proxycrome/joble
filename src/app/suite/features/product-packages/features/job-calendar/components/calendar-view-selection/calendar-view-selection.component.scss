@@ -1,0 +1,28 @@
+:host {
+  .btn-select-view {
+    $dimension: 2.5rem;
+    height: $dimension;
+    background: #fff;
+    padding: 0.325rem 0.875rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+  }
+
+  .option{
+    padding: 10px;
+    color: black;
+    margin-right: 5px;
+    cursor: pointer;
+    font-weight: 500;
+
+    &:hover{
+      background-color: #cacaca;
+    }
+
+    &.selected{
+      background-color: var(--base-color);
+      color: white !important;
+      border-radius: 5px;
+    }
+  }
+}

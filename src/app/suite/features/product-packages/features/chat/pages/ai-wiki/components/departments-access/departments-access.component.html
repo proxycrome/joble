@@ -1,0 +1,46 @@
+<div class="department-access-pane" [class.wrapped]="isWrapped">
+  <p class="title">Department Access</p>
+
+  <!-- Search -->
+  <div class="search-pane">
+    <app-searchbox
+      placeHolder="Search department"
+      [showSearchIcon]="false"
+      (exportSearchTerm)="search($event)"
+    ></app-searchbox>
+  </div>
+  <!-- Search -->
+
+  <ul class="department-list" #scrollContainer>
+    <ng-container *ngFor="let department of departments">
+      <li class="department-list-item">
+        <span>
+          {{ department.Name }}
+        </span>
+        <button
+          class="zt-btn"
+          type="button"
+          [ngClass]="{ active: isDepartmentSelected(department) }"
+          (click)="onSelect(department)"
+        >
+          <ng-container *ngIf="!isDepartmentSelected(department)">
+            <img
+              [src]="iconAssets + 'add.svg'"
+              alt="add department"
+              aria-hidden="true"
+            />
+          </ng-container>
+
+          <ng-container *ngIf="isDepartmentSelected(department)">
+            <img
+              [src]="iconAssets + 'checkmark-green.svg'"
+              alt="department added"
+              aria-hidden="true"
+            />
+            <span> Added </span>
+          </ng-container>
+        </button>
+      </li>
+    </ng-container>
+  </ul>
+</div>

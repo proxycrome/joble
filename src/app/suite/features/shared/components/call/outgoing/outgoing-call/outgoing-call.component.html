@@ -1,0 +1,32 @@
+<div class="outgoing-call-card">
+  <div class="card-body">
+    <app-avatar-stack
+      [teamMembers]="members"
+      [shapeSize]="avatarSize"
+      [midSize]="avatarMidSize"
+      [showStatus]="false"
+    ></app-avatar-stack>
+    <div class="intro-container">
+      <p class="title zt-t-truncate">{{ receiverName | titlecase }}</p>
+      <p class="subtitle" *ngIf="receiverDesignation">
+        {{ receiverDesignation }}
+      </p>
+    </div>
+
+    <ng-container *ngIf="!isDeclined">
+      <p class="subtitle">Waiting for {{ title | titlecase }} to join</p>
+      <button class="zt-btn zt-btn-danger" (click)="hangUp()">
+        <img [src]="iconAssets + 'call-remove-white.svg'" />
+        <span>End call</span>
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="isDeclined">
+      <p class="subtitle">{{ receiverName | titlecase }} declined the call</p>
+      <button class="zt-btn zt-btn-danger" (click)="close()">
+        <img [src]="iconAssets + 'call-remove-white.svg'" />
+        <span>Leave</span>
+      </button>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<div class="table-size-wrap">
+    <div class="zt-d-flex zt-column-gap-10">
+        <div class="number cursor-pointer" 
+        [class.currentSize]="currentSize == size" 
+        (click)="setSize(size)"
+        *ngFor="let size of tableSizes">{{ size }}</div>
+    </div>
+</div>

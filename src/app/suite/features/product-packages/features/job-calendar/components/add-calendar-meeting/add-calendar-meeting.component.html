@@ -1,0 +1,92 @@
+<div class="top">
+    <div class="topic">New Meeting</div>
+    <div (click)="close()" class="close-icon"><mat-icon>close</mat-icon></div>
+</div>
+
+<div class="body-pop" [formGroup]="meetingForm">
+    <div>
+        <div class="label">Meeting Name</div>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+            <input type="text" matInput placeholder="Enter Meeting Name" formControlName="name">
+        </mat-form-field>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-mb-1">
+        <div><img class="pop-icon" [src]="iconBaseUrl + 'timer.svg' " alt=""></div>
+        <div class="txt flex-el">{{date.date | date : 'EEEE'}} {{date.date | date : "shortTime" }} &dash;
+            <span (click)="isEdit = !isEdit" *ngIf="!isEdit" style="cursor: pointer;">{{endDate | date : "shortTime"
+                }}</span>
+            <ng-container *ngIf="isEdit">
+                <span> <form-timepicker [config]="{
+                      label: 'End Time',
+                      placeholder: ''
+                    }" [isGrouped]="true" [myTime]="endDate" (fieldValue)="endDate = $event"></form-timepicker>
+                </span>
+                <div>
+                    <mat-icon style="font-size: 16px;" (click)="isEdit = false">mark</mat-icon>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-mb-1">
+        <div><img class="pop-icon" [src]="iconBaseUrl + 'calendar.png' " alt=""></div>
+        <div class="txt">{{date.date | date : "longDate" }}</div>
+    </div>
+
+    <div class="zt-d-flex align-items-center justify-content-between">
+        <div class="zt-d-flex align-items-center zt-mb-1">
+            <div><img class="pop-icon" [src]="iconBaseUrl + 'members.png' " alt=""></div>
+            <div class="txt make-blue" (click)="openTeam()">Add attendees</div>
+        </div>
+
+        <div *ngIf="attendees?.length" class="flex-el">
+            <div *ngFor="let img of attendees.slice(0, 5); let i = index"
+                [matTooltip]="img.FirstName + ' ' + img.LastName">
+                <div *ngIf="img.ProfilePictureUrl"><img [src]="img.ProfilePictureUrl"
+                        onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';" class="img-circle" alt="">
+                </div>
+                <div *ngIf="!img.ProfilePictureUrl" class="img-circle txt-img"
+                    [ngStyle]="{'background-color': colorArrays[i]}" id="txt">
+                    {{getInitials(img)}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div>
+        <div class="label">Meeting Location</div>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+            <input type="text" matInput placeholder="Enter Meeting Location" formControlName="location" [matAutocomplete]="auto">
+            <mat-autocomplete #auto="matAutocomplete">
+                <mat-option *ngFor="let option of filteredOptions | async; track option"
+                  [value]="option.Name">{{option.Name}}</mat-option>
+              </mat-autocomplete>
+        </mat-form-field>
+    </div> -->
+
+    <div>
+        <div class="label">Meeting Location</div>
+        <app-form-location (fieldValue)="meetingForm.get('location')?.setValue($event)"></app-form-location>
+    </div>
+
+    <div>
+        <div class="label">Add Note</div>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+            <textarea rows="4" matInput placeholder="Enter Note" formControlName="note"></textarea>
+        </mat-form-field>
+    </div>
+
+    <div class="flex-end">
+        <div class="flex-el">
+            <button mat-stroked-button class="mat-submit-stroked-btn" (click)="close()">Cancel</button>
+            &nbsp;
+            <button mat-flat-button class="mat-submit-btn" (click)="submitForm()"
+                [disabled]="meetingForm.invalid || processing">
+                <mat-progress-spinner *ngIf="processing" diameter="18" color="accent"
+                    mode="indeterminate"></mat-progress-spinner>
+                <span *ngIf="!processing">Save</span>
+            </button>
+        </div>
+    </div>
+</div>

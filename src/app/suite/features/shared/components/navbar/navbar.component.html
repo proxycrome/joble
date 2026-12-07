@@ -1,0 +1,70 @@
+<div class="topbar-wrap zt-d-flex align-items-center">
+
+  <div class="searchbox zt-d-none zt-d-md-flex align-items-center">
+      <app-searchbox></app-searchbox>
+  </div>
+
+  <div class="other-options zt-d-flex ">
+
+      <div class="select">
+          <app-select></app-select>
+      </div>
+
+      <div class="options zt-d-flex zt-max-h-50px justify-content-center align-items-center">
+
+          <div class="lucid zt-d-flex justify-content-center align-items-center">
+              <img [src]="userCompany?.tenant?.LogoUrl" (error)="$any($event.target).src=iconBaseUrl + 'lucid-icon.png'" alt="" class="zt-max-h-36">
+              <span class="companyName">{{userCompany?.tenant?.CompanyName}}</span>
+          </div>
+
+          <div class="pkg-tray zt-d-flex justify-content-center align-items-center zt-p-relative" (clickOutside)="showPackages = false">
+              <img [src]="iconBaseUrl + 'group-tray.png'" alt="" class="zt-max-h-14 zt-min-w-14 cursor-pointer" (click)="showPackages = true">
+              <ng-container *ngIf="showPackages">
+                  <app-tray-two (selectionNotifier)="showPackages = false"></app-tray-two>
+              </ng-container>
+          </div>
+
+          <div class="user-profile zt-d-flex justify-content-center align-items-center zt-p-relative" (clickOutside)="showProfile = false">
+              <div (click)="showProfile = true">
+                  <!-- <user-profile-avatar></user-profile-avatar> -->
+              </div>
+
+              <div class="profile zt-p-absolute zt-d-grid" *ngIf="showProfile">
+                  <div class="zt-d-flex zt-px-1 zt-mx-05">
+                      <!-- <user-profile-avatar [padding]="1" [height]="40" [width]="40"></user-profile-avatar> -->
+
+                      <div class="zt-ml-05">
+                          <div class="profile-name">{{ userCompany?.user?.FirstName }} {{  userCompany?.user?.LastName }}</div>
+                          <div class="profile-role">{{ userCompany?.user?.RoleName || "User"}}</div>
+                      </div>
+
+                  </div>
+
+                  <div class="zt-px-05">
+                      <div class="manage-btn zt-mx-1">Manage profile</div>
+                  </div>
+
+                  <div class="zt-divider"><span></span></div>
+
+                  <div class="workspace zt-px-1 zt-mx-05">
+                      <img [src]="userCompany?.tenant?.LogoUrl" (error)="$any($event.target).src=iconBaseUrl + 'lucid-icon.png'" alt="">
+                      <span>{{userCompany?.tenant?.CompanyName}}</span>
+                  </div>
+
+                  <div class="zt-divider"><span></span></div>
+
+                  <div class="zt-px-05">
+                      <div class="add-workspace-btn zt-mx-1 zt-d-flex justify-content-center align-items-center">
+                          <i class="ri-add-line"></i>
+                          <span>Add new workspace</span>
+                      </div>
+                  </div>
+
+              </div>
+
+          </div>
+
+      </div>
+  </div>
+
+</div>

@@ -1,0 +1,129 @@
+<div class="file-layout">
+  <ng-container *ngIf="media && media.length > 0">
+    <!-- Single Or Double -->
+    <ng-container *ngIf="isSingleOrDouble; else multiLayout">
+      <ul
+        class="media-layout"
+        [ngClass]="{ 'single-layout': isSingle }"
+        role="document"
+      >
+        <ng-container
+          *ngFor="let file of media.slice(0, maxItemCount); last as last"
+        >
+          <li
+            [ngClass]="{
+              video: isVideo(file),
+              img: isImage(file),
+              audio: isAudio(file),
+              mobile: isMobile,
+              single: isSingle
+            }"
+            [ngStyle]="{
+              backgroundColor: getBG(file),
+              borderColor: getBorderColor(file)
+            }"
+            role="presentation"
+          >
+            <!-- More -->
+            <div
+              class="more-count"
+              *ngIf="last && showMoreCount"
+              (click)="openFileViewer(file)"
+            >
+              <span class="more-count-text"> +{{ remainderCount }} </span>
+            </div>
+            <!-- More -->
+
+            <ng-container
+              [ngTemplateOutlet]="mediaTemplate"
+              [ngTemplateOutletContext]="{ file: file }"
+            ></ng-container>
+          </li>
+        </ng-container>
+      </ul>
+    </ng-container>
+    <!-- Single Or Double -->
+
+    <!-- Multi Layout -->
+    <ng-template #multiLayout>
+      <div class="multi-layout" role="document">
+        <div role="document">
+          <div role="presentation">
+            <ng-container
+              [ngTemplateOutlet]="mediaTemplate"
+              [ngTemplateOutletContext]="{ file: media[0] }"
+            ></ng-container>
+          </div>
+        </div>
+
+        <div role="document">
+          <ng-container
+            *ngFor="let file of media.slice(1, maxItemCount + 1); last as last"
+          >
+            <div role="presentation">
+              <ng-container
+                [ngTemplateOutlet]="mediaTemplate"
+                [ngTemplateOutletContext]="{ file: file }"
+              ></ng-container>
+
+              <!-- More -->
+              <div
+                class="more-count"
+                *ngIf="last && showMoreCount"
+                (click)="openFileViewer(file)"
+              >
+                <span class="more-count-text"> +{{ remainderCount }} </span>
+              </div>
+              <!-- More -->
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </ng-template>
+    <!-- Multi Layout -->
+  </ng-container>
+
+  <!-- Audio and Other files -->
+  <ng-container *ngFor="let file of others">
+    <ng-container *ngIf="isAudio(file); else otherFile">
+      <app-audio-file [file]="file" [isMobile]="isMobile"></app-audio-file>
+    </ng-container>
+
+    <!-- <div class="doc-wrapper" *ngIf="!isAudio(file)">
+      <div
+        style="display: flex; gap: 8px; align-items: center"
+        role="button"
+        (click)="downloadFile(file)"
+      >
+        <div class="align-self-start">
+          <div class="doc-img-wrapper">
+            <app-file-icon [file]="file"></app-file-icon>
+          </div>
+        </div>
+        <span class="doc-name" [ngStyle]="{color}">
+          {{ file.originalname }}
+        </span>
+      </div>
+    </div> -->
+    <ng-template #otherFile>
+      <app-file-card [file]="file"></app-file-card>
+    </ng-template>
+  </ng-container>
+  <!-- Audio and Other files -->
+</div>
+
+<!-- Templates -->
+<!-- Media -->
+<ng-template #mediaTemplate let-file="file">
+  <ng-container *ngIf="isImage(file)">
+    <button class="file-btn img" (click)="openFileViewer(file)">
+      <app-image-file [file]="file"></app-image-file>
+    </button>
+  </ng-container>
+
+  <ng-container *ngIf="isVideo(file)">
+    <video [src]="file.url" controls draggable="false" loading="lazy"></video>
+  </ng-container>
+</ng-template>
+<!-- Media -->
+<!-- Templates -->

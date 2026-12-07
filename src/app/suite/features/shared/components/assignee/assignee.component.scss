@@ -1,0 +1,59 @@
+.assignee_container {
+    position: absolute;
+    top: 3.5rem;
+    left: 0;
+    background-color: #fff;
+    width: 17rem;
+    z-index: 100000000000000000 !important;
+    padding: 10px 15px 10px 10px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 10px 0 rgba(0, 0, 0, .25);
+
+
+    .title {
+        text-transform: uppercase;
+        color: #aeacb0;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 20px 0 10px;
+    }
+
+    .assignees {
+        max-height: 15rem;
+        overflow-y: auto;
+
+        .assigness_profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            align-content: center;
+            padding: 5px;
+
+            .center{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .user {
+                font-weight: 700;
+            }
+
+            div {
+                margin-left: 10px;
+                color: #4D4D4D;
+                font-family: 'Inter', sans-serif !important;
+                font-size: 14px;
+                font-weight: 400;
+            }
+        }
+
+        .assigness_profile:hover {
+            background-color: #F4F6FF;
+            border: none;
+            border-radius: 5px;
+        }
+    }
+}

@@ -1,0 +1,109 @@
+:host {
+  * {
+    box-sizing: border-box;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+
+    &.badge-red {
+      color: #e92c2c;
+      background-color: #ffebeb;
+    }
+
+    &.badge-orange {
+      color: #f9a349;
+      background-color: #fee9d3;
+    }
+
+    &.badge-purple {
+      color: #6600cc;
+      background-color: #ecd9ff;
+    }
+
+    &.badge-green {
+      color: #15b097;
+      background-color: #e8fffb;
+    }
+
+    &.badge-blue {
+      color: #5b9ffe;
+      background-color: #deecff;
+    }
+
+    &.rounded {
+      border-radius: 20px;
+    }
+  }
+
+  .text-light-blue {
+    color: #7e94b4;
+  }
+
+  .text-green {
+    color: #15b097;
+  }
+
+  .text-orange {
+    color: #f9a44b;
+  }
+
+  .text-blue {
+    color: #5b9ffe !important;
+  }
+
+  .activity-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fafafa;
+    border-radius: 14px;
+
+    .activity-card-header {
+      padding: 1rem;
+      border-bottom: 1px solid #e6e6e6;
+      font-size: 0.75rem;
+    }
+
+    .activity-card-body {
+      flex: 1 1;
+      padding: 1rem;
+      font-size: 0.65rem;
+
+      .title {
+        font-weight: 500;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+
+      .dot {
+        --dot-size: 5px;
+        width: var(--dot-size);
+        height: var(--dot-size);
+        display: inline-block;
+        border-radius: 50%;
+        background-color: #898384;
+      }
+
+      .zt-btn {
+        background-color: inherit;
+        padding: 5px;
+        color: #7e94b4;
+        font-size: 0.8rem;
+      }
+
+      .icon {
+        --icon-size: 3.5em;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+      }
+    }
+  }
+}

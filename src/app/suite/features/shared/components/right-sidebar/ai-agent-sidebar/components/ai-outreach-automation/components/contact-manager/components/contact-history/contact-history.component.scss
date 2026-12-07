@@ -1,0 +1,109 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .contact-card {
+    // display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background-color: #fafafa;
+    height: 100%;
+
+    .contact-card-header {
+      padding: 1rem 1rem 0 1rem;
+
+      .menu-btn-circle {
+        --btn-size: 30px;
+        width: var(--btn-size);
+        height: var(--btn-size);
+        border-radius: 50%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        --tab-bg-color: transparent;
+        --tab-border-color: transparent;
+        --tab-color: #596780;
+
+        width: 50%;
+        display: inline-block;
+        border-radius: 30px;
+        background-color: var(--tab-bg-color);
+        border-color: var(--tab-border-color);
+        color: var(--tab-color);
+
+        &.active {
+          --tab-bg-color: #f5fdff;
+          --tab-border-color: #b4effd;
+          --tab-color: #1ac3e9;
+        }
+      }
+    }
+
+    .contact-card-body {
+      flex: 1 1;
+      padding: 0rem;
+      overflow: auto;
+
+      .profile {
+        color: #008cfe;
+
+        .title {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: #0e121b;
+        }
+      }
+
+      .details-pane {
+        padding: 1rem;
+        background-color: #fff;
+        border-radius: 10px;
+
+        .details-card {
+          background-color: #fafafa;
+          padding: 0.5rem;
+          border-radius: 10px;
+          font-size: 0.8rem;
+          color: #07c0ea;
+
+          p {
+            margin-bottom: 0;
+          }
+
+          .title {
+            font-size: 0.65rem;
+            color: #000;
+          }
+
+          .icon-btn {
+            padding: 0;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: inherit;
+          }
+        }
+      }
+    }
+
+    .contact-card-footer {
+      padding: 0 1rem 1rem 1rem;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+
+      button {
+        width: 100%;
+        border-radius: 20px;
+      }
+    }
+  }
+}

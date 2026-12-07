@@ -1,0 +1,38 @@
+<div class="alert-card">
+  <div class="alert-card-header">
+    <button type="button" class="zt-btn zt-close-btn" (click)="onCancel()">
+      <app-svg-icon [icon]="'times-circle'"></app-svg-icon>
+    </button>
+  </div>
+  <div class="alert-card-body">
+    <div class="alert-card-content">
+      <div class="zt-d-flex flex-column align-items-center zt-t-center">
+        <app-svg-icon [icon]="'face-with-peeking-eye'"></app-svg-icon>
+        <p class="title">Oops!</p>
+      </div>
+
+      <div>
+        <p>You Don't Have a Phone Number Yet</p>
+        <p>To make an AI call, you need to purchase a number.</p>
+      </div>
+
+      <div class="zt-d-flex justify-content-center align-items-center zt-gap-5">
+        <button
+          *ngIf="isAdmin"
+          type="button"
+          class="zt-btn zt-btn-primary"
+          (click)="buyPhonenumber()"
+        >
+          Buy Number
+        </button>
+        <button
+          type="button"
+          class="zt-btn zt-btn-outline-primary"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

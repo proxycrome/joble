@@ -1,0 +1,124 @@
+<div class="add-trigger-wrap">
+    <div class="addform-dialog zt-d-flex zt-px-3 zt-py-2" (click)="$event.stopPropagation()">
+        <div class="form-container">
+            <div class="add-trigger-form-wrap zt-fw-400">
+                <div class="zt-d-flex justify-content-between zt-mb-033">
+                    <div class="title zt-fs-22 zt-mb-1 zt-pb-05">
+                        Add Trigger
+                    </div>
+                    <div>
+                        <div (click)="close()" style="cursor: pointer">
+                        <mat-icon>close</mat-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtitle"><b>Note:</b> Triggers are displayed on the calendar</div>
+
+                <div class="split-desktop-view zt-of-y-auto">
+                    <div class="desktop-left">
+                        <form-input [config]="{label: 'Trigger Name', placeholder: '', validation: [requireTriggerName], valueType: 'text'}" 
+                        (fieldValue)="triggerName = $event">
+                    </form-input>
+                    
+                    <!-- (edited)="edit(reason, $event)" -->
+                    <label class="zt-d-block">Reasons for Trigger</label>
+                    <div class="chip-wrapper zt-mb-2">
+                            <mat-chip-grid #chipGrid aria-label="Reasons for Trigger">
+                                <mat-chip-row *ngFor="let reason of reasons; let i = index;"
+                                    (removed)="remove(i)"
+                                    [editable]="true"
+                                    [aria-description]="'press enter to edit ' + reason"
+                                >
+                                    {{reason}}
+                                    <button matChipRemove [attr.aria-label]="'remove ' + reason">
+                                    <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip-row>
+                            </mat-chip-grid>
+                            <input
+                              placeholder="Click here"
+                              #inputField
+                              [matChipInputFor]="chipGrid"
+                              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                              (matChipInputTokenEnd)="add($event)"
+                              class="input-field"
+                            />
+                        </div>
+
+                        <!-- <form-select  [config]="{label: 'Reason for Trigger', placeholder: '', options: getFilteredOptions()}" 
+                            (fieldValue)="reason = $event; todo = null; project = null">
+                        </form-select>
+            
+                        <form-select *ngIf="reason == 'Project Overdue'" [config]="{label: 'Add Project (Optional)', placeholder: '', options: projects }" 
+                            (fieldValue)="project = $event">
+                        </form-select>
+            
+                        <form-select *ngIf="reason == 'Todo Overdue'" [config]="{label: 'Add Todo (Optional)', placeholder: '', options: todos }" 
+                            (fieldValue)="todo = $event">
+                        </form-select> -->
+
+                        <div>
+                            <form-button btnText="Save Trigger" (submit)="onSubmit()"></form-button>
+                        </div>
+                    </div>
+                    
+                    <div class="desktop-right zt-pb-2">
+                        <!-- <form-select [config]="{label: 'Action', placeholder: '', options: }" 
+                            (fieldValue)="action = $event">
+                        </form-select>  -->
+                        <label class="zt-d-block">Action</label>
+                        <div class="zt-d-flex zt-gap-10">
+                            <div *ngFor="let triggerAction of triggerActions; let i = index">
+                                <mat-checkbox color="primary" class="mat-check" (change)="updateAction($event, i)" [value]="triggerAction.name">{{triggerAction.name}}</mat-checkbox>
+                            </div>
+                        </div>
+                        <div class="zt-d-flex justify-content-between zt-my-2">
+                            <label class="zt-d-block">Trigger Sequence(s)</label>
+                            <button (click)="addForm()" class="zt-button add-button">+</button>
+                        </div>
+                        <div *ngFor="let form of forms; let i = index" class="zt-mb-20">
+                            
+                            <div class="zt-d-flex justify-content-between">
+                                <label class="zt-d-block zt-mb-033">{{ getOrdinalLabel(i) }} Sequence</label>
+                                <span *ngIf="forms.length > 1" class="remove" (click)="removeForm(i)">x</span>
+                            </div>
+                            <div class="group-fields zt-d-grid zt-column-gap-40" style="position: relative;">
+                              <form-datepicker 
+                                [config]="{label: 'Date', placeholder: ''}" 
+                                [isGrouped]="true" 
+                                [myDateValue]="form.date"
+                                (fieldValue)="updateDate(i, $event)">
+                              </form-datepicker>
+                              <form-timepicker 
+                                [config]="{label: 'Time', placeholder: '', labelTextRight: true}" 
+                                [isGrouped]="true" 
+                                [myTime]="form.time"
+                                (fieldValue)="updateTime(i, $event)">
+                              </form-timepicker>
+                            </div>
+                          </div>
+    
+                        <!-- <label class="zt-d-block zt-mb-033">Second Sequence</label>
+                        <div class="group-fields zt-d-grid zt-column-gap-40" style="position: relative;">
+                            <form-datepicker [config]="{label: 'Date', placeholder: ''}" 
+                                [isGrouped]="true"
+                                [myDateValue]="secondDate"
+                                (fieldValue)="secondDate = $event;">
+                            </form-datepicker>
+                            <form-timepicker [config]="{label: 'Time', placeholder: '', labelTextRight: true}" 
+                                [isGrouped]="true"
+                                [myTime]="secondTime"
+                                (fieldValue)="secondTime = $event;">
+                            </form-timepicker>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-loader" *ngIf="todoLoading">
+        <mat-progress-spinner mode="indeterminate" color="primary" diameter="14"></mat-progress-spinner>
+        <div>Loading...</div>
+    </div>
+</div>

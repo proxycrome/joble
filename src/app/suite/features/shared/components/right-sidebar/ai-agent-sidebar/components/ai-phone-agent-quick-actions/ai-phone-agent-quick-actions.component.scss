@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 3.5em 1.5rem;
+
+  .title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0;
+  }
+
+  .subtitle {
+    font-size: 0.65rem;
+    color: #726c6c;
+    margin-bottom: 0;
+  }
+
+  .action-btn {
+    border: 1px solid #c3d4e9;
+    border-radius: 20px;
+    background-color: #fff;
+    display: block;
+    font-weight: 500;
+    color: #596780;
+  }
+}

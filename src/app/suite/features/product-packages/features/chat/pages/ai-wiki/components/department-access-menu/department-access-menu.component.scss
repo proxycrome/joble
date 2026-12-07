@@ -1,0 +1,76 @@
+$color: #40454a;
+$border-color: #e0e3e6;
+$grey-light: #f2f2f5;
+$active-color: #39d98a;
+$active-color-light: #e3fff199;
+
+ul.department-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 15em;
+  overflow: auto;
+  transition: all 200ms ease-in;
+
+  &:hover {
+    overflow: auto;
+  }
+
+  li {
+    display: flex;
+    width: inherit;
+    background-color: transparent;
+    padding: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    gap: 10px;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $border-color;
+    }
+
+    button {
+      background-color: $grey-light;
+      border: 1px dashed $border-color;
+      padding: 5px;
+      position: relative;
+      user-select: none;
+
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+      }
+
+      &:active,
+      &:focus {
+        box-shadow: none;
+        outline: 0;
+      }
+
+      &.active {
+        background-color: $active-color-light;
+        color: $active-color;
+        border-color: $active-color-light;
+        border-style: solid;
+        min-width: 5em;
+      }
+    }
+  }
+}
+
+::ng-deep .department-access-menu {
+  border-radius: 10px;
+
+  .mat-mdc-menu-content {
+    padding: 0;
+  }
+}

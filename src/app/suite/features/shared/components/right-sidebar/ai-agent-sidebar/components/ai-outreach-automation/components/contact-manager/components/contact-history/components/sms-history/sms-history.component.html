@@ -1,0 +1,8 @@
+<div class="history zt-d-flex flex-column zt-gap-10">
+  <ng-container *ngFor="let item of sms">
+    <app-sms-history-card
+      [sms]="item"
+      (select)="onSelectSms($event)"
+    ></app-sms-history-card>
+  </ng-container>
+</div>

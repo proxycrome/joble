@@ -1,0 +1,9 @@
+:host {
+    display: block;
+  }
+
+  .line-chart-wrap {
+      ::ng-deep .chartjs-render-monitor .chart-legend li span {
+        border-radius: 8px !important;
+      }
+  }

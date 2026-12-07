@@ -1,0 +1,81 @@
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <header
+      class="zt-d-flex justify-content-between zt-gap-25 align-items-center"
+    >
+      <app-searchbox
+        [borderColor]="'#E3E3E3'"
+        [borderRadius]="'30px'"
+        [curvedBorder]="true"
+        [height]="'36px'"
+      ></app-searchbox>
+
+      <button
+        type="button"
+        class="zt-btn zt-d-flex justify-content-center align-items-center zt-gap-5"
+      >
+        <span>Campaign</span>
+        <app-svg-icon [icon]="'triangle-down'" [size]="8"></app-svg-icon>
+      </button>
+
+      <button
+        type="button"
+        class="zt-btn zt-d-flex justify-content-center align-items-center zt-gap-5"
+      >
+        <span>Employee</span>
+        <app-svg-icon [icon]="'triangle-down'" [size]="8"></app-svg-icon>
+      </button>
+
+      <button
+        type="button"
+        class="zt-btn zt-d-flex justify-content-center align-items-center zt-gap-5"
+      >
+        <span>Status</span>
+        <app-svg-icon [icon]="'triangle-down'" [size]="8"></app-svg-icon>
+      </button>
+    </header>
+
+    <!-- Filter Menu -->
+    <div class="menu">
+      <ng-container *ngFor="let tab of tabs; index as $index">
+        <button
+          type="button"
+          class="zt-btn"
+          [class.active]="tab.filter === filter"
+          (click)="selectFilter(tab.filter)"
+        >
+          {{ tab.title }}
+        </button>
+      </ng-container>
+    </div>
+    <!-- Filter Menu -->
+
+    <ng-container *ngIf="filter === FilterOptions.AIOutBound">
+      <div class="menu">
+        <button type="button" class="zt-btn zt-w-per-100" [class.active]="true">
+          Active Campaigns
+        </button>
+        <button type="button" class="zt-btn zt-w-per-100">
+          Past Campaigns
+        </button>
+      </div>
+    </ng-container>
+  </div>
+  <div class="dashboard-card-body">
+    <div class="zt-d-flex flex-column zt-gap-10">
+      <ng-container
+        *ngIf="filter === FilterOptions.AIOutBound; else activityList"
+      >
+        <app-campaign-activity-card></app-campaign-activity-card>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #activityList>
+  <ng-container *ngFor="let activity of activities">
+    <app-call-activity-card [activity]="activity"></app-call-activity-card>
+  </ng-container>
+</ng-template>
+<!-- Templates -->

@@ -1,0 +1,142 @@
+<div
+  class="member-card zt-d-flex flex-column zt-h-per-100"
+  [class.external]="member.isExternal"
+>
+  <div class="zt-d-flex justify-content-around">
+    <span class="edit-button border-0" *ngIf="!canEdit"></span>
+    <span class="edit-button" (click)="toggleEdit()" *ngIf="canEdit">
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M5.52376 1.50001L2.10292 5.12084C1.97376 5.25834 1.84876 5.52918 1.82376 5.71668L1.66959 7.06667C1.61542 7.55417 1.96542 7.88751 2.44876 7.80418L3.79043 7.57501C3.97793 7.54168 4.24042 7.40418 4.36959 7.26251L7.79043 3.64168C8.38209 3.01668 8.64876 2.30418 7.72793 1.43334C6.81126 0.570842 6.11543 0.875009 5.52376 1.50001Z"
+          stroke="#EA3970"
+          stroke-width="0.75"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4.95312 2.10352C5.13229 3.25352 6.06563 4.13268 7.22396 4.24935"
+          stroke="#EA3970"
+          stroke-width="0.75"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M1.25 9.16602H8.75"
+          stroke="#EA3970"
+          stroke-width="0.75"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    <div class="member-avatar mb-1">
+      <div class="zt-d-flex align-items-center justify-content-center">
+        <app-meeting-team-member-avatar
+          class="selected-team-member"
+          [teamMemberName]="member?.name ?? ''"
+          [teamMemberImg]="member.photoURL"
+          [teamMemberAvatarText]="member?.name?.substr(0, 1) ?? ''"
+          [dimension]="36"
+        >
+        </app-meeting-team-member-avatar>
+      </div>
+    </div>
+    <span class="edit-button border-0" *ngIf="!canRemove"></span>
+    <span class="cancel-button" (click)="onRemove()" *ngIf="canRemove">
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.08398 2.08398L7.91693 7.91693"
+          stroke="#EA3970"
+          stroke-width="0.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M2.08307 7.91693L7.91602 2.08398"
+          stroke="#EA3970"
+          stroke-width="0.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </div>
+  <div
+    class="member-card-content zt-t-center zt-d-flex flex-column justify-content-between"
+  >
+    <div>
+      <!-- Name -->
+      <p class="zt-mb-0 zt-fs-14 zt-fw-500 overflow-x-ellipsis zt-mb-1 title">
+        {{ member?.name }}
+      </p>
+
+      <!-- Name -->
+
+      <!-- Designation -->
+      <p
+        class="zt-mb-0 zt-fs-10 zt-fw-400 mb-1 subtitle"
+        *ngIf="member?.designation"
+      >
+        {{ member?.designation }}
+      </p>
+      <!-- Designation -->
+    </div>
+
+    <!-- Skills -->
+    <ng-container [ngTemplateOutlet]="skillTemplate"></ng-container>
+    <!-- Skills -->
+
+    <!-- Skill Suggestion -->
+    <div class="dropdown-container" *ngIf="isEdit">
+      <mat-select
+        multiple
+        (selectionChange)="participantSuggestedSkills($event, member.id)"
+        [(ngModel)]="recommendedSkills"
+        panelClass="team-skill-dropdown custom-select-panel custom-dropdown-panel"
+        placeholder="Suggest Skills"
+        [panelWidth]="null"
+      >
+        <mat-option
+          *ngFor="let skill of skillSuggestionOptions"
+          [value]="skill"
+          class="bg-white"
+        >
+          <div class="priority_dropdown-container">
+            <span>{{ skill }}</span>
+          </div>
+        </mat-option>
+      </mat-select>
+    </div>
+    <!-- Skill Suggestion -->
+  </div>
+</div>
+
+<ng-template #skillTemplate>
+  <div class="skill-wrapper" [class.disabled]="!availableSkills">
+    <span class="job-id">
+      <img
+        [src]="iconBaseUrl + (availableSkills ? 'jobid.svg' : 'jobid-dark.svg')"
+        alt=""
+      />
+      skill:
+    </span>
+    <span class="skill">
+      {{ availableSkills }}
+    </span>
+  </div>
+</ng-template>

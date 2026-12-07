@@ -1,0 +1,336 @@
+.ai_onboarding-modal1 {
+    margin: 0 auto;
+    padding: 1rem 0;
+    width: 35.25rem;
+    height: 27.62rem;
+    top: 2301px;
+    left: 2531px;
+    gap: 0px;
+    border-radius: 1.25rem;
+    opacity: 0px;
+    background: #fff;
+    background-image: url('../../../../../../../assets/images/ai_onboarding-background.svg');
+    background-repeat: no-repeat;
+    box-shadow: -4px 4px 4px 0px #008CFE;
+
+    .ai_onboarding-image {
+        text-align: center;
+
+        img {
+            position: relative;
+            top: 2rem;
+            width: 135px;
+            height: 135px;
+        }
+        .ai_avatar {
+          border-radius: 50%;
+          object-fit: cover;
+          object-position: top;
+        }
+    }
+
+    .ai_onboarding-greetings {
+        padding: 2rem 5rem 0;
+        color: var(--Colour-White-Neutral-20, #515151);
+        text-align: center;
+        font-family: 'Rubik', sans-serif;
+        font-size: 1.25rem;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 2.5rem;
+    }
+    .ai_onboarding-info {
+        // width: 32.5rem;
+        padding: 1rem 3rem 0;
+        color: var(--Colour-White-Neutral-20, #515151);
+        text-align: center;
+        font-family: 'Rubik', sans-serif;
+        font-size: 1rem;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 2rem;
+    }
+    .ai_onboarding-action {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+
+        .previous {
+            color: var(--Colour-Primary-Blue-60, var(--primary-color, #07C0EA));
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.875rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            padding: 0.8rem 0;
+            cursor: pointer;
+        }
+
+        .next {
+            display: flex;
+            width: 9.25rem;
+            justify-content: center;
+            align-items: center;
+
+            button {
+                color: var(--Colour-White-Neutral-100, #FFF);
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.875rem;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+                border: none;
+                border-radius: 6.25rem;
+                background: var(--primary-color, #07C0EA);
+                width: 100%;
+                padding: 0.5rem 0rem;
+                cursor: pointer;
+            }
+
+        }
+    }
+
+    .nickname_input {
+        display: flex;
+        width: 16.25rem;
+        margin: 0 auto;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+
+        .ai_name {
+            // width: 100%;
+            // border: 1px solid #303030;
+            // border-radius: 10px;
+            height: 2.5rem;
+            align-self: stretch;
+
+            border-radius: 0.75rem;
+            border: 1px solid var(--Colour-White-Neutral-10, #303030);
+
+            color: var(--Colour-White-Neutral-20, #515151);
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 2.5rem;
+
+        }
+    }
+}
+
+.eclipse_1 {
+    position:absolute;
+    margin-left: 4rem;
+    margin-top: 3.96rem;
+}
+
+.eclipse_2 {
+    position: absolute;
+    margin-left: 7.5rem;
+    margin-top: -0.6rem;
+
+}
+
+.eclipse_3 {
+    position: absolute;
+    margin-left: 22rem;
+    margin-top: -0.8rem;
+
+}
+
+.eclipse_4 {
+    position: absolute;
+    margin-left: 30.14rem;
+    margin-top: 3.11rem;
+
+}
+
+.ai_onboarding-close {
+    color: var(--Text-color, #333);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 0 2rem 0;
+    text-align: end;
+    cursor: pointer;
+}
+
+.name_empty {
+  width: 16.25rem;
+  margin: 0 auto;
+  text-align: right;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #EA3970;
+}
+
+@media (max-width: 1400px) {
+    .ai_onboarding-modal1 {
+        margin: 7rem auto;
+        padding: 1rem 0;
+        width: 30rem;
+        height: 25rem;
+        top: 2301px;
+        left: 2531px;
+        gap: 0px;
+        border-radius: 1.25rem;
+        opacity: 0px;
+        background: #fff;
+        background-image: url('../../../../../../../assets/images/ai_onboarding-background.svg');
+        background-repeat: no-repeat;
+        box-shadow: -4px 4px 4px 0px #008CFE;
+        background-size: 100% auto !important;
+        background-position: top !important;
+
+        .ai_onboarding-image {
+            text-align: center;
+
+            img {
+                position: relative;
+                top: 2rem;
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        .ai_onboarding-greetings {
+            padding: 2rem 5rem 0;
+            color: var(--Colour-White-Neutral-20, #515151);
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.25rem;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 2.5rem;
+        }
+        .ai_onboarding-info {
+            // width: 32.5rem;
+            padding: 1rem 3rem 0;
+            color: var(--Colour-White-Neutral-20, #515151);
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1rem;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 2rem;
+        }
+        .ai_onboarding-action {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+
+            .previous {
+                color: var(--Colour-Primary-Blue-60, var(--primary-color, #07C0EA));
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.7rem;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+                padding: 0.8rem 0;
+                cursor: pointer;
+            }
+
+            .next {
+                display: flex;
+                width: 9rem;
+                justify-content: center;
+                align-items: center;
+
+                button {
+                    color: var(--Colour-White-Neutral-100, #FFF);
+                    font-family: 'Poppins', sans-serif;
+                    font-size: 0.7rem;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: normal;
+                    border: none;
+                    border-radius: 6.25rem;
+                    background: var(--primary-color, #07C0EA);
+                    width: 100%;
+                    padding: 0.5rem 0rem;
+                    cursor: pointer;
+                }
+
+            }
+        }
+
+        .nickname_input {
+            display: flex;
+            width: 16.25rem;
+            margin: 10px auto;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0;
+
+            .ai_name {
+                // width: 100%;
+                // border: 1px solid #303030;
+                // border-radius: 10px;
+                height: 2.5rem;
+                align-self: stretch;
+
+                border-radius: 0.75rem;
+                border: 1px solid var(--Colour-White-Neutral-10, #303030);
+
+                color: var(--Colour-White-Neutral-20, #515151);
+                text-align: center;
+                font-family: 'Rubik', sans-serif;
+                font-size: 1rem;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 2.5rem;
+
+            }
+        }
+    }
+
+    .eclipse_1 {
+        position:absolute;
+        margin-left: 2.5rem;
+        margin-top: 2.8rem;
+        height: 3.5rem;
+        width: 3.5rem;
+    }
+
+    .eclipse_2 {
+        position: absolute;
+        margin-left: 6.5rem;
+        margin-top: 0.5rem;
+
+    }
+
+    .eclipse_3 {
+        position: absolute;
+        margin-left: 19rem;
+        margin-top: 0.4rem;
+        height: 3.5rem !important;
+        height: 3.5rem !important;
+
+    }
+
+    .eclipse_4 {
+        position: absolute;
+        margin-left: 26.5rem;
+        margin-top: 2.3rem;
+        height: 3.5rem !important;
+        width: 3.5rem !important;
+
+    }
+
+    .ai_onboarding-close {
+        color: var(--Text-color, #333);
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.7rem;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        padding: 0 2rem 0;
+        text-align: end;
+        cursor: pointer;
+    }
+}

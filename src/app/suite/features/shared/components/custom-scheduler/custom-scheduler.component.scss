@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .dialog-header {
+    padding: 1rem 1rem 0;
+
+    .title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+  }
+
+  .dialog-body {
+    flex: 1 1;
+    height: 100%;
+    overflow: auto;
+    padding: 1rem;
+  }
+}

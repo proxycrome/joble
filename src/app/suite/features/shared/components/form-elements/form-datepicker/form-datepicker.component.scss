@@ -1,0 +1,96 @@
+//
+
+.dynamic-field-wrap {
+  &.isEven {
+    background: var(--is-even-bg-color);
+    padding: 15px 20px 5px;
+  }
+
+  .dynamic-field {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+
+    label {
+      &.gray-label {
+        color: var(--gray-label-color);
+        font-weight: 300;
+      }
+      &.text-right {
+        text-align: right;
+      }
+    }
+
+    .form-element {
+      // width: 100%;
+      font-family: inherit;
+      border: 1px solid var(--gray-field-border);
+      outline: none;
+      padding: 10px 15px;
+      color: var(--black);
+      border-radius: 8px;
+
+      background-repeat: no-repeat;
+      background-position: 95%;
+      background-size: 20px;
+
+      &.moveIconLeft {
+        background-position: 5%;
+        padding-left: 40px !important;
+      }
+
+      &:focus {
+        color: var(--black);
+      }
+
+      &.ng-invalid.ng-dirty.ng-touched {
+        border-color: var(--red)-field-border;
+      }
+    }
+  }
+}
+
+// DatePicker Style Override
+
+::ng-deep .bs-datepicker {
+  box-shadow: 0px 1px 10px rgb(0 140 254 / 14%) !important;
+  border: 1px solid #eee !important;
+  border-top: none !important;
+}
+::ng-deep .theme-green .bs-datepicker-head {
+  background-color: var(--blue) !important;
+}
+
+::ng-deep .theme-green .bs-datepicker-body table td span.selected,
+.theme-green .bs-datepicker-body table td.selected span,
+.theme-green .bs-datepicker-body table td span[class*='select-']:after,
+.theme-green .bs-datepicker-body table td[class*='select-'] span:after {
+  background-color: var(--blue) !important;
+}
+
+::ng-deep .bs-datepicker-body table td span {
+  border-radius: 5px;
+  font-family: 'Inter' !important;
+}
+
+::ng-deep .theme-green .bs-datepicker-body table td.week span {
+  color: var(--white);
+  background-color: #193b7f;
+  border-radius: 0;
+}
+
+::ng-deep .bs-datepicker-body table th,
+::ng-deep .bs-datepicker-head button {
+  font-family: 'Inter' !important;
+}
+
+::ng-deep bs-days-calendar-view {
+  // min-width: 320px !important;
+  min-width: 320px;
+}
+
+
+.zt-d-hide{
+  font-size: 0 !important;
+  padding: 0px !important;
+  visibility: hidden !important;
+}

@@ -1,0 +1,52 @@
+<table border="0" [cellPadding]="0" [cellSpacing]="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Phone Number</th>
+      <th>Email</th>
+      <th>Industry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let contact of contacts">
+      <tr>
+        <td>
+          <ng-container
+            [ngTemplateOutlet]="textTemplate"
+            [ngTemplateOutletContext]="{ text: contact.Name }"
+          ></ng-container>
+        </td>
+        <td>
+          <ng-container
+            [ngTemplateOutlet]="textTemplate"
+            [ngTemplateOutletContext]="{ text: contact.PhoneNumber }"
+          ></ng-container>
+        </td>
+        <td>
+          <ng-container
+            [ngTemplateOutlet]="textTemplate"
+            [ngTemplateOutletContext]="{ text: contact.Email }"
+          ></ng-container>
+        </td>
+        <td>
+          <ng-container
+            [ngTemplateOutlet]="textTemplate"
+            [ngTemplateOutletContext]="{ text: contact.Industry }"
+          ></ng-container>
+        </td>
+      </tr>
+    </ng-container>
+  </tbody>
+</table>
+
+<!-- Templates -->
+<ng-template let-text="text" #textTemplate>
+  <ng-container *ngIf="text; else errorIcon">{{ text }}</ng-container>
+</ng-template>
+
+<ng-template #errorIcon>
+  <p class="error zt-t-left">
+    <app-svg-icon [icon]="'exclamation-circle'"></app-svg-icon>
+  </p>
+</ng-template>
+<!-- Templates -->

@@ -1,0 +1,11 @@
+<div class="zt-h-per-100 zt-w-per-100 zt-d-flex flex-column" style="position: relative;">
+    <app-ai-chat-header [typingStatus]="isTyping" (isTyping)="isTyping = $event" (fieldValue)="updateVoiceView($event)"></app-ai-chat-header>
+    <app-ai-chat-notification style="height: 100%; min-height: 600px;" *ngIf="!isTyping && !isHistory"></app-ai-chat-notification>
+    <app-ai-chat-messages style="height: 100%; max-height: calc(80vh - 220px); margin-bottom: 80px;" [messages]="messages" *ngIf="messages && messages?.length && isTyping"></app-ai-chat-messages>
+    <app-ai-voice-chat *ngIf="isVoiceChat"></app-ai-voice-chat>
+    <app-history [meetings]="meetings" *ngIf="isHistory"></app-history>
+    <div class="zt-mt-auto zt-mx-1 zt-mb-1 input-wrapper" *ngIf="!isHistory">
+        <app-ai-chat-input (fieldValue)="isTyping = $event"></app-ai-chat-input>
+        <!-- <app-ai-chat-input (fieldValue)="updateView($event)"></app-ai-chat-input> -->
+    </div>
+</div>

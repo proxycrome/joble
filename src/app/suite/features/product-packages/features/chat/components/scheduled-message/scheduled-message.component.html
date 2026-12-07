@@ -1,0 +1,30 @@
+<div class="circles zt-w-per-100" (click)="editMessage()">
+  <div style="display: flex; align-items: center; gap: 5px">
+    <ng-container *ngIf="isCircle">
+      <ng-container *ngIf="!chat?.isPrivate">
+        <img src="assets/icons/hash-circle-grey.svg" class="icon" />
+      </ng-container>
+
+      <ng-container *ngIf="chat?.isPrivate">
+        <img src="assets/icons/lock-circle-grey.svg" class="icon" />
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="isDM">
+      <app-avatar-stack [teamMembers]="teamMembers"></app-avatar-stack>
+    </ng-container>
+
+    <div class="zt-d-flex flex-column content">
+      <span class="heading-2">
+        {{ chatName | titlecase }}
+      </span>
+      <span class="zt-t-small">
+        {{ time | date : 'shortTime' }}
+      </span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center">
+    <img src="assets/icons/schedule.svg" class="icon-sm" />
+  </div>
+</div>

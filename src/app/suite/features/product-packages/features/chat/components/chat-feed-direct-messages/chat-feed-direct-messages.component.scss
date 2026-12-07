@@ -1,0 +1,25 @@
+$primary: #07c0ea;
+
+.chat-direct-message-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  .feed-filter-menu {
+    gap: 8px;
+    margin-bottom: 8px;
+
+    .zt-btn {
+      padding: 8px 10px;
+      border-radius: 20px;
+      background-color: #ffffff;
+      min-width: 4em;
+      border: 1px solid transparent;
+
+      &.active {
+        color: $primary;
+        border-color: #daf7fe;
+      }
+    }
+  }
+}

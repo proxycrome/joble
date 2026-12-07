@@ -1,0 +1,87 @@
+<div class="form-wrapper">
+  <div *ngFor="let field of formFields; let ind = index" class="form-container">
+    <div class="zt-d-flex justify-content-end">
+      <div (click)="removeField(ind)" style="cursor: pointer">
+        <mat-icon>close</mat-icon>
+      </div>
+    </div>
+    <div
+      class="zt-d-flex zt-column-gap-20 zt-justify-content-between zt-align-items-center"
+    >
+      <div class="zt-w-per-50">
+        <select
+          (change)="selectFormOption(ind, $event)"
+          class="form-select"
+          [(ngModel)]="field.QuestionType"
+          name="form_type"
+        >
+          <option disabled selected>Form Type</option>
+          <option [value]="option.id" *ngFor="let option of formTypes">
+            {{ option.value }}
+          </option>
+        </select>
+      </div>
+      <div class="zt-w-per-50">
+        <form-input
+          name="label"
+          [config]="{
+            label: '',
+            placeholder: 'Question Field',
+            value: field.CustomQuestion
+          }"
+          (fieldValue)="updateFormValue(ind, $event)"
+          ngDefaultControl
+        >
+        </form-input>
+      </div>
+    </div>
+    <div
+      *ngIf="
+        field.QuestionType == FormBuilderTypes.ShortText ||
+          field.QuestionType == FormBuilderTypes.Paragraph;
+        else optionForm
+      "
+    >
+      <form-input
+        [config]="{ label: '', placeholder: 'Enter your text', disabled: true }"
+        ngDefaultControl
+      >
+      </form-input>
+    </div>
+
+    <ng-template #optionForm>
+      <div
+        class="zt-d-flex zt-column-gap-20 zt-justify-content-between zt-align-items-center zt-mb-1"
+        *ngFor="let option of field.uiOptions; let i = index"
+      >
+        <div class="zt-w-per-5 zt-d-flex align-items-center">{{ i + 1 }}.</div>
+        <div class="zt-w-per-100">
+          <form-input
+            [config]="{
+              label: '',
+              placeholder: 'Add Option',
+              value:
+                this.formFields[ind]['uiOptions'][i].label || getOptionValue(i)
+            }"
+            [isCustomForm]="true"
+            [id]="i + 1"
+            (fieldIDValue)="addOption($event, ind)"
+            (fieldValue)="updateFormOptionValue(ind, i, $event)"
+          >
+          </form-input>
+        </div>
+        <div class="zt-w-per-10 zt-d-flex align-items-center">
+          <span class="cursor-pointer" (click)="removeOption(i, ind)"
+            ><img src="assets/icons/cancel.svg" alt=""
+          /></span>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<div class="zt-d-flex justify-content-center zt-mt-1">
+  <span class="add-field" (click)="addField()"
+    ><img src="assets/icons/black-plus.svg" alt=""
+  /></span>
+</div>

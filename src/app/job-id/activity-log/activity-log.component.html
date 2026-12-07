@@ -1,0 +1,100 @@
+<div class="body">
+    <div class="title">Activity Log</div>
+
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="position: relative;">
+            <div class="search"><i class="ph ph-magnifying-glass"></i></div>
+            <input type="text" placeholder="Search">
+        </div>
+        <div class="filter-but" (click)="openFilter = true">
+            <i class="ph ph-funnel"></i> &nbsp; Filter
+        </div>
+    </div>
+
+    <div class="contain">
+        <div class="cover">
+            <div *ngIf="!activityLog.length && !activityLoading" class="search-loader">
+                <div class="p-2"><img src="assets/icons/timesheet-empty.gif" alt="" width="100"></div>
+                <div>No Activities found</div>
+            </div>
+            <div *ngIf="activityLoading" class="search-loader">
+                <img src="assets/loader/search-loader.gif" width="80" height="80" alt="loader" />
+            </div>
+            <ng-container *ngFor="let activity of activityLog">
+                <div class="acts">
+                    <div class="a-date">{{activity.date | date: 'mediumDate'}}</div>
+
+                    <ng-container *ngIf="!activity.open">
+                        <div class="but-cover" style="width: 8%;">
+                            <div class="but" (click)="activity.open = !activity.open">
+                                <mat-icon>add</mat-icon>
+                            </div>
+                        </div>
+
+                        <div class="a-close" (click)="activity.open = !activity.open">
+                            <div class="a-txt">Click here to expand and view activity log for
+                                {{activity.date | date: 'mediumDate'}}</div>
+                            <div class="a-txt2">{{activity.date | date: 'mediumDate'}}</div>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="activity.open">
+                        <div class="but-cover">
+                            <div class="but" (click)="activity.open = !activity.open">
+                                <mat-icon>remove</mat-icon>
+                            </div>
+                        </div>
+
+                        <div class="a-open zt-mt-12">
+                            <ng-container *ngFor="let log of activity.logs">
+                                <div style="position: relative;">
+                                    <div style="width: 16%;">
+                                        <div class="child-but-cover">
+                                            <mat-icon class="material-icons-outlined">notifications_active</mat-icon>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="a-txt" [innerHTML]="formatTopic(log)"></div>
+                                        <div class="a-txt2">{{activity.date | date: 'mediumDate'}},
+                                            {{log.time | date: 'shortTime'}}</div>
+
+                                        <div class="f-cover">
+                                            <ng-container *ngFor="let files of log.files">
+                                                <div class="f-file">
+                                                    <div class="f-file-icon">
+                                                        <div>
+                                                            <img *ngIf="files.type == 'image'"
+                                                                src="assets/icons/icon-img.svg" width="20" alt="">
+                                                            <img *ngIf="files.type == 'audio'"
+                                                                src="assets/icons/icon-audio.svg" width="20" alt="">
+                                                            <img *ngIf="files.type == 'file'"
+                                                                src="assets/icons/icon-file.svg" width="20" alt="">
+                                                        </div>
+                                                        <div>
+                                                            <div class="a-txt">{{files.name}}</div>
+                                                            <div class="a-txt3">{{files.size}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="files.external" class="f-external">external</div>
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="openFilter">
+    <div class="overlay" (click)="openFilter = false">
+        <div class="filter-section" (click)="$event.stopPropagation()">
+            <app-log-filter (filter)="applyFilter($event)" [filters]="filters"></app-log-filter>
+        </div>
+    </div>
+</ng-container>

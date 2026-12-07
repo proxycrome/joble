@@ -1,0 +1,16 @@
+<app-meeting-team-member-avatar
+  [teamMemberName]="name ?? ''"
+  [teamMemberImg]="picture ?? ''"
+  [teamMemberAvatarText]="(name ?? '').substring(0, 1)"
+  [dimension]="20"
+></app-meeting-team-member-avatar>
+
+<span>{{ name }}</span>
+
+<span class="badge" *ngIf="isExternal">External</span>
+
+<ng-container *ngIf="showRemove">
+  <button class="zt-btn close-btn" type="button" aria-label="close chip">
+    <img [src]="iconBaseUrl + 'close-dark.svg'" alt="" aria-hidden="true" />
+  </button>
+</ng-container>

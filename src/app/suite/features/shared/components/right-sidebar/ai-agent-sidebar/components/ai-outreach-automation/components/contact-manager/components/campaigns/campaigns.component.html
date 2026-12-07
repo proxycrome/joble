@@ -1,0 +1,8 @@
+<ng-container *ngFor="let item of groups; trackBy: trackGroupById">
+  <app-contact-group
+    [group]="item"
+    (viewContact)="viewContact.emit($event)"
+    (viewContactSms)="viewContactSms.emit($event)"
+    (makeCall)="makeCall.emit($event)"
+  ></app-contact-group>
+</ng-container>

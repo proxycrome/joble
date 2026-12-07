@@ -1,0 +1,87 @@
+<div class="add-members-wrap" (click)="closeDialog()" *ngIf="!newTeamCreated; else createSuccessful">
+    <div class="members-dialog zt-py-1 zt-px-2" (click)="$event.stopPropagation()">
+
+       <section class="header zt-py-05">
+            <div class="info zt-d-flex zt-column-gap-10 justify-content-between zt-mb-1">
+                <div class="zt-pr-05">
+                    <div class="zt-fs-20 zt-fw-400" >Create New Team</div>
+                </div>
+                <div class="close zt-d-flex justify-content-center align-items-center cursor-pointer" (click)="closeDialog()">
+                    <i class="ri-close-line zt-fs-18"></i>
+                </div>
+            </div>
+
+            <form-input
+                [config]="{ label: 'Team Name', placeholder: 'Team name' }"
+                (fieldValue)="teamName = $event">
+            </form-input>
+        </section>
+        <section class="search-result">
+            <div class="zt-fs-15 zt-fw-400">
+                Choose Team member(s)
+            </div>
+           <div class="search zt-mt-1 zt-mb-05">
+               <app-searchbox (exportSearchTerm)="searchUsers($event)" placeHolder="Search for people..."></app-searchbox>
+           </div>
+            <div class="result-list zt-my-1 zt-min-h-200">
+
+                <ng-container *ngIf="cachedUsers">
+                    <div class="result-item zt-d-flex zt-column-gap-20 zt-py-05 zt-px-1 zt-mb-1" *ngFor="let tenantUser of cachedUsers">
+                        <div class="user-avatar">
+                            <!-- <img [src]="imageBaseUrl + 'avatar-2.jpg'" alt=""> -->
+                            <initials-widget [fullname]="tenantUser?.FirstName + ' ' + tenantUser?.LastName || ''" [width]="40" [height]="40" [fontSize]="14"></initials-widget>
+                        </div>
+                        <div class="user-details zt-fs-13 zt-d-grid">
+                            <div>{{ tenantUser?.FirstName }} {{ tenantUser?.LastName }}</div>
+                            <div>{{ tenantUser?.Email}} <span *ngIf="tenantUser?.PhoneNumber" class="user-company">{{tenantUser?.PhoneNumber}}</span></div>
+                        </div>
+                        <div class="user-selection zt-d-flex justify-content-center align-items-center" *ngIf="tenantUser?.Id">
+                            <span class="radio-btn cursor-pointer" [class.selected]="selectedTenantUsers.includes(tenantUser)" (click)="toggleSelection(tenantUser);$event.stopPropagation()">
+                                <i class="ri-check-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                </ng-container>
+
+            </div>
+       </section>
+
+       <section class="action-btn zt-mt-2">
+            <div class="save-btn cursor-pointer zt-t-center zt-p-05" (click)="onSubmit()">Create Team</div>
+            <!-- <div class="invite-btn cursor-pointer zt-t-center zt-p-05  zt-mt-1"
+                (click)="inviteMembers()"
+                *ngIf="selectedUserToAvatar.length">
+                + Invite New
+            </div> -->
+       </section>
+
+       <section  class="zt-d-flex zt-my-05 justify-content-end">
+            <!-- <stacked-avatars [padding]=1 [height]=30 [width]=30 [imagesAndIds]="selectedUserToAvatar" [fontSize]="12"></stacked-avatars> -->
+            <stacked-avatars-two
+                [padding]=1
+                [height]=30
+                [width]=30
+                [imagesAndIds]="selectedUserToAvatar"
+                [fontSize]="12">
+            </stacked-avatars-two>
+       </section>
+    </div>
+</div>
+
+<ng-template #createSuccessful>
+    <div class="add-project-wrap" (click)="closeDialog()">
+        <div class="created-dialog zt-p-3" (click)="$event.stopPropagation()">
+            <div class="d-img zt-d-flex justify-content-left">
+                <img class="zt-max-w-200" [src]="imageBaseUrl + 'team-discussing-the-project.png'" alt="">
+            </div>
+            <div class="zt-mt-1">
+                <div class="zt-t-left zt-fs-18 zt-fw-500 zt-pb-05">Team Created!</div>
+                <div class="zt-t-left zt-fs-14 zt-pb-05">Manage your new team by clicking on it. You can archive your teams or add and remove team members.</div>
+            </div>
+            <div class="d-actions zt-d-grid zt-mt-1">
+                <form-button btnText="Undo"  (submit)="nextStep('undo')"></form-button>
+                <form-button [btnText]="'View '+teamName" [solidBlue]="true" (submit)="nextStep('view team')"></form-button>
+            </div>
+        </div>
+    </div>
+</ng-template>

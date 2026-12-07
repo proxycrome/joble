@@ -1,0 +1,10 @@
+:host {
+  width: 100%;
+}
+
+.dashboard-pane {
+  height: calc(100vh - 10em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

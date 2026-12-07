@@ -1,0 +1,75 @@
+//
+
+.dynamic-field-wrap {
+    
+    &.isEven {
+        background: var(--is-even-bg-color);
+        padding: 15px 20px 5px;
+    }
+
+    .dynamic-field {
+        grid-template-columns: 1fr;
+        margin-bottom: 24px;
+
+        label {
+            &.gray-label {
+                color: var(--gray-label-color);
+                font-weight: 300;
+            }
+            &.text-right {
+                text-align: right;
+            }
+        }
+
+        input[type="file"]::file-selector-button {
+            all: unset;
+            cursor: pointer;
+            background: #8C8C8C;
+            color: white;
+            padding: 5px 12px;
+            margin-right: 10px;
+            margin-top: -4px;
+            margin-bottom: -4px;
+            border-radius: 4px;
+        }
+    
+        .form-element {
+            // width: 100%;
+            font-family: 'Inter';
+            border: 1px solid var(--gray-field-border);
+            outline: none;
+            padding: 10px 15px;
+            color: var(--gray-text-color);
+            border-radius: 8px;
+            position: relative;
+            background: white;
+
+            &:focus {
+                color: var(--black);
+            }
+
+            &.ng-invalid.ng-dirty.ng-touched {
+                border-color: var(--red)-field-border;
+            }
+        }
+
+        .copy-btn {
+            top: 5px;
+            right: 12px;
+            padding: 3px 10px;
+            border-radius: 8px;
+            border: 1px solid #515151;
+            background-color: white;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 300;
+
+            &:hover {
+                color: white;
+                background: var(--blue);
+                border-color: var(--blue);
+            }
+        }
+    }
+
+}

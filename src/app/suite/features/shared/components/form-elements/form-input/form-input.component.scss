@@ -1,0 +1,72 @@
+//
+
+.dynamic-field-wrap {
+  max-height: 100% !important;
+
+  &.isEven {
+    background: var(--is-even-bg-color);
+    padding: 15px 20px 5px;
+  }
+
+  .dynamic-field {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+    width: 100%;
+
+    label {
+      &.gray-label {
+        color: var(--gray-label-color);
+        font-weight: 300;
+      }
+      &.text-right {
+        text-align: right;
+      }
+    }
+
+    input[type='file']::file-selector-button {
+      all: unset;
+      cursor: pointer;
+      background: #8c8c8c;
+      color: white;
+      padding: 5px 12px;
+      margin-right: 10px;
+      margin-top: -4px;
+      margin-bottom: -4px;
+      border-radius: 4px;
+    }
+
+    .form-element {
+      // width: 100%;
+      font-family: 'Inter';
+      border: 1px solid var(--gray-field-border);
+      outline: none;
+      padding: 10px 15px;
+      color: var(--black);
+      border-radius: 8px;
+      position: relative;
+      //height: 48px;
+      box-sizing: border-box;
+
+      &.small {
+        width: 8em !important;
+      }
+
+      &:focus {
+        color: var(--black);
+      }
+
+      &.ng-invalid.ng-dirty.ng-touched {
+        border-color: var(--red)-field-border;
+      }
+
+      &.form-element-sm {
+        padding: 10px;
+        font-size: 11px !important;
+      }
+
+      &.error {
+        border-color: red !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  overflow: auto;
+
+  app-chat-pin-message:not(:last-child) {
+    border-bottom: 1px solid #eee;
+  }
+}
+
+.empty-state {
+  padding: 5rem 0;
+
+  .title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.45rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 0rem;
+  }
+}

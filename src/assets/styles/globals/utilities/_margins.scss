@@ -1,0 +1,202 @@
+  @for $i from 0 through 10 {
+    [zt-m-#{$i}],
+    .zt-m-#{$i} {
+      margin: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-mt-#{$i}],
+    .zt-mt-#{$i} {
+      margin-top: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-mr-#{$i}],
+    .zt-mr-#{$i} {
+      margin-right: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-mb-#{$i}],
+    .zt-mb-#{$i} {
+      margin-bottom: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-ml-#{$i}],
+    .zt-ml-#{$i} {
+      margin-left: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-my-#{$i}],
+    .zt-my-#{$i} {
+      margin-top: #{$i}rem;
+      margin-bottom: #{$i}rem;
+    }
+  }
+  @for $i from 0 through 10 {
+    [zt-mx-#{$i}],
+    .zt-mx-#{$i} {
+      margin-left: #{$i}rem;
+      margin-right: #{$i}rem;
+    }
+  }
+
+  .zt-m-auto {
+    margin: auto !important;
+  }
+  .zt-mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .zt-my-auto {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+  }
+
+  .zt-m-05,
+  [zt-m-05] {
+    margin: 0.5rem !important;
+  }
+  .zt-mt-05,
+  [zt-mt-05] {
+    margin-top: .5rem !important;
+  }
+  .zt-mr-05,
+  [zt-mr-05] {
+    margin-right: .5rem !important;
+  }
+  .zt-ml-05,
+  [zt-ml-05] {
+    margin-left: .5rem !important;
+  }
+  .zt-mb-05,
+  [zt-mb-05] {
+    margin-bottom: .5rem !important;
+  }
+  .zt-my-05,
+  [zt-my-05] {
+    margin-top: .5rem !important;
+    margin-bottom: .5rem !important;
+  }
+  .zt-mx-05,
+  [zt-mx-05] {
+    margin-left: .5rem !important;
+    margin-right: .5rem !important;
+  }
+  .zt-m-033,
+  [zt-m-033] {
+    margin: .333333rem !important;
+  }
+
+  .zt-mt-033,
+  [zt-my-033] {
+    margin-top: .333333rem !important;
+  }
+
+  .zt-mb-033,
+  [zt-my-033] {
+    margin-bottom: .333333rem !important;
+  }
+
+  .zt-my-033,
+  [zt-my-033] {
+    margin-top: .333333rem !important;
+    margin-bottom: .333333rem !important;
+  }
+
+  .zt-mx-033,
+  [zt-mx-033] {
+    margin-left: .333333rem !important;
+    margin-right: .333333rem !important;
+  }
+
+  .zt-ml-033,
+  [zt-mx-033] {
+    margin-left: .333333rem !important;
+  }
+  .zt-mr-033,
+  [zt-mx-033] {
+    margin-right: .333333rem !important;
+  }
+
+  @for $i from 0 through 1000 {
+    [zt-mt--#{$i}px],
+    .zt-ml--#{$i}px {
+      margin-left: -#{$i}px;
+    }
+  }
+
+  @for $i from 0 through 1000 {
+    [zt-ml-#{$i}px],
+    .zt-ml-#{$i}px {
+      margin-left: #{$i}px;
+    }
+  }
+
+  @for $i from 0 through 24 {
+    .mb-#{$i} {
+      margin-bottom: #{$i * 0.25}rem;
+    }
+
+    .my-#{$i} {
+      margin-top: #{$i * 0.25}rem;
+      margin-bottom: #{$i * 0.25}rem;
+    }
+
+    .mx-#{$i} {
+      margin-left: #{$i * 0.25}rem;
+      margin-right: #{$i * 0.25}rem;
+    }
+
+    .mr-#{$i} {
+      margin-right: #{$i * 0.25}rem;
+    }
+
+    .ml-#{$i} {
+      margin-left: #{$i * 0.25}rem;
+    }
+
+    .mt-#{$i} {
+      margin-top: #{$i * 0.25}rem;
+    }
+
+    .mb-#{$i} {
+      margin-bottom: #{$i * 0.25}rem;
+    }
+  }
+
+  @each $breakpoint in map-keys($grid-breakpoints) {
+    @include media-breakpoint-up-if($breakpoint) {
+      $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+        @for $i from 0 through 24 { // starts from 4px
+
+          .zt-m#{$infix}-#{$i} {
+            margin:  #{$i * 0.25}rem;
+          }
+
+          .zt-mx#{$infix}-#{$i} {
+              padding-left: #{$i * 0.25}rem;
+              padding-right:#{$i * 0.25}rem;
+          }
+
+          .zt-mt#{$infix}-#{$i} {
+            margin-top:  #{$i * 0.25}rem;
+          }
+
+          .zt-mb#{$infix}-#{$i} {
+            margin-bottom:  #{$i * 0.25}rem;
+          }
+
+          .zt-mr#{$infix}-#{$i} {
+            margin-right:  #{$i * 0.25}rem;
+          }
+
+          .zt-ml#{$infix}-#{$i} {
+            margin-left:  #{$i * 0.25}rem;
+          }
+        }
+    }
+  }

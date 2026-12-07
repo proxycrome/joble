@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.event-card {
+  //   display: flex;
+  background-color: #55b2fe;
+  border-radius: 8px;
+  //   flex-direction: column;
+  user-select: none;
+  min-height: 100%;
+  padding: 0.5rem;
+
+  .subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 1px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}

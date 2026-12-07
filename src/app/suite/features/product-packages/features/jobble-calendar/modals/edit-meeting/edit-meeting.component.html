@@ -1,0 +1,317 @@
+
+    <div class="participant-modal">
+      <div class="zt-d-flex zt-gap-20">
+            <div class="zt-w-per-60">
+                <div class="component-header">
+                    <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+                        <div class="zt-d-flex align-items-center">
+                            <div class="ai-avater">
+                                <img src="{{ imgBaseUrl }}britney.svg" alt="AI Avatar">
+                            </div>
+                            <div>
+                                <p class="header-title">Edit Meeting</p>
+                                <p class="header-info-text">I have suggestions for your next available time for a meeting of this kind.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="zt-w-per-40 zt-pt-1">
+                <div class="zt-d-flex justify-content-end">
+                    <div class="zt-mr-2">
+                        <p class="header-title zt-mb-0 zt-pb-0">{{skill_match?.overall_skill_match || 0}}%</p>
+                        <small>Participant Efficiency</small>
+                    </div>
+                    <div class="zt-w-per-40">
+                        <button mat-flat-button color="primary" class="mat-submit-btn" (click)="submitForm()" [disabled]="processing">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="zt-d-flex zt-gap-20">
+        <div class="zt-w-per-60">
+          <div class="component-header">
+    
+            <div class="form-modal">
+
+                <div class="zt-d-flex align-items-center justify-content-between zt-mb-2">
+                    <div class="zt-w-per-70">
+                        <button mat-flat-button color="primary" class="mat-submit-btn"
+                        (click)="meeting()">Join Meeting</button>
+                    </div>
+                    <img [src]="iconBaseUrl + 'copy.svg' " width="30" alt="" style="cursor: pointer;" *ngIf="!copied"
+                        [cdkCopyToClipboard]="link()"
+                        (cdkCopyToClipboardCopied)="copy($event)"
+                        class="meeting-details-icon">
+                </div>
+                <form class=" zt-fw-400"
+                  [formGroup]="form" (ngSubmit)="submitForm()">
+                  <div>
+                    <div class="zt-d-flex flex-column">
+                    <div class="date-time-container zt-gap-20 align-items-center">
+                        <div class="zt-w-per-40">
+                          <form-datepicker
+                            [config]="{ label: 'Start Date', placeholder: 'dd/mm/yyyy', minDate }"
+                            [myDateValue]="form.value.startDate"
+                            (fieldValue)="setDateValue('startDate', $event)"
+                          ></form-datepicker>
+                        </div>
+                        <div class="zt-w-per-40">
+                          <form-datepicker
+                            [config]="{ label: 'End Date (Optional)', placeholder: 'dd/mm/yyyy', minDate }"
+                            [myDateValue]="form.value.endDate"
+                            [startDate]="form.value.startDate"
+                            (fieldValue)="setDateValue('endDate', $event)"
+                          ></form-datepicker>
+                        </div>
+                        <div class="zt-w-per-10">
+                          <img src="{{ imgBaseUrl }}britney.svg" alt="AI Avatar" height="30px" width="30px">
+                        </div>
+                    </div>
+                      
+                    <div class="date-time-container zt-gap-20 align-items-center">
+                      <div class="zt-w-per-40">
+                        <app-input-mat-dropdown
+                          [config]="{label: 'Start Time', placeholder: 'hh:mm', options: timeSlots, z_index: '2001',
+                          value: form.value.startTime }"
+                          (fieldObject)="setTimeValue('startTime', $event)">
+                        </app-input-mat-dropdown>
+                      </div>  
+                      <div class="zt-w-per-40">
+                        <app-input-mat-dropdown
+                          [config]="{label: 'End Time (Optional)', placeholder: 'hh:mm', options: timeSlots, z_index: '2001',
+                          value: form.value.endTime }"
+                          (fieldObject)="setTimeValue('endTime', $event)">
+                        </app-input-mat-dropdown>
+                          
+                      </div>
+                      <div class="zt-w-per-10">
+                        <img src="{{ imgBaseUrl }}britney.svg" alt="AI Avatar" height="30px" width="30px">
+                      </div>
+                    </div>
+          
+                      <div>
+                        
+                          <div class="swicth-wrapper">
+                            <div class="zt-d-flex zt-mb-1">
+                              <label for="">{{ pageTitle }} Location</label>  
+                            </div>
+                            
+                            <div class="zt-d-flex">
+                              <span class=".zt-fw-200">Online</span>
+                              <app-switch class="meeting-switch zt-mx-1" (switchStateEmitter)="updateFormLoc('isOnline', $event)"></app-switch>
+                              <span class=".zt-fw-200">In person</span>
+                            </div>
+            
+                            <div *ngIf="loc == 'Online'" class="zt-mt-1 zt-w-per-50">
+                                <form-select
+                                  [config]="{label: '', placeholder: '', options: virtualMeetingApps, z_index: '2001' }"
+                                  (fieldObject)="updateFormValueWithObject('location', $event)">
+                                </form-select>
+                            </div>
+            
+                            <div *ngIf="loc != 'Online'" class="zt-mt-1">
+                              <form-input [config]="{ label: '', placeholder: 'Enter Location', value: form.value.location }"
+                                (fieldValue)="updateFormValue('location', $event)">
+                              </form-input>
+                            </div>
+                          </div>
+
+                          <div class="zt-mb-1">
+                            <form-textarea [config]="{ label: pageTitle + ' Summary', placeholder: '', value: form.value.summary }"
+                              [minWords] = "5"
+                              (fieldValue)="updateFormValue('summary', $event); getEfficiency(); getDuration($event);" [rows]="3">
+                            </form-textarea>
+                            <div><small class="zt-text-red">5 words minimum</small></div>
+                          </div>
+                          
+                          <div class="date-time-container zt-gap-20 zt-mt-1">
+                            <div class="zt-w-per-50">
+                              <div *ngIf="meetingNotificatonTimes$ | async as meetingNotificatonTimes">
+                                  <form-select-search
+                                      [config]="{label: 'Notify Me', placeholder: '30 Mins', options: meetingNotificatonTimes, z_index: '2001',
+                                       value: (customNotifyMe) ? '0' : form.value.meetingNotificatonTime }"
+                                      (fieldObject)="updateData($event, 'time')">
+                                  </form-select-search>
+                              </div>
+                            </div>
+                            <div class="zt-w-per-50">
+                              <div *ngIf="meetingFrequencies$ | async as frequencies" (click)="openModal = true">
+                                  <form-select-search
+                                      [config]="{label: pageTitle+' frequency', placeholder: 'One-Off', options: frequencies, z_index: '2001',
+                                        value: (customMeetingFrequency) ? 'custom' : form.value.meetingFrequency }"
+                                      (fieldObject)="updateFrequencies($event)">
+                                  </form-select-search>
+                              </div>
+                            </div>
+                        </div>
+                        <div class="date-time-container zt-gap-20 zt-mt-1">
+                          <div class="zt-w-per-50">
+                            <span #notificatonTimeMenuTrigger="matMenuTrigger" [ngClass]="{ 'zt-d-none': customNotifyMe }"
+                              [matMenuTriggerFor]="addMeetNotificatonTimeMenu">
+                            </span>
+                            <div *ngIf="meetingNotificatonTimes$ | async as meetingNotificatonTimes" class="zt-mb-1">
+                                <div role="radiogroup" aria-labelledby="notify_label" class="radio-group-wrapper" *ngIf="customNotifyMe">
+                                  <button mat-button #notificatonTimeMenuTrigger="matMenuTrigger"
+                                    [matMenuTriggerFor]="addMeetNotificatonTimeMenu" type="button" role="radio" class="radio-group-button"
+                                    [ngClass]="{
+                                      selected:
+                                        customNotifyMe &&
+                                        customNotifyMe === form.get('meetingNotificatonTime')?.value
+                                    }" [attr.aria-checked]="
+                                      customNotifyMe &&
+                                      customNotifyMe === form.get('meetingNotificatonTime')?.value
+                                    " tabindex="0">
+                                    <ng-container *ngIf="customNotifyMe">
+                                      {{ customNotifyMe }}
+                                    </ng-container>
+                                  </button>
+                      
+                                </div>
+                            </div>
+                            <mat-menu class="meeting-frequency-menu-options creating-meeting-menu-options"
+                              #addMeetNotificatonTimeMenu="matMenu" [hasBackdrop]="false">
+                              <div class="popup-view" (click)="$event.stopPropagation(); $event.preventDefault()"
+                                [formGroup]="customMeetingNotifacationForm">
+                                <div class="zt-mb-1 zt-pb-05 zt-pt-1">
+                                  <span class="title">Custom Notification</span>
+                                </div>
+                                <div class="zt-mb-05 zt-pb-1">
+                                  <div class="zt-mb-05">
+                                    <form-input [config]="{ label: '', value: 1, valueType: 'number', min: 1, step: 1 }" [isCustomForm]="true"
+                                        (fieldValue)="customMeetingNotifacationForm.get('duration')?.setValue($event)">
+                                    </form-input>
+                                  </div>
+                                  <div>
+                                    <form-select
+                                      [config]="{label: '', placeholder: '', options: durationType, z_index: '2001' }" [removeMargin]="true"
+                                      (fieldValue)="customMeetingNotifacationForm.get('type')?.setValue($event)">
+                                    </form-select>
+                                  </div>
+                                </div>
+                                <div class="zt-d-flex justify-content-end align-items-center">
+                                  <button type="button" class="footer-btn cancel" (click)="notificatonTimeMenuTrigger.closeMenu()">
+                                    Cancel
+                                  </button>
+                                  <button type="submit" class="footer-btn" (click)="
+                                      submitCustomNotificationForm();
+                                      notificatonTimeMenuTrigger.closeMenu()
+                                    ">
+                                    Done
+                                  </button>
+                                </div>
+                              </div>
+                            </mat-menu>
+                          </div>
+                          <div class="zt-w-per-50">
+                            <div *ngIf="customMeetingFrequency">
+          
+                              <div role="radiogroup" aria-labelledby="meeting_frequency_label" class="radio-group-wrapper">
+                                <button  (click)="openModal = true; openFrequencyModal()" mat-button type="button" role="radio" class="radio-group-button" [ngClass]="{
+                                    selected:
+                                      customMeetingFrequency &&
+                                      customMeetingFrequency === form.get('meetingFrequency')?.value
+                                  }" [attr.aria-checked]="
+                                    customMeetingFrequency &&
+                                    customMeetingFrequency === form.get('meetingFrequency')?.value
+                                  " tabindex="0">
+                                  <ng-container *ngIf="customMeetingFrequency">
+                                    {{ customMeetingFrequency }}
+                                  </ng-container>
+                                </button>
+          
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="calendar-owner zt-w-per-100 zt-d-flex zt-gap-20 zt-mb-2" *ngIf="meetingOwner">
+                            <div class="zt-w-per-50">
+                                <form-select-search
+                                    [config]="{label: '', placeholder: '', options: userTeamMembers, z_index: '2001',
+                                        value: meetingOwner.id }"
+                                    (fieldObject)="updateOwner($event)">
+                                </form-select-search>
+                            </div>
+                            <div class="zt-w-per-50"></div>
+                        </div>
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <!-- <img class="meeting-details-icon" [src]="iconBaseUrl + 'copy.svg' " alt=""> -->
+                            <button class="agender zt-mr-1" type="button" mat-button>
+                                <div class="zt-d-flex align-items-center">
+                                    <img src="{{ iconBaseUrl }}blue-doc.svg" alt="">
+                                    <span class="zt-mx-1">Transcript</span>
+                                </div>
+                            </button>
+                            <button class="agender zt-mr-1" type="button" mat-button>
+                                <div class="zt-d-flex align-items-center">
+                                    <img src="{{ iconBaseUrl }}red-doc.svg" alt="">
+                                    <span class="zt-mx-1">Agenda</span>
+                                </div>
+                            </button>
+                            <button class="agender" type="button" mat-button>
+                                <div class="zt-d-flex align-items-center">
+                                    <img src="{{ iconBaseUrl }}orange-video.svg" alt="">
+                                    <span class="zt-mx-1">Recording</span>
+                                </div>
+                            </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+            </div>
+          </div>
+        </div>
+        
+        <div class="zt-w-per-40">
+            <div *ngIf="(teamMembers$ | async)?.length > 0" class="team-member-section zt-mb-2">
+                <label class="zt-d-block" for="radiogroup" id="notify_label">Add Participants</label>
+                <div class="zt-d-flex zt-w-per-100" *ngIf="teamMembers$ | async as teamMembers">
+                  <app-input-mat-chips class="zt-w-per-100" 
+                    [config]="{ label: 'Add Participants', placeholder: 'Click here', 
+                    options: teamMembers, z_index: '2001' }"
+                    [selectedMembers]="selectedTeamMembers"
+                    [isGrouped]="true"
+                    (fieldValue)="selectTeamMember($event); skillMatch(suggested_skills, meetingAgenda)"
+                  ></app-input-mat-chips>
+                </div>
+            </div>
+
+            <div class="zt-d-flex zt-mb-1">
+                <div>
+                    <img class="meeting-details-icon" [src]="iconBaseUrl + 'users.svg' " alt="">
+                </div>
+                <div class="txt zt-w-per-100">
+                    <p>{{selectedEvent?.Members?.length }} guests</p>
+                    <p>
+                      <small class="zt-d-inline-block zt-mr-1">{{selectedEvent?.MeetingResponse?.Accepted || 0}} Yes</small>
+                      <small class="zt-d-inline-block zt-mr-1">{{selectedEvent?.MeetingResponse?.Rejected || 0}} No</small>
+                      <small class="zt-d-inline-block">{{selectedEvent?.MeetingResponse?.Pending || 0}} Waiting</small>
+                    </p>
+                    <div class="member-list-container zt-w-per-100">
+                        <div class="zt-d-flex align-items-center zt-w-per-100" *ngFor="let member of getMembers()">
+                            <div class="avatar-container">
+                                <img class="avatar-pop-icon" [src]="member?.ProfilePictureUrl" alt="" *ngIf="member?.ProfilePictureUrl; else userInitials">
+                                <ng-template #userInitials>
+                                    <div class="name-tag" id="txt" [title]="member.FirstName + ' ' + member.LastName ">
+                                        {{getInitials(member)}}</div>
+                                </ng-template>
+                            </div>
+                            <div class="zt-d-flex align-items-center">
+                                <p>{{member["FirstName"]}} {{member["LastName"]}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="zt-w-per-60 zt-mx-auto zt-mt-2">
+        <div class="block-option">
+            <span [ngClass]="{'act': going == 'Yes'}">View Agenda</span>
+            <span [ngClass]="{'act': going == 'No'}">View Analytics</span>
+            <span [ngClass]="{'act': going == 'Maybe'}">View Report</span>
+        </div>
+    </div>
+</div>

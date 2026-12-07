@@ -1,0 +1,52 @@
+<div class="time-estimate-container" [style.top]="topAlignement" [style.left]="leftAlignement">
+    <div class="time_estimate">
+      <label class="time-estimate-label">
+        Time Estimate
+        <!-- <span class="info-icon" (mouseenter)="showTooltip = true" (mouseleave)="showTooltip = false">?</span> -->
+
+        <!-- <button mat-raised-button
+              matTooltip="Info about the action"
+              [matTooltipPosition]="'above'"
+              aria-label="Button that displays a tooltip in various positions">
+        Action
+      </button> -->
+      </label>
+      
+      <div class="input-container">
+        <input
+          [formControl]="timeControl"
+          class="time-input"
+          placeholder="Type in time"
+          (blur)="onBlur()"
+        />
+        <!-- <button *ngIf="timeControl.value" class="clear-button" (click)="clearInput()">×</button> -->
+      </div>
+    </div>
+
+    <!-- <div *ngIf="showTooltip" class="tooltip">
+      Enter time using: 
+      h (hours), d (days), w (weeks)
+      Example: 2w = 112 hours
+    </div> -->
+
+    <div *ngIf="displayHours" class="hours-display" (click)="onHoursClick()">
+      <div *ngIf="displayHours.hours > 0 && displayHours.minutes < 1">
+        {{ displayHours.hours }} hour<span *ngIf="displayHours.hours > 1">s</span>
+      </div>
+      <div *ngIf="displayHours.hours < 1 && displayHours.minutes > 0">
+        {{ displayHours.minutes }} minute<span *ngIf="displayHours.minutes > 1">s</span>
+      </div>
+      <div *ngIf="displayHours.hours > 0 && displayHours.minutes > 0">
+        {{ displayHours.hours }} hour<span *ngIf="displayHours.hours > 1">s</span> 
+        {{displayHours.minutes}} minute<span *ngIf="displayHours.minutes > 1">s</span>
+      </div>
+    </div>
+
+    <div class="time_estimate-info">
+      Enter time using: 
+      m (minutes), h (hours), d (days), w (weeks)
+      Example: 2w = 112 hours
+    </div>
+
+    <div class="auto-save-text">Changes are automatically saved</div>
+</div>

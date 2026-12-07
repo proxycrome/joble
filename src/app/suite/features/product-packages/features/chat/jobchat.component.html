@@ -1,0 +1,39 @@
+<product-package-layout (mousemove)="getMousePosition($event)">
+  <div sidebar-v2>
+    <sidebar-v2></sidebar-v2>
+  </div>
+  <div submenu>
+    <submenu></submenu>
+  </div>
+
+  <div class="main" main-area>
+    <div class="top-bar">
+      <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+    <app-chat-main-layout>
+      <router-outlet></router-outlet>
+    </app-chat-main-layout>
+  </div>
+
+  <div right-sidebar *ngIf="isShowRightBar">
+    <right-sidebar></right-sidebar>
+  </div>
+  <div right-sidebar *ngIf="!isShowRightBar && showToggle">
+    <div
+      class="right_bar-button"
+      (click)="toggleIcon()"
+      (mouseenter)="changeImageUrl()"
+      (mouseleave)="resetImageUrl()"
+    >
+      <img
+        class="zt-h-20 zt-w-30 zt-w-auto cursor-pointer zt-txn-05"
+        [src]="iconBaseUrl + toggleIconUrl"
+        alt=""
+      />
+    </div>
+  </div>
+
+  <div drawer>
+    <todo-details-page [openAside]="openAside"></todo-details-page>
+  </div>
+</product-package-layout>

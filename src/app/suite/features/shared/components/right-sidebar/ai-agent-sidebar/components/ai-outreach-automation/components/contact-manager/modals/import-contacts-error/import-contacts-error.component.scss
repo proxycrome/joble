@@ -1,0 +1,41 @@
+:host {
+  overflow: auto;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    tr {
+      th {
+        font-size: 0.85rem;
+        color: #1d2433;
+        font-weight: 600;
+        background-color: #f1f3f9;
+        text-align: left;
+      }
+
+      td,
+      th {
+        padding: 10px;
+      }
+
+      td {
+        font-size: 0.8rem;
+      }
+
+      &:nth-child(Even) {
+        td {
+          background-color: #f8f9fc;
+        }
+      }
+    }
+  }
+
+  .error {
+    margin-bottom: 0;
+    color: #d02533;
+  }
+}

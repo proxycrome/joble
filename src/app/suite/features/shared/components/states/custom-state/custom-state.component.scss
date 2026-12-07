@@ -1,0 +1,23 @@
+//
+
+.flex-center{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.text{
+    margin-top: 20px;
+    text-align: center;
+
+    .topic{
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 2;
+    }
+
+    .details{
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,49 @@
+<div class="zt-d-flex justify-content-between">
+    <div *ngIf="isStreaming" class="type-pane">
+        <span class="typing-user zt-t-truncate">
+            {{avatarCharacter?.name || 'Britney'}}
+        </span>
+        <span class="typing-container">
+            <div class="is-typing">is typing</div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </span>
+    </div>
+    <div *ngIf="!isStreaming"></div>
+    <div class="zt-d-flex zt-gap-5">
+        <div class="selected-team-members zt-d-flex flex-wrap flex-1 align-items-center">
+            <ng-container *ngFor="let member of this.userLists | slice : 0 : 4">
+                <app-meeting-team-member-avatar class="selected-team-member" [teamMemberName]="member?.FirstName +''+ member?.LastName"
+                    [teamMemberImg]="member?.ProfilePictureUrl || ''" [teamMemberAvatarText]="(member?.FirstName +''+ member?.LastName).substr(0,1)"
+                    [dimension]="24"></app-meeting-team-member-avatar>
+            </ng-container>
+            <div *ngIf="this.userLists.length" [class.zt-ml-1]="this.userLists.length" class="team-count">
+              {{(this.userLists.length > 4) ? '+' + (this.userLists.length - 4) : this.userLists.length}} 
+               attendee<span *ngIf="this.userLists.length > 1">s</span>
+            </div>
+        </div>
+        <!-- <span class="typing-user zt-t-truncate cursor-pointer" (click)="openMembersDialog()">
+            Add Participants
+        </span> -->
+    </div>
+</div>
+<!-- <form [formGroup]="form" (ngSubmit)="sendMessage()">
+    <div class="input-wrapper">
+        <input type="text" placeholder="Ask Britney Anything" class="input" matInput formControlName="title">
+        <img src="assets/icons/send-message.svg" alt="Send Message" class="send-icon cursor-pointer" (click)="sendMessage()">
+    </div>
+</form> -->
+
+<div class="panel-footer">
+    <app-editor-v2
+      [isMobile]="isMobile"
+      [selectedMessage]="selectedMessage"
+      [placeholderText]="'Write something'"
+      [canShow]="canShow"
+      (emitCancel)="cancelReply($event)"
+      (emitSend)="submitMessage($event)"
+      (emitMentions)="setMentions($event)"
+      (emitEmojiToggle)="emitEmojiToggle($event)"
+    ></app-editor-v2>
+</div>

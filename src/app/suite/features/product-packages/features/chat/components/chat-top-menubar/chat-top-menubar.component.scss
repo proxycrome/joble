@@ -1,0 +1,41 @@
+$grey: #e3e3e3;
+$spacing: 0.5rem;
+
+.chat-top-menubar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid $grey;
+  padding: 0.1rem $spacing 0.8rem $spacing;
+
+  .title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+
+  .menu-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(#07c0ea, #4a96fc);
+    padding: 8px 12px;
+    border-radius: 22px;
+    gap: 15px;
+
+    .zt-btn.menu-btn {
+      padding: 0;
+      background-color: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      img {
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+}

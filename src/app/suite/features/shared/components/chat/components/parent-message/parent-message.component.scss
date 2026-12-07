@@ -1,0 +1,49 @@
+.parent-message {
+  border-left: 4px solid #4c84d4;
+  min-height: 40px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  margin-top: 5px;
+  background-color: #adcffe;
+  overflow: hidden;
+  color: #3d6aa9;
+  border-radius: 6px;
+
+  .parent-message-name {
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    height: auto;
+    white-space: nowrap;
+    max-width: 60%;
+  }
+
+  .parent-message-time {
+    font-size: 10px;
+    font-weight: 400;
+    // line-height: 24px;
+    // letter-spacing: 0em;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .parent-message-content {
+    // display: flex;
+    font-size: 12px;
+    // justify-content: space-between;
+  }
+
+  .parent-message-header {
+    display: flex;
+    font-size: 12px;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+}

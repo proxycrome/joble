@@ -1,0 +1,58 @@
+.activity-feed-panel {
+  overflow-y: auto;
+  height: calc(100vh - 11em);
+  max-height: 100%;
+  padding: 1rem;
+
+  .empty-state {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-weight: 500;
+    justify-content: center;
+    text-align: center;
+    height: 25em;
+    width: 100%;
+
+    img {
+      height: auto;
+      width: 15em;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .activity-pane {
+    margin-bottom: 1rem;
+  }
+
+  .date-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .date-wrapper span {
+    font-family: 'Inter';
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: center;
+    color: #332419;
+    width: auto;
+    min-width: 8rem;
+  }
+
+  .date-demarcation {
+    border: 1px solid #ece2e2;
+    width: 44%;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  .activity-feed-panel {
+    height: calc(100vh - 18em);
+  }
+}

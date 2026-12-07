@@ -1,0 +1,57 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .alert-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fafafa;
+    border-radius: 20px;
+
+    .alert-card-header {
+      padding: 0.5rem;
+      border-bottom: 1px solid #e0e9f4;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      .zt-close-btn {
+        justify-self: flex-end;
+        padding: 0;
+        background-color: transparent;
+      }
+    }
+
+    .alert-card-body {
+      flex: 1 1;
+      padding: 0.5rem;
+
+      .alert-card-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        font-size: 0.68rem;
+        border: 1px solid #07c0ea;
+        padding: 0.75rem;
+        border-radius: 15px;
+
+        .title {
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+
+        p {
+          margin-bottom: 0;
+        }
+
+        .zt-btn {
+          border-radius: 20px;
+          padding: 8px 20px;
+        }
+      }
+    }
+  }
+}

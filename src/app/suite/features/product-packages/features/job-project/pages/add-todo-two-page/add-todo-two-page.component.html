@@ -1,0 +1,33 @@
+<div class="add-todo-two-wrap" (click)="closeDialog()">
+    <div class="addform-dialog zt-d-flex zt-p-3" (click)="$event.stopPropagation()">
+        <div class="form-container">
+            <div class="add-todo-two-form-wrap zt-fw-400">
+                <div class="title zt-t-center zt-fs-22 zt-mb-1 zt-pb-05 zt-mx-1">
+                    Select a Project & Sprint to <br> Proceed
+                </div>
+
+                <div class="desktop-left">
+                   
+                    <form-select-search [config]="{label: 'Select Project', placeholder: !projects.length ? 'No Project(s) found' : 'Select Project', disabled: !projects.length ? false : true,  options: projects, z_index: '2000' }" 
+                        (fieldObject)="fetchSprints($event)">
+                    </form-select-search>
+
+                    <form-select [config]="{label: 'Select Sprint', placeholder: !sprints.length ? 'No Sprint(s) found' : 'Select Sprint', options: sprints }" 
+                        (fieldObject)="selectedSprint = $event">
+                    </form-select>
+
+                    <div class="error" *ngIf="errormsg">{{errormsg}}</div>
+
+                    <div class="">
+                        <button mat-flat-button class="mat-submit-btn" (click)="proceed()">Continue</button>
+                    </div>
+                    
+                    <div class="zt-my-1">
+                        <form-button btnText="Create without Project" (submit)="createTodo()"></form-button>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+    </div>
+</div>

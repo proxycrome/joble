@@ -1,0 +1,61 @@
+.file-card {
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  padding: 0.85rem;
+  background-color: #f9f9f9;
+  flex-wrap: nowrap;
+
+  .file-card-icon {
+    display: flex;
+    justify-content: center;
+    min-width: 2.5em;
+    width: max-content;
+  }
+
+  .file-card-body {
+    width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+
+    .title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0 !important;
+      word-break: break-word;
+      color: #596780;
+      display: -webkit-box;
+      line-clamp: 1;
+      height: 1rem;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-bottom: 0 !important;
+      color: #bdbfc2;
+    }
+  }
+
+  .download-btn {
+    width: 2.8em;
+    height: 2.8em;
+    border-radius: 50%;
+    border: 1px solid #c3d4e9;
+    background-color: #ffffff;
+    padding: 0;
+    cursor: pointer;
+
+    img {
+      --size: 1.8em;
+      width: var(--size);
+      height: var(--size);
+    }
+  }
+}

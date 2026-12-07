@@ -1,0 +1,79 @@
+.call-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background-color: #f0f9f4;
+  border: 1px solid #07c0ea;
+
+  .call-card-header {
+    padding: 1rem 1rem 0 1rem;
+
+    .title {
+      font-size: 0.8rem;
+      margin-bottom: 0;
+      color: #292d32;
+      font-weight: 500;
+      display: -webkit-box;
+      display: -moz-box;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      -webkit-box-orient: vertical;
+      -moz-box-orient: vertical;
+      box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .zt-btn {
+      background-color: inherit;
+      padding: 5px;
+    }
+  }
+
+  .call-card-body {
+    flex: 1 1;
+    padding: 1rem;
+    position: relative;
+
+    .info-card {
+      font-size: 0.75rem;
+      color: #fff;
+      background-color: #5eb383;
+      border-radius: 10px;
+      padding: 5px;
+
+      p {
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .call-card-footer {
+    padding: 0 1rem 1rem 1rem;
+
+    p {
+      margin-bottom: 0;
+      font-size: 0.65rem;
+      color: #8f90a6;
+    }
+
+    button {
+      border-radius: 20px;
+      background-color: inherit;
+    }
+  }
+}
+
+::ng-deep .outbound-call-card-menu {
+  --mat-menu-item-label-text-size: 0.75rem;
+
+  border-radius: 20px;
+  background-color: #fafafa !important;
+  padding: 5px;
+
+  .mat-mdc-menu-item {
+    border-radius: 10px;
+    background-color: #fff;
+    min-height: 35px !important;
+  }
+}

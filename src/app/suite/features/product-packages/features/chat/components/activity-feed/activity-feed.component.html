@@ -1,0 +1,48 @@
+<div class="activity-feed-panel" (scroll)="onScroll($event)" #scrollPane>
+  <!-- Empty State -->
+  <ng-container *ngIf="!hasData">
+    <div class="empty-state">
+      <img [src]="imageBaseUrl + 'cog-man-on-ladder.gif'" />
+      <p>Your Activities will show here</p>
+    </div>
+  </ng-container>
+  <!-- Empty State -->
+
+  <!-- Activities -->
+  <ng-container *ngIf="hasData">
+    <ng-container *ngFor="let group of dateGroups; trackBy: trackByIndex">
+      <!-- <div class="date-wrapper">
+        <div class="date-demarcation"></div>
+        <span style="margin: 0 5px 0 5px"> {{ group | timeFromNow }}</span>
+        <div class="date-demarcation"></div>
+      </div> -->
+
+      <div
+        class="activity-pane"
+        *ngFor="
+          let item of groupedActivities[group];
+          trackBy: trackByID;
+          index as index
+        "
+      >
+        <ng-container [ngSwitch]="item.activityType">
+          <ng-container *ngSwitchCase="ActivityTypes.MENTION">
+            <app-mention-activity
+              [activity]="item"
+              (onReply)="gotoChat($event)"
+            ></app-mention-activity>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="ActivityTypes.REACTION">
+            <app-reaction-activity [activity]="item"></app-reaction-activity>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="ActivityTypes.INVITE">
+            <app-notice-activity [activity]="item"></app-notice-activity>
+          </ng-container>
+        </ng-container>
+      </div>
+    </ng-container>
+  </ng-container>
+  <!-- Activities -->
+</div>

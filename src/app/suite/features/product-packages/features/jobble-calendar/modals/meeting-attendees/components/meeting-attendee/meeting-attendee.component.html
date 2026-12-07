@@ -1,0 +1,19 @@
+<div class="zt-d-flex align-items-center zt-gap-10">
+  <div>
+    <app-meeting-team-member-avatar
+      [teamMemberName]="name || email"
+      [teamMemberImg]="member.ProfilePictureUrl ?? ''"
+      [teamMemberAvatarText]="(name || email).substring(0, 1)"
+      [dimension]="35"
+    ></app-meeting-team-member-avatar>
+  </div>
+
+  <div class="zt-d-flex flex-column">
+    <p class="title mb-0">{{ name }}</p>
+
+    <div class="zt-d-flex align-items-center zt-gap-10">
+      <p class="subtitle mb-0">{{ email }}</p>
+      <span class="badge" *ngIf="member.IsExternal">External</span>
+    </div>
+  </div>
+</div>

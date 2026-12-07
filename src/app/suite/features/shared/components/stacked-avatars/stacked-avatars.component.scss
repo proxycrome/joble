@@ -1,0 +1,48 @@
+.stack {
+  display: flex;
+  list-style-type: none;
+  padding: 0px;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  // align-items: center;
+  align-items: flex-end;
+  height: 30px;
+  margin-left: 15px;
+
+  * {
+    transition: margin 0.1s ease-in-out;
+    overflow: hidden;
+    margin-left: -10px;
+
+    &:first-child {
+      z-index: 5;
+    }
+    &:nth-child(2) {
+      z-index: 4;
+    }
+    &:nth-child(3) {
+      z-index: 3;
+    }
+    &:nth-child(4) {
+      z-index: 2;
+    }
+    &:nth-child(5) {
+      z-index: 1;
+    }
+    &:last-child {
+      z-index: 0;
+    }
+  }
+
+  .extra {
+    background-color: #d3dbee;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    user-profile-avatar {
+      margin-right: 10px;
+      margin-right: 34px;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+:host {
+  .zt-btn {
+    --btn-size: 3rem;
+    width: var(--btn-size);
+    height: var(--btn-size);
+    padding: 0;
+    border-radius: 50%;
+
+    &.zt-btn-danger {
+      background-color: #db6255;
+      color: #fff;
+    }
+  }
+}

@@ -1,0 +1,137 @@
+<div id="todos-calendar-page">
+  <div class="calendar-container zt-mt-3" *ngIf="todos$ | async as events">
+    <app-calendar-view [eventsData]="events" [view]="view">
+      <ng-template calendarViewCustomCellTemplate let-context>
+        <ng-container *ngIf="context?.day as day">
+          <div class="cal-cell-top custom-cell">
+            <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{
+              day.badgeTotal
+              }}</span>
+            <span class="cal-day-number">{{
+              day.date | calendarDate : "monthViewDayNumber" : locale
+              }}</span>
+          </div>
+          <ng-container *ngFor="let item of day.events">
+            <ng-container *ngIf="item as event">
+              <div #meetingMenuTrigger="matMenuTrigger" [matMenuTriggerFor]="meetingMenu"
+                class="schedule-view zt-px-05 custom-cell zt-mb-05" [ngClass]="{
+                  'overdue-event': event.meta.Status == 'Overdue'
+                }">
+                <div class="zt-d-flex flex-wrap">
+                  <span class="todo-event-title">{{
+                    event.title | titlecase
+                    }}</span>
+                  <span class="todo-event-subtitle">{{
+                    event.meta.subtitle | uppercase
+                    }}</span>
+                </div>
+              </div>
+              <mat-menu #meetingMenu="matMenu" class="todos-calendar user-event-menu-options" xPosition="after"
+                yPosition="above" [hasBackdrop]="false">
+                <div (click)="$event.stopPropagation()" class="zt-d-flex flex-column">
+                  <div class="zt-d-flex justify-content-between align-items-start zt-mb-2">
+                    <span class="meeting-title">{{
+                      event.title | titlecase
+                      }}</span>
+                    <button type="button" class="close-btn" (click)="meetingMenuTrigger.closeMenu()">
+                      <img height="24" width="24" ngSrc="{{ iconBaseUrl }}x-close.svg" alt="more actions" />
+                    </button>
+                  </div>
+                  <div *ngIf="event.meta as todo" class="zt-d-flex flex-column zt-mb-3">
+                    <span class="zt-d-flex align-items-center zt-mb-2">
+                      <span class="zt-pr-05"> <b>Project Name:</b> </span>
+                      <span class="value">
+                        {{ todo?.projectName | titlecase }}
+                      </span>
+                    </span>
+                    <span class="zt-d-flex flex-column justify-content-start zt-mb-2">
+                      <span class="zt-pb-05"> <b> Todo Summary: </b></span>
+                      <span class="value" *ngIf="todo?.TodoSummary; else notAvailableTemplate">
+                        {{ todo?.TodoSummary }}
+                      </span>
+                    </span>
+                    <ng-container *ngIf="todo.Members as teamMembers">
+                      <div class="popup-team-members" *ngIf="teamMembers && teamMembers.length">
+                        <app-meeting-team-member-avatar *ngFor="let member of teamMembers" class="team-member-avatar"
+                          [teamMemberName]="member.name" [teamMemberImg]="member.photoURL"
+                          [teamMemberAvatarText]="member.avatarText"
+                          style="--team-member-avatar-font-size: 0.75rem"></app-meeting-team-member-avatar>
+                      </div>
+                    </ng-container>
+                    <span class="zt-d-flex align-items-center zt-mb-2">
+                      <img ngSrc="{{ iconBaseUrl }}calendar-2.svg" class="zt-mr-05 key-icon" width="24" height="24"
+                        alt="time" />
+                      <span class="value">{{ todo?.StartDate | date : "EEEE, MMMM d, y" }} -
+                        {{ todo?.EndDate | date : "EEEE, MMMM d, y" }}
+                      </span>
+                    </span>
+                    <span class="zt-d-flex align-items-center zt-mb-2">
+                      <img ngSrc="{{ iconBaseUrl }}timer.svg" class="zt-mr-05 key-icon" width="24" height="24"
+                        alt="time" />
+                      <span class="value">Status:
+                        <b [ngClass]="{
+                            'text-danger': todo.Status == 'Overdue'
+                          }">{{ todo?.Status }}</b>
+                      </span>
+                    </span>
+                    <span class="zt-d-flex align-items-center zt-mb-2">
+                      <img ngSrc="{{ iconBaseUrl }}timer.svg" class="zt-mr-05 key-icon" width="24" height="24"
+                        alt="time" />
+                      <span class="value">Due:
+                        <b [ngClass]="{
+                            'text-danger': todo.Status == 'Overdue'
+                          }"><ng-container *ngIf="todo.Status != 'Overdue'">
+                            In</ng-container>
+                          {{ todo?.daysLeft | duration }}
+                          <ng-container *ngIf="todo.Status == 'Overdue'">
+                            ago</ng-container>
+                        </b>
+                      </span>
+                    </span>
+                    <span class="zt-d-flex align-items-center zt-mb-2">
+                      <img ngSrc="{{ iconBaseUrl }}timer.svg" class="zt-mr-05 key-icon" width="24" height="24"
+                        alt="time" />
+                      <span class="value">Due Date:
+                        <b [ngClass]="{
+                            'text-danger': todo.Status == 'Overdue'
+                          }">{{
+                          todo?.DueDate | date : "EEEE d MMMM y h:mm a"
+                          }}</b>
+                      </span>
+                    </span>
+                    <span class="zt-d-flex flex-column justify-content-start zt-mb-2">
+                      <span class="zt-pb-05"> <b> Todo Description:</b> </span>
+                      <span class="value" *ngIf="todo?.TodoDescription; else notAvailableTemplate">
+                        {{ todo?.TodoDescription }}
+                      </span>
+                    </span>
+                  </div>
+                  <div class="w-full">
+                    <div class="grid-wrapper">
+                      <button type="button" class="footer-btn btn-edit" (click)="meetingMenuTrigger.closeMenu()">
+                        <span class="zt-d-flex align-items-center justify-content-center">
+                          <img *ngIf="false" ngSrc="{{ iconBaseUrl }}edit-02.svg" class="zt-mr-05 key-icon" width="14"
+                            height="14" alt="time" />
+                          <span>Okay</span>
+                        </span>
+                      </button>
+                      <button *ngIf="false" type="button" class="footer-btn btn-cancel"
+                        (click)="meetingMenuTrigger.closeMenu()">
+                        <span class="zt-d-flex align-items-center justify-content-center">
+                          <img ngSrc="{{ iconBaseUrl }}close-small.svg" class="zt-mr-05 key-icon" width="24" height="24"
+                            alt="close" />
+                          <span>Okay</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </mat-menu>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-template>
+    </app-calendar-view>
+  </div>
+</div>
+<ng-template #notAvailableTemplate> N/A </ng-template>

@@ -1,0 +1,66 @@
+<div class="dialog-header">
+  <p>Send Email</p>
+</div>
+
+<div class="dialog-body">
+  <div class="mb-4">
+    <label for="">Email<span class="zt-t-danger">*</span></label>
+    <mat-form-field class="mb-0" [appearance]="'outline'">
+      <mat-chip-grid #chipGrid aria-label="Enter fruits">
+        <mat-chip-row
+          *ngFor="let email of emails"
+          (removed)="removeEmail(email)"
+          [editable]="true"
+          (edited)="editEmail(email, $event)"
+          [aria-description]="'press enter to edit ' + email"
+        >
+          {{ email }}
+          <button matChipRemove [attr.aria-label]="'remove ' + email">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+        <input
+          placeholder="Emails"
+          [matChipInputFor]="chipGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          [matChipInputAddOnBlur]="addOnBlur"
+          (matChipInputTokenEnd)="addEmail($event)"
+        />
+      </mat-chip-grid>
+      <mat-hint
+        >Multiple email addresses can be seperated with a comma “,"</mat-hint
+      >
+    </mat-form-field>
+  </div>
+
+  <div class="mb-4">
+    <app-editor-v2
+      [borderRadius]="5"
+      [height]="'150px'"
+      [maxHeight]="'150px'"
+      [showSender]="false"
+      [showSchedule]="false"
+      [showRecorder]="false"
+      [showMention]="false"
+      [showUpload]="false"
+      [inputControl]="noteControl"
+    ></app-editor-v2>
+  </div>
+
+  <div class="zt-d-flex justify-content-center">
+    <ng-container *ngIf="isSending; else sendBtnTemplate">
+      <mat-spinner [mode]="'indeterminate'" [diameter]="22"></mat-spinner>
+    </ng-container>
+
+    <ng-template #sendBtnTemplate>
+      <button
+        type="button"
+        class="zt-btn zt-btn-primary send-btn"
+        [disabled]="!isValid"
+        (click)="sendEmail()"
+      >
+        Send Email
+      </button>
+    </ng-template>
+  </div>
+</div>

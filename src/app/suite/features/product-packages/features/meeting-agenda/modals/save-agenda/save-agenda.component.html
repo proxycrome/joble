@@ -1,0 +1,41 @@
+<img [src]="imageBaseUrl + 'blue-purple-cirlce.svg'" alt="" class="banner" />
+<div class="dialog-content">
+  <div class="zt-d-flex zt-gap-10 align-items-center">
+    <app-ai-sophia-avatar [size]="60"></app-ai-sophia-avatar>
+    <span class="zt-fw-bold">Yay!</span>
+  </div>
+  <p>
+    You have increased the meeting efficiency by a whooping
+    <strong>20%!</strong>
+  </p>
+  <div class="zt-d-flex flex-column zt-gap-10 mb-3">
+    <button
+      type="button"
+      class="zt-btn zt-btn-primary"
+      (click)="download(true)"
+      [disabled]="processing"
+    >
+      <div
+        class="zt-d-flex align-items-center justify-content-center zt-gap-10"
+      >
+        <span>Continue in calendar</span>
+      </div>
+    </button>
+
+    <button
+      type="button"
+      class="zt-btn zt-btn-primary"
+      (click)="download()"
+      [disabled]="processing"
+    >
+      <div
+        class="zt-d-flex align-items-center justify-content-center zt-gap-10"
+      >
+        <span>Download Agenda</span>
+      </div>
+    </button>
+  </div>
+  <div class="zt-d-flex justify-content-center" *ngIf="processing">
+    <mat-spinner [diameter]="22" [mode]="'indeterminate'"></mat-spinner>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="zt-meeting-menu-wrapper">
+  <div
+    class="zt-d-flex flex-column justify-content-center align-items-center text-center"
+  >
+    <p class="menu-title">Choose Meeting Type</p>
+    <div class="toggle-button-wrapper w-full">
+      <app-toggle-button
+        [buttonValues]="MEETING_OPTIONS"
+        (valueEmitter)="setSelectedOption($event)"
+      ></app-toggle-button>
+    </div>
+    <div class="w-full" [ngSwitch]="selectedOption">
+      <div class="w-full" *ngSwitchCase="EXTERNAL_MEETING_VALUE">
+        <ng-container
+          [ngTemplateOutlet]="optionList"
+          [ngTemplateOutletContext]="{
+            $implicit: {
+              list: EXTERNAL_MEETING_OPTION
+            }
+          }"
+        ></ng-container>
+      </div>
+      <div class="w-full" *ngSwitchDefault>
+        <ng-container
+          [ngTemplateOutlet]="optionList"
+          [ngTemplateOutletContext]="{
+            $implicit: {
+              list: INTERNAL_MEETING_OPTION
+            }
+          }"
+        ></ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #optionList let-context>
+  <div
+    *ngIf="context?.list as list"
+    class="w-full zt-d-flex"
+    [ngClass]="{
+      'justify-content-between multiple': list.length > 1,
+      'justify-content-center': list.length === 1
+    }"
+  >
+    <ng-container *ngFor="let item of list; trackBy: trackFnBy">
+      <ng-container
+        [ngTemplateOutlet]="optionCard"
+        [ngTemplateOutletContext]="{
+          $implicit: {
+            item,
+            isMultiple: list.length > 1
+          }
+        }"
+      ></ng-container>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #optionCard let-context>
+  <div
+    class="option-card"
+    *ngIf="context.item as menu"
+    (click)="setSelectedMenu(menu)"
+  >
+    <input
+      *ngIf="context.isMultiple"
+      class="selection-checkbox"
+      type="checkbox"
+      [checked]="selectedMenu.id === menu.id"
+    />
+    <p class="title">
+      {{ menu.title }}
+    </p>
+    <p class="description">
+      {{ menu.description }}
+    </p>
+    <div class="w-full zt-d-flex justify-content-center align-items-center">
+      <img
+        [ngSrc]="menu.imgSrc"
+        alt="option illustration"
+        [width]="menu.imgWidth"
+        [height]="menu.imgHeight"
+      />
+    </div>
+    <button class="btn-continue" (click)="goToMenu($event, menu)">
+      Continue
+    </button>
+  </div>
+</ng-template>

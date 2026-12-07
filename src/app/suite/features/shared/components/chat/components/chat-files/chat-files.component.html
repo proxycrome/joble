@@ -1,0 +1,53 @@
+<ng-container
+  *ngFor="let message of messages$ | async; trackBy: trackByMessage"
+>
+  <ng-container *ngFor="let file of message.files ?? []; trackBy: trackByFile">
+    <!-- Image File -->
+    <ng-container *ngIf="isImage(file)">
+      <figure
+        class="chat-message-media-file"
+        role="button"
+        (click)="viewFile(message)"
+      >
+        <img [src]="file.url" loading="lazy" [alt]="message.text" />
+      </figure>
+    </ng-container>
+    <!-- Image File -->
+
+    <!-- Video File -->
+    <ng-container *ngIf="isVideo(file)">
+      <figure
+        class="chat-message-media-file"
+        role="button"
+        (click)="viewFile(message)"
+      >
+        <video
+          [src]="file.url"
+          loading="lazy"
+          [controls]="'false'"
+          [autoplay]="'false'"
+        ></video>
+      </figure>
+    </ng-container>
+    <!-- Video File -->
+
+    <!-- Other File -->
+    <ng-container *ngIf="isOther(file)">
+      <app-chat-message
+        [showMenu]="false"
+        [showReactions]="false"
+        [message]="transformMessage(message, file)"
+      ></app-chat-message>
+    </ng-container>
+    <!-- Other File -->
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="messages$ | async as messages">
+  <ng-container *ngIf="messages.length === 0">
+    <div class="empty-state">
+      <p class="title">No Files</p>
+      <p class="subtitle">Files will show up here</p>
+    </div>
+  </ng-container>
+</ng-container>

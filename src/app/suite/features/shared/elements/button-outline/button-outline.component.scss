@@ -1,0 +1,16 @@
+.cta-btn {
+  background: linear-gradient(#ffffff 0 0) padding-box,
+    linear-gradient(145.51deg, #ac5dd9 7.21%, #004fc4 94.47%) border-box;
+  color: #313149;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 0;
+
+  span {
+    background: linear-gradient(145.51deg, #ac5dd9 7.21%, #004fc4 94.47%);
+    color: transparent;
+    background-clip: text;
+  }
+}

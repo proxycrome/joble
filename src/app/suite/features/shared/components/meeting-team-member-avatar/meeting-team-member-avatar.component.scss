@@ -1,0 +1,43 @@
+:host {
+  $baseColor: var(--baseColor, #07c0ea);
+  $borderRadius: var(--team-member-border-radius, 100%);
+  $borderWidth: var(--team-member-border-width, 0px);
+  // $width: var(--dimension, 36px);
+  // $height: var(--dimension, 36px);
+
+  display: inline-block;
+  // align-items: center;
+  // justify-content: center;
+  // flex-direction: column;
+  vertical-align: middle;
+
+  .zt-team-member-img,
+  .zt-team-member-avatar {
+    border-radius: $borderRadius;
+    border: $borderWidth solid var(--team-member-avatar-color, $baseColor);
+  }
+
+  // .zt-team-member-img {
+  //   width: $width;
+  //   height: $height;
+  // }
+
+  .zt-team-member-avatar {
+    background: var(--team-member-avatar-color, $baseColor);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--team-member-avatar-font-size, 1.5rem);
+    line-height: var(--team-member-avatar-line-height, 1);
+    font-weight: var(--team-member-avatar-font-weight, 500);
+    color: #fff;
+    text-transform: uppercase;
+
+    /*
+     * Why this - because in a div, width comprises of padding, border and actual width
+    */
+    // width: calc($width + (2 * $borderWidth));
+    // height: calc($width + (2 * $borderWidth));
+  }
+}

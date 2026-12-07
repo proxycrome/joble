@@ -1,0 +1,227 @@
+<div class="add-todo-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="todo-content">
+
+        <div class="add-todo-wrap zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-28">Create To-do</div>
+            </div>
+            <div class="form-container">
+                <div class="add-todo-form-wrap zt-pt-3 zt-fw-400 zt-d-grid zt-column-gap-40 zt-row-gap-10">
+                    <section class="desktop-left">
+                        <!-- <form-input [config]="{label: 'To-do Name', placeholder: ''}" 
+                        (fieldValue)="todoName = $event"></form-input> -->
+                
+                        <form-input [config]="{label: 'To-do Summary', placeholder: ''}" 
+                        (fieldValue)="todoSummary = $event"></form-input>
+
+                        <!-- <form-select [config]="{label: 'Choose Project', options: []}"></form-select> -->
+
+                        <!-- <form-select [config]="{label: 'Choose Sprint', options: []}"></form-select> -->
+                        
+                        <form-textarea [rows]="4" [config]="{label: 'To-do Description', placeholder: ''}" 
+                        (fieldValue)="todoDescription = $event" ></form-textarea>
+                        
+                        <label class="zt-d-block zt-mb-033">To-do Timeline</label>
+                                        
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+                            <form-datepicker [config]="{label: 'Start Date', placeholder: '', maxDate: maxDate, minDate: minDate}" 
+                            [isGrouped]="true"
+                            [myDateValue]="startDate"
+                            (fieldValue)="startDate = $event; onDateChange()"></form-datepicker>
+                            
+                            <form-datepicker [config]="{label: 'End Date', placeholder: '', labelTextRight: true, maxDate: maxDate, minDate: minDate}" 
+                            [isGrouped]="true"
+                            [myDateValue]="dueDate"
+                            (fieldValue)="dueDate = $event; onDateChange()"></form-datepicker>
+                        </div>
+
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+                            
+                            <form-timepicker [config]="{label: 'Start Time', placeholder: ''}" 
+                            [isGrouped]="true"
+                            [myTime]="startTime"
+                            (fieldValue)="startTime = $event; onTimeChange('start')"></form-timepicker>
+                            
+                            <form-timepicker [config]="{label: 'End Time', placeholder: '', labelTextRight: true}" 
+                            [isGrouped]="true"
+                            [myTime]="dueTime"
+                            (fieldValue)="dueTime = $event; onTimeChange('end')"></form-timepicker>
+                            
+                        </div>  
+
+                        <form-input [config]="{label: 'Set Duration', value: todoDuration, valueType: 'text', disabled: true}" 
+                        (fieldValue)="todoDuration = $event"></form-input>
+                        
+                    </section>
+                    
+                    <section class="desktop-right">
+
+                        <ng-container *ngIf="!selectedTeamMemberAvatars.length; else foundMembers">
+                            <form-input [config]="{label: 'Choose a Team Member', placeholder: 'Click to view team members'}" 
+                            (click)="openMembersDialog()"></form-input>
+                        </ng-container>
+
+                        <ng-template #foundMembers>
+                            <label class="zt-d-block zt-mb-033">Choose a Team Member</label>
+
+                            <div class="zt-d-flex justify-content-between zt-ml-1 align-items-end zt-mb-1">
+                                <stacked-avatars-two 
+                                    [padding]=1 
+                                    [height]=40 
+                                    [width]=40 
+                                    [imagesAndIds]="selectedTeamMemberAvatars" 
+                                    [fontSize]="15">
+                                </stacked-avatars-two>
+
+                                <img [src]="iconBaseUrl + 'add.png'" (click)="openMembersDialog()" class="zt-max-h-45 cursor-pointer">
+                            </div>
+                        </ng-template>
+
+                        <ng-container *ngIf="selectedExternalMemberAvatars.length">
+                            <label class="zt-d-block zt-mb-033 zt-mt-1">External Members Emails</label>
+                            <div class="exEmails zt-d-flex zt-gap-10 zt-mt-1">
+                                <span *ngFor="let exEmails of selectedExternalMemberAvatars">{{ exEmails }}</span>
+                            </div>
+                        </ng-container>  
+
+                        <ng-container>
+                            <label class="zt-d-block zt-mb-033 zt-mt-1">Enter Tag</label>
+                            <mat-form-field appearance="outline" class="custom-form" appearance="outline" style="width: 100%;">
+                                <mat-chip-grid #chipGrid aria-label="Enter Tag" >
+                                    <ng-container *ngFor="let fruit of todoTagsFromApi">
+                                        <mat-chip-row
+                                        (removed)="remove(fruit)"
+                                        [editable]="true"
+                                        (edited)="edit(fruit, $event)"
+                                        [aria-description]="'press enter to edit ' + fruit.value">
+                                        {{fruit.value}}
+                                        <button matChipRemove [attr.aria-label]="'remove ' + fruit.value">
+                                          <mat-icon>cancel</mat-icon>
+                                        </button>
+                                      </mat-chip-row>
+                                    </ng-container>
+                                    <input placeholder="Enter Tag"
+                                           [matChipInputFor]="chipGrid"
+                                           [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                           (matChipInputTokenEnd)="add($event)"/>
+                                  </mat-chip-grid>
+                            </mat-form-field>
+                        </ng-container>
+
+                        <!-- <form-input-pills [config]="{label: 'Choose Tags', placeholder:'Search tags...', options: todoTagsFromApi}" 
+                            (fieldValue)="tags = $event"
+                            (saveTagToApi)="saveTagToApi($event)">
+                        </form-input-pills> -->
+
+
+
+                        <label class="zt-d-block zt-mb-033">To-do Status and Priority</label>
+
+                        <div class="group-fields zt-d-grid zt-column-gap-40">
+
+                            <form-select [config]="{label: 'Status', options: [
+                                   {key: 'Todo', value: 'Todo'},
+                                    {key: 'InProgress', value: 'InProgress'},
+                                    {key: 'Review', value: 'Review'},
+                                    {key: 'Completed', value: 'Completed'},
+                                    {key: 'OverDue', value: 'OverDue'},
+                                ]}" 
+                                [isGrouped]="true"
+                                (fieldValue)="status = $event">
+                            </form-select>
+
+                            <form-select [config]="{label: 'Priority',  labelTextRight: true, options: [
+                                    {key: 'Low', value: 'Low'},
+                                    {key: 'Medium', value: 'Medium'},
+                                    {key: 'High', value: 'High'},
+                                ]}"  
+                                [isGrouped]="true"
+                                (fieldValue)="priority = $event">
+                            </form-select>
+                        </div>
+
+                        <form-input [config]="{label: '', placeholder: '', valueType: 'file'}" 
+                        (fieldFiles)="recieveFiles($event)"></form-input>
+                        
+                        <div class="zt-mx-2">
+                            <form-button btnText="Save To-do" (submit)="onSubmit()"></form-button>
+                        </div>
+                    </section>
+                
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+        
+    <ng-container *ngIf="createSuccessful">
+        <!-- <ng-template #finishTodo> -->
+            <div class="add-sprint-wrap created-dialog-wrap zt-p-absolute" (click)="closeDialog()">
+                    <div class="created-dialog zt-pb-3 zt-pt-1 zt-px-4" (click)="$event.stopPropagation()">
+                        <div class="d-img zt-d-flex justify-content-center">
+                            <img class="zt-max-w-180" [src]="imgBaseUrl + 'todo.png'" alt="">
+                        </div>
+                        <div class="">
+                            <div class="zt-t-center zt-fs-18 zt-fw-500 zt-pb-05">To-do Saved!</div>
+                            <div class="zt-t-center zt-fs-14 zt-pb-05">Kick start your productivity now</div>
+                        </div>
+                        <div class="d-actions zt-d-grid zt-mt-1">
+                            <form-button btnText="Go To Project" [solidBlue]="true" (submit)="nextStep('goToProject')"></form-button>
+                            <form-button btnText="To-Dos in Sprint"  (submit)="nextStep('backToTodos')"></form-button>
+                        </div>
+                    </div>
+            </div>
+        <!-- </ng-template> -->
+    </ng-container>
+</div>
+
+<router-outlet></router-outlet>
+
+
+
+<!-- <ng-container *ngIf="base64Array.length; else finishTodo">
+    <div class="add-sprint-wrap created-dialog-wrap zt-p-absolute" (click)="closeDialog()">
+            <div class="created-dialog zt-p-3" (click)="$event.stopPropagation()">
+                <div class="d-img zt-d-flex justify-content-center">
+                    <div class="zt-d-flex zt-fs-18 zt-fw-300 zt-pb-05 justify-content-start zt-w-per-100 zt-gap-10">
+                        <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-upload.png'" alt="">
+                        Files Upload
+                    </div>
+
+                    <div class="zt-d-flex align-items-center">
+                        {{uploadProgress}}%
+                    </div>
+                </div>
+
+                <div class="-bar" [ngClass]="uploadProgress < 40 ? 'amber': (uploadProgress < 100) ? 'light-blue':'all-green'">
+                    <div class="progress" [ngStyle]="{'width': uploadProgress+'%'}"></div>
+                </div>
+                <div class="progress-bar light-blue">
+                    <div class="progress" [ngStyle]="{'width': uploadProgress+'%'}"></div>
+                </div>
+
+                <div class="upload-files zt-d-flex justify-content-start zt-mt-2 zt-p-1 zt-gap-20">
+                    <div class="file zt-d-grid justify-content-center align-items-center" *ngFor="let file of filesArray">
+                        <div class="zt-t-center" >
+                            <img class="zt-max-h-25" [src]="iconBaseUrl + 'document-download.png'" alt="">
+                            <div class="file-name">{{file?.name}}</div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="d-actions zt-d-flex zt-mt-1 justify-content-center">
+                    <form-button btnText="Continue"></form-button>
+                </div>
+            </div>
+    </div>
+</ng-container> -->

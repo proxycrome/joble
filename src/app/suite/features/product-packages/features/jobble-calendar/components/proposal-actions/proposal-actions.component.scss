@@ -1,0 +1,41 @@
+.date {
+  border-radius: 20px;
+  padding: 8px 15px;
+}
+
+.faint-blue {
+  border: 1px solid #07c0ea;
+  color: #07c0ea;
+  background: #f5fdff;
+}
+
+.action-full {
+  .cta-success,
+  .cta-danger {
+    border-radius: 20px;
+    padding: 5px 15px;
+  }
+
+  .cta-success {
+    background-color: #f1faf4;
+    border-color: #26de81;
+  }
+
+  .cta-danger {
+    background-color: #ecc8c6;
+    border-color: #ff3f34;
+  }
+}
+
+.action-short {
+  .cta-btn {
+    background-color: #ffffff;
+    color: #242424;
+    padding: 5px 10px;
+    border-radius: 4px;
+
+    &.cta-btn-danger {
+      color: #d44333;
+    }
+  }
+}

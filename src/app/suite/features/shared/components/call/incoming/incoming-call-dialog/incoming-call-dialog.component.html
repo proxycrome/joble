@@ -1,0 +1,29 @@
+<ng-container *ngIf="!isMinimised">
+  <ng-container [ngSwitch]="callType">
+    <ng-container *ngSwitchCase="CHAT_CALL_TYPE.CIRCLE">
+      <app-circle-call
+        (accept)="accept()"
+        (reject)="reject()"
+        [callData]="callData"
+      ></app-circle-call>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="CHAT_CALL_TYPE.DM">
+      <app-direct-message-call
+        (accept)="accept()"
+        (reject)="reject()"
+        [user]="user"
+        [callData]="callData"
+      ></app-direct-message-call>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="CHAT_CALL_TYPE.GROUP">
+      <app-direct-message-call
+        (accept)="accept()"
+        (reject)="reject()"
+        [user]="user"
+        [callData]="callData"
+      ></app-direct-message-call>
+    </ng-container>
+  </ng-container>
+</ng-container>

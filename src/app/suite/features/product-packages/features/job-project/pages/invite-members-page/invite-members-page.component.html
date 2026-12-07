@@ -1,0 +1,80 @@
+<div class="add-members-wrap" (click)="closeDialog()">
+    <div class="members-dialog zt-p-1" (click)="$event.stopPropagation()">
+
+       <section class="header zt-py-05 zt-px-1">
+            <div class="info zt-d-flex zt-column-gap-10 zt-mb-05">
+                <div class="avatar"><img [src]="iconBaseUrl + 'user-add.png'" alt=""></div>
+                <div class="zt-pr-05">
+                    
+                    <ng-container *ngIf="this.invokedBy !== 'add-todo'; else assignTodo">
+                        <div class="zt-fs-18" >Invite Team member(s)</div>
+                        <div class="zt-fs-12">Choose the people who will collaborate with you on this project</div>
+                    </ng-container>
+                    
+                    <ng-template #assignTodo>
+                        <div class="zt-fs-18">Assign To-Do</div>
+                        <div class="zt-fs-12">Choose a team member or invite someone to assign this to-do</div>
+                    </ng-template>
+
+                </div>
+                <div class="close zt-d-flex justify-content-center align-items-center cursor-pointer" (click)="closeDialog()">
+                    <i class="ri-close-line zt-fs-18"></i>
+                </div>
+            </div>
+       </section>
+       <section class="search-result zt-px-05">
+        <div class="result-list zt-my-1">
+            
+            <ng-container>
+                <label class="zt-d-block zt-mb-033 zt-mt-1">Enter Email(s) (<span style="font-size: 11px; color: red;">Type space or comma to add multiple emails</span>)</label>
+                <mat-form-field appearance="outline" class="custom-form" appearance="outline" style="width: 100%;">
+                    <mat-chip-grid #chipGrid aria-label="Enter Email" >
+                        <ng-container *ngFor="let email of emails">
+                            <mat-chip-row
+                            (removed)="remove(email)"
+                            [editable]="true"
+                            (edited)="edit(email, $event)"
+                            [aria-description]="'press enter to edit ' + email">
+                            {{email}}
+                            <button matChipRemove [attr.aria-label]="'remove ' + email">
+                              <mat-icon>cancel</mat-icon>
+                            </button>
+                          </mat-chip-row>
+                        </ng-container>
+                        <input placeholder="Enter Email"
+                               [matChipInputFor]="chipGrid"
+                               [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                               (matChipInputTokenEnd)="add($event)"
+                               [(ngModel)]="examp" (change)="update()" />
+                      </mat-chip-grid>
+                </mat-form-field>
+            </ng-container>
+
+            <div class="hint" *ngIf="erroremail">{{erroremail}}</div>
+
+            <!-- <form-input [config]="{
+                label: this.invokedBy !== 'add-todo' ? 
+                            'Person\'s Emails' : 
+                            'Person\'s Email', 
+                placeholder: this.invokedBy !== 'add-todo' ? 
+                            'e.g email1@company.com, email2@company.com' : 
+                            'e.g email1@company.com'
+                        }" 
+                [config]="{value: persistedEmails}"
+                (fieldValue)="emails = $event">
+            </form-input> -->
+
+            <!-- <form-select [config]="{label: 'Person\'s Role', placeholder: '', options: [
+                    {name: 'admin', value: 'Admin'}, 
+                    {name: 'user', value: 'User'}
+                ]}" 
+                (fieldValue)="role = $event">
+            </form-select> -->
+             
+        </div>
+       </section>
+       <section class="action-btn zt-px-05" [ngStyle]="{'pointer-events': emails.length == 0 ? 'none': 'unset'}">
+            <div class="invite-btn cursor-pointer zt-t-center zt-p-05" (click)="onSubmit()">Send Invite</div>
+       </section>
+    </div>
+</div>

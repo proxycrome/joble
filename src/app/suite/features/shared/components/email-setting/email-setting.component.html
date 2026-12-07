@@ -1,0 +1,152 @@
+<div class="email_setting">
+  <div class="email_setting-header">
+    <div class="zt-t-rubik zt-t-dark-gray zt-fw-bold">Mail Settings for  Your Personal Assistant</div>
+    <div class="email_setting-para zt-t-rubik">This is where you configure the mail settings for <span>{{ avatarCharacter?.name ? avatarCharacter?.name : 'Britney' }}</span></div>
+  </div>
+  <div *ngIf="isCheckingDomain" class="speedbar_loader">
+    <div class="loader"></div>
+  </div>
+  <div *ngIf="!isCheckingDomain">
+    <ng-template #NoEmailWorkSpaceTemplate>
+      <div class="no_email-workspace">
+        <img *ngIf="!avatarCharacter?.image_url" src="assets/icons/AI_icon.png" alt="">
+        <img *ngIf="avatarCharacter?.image_url" [src]="avatarCharacter?.image_url" class="avatar_noemail-workspace">
+        <div class="no_email-h1 zt-t-rubik">Your Email Workspace has not been set up</div>
+        <div class="no_email-para zt-t-rubik">Please contact your admin to set it up. </div>
+        <div *ngIf="isSendingVerification" class="speedbar_loader">
+          <div class="loader"></div>
+        </div>
+        <button *ngIf="!isSendingVerification" class="no_email-action zt-t-rubik" (click)="sendDomainVerificationRequest()">Verify Your Domain</button>
+      </div>
+    </ng-template>
+  
+    <div *ngIf="!NoEmailWorkspace; else NoEmailWorkSpaceTemplate" class="zt-mt-1 email_settings-container">
+      <div>
+        <div class="zt-d-flex">
+          <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray mr-10 zt-fw-bolder">
+              Email Assistant
+          </div>
+          <div class="zt-w-60p">
+            <mat-slide-toggle [(ngModel)]="emailSettingsForm.enable_email_assistant"></mat-slide-toggle>
+            <span class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">{{ emailSettingsForm.enable_email_assistant ? 'Enabled' : 'Disabled' }}</span>
+            <div class="email_setting-mini-label zt-t-rubik zt-t-dark-gray mt-3">
+              Britney will send emails to clients and team members on your behalf.
+            </div>
+          </div>
+        </div>
+  
+        <div class="zt-d-flex mt-3 mb-5">
+          <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray mr-10 zt-fw-bolder">
+            Choose Email Address
+          </div>
+          <div>
+            <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">Email</div>
+            <div class="zt-d-flex">
+              <div class="form_div">
+                <form-input
+                  [inputHeight]="'1.3rem'"
+                  [config]="{placeholder: 'e.g olivia',
+                  validation: [requireEmail],
+                  valueType: 'text',
+                  value: email}"
+                  (fieldValue)="email = $event">
+                </form-input>
+                <div class="email_exists" *ngIf="emailExists">
+                  Email Already Exists
+                </div>
+                <div class="email_exists" *ngIf="emailIsEmpty">{{emailIsEmpty}}</div>
+              </div>
+              <div class="pt-2">
+                <span class="ml-3 email_setting-mini-label email_domain">.{{emailExtension}}{{'@' + subDomain}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="zt-d-flex mt-5">
+          <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray mr-10 mt-5 zt-fw-bolder">
+              Active Mailing Command
+          </div>
+          <div class="mt-5">
+            <mat-slide-toggle [(ngModel)]="emailSettingsForm.active_mailing_command"></mat-slide-toggle>
+            <span class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">{{ emailSettingsForm.active_mailing_command ? 'Enabled' : 'Disabled' }}</span>
+            <div class="email_setting-mini-label zt-t-rubik zt-t-dark-gray mt-3">
+              To activate Britney by CC’ing your chosen email message.
+            </div>
+          </div>
+        </div>
+  
+        <div class="zt-d-flex mt-3">
+          <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray mr-10 zt-fw-bolder">
+            Automatically CC Admin (You)
+          </div>
+          <div class="zt-w-60p">
+            <mat-slide-toggle [(ngModel)]="emailSettingsForm.copy_admin"></mat-slide-toggle>
+            <span class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">{{ emailSettingsForm.copy_admin ? 'Enabled' : 'Disabled' }}</span>
+            <div class="email_setting-mini-label zt-t-rubik zt-t-dark-gray mt-3">
+              Britney will automatically CC admin in all emails and interactions with
+              clients and team mates to ensure you are always in the loop.
+            </div>
+          </div>
+        </div>
+  
+        <div class="zt-d-flex mt-3">
+          <div class="zt-w-30p zt-t-rubik zt-fs-16 zt-fw-light zt-t-dark-gray mr-10">
+          </div>
+          <div class="zt-w-60p">
+            <mat-slide-toggle [(ngModel)]="emailSettingsForm.forward_email"></mat-slide-toggle>
+            <span class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">Forward to other email address</span>
+            <div class="email_setting-mini-label zt-t-rubik zt-t-dark-gray mt-3">
+              AI Assistant will automatically forward messages to this email address.
+            </div>
+          </div>
+        </div>
+  
+        <div class="zt-d-flex mt-3">
+          <div class="zt-w-30p zt-t-rubik zt-fs-16 zt-fw-normal zt-t-dark-gray mr-10">
+          </div>
+          <div>
+            <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray zt-fw-bolder">Email</div>
+            <div class="zt-d-flex">
+              <div class="form_div">
+                <form-input
+                  [inputHeight]="'2rem'"
+                  [config]="{placeholder: 'olivia@untitledui.com',
+                  validation: [requireEmail],
+                  valueType: 'text',
+                  value: emailSettingsForm.forward_to_email_address}"
+                  (fieldValue)="emailSettingsForm.forward_to_email_address = $event">
+                </form-input>
+                <div class="email_exists mt-5 mb-5" *ngIf="forwardToEMail">{{forwardToEMail}}</div>
+              </div>
+              <button class="zt-btn zt-btn-primary inline_save-btn ml-2 disable_click">Save</button>
+            </div>
+          </div>
+        </div>
+  
+        <div class="zt-d-flex mt-5">
+          <div class="zt-w-30p zt-t-rubik email_setting-label zt-t-dark-gray mr-10 zt-fw-bolder">
+            Configure AI Email Signature
+          </div>
+          <div>
+            <div class="zt-w-30p zt-t-rubik email_setting-labelt zt-t-dark-gray zt-fw-bolder">Signature</div>
+            <form-textarea [config]="{ label: '', placeholder: '', value: emailSettingsForm.ai_email_signature }"
+                            (fieldValue)="emailSettingsForm.ai_email_signature = $event" [rows]="3">
+            </form-textarea>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+
+    <div class="setup_action">
+      <div class="previous" (click)="previous()">PREVIOUS</div>
+      <div class="next">
+        <button [disabled]="NoEmailWorkspace" *ngIf="!isLoading" (click)="creatEmailSettings()" [ngClass]="!NoEmailWorkspace ? 'bg_primary-color' : 'bg_grey-color '">Save Changes</button>
+        <!-- <button *ngIf="isLoading" class="bg_primary-color">Loading...</button> -->
+        <div *ngIf="isLoading" class="speedbar_loader">
+          <div class="loader"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

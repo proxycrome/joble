@@ -1,0 +1,42 @@
+$check-color: #07c0ea;
+$grey: #c7c9d9;
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  .checkbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 0.85rem;
+      height: 0.85rem;
+      border: 2px solid $grey;
+      border-radius: 50%;
+      color: #ffffff;
+    }
+
+    &.checked::after {
+      border-color: $check-color;
+      background-color: $check-color;
+      background-image: url(/assets/icons/checkbox.svg);
+      background-repeat: no-repeat;
+      background-size: 10px;
+      background-position: center;
+    }
+
+    input {
+      display: none;
+    }
+  }
+}

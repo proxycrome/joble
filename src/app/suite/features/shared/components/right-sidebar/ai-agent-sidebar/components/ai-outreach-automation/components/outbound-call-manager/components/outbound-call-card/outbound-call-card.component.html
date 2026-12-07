@@ -1,0 +1,69 @@
+<div class="call-card">
+  <div
+    class="call-card-header zt-d-flex justify-content-between align-items-center zt-gap-10"
+  >
+    <div class="zt-d-flex justify-content-between align-items-center zt-gap-5">
+      <app-ai-avatar [size]="25"></app-ai-avatar>
+      <p class="title">{{ campaign.Group.Name }}</p>
+    </div>
+
+    <div class="zt-d-flex zt-gap-5 align-items-center">
+      <app-switch [switchState]="true"></app-switch>
+      <button
+        class="zt-btn zt-flex"
+        [matMenuTriggerFor]="menu"
+        *ngIf="!processing"
+      >
+        <app-svg-icon [icon]="'ellipsis-h'"></app-svg-icon>
+      </button>
+      <mat-spinner
+        [diameter]="20"
+        [mode]="'indeterminate'"
+        *ngIf="processing"
+      ></mat-spinner>
+    </div>
+  </div>
+  <div class="call-card-body">
+    <div class="zt-d-flex flex-column zt-gap-10">
+      <div class="info-card zt-d-flex align-items-center zt-gap-5">
+        <app-svg-icon [icon]="'user'" [size]="20"></app-svg-icon>
+
+        <p>{{ campaign.Group.ContactIds.length }} Total Contacts</p>
+      </div>
+
+      <div class="info-card zt-d-flex align-items-center zt-gap-5">
+        <app-svg-icon [icon]="'user-check'" [size]="20"></app-svg-icon>
+
+        <p>0 Contacted</p>
+      </div>
+
+      <div class="info-card zt-d-flex align-items-center zt-gap-5">
+        <app-svg-icon [icon]="'flash'" [size]="20"></app-svg-icon>
+
+        <p>0% Success Rate</p>
+      </div>
+    </div>
+  </div>
+  <div
+    class="call-card-footer zt-d-flex align-items-center justify-content-between"
+  >
+    <p>Created {{ campaign.CreatedAt | timeFromNow : true : true }}</p>
+
+    <button
+      class="zt-btn zt-btn-outline-primary"
+      type="button"
+      (click)="gotoHistory()"
+    >
+      View History
+    </button>
+  </div>
+</div>
+
+<!-- Menu -->
+<mat-menu class="outbound-call-card-menu" #menu="matMenu" xPosition="before">
+  <div class="outbound-call-card-menu-body zt-d-flex flex-column zt-gap-10">
+    <button mat-menu-item (click)="onEdit()">Update Campaign</button>
+    <button mat-menu-item (click)="deleteCampaign()">Delete Campaign</button>
+  </div>
+</mat-menu>
+<!-- Menu -->

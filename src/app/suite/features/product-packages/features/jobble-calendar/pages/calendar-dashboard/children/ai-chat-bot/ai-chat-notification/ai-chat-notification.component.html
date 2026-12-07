@@ -1,0 +1,84 @@
+<div class="notification-wrapper">
+    <!-- <div class="notification-header zt-d-flex justify-content-between">
+        <div><span class="title">Notification</span></div>
+        <div class="zt-d-flex align-items-center">
+            <div *ngIf="meetingRange$ | async as range" class="zt-mr-1">
+                <form-select
+                    [config]="{label: '', placeholder: '', options: range, z_index: '2001', value: filterValue }"
+                    (fieldObject)="updateFrequencies($event)">
+                </form-select>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- <div class="nav-wrapper">
+        <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+            <a mat-tab-link *ngFor="let link of tabLinks" [active]="activeLink == link" (click)="selectedTab(link.id)">
+                {{ link.title | titlecase }}
+            </a>
+        </nav>
+    </div> -->
+
+    <!-- <mat-tab-nav-panel #tabPanel>
+        <ng-container [ngSwitch]="activeLink.id">
+            <ng-container *ngSwitchCase="'upcoming'">
+                <ng-container *ngIf="upcomingMeetings?.length > 0; else noMeeting">
+                    <ng-container *ngFor="let meeting of upcomingMeetings">
+                        <ng-container *ngTemplateOutlet="meetingCard; context: { $implicit: meeting }"></ng-container>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+            <ng-container *ngSwitchCase="'past'">
+                <ng-container *ngIf="pastMeetings?.length > 0; else noMeeting">
+                    <ng-container *ngFor="let meeting of pastMeetings">
+                        <div class="past">
+                            <ng-container *ngTemplateOutlet="meetingCard; context: { $implicit: meeting }"></ng-container>
+                        </div>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+            <ng-container *ngSwitchCase="'predictions'">
+                Predictions
+            </ng-container>
+        </ng-container>
+    </mat-tab-nav-panel> -->
+    <ng-container *ngIf="upcomingMeetings?.length > 0; else noMeeting">
+        <ng-container *ngFor="let meeting of upcomingMeetings">
+            <ng-container *ngTemplateOutlet="meetingCard; context: { $implicit: meeting }"></ng-container>
+        </ng-container>
+    </ng-container>
+</div>
+
+<ng-template #meetingCard let-meeting>
+    <div class="meeting-card" (click)="openMeetingDetails(meeting)">
+        <div class="zt-d-flex justify-content-between zt-gap-7" style="margin-bottom: 23.45px;">
+            <div class="zt-d-flex zt-gap-7">
+                <img src="{{ iconBaseUrl }}schedule-meet-icon.svg" alt="">
+                <p>{{ meeting.Name }}</p>
+            </div>
+            <span class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+                <path 
+                    [attr.fill]="activeLink.id === 'past' ? '#ffffff' : '#52555A'"
+                    d="M12.7286 4.24231C13.1192 4.63284 13.1192 5.266 12.7286 5.65653L9.89983 8.48457L12.7281 11.3133C13.1186 11.7038 13.1186 12.337 12.7281 12.7275C12.3376 13.118 11.7044 13.118 11.3139 12.7275L8.48562 9.89879L5.65712 12.728C5.2666 13.1186 4.63343 13.1186 4.24291 12.728C3.85238 12.3375 3.85238 11.7044 4.24291 11.3138L7.07141 8.48457L4.24347 5.65707C3.85294 5.26655 3.85294 4.63339 4.24347 4.24286C4.63399 3.85234 5.26716 3.85234 5.65768 4.24286L8.48562 7.07036L11.3144 4.24231C11.705 3.85179 12.3381 3.85179 12.7286 4.24231Z"/>
+            </svg></span>
+        </div>
+        <h3>{{ meeting?.StartDate | date : "medium" }}</h3>
+    </div>
+</ng-template>
+
+<ng-template #noMeeting>
+    <!-- <img class="hello" src="{{ imgBaseUrl }}hello.gif" alt="" style="max-height: 100%;"> -->
+
+    
+    <div class="no-meeting-wrapper inter">
+        <div class="ai_character_image">
+            <span class="ai_character" [ngStyle]="{'background-image': 'url('+avatarCharacter?.image_url+')'|| 'url(assets/images/ai_character.png)'}"></span>
+        </div>
+        <p class="no-meeting-title">{{avatarCharacter?.name || 'Britney'}} AI</p>
+        <p class="no-meeting-info">How may i help you</p>
+
+        <div class="schedule-button-wrapper">
+            <span class="schedule-button" *ngFor="let item of buttons" (click)="sendMessage(item)">{{item.title}}</span>
+        </div>
+    </div>
+</ng-template>

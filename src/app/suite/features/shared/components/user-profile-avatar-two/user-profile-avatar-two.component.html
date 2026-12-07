@@ -1,0 +1,18 @@
+<div class="zt-d-flex align-items-center">
+    <ng-container *ngIf="imgUrl; else useInitials">
+        <img [src]="imgUrl"
+        [matTooltip]="showTip ? name : ''"
+        [matTooltipShowDelay]="tooltipShowDelay"
+        onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+        class="profile-user zt-rounded-circle"
+        [ngStyle]="{'height' : height+'px', 'min-width' : width+'px', 'max-width' : width+'px', 'padding' : padding+'px'}">
+    </ng-container>
+
+    <ng-template #useInitials>
+        <initials-widget [fullname]="name || ''" [width]="width" [height]="height" [fontSize]="fontSize"></initials-widget>
+    </ng-template>
+
+    <ng-container *ngIf="badge">
+        <app-profile-badges [badge]="badge"></app-profile-badges>
+    </ng-container>
+</div>

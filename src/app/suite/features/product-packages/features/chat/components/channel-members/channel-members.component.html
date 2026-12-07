@@ -1,0 +1,37 @@
+<div>
+  <div class="row menu search-container">
+    <app-searchbox
+      [placeHolder]="'Search For Team Members'"
+      style="background-color: #ffffff; border-radius: 11px"
+      (exportSearchTerm)="searchMembers($event)"
+    ></app-searchbox>
+  </div>
+  <div class="row add-container" (click)="addMember()">
+    <img src="assets/icons/add-blue.png" alt="" class="add-icon" />
+    <span>Add People</span>
+  </div>
+  <div class="member-body">
+    <div
+      class="row members-container align-items-center"
+      *ngFor="let member of teamMembers"
+    >
+      <div
+        class="row member-details-container align-items-center"
+        *ngIf="member.username !== undefined"
+      >
+        <app-avatar [filled]="true" [user]="member"></app-avatar>
+        <div class="member-details">
+          <span class="member-name">{{ member.username | titlecase }}</span>
+          <span class="member-role">{{ member.email }}</span>
+        </div>
+      </div>
+      <span
+        *ngIf="!isCreator(member.id!) && !isGroup"
+        class="remove"
+        (click)="removeMember(member.id!)"
+      >
+        Remove
+      </span>
+    </div>
+  </div>
+</div>

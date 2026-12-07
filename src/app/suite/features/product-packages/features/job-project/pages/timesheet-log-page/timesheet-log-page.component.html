@@ -1,0 +1,105 @@
+<div class="timesheet-dashboard-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        <!-- <add-project-topbar></add-project-topbar> -->
+    </div>
+
+    <div class="dashboard-content">
+        <div class="zt-mx-3 zt-my-2">
+            <section class="zt-d-flex justify-content-between zt-gap-20 flex-wrap">
+                <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                    <!-- <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div> -->
+
+                    <div>
+                        <div class="zt-fs-20 zt-fw-600 zt-mb-05 zt-d-flex align-items-center">Timesheet
+                            <ng-container *ngIf="userCompany?.tenant?.CompanyName">for </ng-container>
+                            <ng-container *ngIf="!isMember">{{userCompany?.tenant?.CompanyName}}</ng-container>
+                            <ng-container *ngIf="isMember">
+                                <div class="zt-ml-1">
+                                    <button type="button" class="btn-switch-owner" mat-button
+                                        (click)="teamMembersSelection([])">
+                                        <div class="zt-d-flex align-items-center">
+                                            <img src="{{ TeamMember?.img }}" alt="" class="owner-avatar"
+                                                *ngIf="TeamMember?.img">
+                                            <span class="owner-avatar"
+                                                *ngIf="!TeamMember?.img">{{TeamMember?.avatarText}}</span>
+                                            <span>{{TeamMember.name}}</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </ng-container>
+                        </div>
+                        <select-two [title]="projectView" [options]="projects" optionKey="Name"
+                            [viewAll]="'All Projects'" (requestDetails)="goToDetails($event)"
+                            (requestViewAll)="goToViewAll()">
+                        </select-two>
+                    </div>
+                </div>
+
+                <div class="stat-cards zt-d-flex zt-gap-20 flex-wrap justify-content-end zt-ml-auto">
+                    <time-stat-card-one cardTitle='Total Hours' cardType='time-card' cardIcon='clock-copy-2.png'
+                        cardColor='purple' [cardTimeHrs]="TotalTimeSpent" [cardTimeMins]='TotalTimeSpent'>
+                    </time-stat-card-one>
+                    <time-stat-card-one cardTitle='BILLABLE HOURS' cardType='time-card' cardIcon='clock-copy.png'
+                        cardColor='teal' [cardTimeHrs]='TotalBillableHours' [cardTimeMins]='TotalBillableHours'>
+                    </time-stat-card-one>
+                    <time-stat-card-one cardTitle='TOTAL REVENUE' cardType='amount-card' cardIcon='money-2.png'
+                        cardColor='amber' [cardAmount]="TotalRevenue">
+                    </time-stat-card-one>
+                    <time-stat-card-one cardTitle='TOTAL TO-DOS' cardType='todo-card' cardIcon='task-square.png'
+                        cardColor='blue' [cardTodoCount]="TotalTodosCount">
+                    </time-stat-card-one>
+                </div>
+            </section>
+
+            <section class="zt-my-2">
+                <table-filters (teamsSelection)="teamsSelection($event)"
+                    (teamMembersSelection)="teamMembersSelection($event)"
+                    (isBillableSelection)="isBillableSelection($event)" (sprintsSelection)="sprintsSelection($event)">
+                </table-filters>
+            </section>
+
+            <section class="timesheet-table">
+                <!-- <timelog-project-all [allTimesheetEntries]="allTimesheetEntries.TodoList" *ngIf="projectView == 'All Projects'; else singleProject"></timelog-project-all> -->
+                <!-- <ng-template #singleProject> -->
+                <ng-container *ngIf="!isAllProject">
+                    <timelog-project-single [project]="selectProject" [calculatedTime]="TotalTimeSpent"
+                        [isMember]="isMember" [allTimesheetEntries]="$any(allTimesheetEntries.TodoList)?.Items
+                            ? $any(allTimesheetEntries.TodoList)?.Items : [] "
+                        (graphDateRange)="updateDateRange($event)" [pageNumber]="pageNumber" [pageSize]="pageSize"
+                        [totalSize]="totalResults" (getNewPage)="getNewPage($event)"
+                        (requestDelete)="confirmationDialog('Are you sure you want to DELETE this todo?', 'delete', $event, '')"
+                        (requestEdit)="editTodo($event)"
+                        (recordedHrs)="confirmationDialog('Are you sure you want to RECORD this time?', 'updateRecord', $event.todoId, $event)"
+                        (exportTodoIdsSelection)="exportTodoIdsSelection = $event"
+                        (requestMultipleArchive)="confirmationDialog('Are you sure you want to ARCHIVE this todo?', 'archiveTodos', '', $event)"
+                        (toggleLock)="confirmationDialog('Are you sure you want to'+ ($event.lockStatus ? ' UNLOCK ' : ' LOCK ') +'this todo?', 'toggleLock', $event.todoId, $event)"
+                        (toggleMultipleLocks)="confirmationDialog('Are you sure you want to LOCK these todo?', 'toggleMultipleLock', '', $event)"
+                        (toggleIsBillable)="confirmationDialog('Are you sure you want to set billable to'+ ($event.isBillable ? ' FALSE ' : ' TRUE '), 'toggleIsBillable', $event.todoId, $event)">
+                    </timelog-project-single>
+                </ng-container>
+                <!-- </ng-template> -->
+
+                <ng-container *ngIf="isAllProject">
+                    <app-timelog-all-project [allTimesheetEntries]="allTimesheetEntries" [pageNumber]="pageNumber"
+                        [pageSize]="pageSize" [totalSize]="totalResults" [isMember]="isMember" [allTimesheetEntries]="allTimesheetEntries"
+                        (graphDateRange)="updateDateRange($event)"(getNewPage)="getNewPage($event)"
+                        (recordedHrs)="confirmationDialog('Are you sure you want to RECORD this time?', 'updateRecord', $event.todoId, $event)"
+                        (exportTodoIdsSelection)="exportTodoIdsSelection = $event"
+                        (requestMultipleArchive)="confirmationDialog('Are you sure you want to ARCHIVE this todo?', 'archiveTodos', '', $event)"
+                        (toggleLock)="confirmationDialog('Are you sure you want to'+ ($event.lockStatus ? ' UNLOCK ' : ' LOCK ') +'this todo?', 'toggleLock', $event.todoId, $event)"
+                        (toggleMultipleLocks)="confirmationDialog('Are you sure you want to LOCK these todo?', 'toggleMultipleLock', '', $event)"
+                        (toggleIsBillable)="confirmationDialog('Are you sure you want to set billable to'+ ($event.isBillable ? ' FALSE ' : ' TRUE '), 'toggleIsBillable', $event.todoId, $event)">
+                    </app-timelog-all-project>
+                </ng-container>
+            </section>
+
+        </div>
+    </div>
+
+</div>
+
+<router-outlet></router-outlet>

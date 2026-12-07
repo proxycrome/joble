@@ -1,0 +1,47 @@
+<div
+  class="date_time-main"
+  [ngClass]="{ focus: isFocused }"
+  (click)="onFocus()"
+>
+  <div class="zt-d-flex align-items-center gap">
+    <!--  -->
+
+    <div class="zt-d-flex zt-p-relative">
+      <span class="zt-d-flex align-items-center">
+        <span class="main_date">
+          {{ dateSelected | calendarPickerFromNow }}
+        </span>
+      </span>
+
+      <div class="date-time_calendar-picker">
+        <input
+          #input
+          type="text"
+          (blur)="onBlur()"
+          (click)="picker.open()"
+          [value]="dateSelected"
+          (dateChange)="onDateChange($event)"
+          [matDatepicker]="picker"
+          [readOnly]="true"
+        />
+        <mat-datepicker #picker></mat-datepicker>
+      </div>
+    </div>
+
+    <div class="date_time-container" *ngIf="dateSelected">
+      <app-time-picker
+        (selectedTime)="onTimeChange($event)"
+        [time]="dateSelected"
+      >
+      </app-time-picker>
+    </div>
+  </div>
+
+  <ng-container *ngIf="dateSelected">
+    <div class="zt-d-flex align-items-center">
+      <button type="button" class="zt-btn btn-clear" (click)="clearInput()">
+        <img [src]="iconAssets + 'close-grey.svg'" alt="Action: clear" />
+      </button>
+    </div>
+  </ng-container>
+</div>

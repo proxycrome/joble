@@ -1,0 +1,112 @@
+//
+
+.dynamic-field-wrap {
+    
+    &.isEven {
+        background: var(--is-even-bg-color);
+        padding: 15px 20px 5px;
+    }
+
+    .dynamic-field {
+        grid-template-columns: 1fr;
+        margin-bottom: 4px;
+
+        label {
+            &.gray-label {
+                color: var(--gray-label-color);
+                font-weight: 300;
+            }
+            &.text-right {
+                text-align: right;
+            }
+        }
+    
+        .form-element {
+            // width: 100%;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            padding: 7px 5px 7px 0;
+            color: var(--gray-text-color);
+            border-radius: 8px;
+
+            background-repeat: no-repeat;
+            background-position: 97%;
+            background-size: 20px;
+            max-width: 120px;
+
+            &:focus {
+                color: var(--black);
+            }
+
+            &.ng-invalid.ng-dirty.ng-touched {
+                border-color: var(--red)-field-border;
+            }
+
+        }
+
+        .triangle {
+            display: none;
+
+            &.open-select {
+                display: block;
+                position: absolute;
+                top: -5px;
+                left: 12px;
+                margin: auto;
+                height: 10px;
+                width: 10px;
+                border: 1px solid var(--gray-100);
+                transform: rotate(45deg);
+                background-color: var(--blue);
+                z-index: 20;
+            }
+        }
+
+        // .chevron-down {
+        //     position: absolute;
+        //     background-position: center;
+        //     background-size: contain;
+        //     display: block;
+        //     top: 7px;
+        //     height: 16px;
+        //     width: 16px;
+        //     z-index: 2;
+        //     right: -15px;
+        // }
+
+        .select-options {
+            display: none;
+
+            &.open-select {
+                border-radius: 8px;
+                // margin-top: -10px;
+                background-color: var(--white);
+                display: block;
+                // border: 1px solid var(--blue);
+                min-height: 50px;
+                overflow: hidden;
+                color: #555;
+                white-space: nowrap;
+                z-index: 20;
+                max-height: 220px;
+                overflow-y: auto;
+                min-width: 10em;
+
+                .select-option {
+                    &:hover {
+                        cursor: pointer;
+                        background-color: var(--gray-100);
+                    }
+
+                    &.selected {
+                        // color: var(--white);
+                        color: var(--blue);
+                        // background-color: var(--blue);
+                    }
+                }
+            }
+        }
+    }
+    
+}

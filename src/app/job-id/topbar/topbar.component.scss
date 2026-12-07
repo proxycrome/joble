@@ -1,0 +1,12 @@
+.top {
+    display: flex;
+    padding: 5px 10px;
+    box-shadow: 0 0 0 5px #eee;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+
+    img {
+        height: 50px;
+    }
+}

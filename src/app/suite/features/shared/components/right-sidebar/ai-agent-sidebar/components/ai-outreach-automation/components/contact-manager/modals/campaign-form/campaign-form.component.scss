@@ -1,0 +1,93 @@
+:host {
+  padding: 1rem;
+  height: auto;
+  max-height: 40em;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  .contact-form-control {
+    border: 1px solid #e0e9f4;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    gap: 10px;
+
+    &.error {
+      border-color: #d02533;
+    }
+
+    .icon {
+      --icon-size: 20px;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      border-radius: 50%;
+      color: #fff;
+      background-color: #07c0ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: self-start;
+    }
+
+    textarea,
+    input {
+      width: calc(100% - 20px);
+      font-size: 0.8rem;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      appearance: none;
+      background-color: inherit;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+
+      &:focus {
+        border: 0;
+        outline: 0;
+        box-shadow: none;
+      }
+    }
+
+    input {
+      padding: 12px 0;
+    }
+  }
+
+  .dialog-body {
+    flex: 1 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+    overflow: auto;
+    padding: 0.5rem;
+    box-sizing: border-box;
+
+    .upload-btn {
+      font-size: 0.7rem;
+      padding: 0;
+      color: #07c0ea;
+      background-color: inherit;
+    }
+
+    .delete-btn {
+      min-width: 5em;
+      color: #d02533;
+    }
+  }
+}
+
+::ng-deep {
+  .campaign-form-select-menu {
+    max-width: 100% !important;
+    width: 750px;
+
+    .mat-mdc-menu-item-text {
+      font-size: 0.8rem !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+  }
+}

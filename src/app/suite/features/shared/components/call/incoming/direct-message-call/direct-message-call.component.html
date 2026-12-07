@@ -1,0 +1,50 @@
+<div class="dm-call-card" [ngClass]="{ expanded: isMaximised }">
+  <div class="card-header">
+    <p class="title">{{ title }}</p>
+    <div class="zt-d-flex align-items-center menu-action">
+      <button class="zt-btn" type="button" (click)="onMinimise()">
+        <img [src]="iconAssets + 'minimize-grey.svg'" alt="" />
+      </button>
+      <button class="zt-btn" type="button" (click)="onMaximise()">
+        <img [src]="iconAssets + 'maximize-grey.svg'" alt="" />
+      </button>
+      <!-- TODO: need more info <button class="zt-btn" type="button">
+        <img [src]="iconAssets + 'pop-up-grey.svg'" alt="" />
+      </button> -->
+    </div>
+  </div>
+
+  <div class="card-body">
+    <!-- <app-avatar
+      [filled]="true"
+      [user]="callerProfile"
+      [size]="avatarSize"
+    ></app-avatar> -->
+    <app-avatar-stack
+      [teamMembers]="participants"
+      [midSize]="80"
+      [shapeSize]="70"
+      [size]="3"
+    ></app-avatar-stack>
+    <div class="intro-container">
+      <p class="title">{{ callerName | titlecase }}</p>
+      <p class="subtitle" *ngIf="caller && caller.Designation">
+        {{ caller.Designation }}
+      </p>
+    </div>
+
+    <p class="subtitle">{{ subtitleText }}</p>
+
+    <div class="zt-d-flex align-items-center action-container">
+      <button class="zt-btn zt-btn-danger" type="button" (click)="onReject()">
+        <img [src]="iconAssets + 'call-remove-white.svg'" alt="" />
+        <span>Reject</span>
+      </button>
+
+      <button class="zt-btn zt-btn-danger" type="button" (click)="onAccept()">
+        <img [src]="iconAssets + 'call-calling-white.svg'" alt="" />
+        <span>Accept</span>
+      </button>
+    </div>
+  </div>
+</div>

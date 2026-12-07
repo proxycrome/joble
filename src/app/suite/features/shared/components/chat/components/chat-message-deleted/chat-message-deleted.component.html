@@ -1,0 +1,19 @@
+<div class="deleted-message-log" [ngClass]="{ current: isCurrentUser }">
+  <ng-container
+    [ngTemplateOutlet]="messageTime"
+    *ngIf="isCurrentUser"
+  ></ng-container>
+  <div class="message-body">
+    <div class="message-body-content">Message deleted by {{ name }}</div>
+  </div>
+  <ng-container
+    [ngTemplateOutlet]="messageTime"
+    *ngIf="!isCurrentUser"
+  ></ng-container>
+</div>
+
+<!-- Templates -->
+<ng-template #messageTime>
+  <span class="message-time">{{ message.createdAt! | timeFromNow }}</span>
+</ng-template>
+<!-- Templates -->

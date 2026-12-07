@@ -1,0 +1,69 @@
+<!-- Header -->
+<div class="chat-menubar-card">
+  <div class="card-body">
+    <div class="card-title">
+      <ng-container *ngIf="showBack">
+        <button type="button" class="zt-btn back-btn" (click)="onGoBack()">
+          <img [src]="iconAssets + 'chevron-left-dark.svg'" alt="go back" />
+        </button>
+      </ng-container>
+
+      <ng-container *ngIf="isCircle">
+        <ng-container *ngIf="!chat.isPrivate">
+          <img [src]="iconAssets + 'hash-circle-grey.svg'" class="icon" />
+        </ng-container>
+
+        <ng-container *ngIf="chat.isPrivate">
+          <img [src]="iconAssets + 'lock-circle-grey.svg'" class="icon" />
+        </ng-container>
+      </ng-container>
+
+      <ng-container *ngIf="!isCircle">
+        <app-avatar-stack
+          [teamMembers]="teamMembers"
+          [size]="4"
+          [showStatus]="teamMembers.length === 1"
+          (click)="viewProfile()"
+        ></app-avatar-stack>
+      </ng-container>
+
+      <p class="title zt-t-truncate">
+        {{ chatName }}
+      </p>
+    </div>
+
+    <div class="menu" *ngIf="isMember">
+      <ng-container *ngIf="!isCurrentUser">
+        <button class="zt-btn" type="button" (click)="startVideoCall()">
+          <img [src]="iconAssets + 'video-dark.svg'" alt="call: video" />
+        </button>
+        <button class="zt-btn" type="button" (click)="startAudioCall()">
+          <img [src]="iconAssets + 'call-dark.svg'" alt="call: audio" />
+        </button>
+      </ng-container>
+
+      <button
+        class="zt-btn"
+        type="button"
+        (click)="viewDetails()"
+        [ngClass]="{ active: isDetailsOpened }"
+      >
+        <img
+          [src]="iconAssets + 'more-dark.svg'"
+          alt="more options"
+          *ngIf="!isDetailsOpened; else detailsActive"
+        />
+        <ng-template #detailsActive>
+          <img [src]="iconAssets + 'more-blue.svg'" alt="more options" />
+        </ng-template>
+      </button>
+      <!-- <app-chat-menu-more
+        [chat]="chat"
+        [teamMembers]="teamMembers"
+        [user]="user"
+        [chatName]="chatName"
+      ></app-chat-menu-more> -->
+    </div>
+  </div>
+</div>
+<!-- Header -->

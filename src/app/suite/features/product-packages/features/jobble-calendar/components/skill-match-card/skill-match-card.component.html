@@ -1,0 +1,12 @@
+<div class="skill-wrapper">
+    <p>Skill Match</p>
+    <p>{{match.percent}}%</p>
+    <mat-progress-bar
+      mode="determinate" 
+      [value]="match.percent"
+    ></mat-progress-bar>
+    <div>
+        <img height="25px" width="25px" [src]="imgBaseUrl + 'britney.svg'" alt="" class="zt-mr-1">
+    </div>
+    <p>{{match.content}}</p>
+</div>

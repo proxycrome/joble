@@ -1,0 +1,329 @@
+<div class="editor-container">
+  <!-- Audio Recorder -->
+  <ng-container *ngIf="isRecording">
+    <app-audio-recorder
+      [autoRecord]="true"
+      (onRecorded)="onRecorded($event)"
+      (onCancel)="onCancelRecord()"
+    ></app-audio-recorder>
+  </ng-container>
+  <!-- Audio Recorder -->
+
+  <!-- Text Editor -->
+  <div [hidden]="isRecording">
+    <div class="text-editor-pane" [style.borderRadius.px]="borderRadius">
+      <ng-container [ngTemplateOutlet]="headerTemplate"></ng-container>
+      <div class="text-editor-pane-body">
+        <!-- File Preview -->
+        <ng-container *ngIf="selectedFiles.length > 0 || draftFiles.length > 0">
+          <div class="file-preview-pane">
+            <app-file-preview-v2
+              *ngFor="let file of draftFiles; index as i"
+              [file]="file"
+              (removeFileFromList)="removeDraftFile(file)"
+            ></app-file-preview-v2>
+            <app-file-preview-v2
+              *ngFor="let file of selectedFiles; index as i"
+              [file]="file"
+              (removeFileFromList)="removeFile(i)"
+              [progress]="file.progress"
+            ></app-file-preview-v2>
+          </div>
+        </ng-container>
+        <!-- File Preview -->
+
+        <!-- Reply -->
+        <ng-container *ngIf="selectedMessage">
+          <app-reply-message
+            [message]="selectedMessage"
+            (exit)="closeReplyBox()"
+          ></app-reply-message>
+        </ng-container>
+        <!-- Reply -->
+
+        <!-- Editor -->
+        <quill-editor
+          [placeholder]="placeholderText"
+          [modules]="modules"
+          [customToolbarPosition]="'bottom'"
+          (onEditorCreated)="onEditorCreated()"
+          [style]="{ visibility: showEditor ? 'visible' : 'hidden' }"
+          [formControl]="inputControl"
+          (onContentChanged)="onContentChange($event)"
+        >
+          <div quill-editor-toolbar>
+            <div>
+              <!-- Emoji -->
+              <span
+                class="ql-formats zt-d-inline-flex align-items-center"
+                *ngIf="showEmoji"
+              >
+                <span class="zt-btn format-btn" style="padding: 0">
+                  <app-emoji-picker (select)="handleEmojiSelection($event)">
+                    <button
+                      [innerHTML]="Icons.emoji | safe : 'html'"
+                      class="zt-btn format-btn"
+                      [matTooltip]="'Emoji'"
+                    ></button>
+                  </app-emoji-picker>
+                </span>
+              </span>
+              <!-- Emoji -->
+
+              <span class="ql-formats" *ngIf="showFormat">
+                <button class="ql-bold" [matTooltip]="'Bold'"></button>
+
+                <span [hidden]="truncateView">
+                  <button class="ql-italic" [matTooltip]="'Italic'"></button>
+                </span>
+
+                <ng-container *ngIf="showUnderLine">
+                  <span [hidden]="truncateView">
+                    <button
+                      class="ql-underline"
+                      [matTooltip]="'Underline'"
+                      [hidden]="truncateView"
+                    ></button>
+                  </span>
+                </ng-container>
+
+                <ng-container *ngIf="showStrikeThrough">
+                  <span [hidden]="truncateView">
+                    <button
+                      class="ql-strike"
+                      [matTooltip]="'Strikethrough'"
+                      [hidden]="truncateView"
+                    ></button>
+                  </span>
+                </ng-container>
+              </span>
+
+              <ng-container *ngIf="showAlign">
+                <span class="ql-formats-ext" [hidden]="truncateView">
+                  <span class="ql-formats">
+                    <button
+                      class="ql-align"
+                      value=""
+                      [matTooltip]="'Left'"
+                    ></button>
+                    <button
+                      class="ql-align"
+                      value="center"
+                      [matTooltip]="'Center'"
+                    ></button>
+                    <button
+                      class="ql-align"
+                      value="right"
+                      [matTooltip]="'Right'"
+                    ></button>
+                  </span>
+                </span>
+              </ng-container>
+
+              <ng-container *ngIf="showList">
+                <span class="ql-formats-ext">
+                  <span class="ql-formats">
+                    <span [hidden]="truncateView">
+                      <button
+                        class="ql-list"
+                        value="ordered"
+                        [matTooltip]="'Ordered list'"
+                      ></button>
+                    </span>
+
+                    <button
+                      class="ql-list"
+                      value="bullet"
+                      [matTooltip]="'Bullet list'"
+                    ></button>
+                  </span>
+                </span>
+              </ng-container>
+
+              <ng-container *ngIf="showCode">
+                <span class="ql-formats-ext" [hidden]="truncateView">
+                  <span class="ql-formats">
+                    <button class="ql-code" [matTooltip]="'Code'"></button>
+                  </span>
+                </span>
+              </ng-container>
+
+              <ng-container *ngIf="!truncateView">
+                <span class="ql-formats">
+                  <!-- Add Link -->
+                  <ng-container *ngIf="showAddLink">
+                    <button
+                      [innerHTML]="Icons.link | safe : 'html'"
+                      class="zt-btn format-btn"
+                      (click)="showHyperlinkControlDialog()"
+                      [matTooltip]="'Link'"
+                    ></button>
+                  </ng-container>
+                  <!-- Add Link -->
+
+                  <!-- File Selector -->
+                  <ng-container *ngIf="showUpload && !isEdit">
+                    <button
+                      [innerHTML]="Icons.image | safe : 'html'"
+                      class="zt-btn format-btn"
+                      (click)="fileInput.click()"
+                      [matTooltip]="'Attach file'"
+                    ></button>
+                  </ng-container>
+                  <!-- File Selector -->
+
+                  <!-- Recorder -->
+                  <ng-container *ngIf="showRecorder && !isEdit">
+                    <button
+                      [innerHTML]="Icons.microphone | safe : 'html'"
+                      class="zt-btn format-btn"
+                      (click)="startRecording()"
+                      [matTooltip]="'Record audio clip'"
+                    ></button>
+                  </ng-container>
+                  <!-- Recorder -->
+                </span>
+              </ng-container>
+
+              <!-- More -->
+              <!-- <ng-container *ngIf="truncateView">
+              <span class="ql-formats">
+                <button
+                  class="zt-btn format-btn more-btn"
+                  [matMenuTriggerFor]="formatMenu"
+                >
+                  <img [src]="iconAssets + 'more-dark.svg'" alt="" />
+                </button>
+              </span>
+            </ng-container> -->
+              <!-- More -->
+            </div>
+
+            <ng-container *ngIf="showSender">
+              <ng-container
+                [ngTemplateOutlet]="actionMenuTemplate"
+                *ngIf="actionMenuTemplate; else actionMenu"
+              >
+              </ng-container>
+
+              <ng-template #actionMenu>
+                <ng-container *ngIf="!isEdit; else editAction">
+                  <div class="action-menu">
+                    <!-- Send Message -->
+                    <button
+                      type="button"
+                      (click)="sendMessage()"
+                      [matTooltip]="'Send now'"
+                    >
+                      <svg height="20" width="20">
+                        <use
+                          class="icon"
+                          [attr.href]="iconAssets + 'send-grey.svg#icon'"
+                        ></use>
+                      </svg>
+                    </button>
+                    <!-- Send Message -->
+
+                    <!-- Menu -->
+                    <button
+                      type="button"
+                      (click)="onScheduleMessage()"
+                      [matTooltip]="'Schedule for later'"
+                    >
+                      <svg height="20" width="20">
+                        <use
+                          class="icon"
+                          [attr.href]="iconAssets + 'clock-no-fill.svg#icon'"
+                        ></use>
+                      </svg>
+                    </button>
+                    <!-- Menu -->
+                  </div>
+                </ng-container>
+
+                <ng-template #editAction>
+                  <div class="edit-action-menu">
+                    <button
+                      class="zt-btn zt-btn-outline"
+                      type="button"
+                      (click)="onCancel()"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="zt-btn zt-btn-primary"
+                      type="button"
+                      (click)="onSave()"
+                    >
+                      Save
+                    </button>
+                  </div>
+                </ng-template>
+              </ng-template>
+            </ng-container>
+          </div>
+        </quill-editor>
+        <!-- Editor -->
+      </div>
+    </div>
+
+    <!-- Send Menu -->
+    <!-- <mat-menu #sendMenu="matMenu" class="send-menu" [xPosition]="'before'">
+      <p class="title">Schedule message</p>
+      <button mat-menu-item (click)="onScheduleMessage()">
+        <span>Custom time</span>
+      </button>
+    </mat-menu> -->
+    <!-- Send Menu -->
+
+    <!-- More Format Menu -->
+    <mat-menu
+      #formatMenu="matMenu"
+      class="format-menu"
+      [xPosition]="'before'"
+      [yPosition]="'above'"
+    >
+      <button mat-menu-item (click)="align()">
+        <img [src]="iconAssets + 'align-left-grey.svg'" alt="" />
+        <span>Left align</span>
+      </button>
+      <button mat-menu-item (click)="align('center')">
+        <img [src]="iconAssets + 'align-center-grey.svg'" alt="" />
+        <span>Center align</span>
+      </button>
+      <button mat-menu-item (click)="align('right')">
+        <img [src]="iconAssets + 'align-right-grey.svg'" alt="" />
+        <span>Right align</span>
+      </button>
+      <button mat-menu-item (click)="list()">
+        <img [src]="iconAssets + 'list-ordered-grey.svg'" alt="" />
+        <span>List</span>
+      </button>
+      <button mat-menu-item (click)="list('bullet')">
+        <img [src]="iconAssets + 'list-grey.svg'" alt="" />
+        <span>Bullets</span>
+      </button>
+      <button mat-menu-item (click)="startRecording()">
+        <img [src]="iconAssets + 'microphone-grey.svg'" alt="" />
+        <span>Record</span>
+      </button>
+      <button mat-menu-item (click)="fileInput.click()">
+        <img [src]="iconAssets + 'image-grey.svg'" alt="" />
+        <span>Attachment</span>
+      </button>
+    </mat-menu>
+    <!-- More Format Menu -->
+  </div>
+  <!-- Text Editor -->
+</div>
+
+<!-- Templates -->
+<input
+  class="zt-d-none"
+  #fileInput
+  type="file"
+  hidden
+  multiple
+  (change)="onFileSelected($event)"
+/>
+<!-- Templates -->

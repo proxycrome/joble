@@ -1,0 +1,52 @@
+<div class="notification-dialog-wrap">
+    <div class="notif-top">
+        <div class="notif-wrap">
+            <div class="notif"><img [src]="iconBaseUrl + 'notif.svg'" style="width: 20px;"></div>
+            <div class="zt-fs-18 zt-fw-600 ">Notification</div>
+        </div>
+        <div class="zt-d-flex align-items-center" style="gap: 20px; width: 12em;">
+            <div class="read-all" (click)="clearAll()">Clear All</div>
+            <!-- <button mat-stroked-button class="mat-stroke-submit-btn" (click)="clearAll()" [disabled]="!notificationData.length">Mark All</button> -->
+            <button mat-icon-button (click)="closePop()"><mat-icon style="font-size: 18px;">close</mat-icon></button>
+        </div>
+    </div>
+
+    <div class="zt-min-h-240 notif-body">
+        <ng-container *ngIf="(unreadNotificationCount$ | async) !== 0; else noNotif">
+            <div class="today">
+                <div class="zt-d-grid" *ngIf="!pageLoading">
+                    <ng-container *ngFor="let card of notificationData">
+                        <app-dialog-card [cardType]="card.Notification.Event" [data]="card"
+                            (mark)="markOne(card.NotificationId)">
+                        </app-dialog-card>
+                    </ng-container>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-template #noNotif>
+            <div class="today zt-d-flex justify-content-center align-items-center zt-min-h-200">
+                <div class="">
+                    <div class="zt-d-flex justify-content-center align-items-center">
+                        <div class="zt-d-block zt-h-50 zt-w-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+                                <path
+                                    d="M4.02381 3.78307C4.12549 3.32553 4.5313 3 5 3H19C19.4687 3 19.8745 3.32553 19.9762 3.78307L21.9762 12.7831C21.992 12.8543 22 12.927 22 13V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V13C2 12.927 2.00799 12.8543 2.02381 12.7831L4.02381 3.78307ZM5.80217 5L4.24662 12H9C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12H19.7534L18.1978 5H5.80217ZM16.584 14C15.8124 15.7659 14.0503 17 12 17C9.94968 17 8.1876 15.7659 7.41604 14H4V19H20V14H16.584Z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="zt-d-flex justify-content-center align-items-center zt-mt-1">No Notifications</div>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+
+    <!-- <div class="zt-d-flex justify-content-end zt-mx-1 zt-mt-1" *ngIf="notificationData">
+        <div class="view-all zt-d-flex align-items-center zt-gap-10" style="border: none;"
+            routerLink="/suite/pkg/notification" (click)="closeDialog()">
+            <span class="zt-fs-13 zt-fw-500 cursor-pointer">View All</span>
+            <i class="ri-arrow-right-s-line zt-fs-18"></i>
+        </div>
+    </div> -->
+</div>

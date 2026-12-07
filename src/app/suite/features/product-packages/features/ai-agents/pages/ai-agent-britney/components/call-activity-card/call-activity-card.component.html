@@ -1,0 +1,54 @@
+<div class="activity-card">
+  <div
+    class="activity-card-header zt-d-flex align-items-center justify-content-between"
+  >
+    <div class="zt-d-flex align-items-center zt-gap-5">
+      <app-ai-avatar></app-ai-avatar>
+      <span class="badge" [ngClass]="typeBadge">{{
+        activity.ActivityType
+      }}</span>
+    </div>
+
+    <span>{{
+      activity.ActivityDate | dateFormat : 'DD MMM YYYY, hh:mma'
+    }}</span>
+  </div>
+  <div class="activity-card-body">
+    <div class="zt-row align-items-center">
+      <div class="zt-col-12 zt-col-lg-5">
+        <div class="zt-d-flex zt-gap-10">
+          <div class="icon text-orange">
+            <app-svg-icon [icon]="'call-incoming'"></app-svg-icon>
+          </div>
+
+          <div class="zt-d-flex flex-column zt-gap-5">
+            <p class="title">{{ activity.ContactName }}</p>
+            <div class="zt-d-flex zt-gap-10 align-items-center">
+              <span class="zt-small">{{ activity.ContactPhone }}</span>
+              <span class="dot"></span>
+              <span class="zt-small">{{ activity.ContactDepartment }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="zt-col-6 zt-col-lg-3">
+        <span class="badge rounded" [ngClass]="statusBadge">{{
+          activity.Status
+        }}</span>
+      </div>
+      <ng-container *ngIf="activity.Status !== AiPhoneActivityStatus.NoAnswer">
+        <div
+          class="zt-col-6 zt-col-lg-2 zt-d-flex align-items-center zt-gap-10 text-light-blue zt-fw-500"
+        >
+          <app-svg-icon [icon]="'play'"></app-svg-icon>
+          <span>{{ activity.DurationInSeconds }}</span>
+        </div>
+        <div class="zt-col-12 zt-col-lg-2">
+          <button type="button" class="zt-btn" (click)="viewDetails()">
+            View details
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,332 @@
+<div class="todo-card-two" *ngIf="display">
+    <!-- <ng-container [ngSwitch]="this.getStatus(this.todo.TodoStatus)">
+        <ng-container *ngSwitchCase="TODO">
+            <div class="todo-long-card amber-card">
+                <div class="todo-others">
+                    <div class="todo_card-text">
+                        <div class="todo-title">TO-DO SUMMARY</div>
+                        <div class="todo-value">
+                            {{todo.TodoName | slice:0:25}}
+                            <ng-container *ngIf="todo.TodoName.length > 25">...</ng-container>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="todo-title">TODO ID</div>
+                        <div class="todo-value">{{todo.TodoId}}</div>
+                    </div>
+                    <div>
+                        <div class="todo-title">STATUS</div>
+                        <div class="todo-value"><span class="todo-status dull-amber">{{todo.TodoStatus}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">PRIORITY</div>
+                        <div class="todo-value"><span
+                                class="todo-status dull-amber">{{selectPriorities(todo.Priority)}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">ASSIGNEE</div>
+                        <div *ngIf="todo.AssignedTo; else noAssigned" style="margin-top: 5px;">
+                            <img [src]="todo.AssignedTo['ProfileUrl']" (error)="noImage = true" class="todo-pic"
+                                [alt]="todo.AssignedTo['FirstName']">
+                            <user-profile-avatar-two style="cursor: pointer;" *ngIf="noImage"
+                                [name]="todo.AssignedTo['FirstName'][0]" [padding]="1" [height]="30" [width]="30"
+                                [fontSize]="20" [showTip]="false">
+                            </user-profile-avatar-two>
+                        </div>
+                        <ng-template #noAssigned>
+                            <div style="font-size: 13px; color: white;">NA</div>
+                        </ng-template>
+                    </div>
+                    <div class="todo-cell">
+                        <div class="todo-cell">
+                            <div class="todo-title">DURATION</div>
+                            <div class="todo-value">{{todo.Duration}}</div>
+                        </div>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center cursor-pointer"
+                        (click)="playTimer(todo);">
+                        <i class="ri-play-fill play"></i>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                        <three-dots [viewBtn]="true" [whiteIcon]="true" [height]="25" [width]="25" name="Todos"
+                            [id]="todo.Id" (onEdit)="editTodo(todo)" (onDelete)="deleteTodo(todo)"
+                            (onView)="todoDetails($event)"></three-dots>
+                            <div (click)="todoDetails(todo.Id)"><mat-icon style="color: white;">more_vert</mat-icon></div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="IN_PROGRESS">
+            <div class="todo-long-card blue-card">
+                <div class="todo-inprogress">
+                    <div>
+                        <div class="todo-title">TO-DO SUMMARY</div>
+                        <div class="todo-value">
+                            {{todo.TodoName | slice:0:25}}
+                            <ng-container *ngIf="todo.TodoName.length > 25">...</ng-container>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="todo-title">TODO ID</div>
+                        <div class="todo-value">{{todo.TodoId}}</div>
+                    </div>
+                    <div>
+                        <div class="todo-title">STATUS</div>
+                        <div class="todo-value"><span class="todo-status">{{todo.TodoStatus}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">PRIORITY</div>
+                        <div class="todo-value"><span class="todo-status">{{selectPriorities(todo.Priority)}}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="todo-title">ASSIGNEE</div>
+                        <div *ngIf="todo.AssignedTo; else noAssigned" style="margin-top: 5px;">
+                            <img [src]="todo.AssignedTo['ProfileUrl']" (error)="noImage = true" class="todo-pic"
+                                [alt]="todo.AssignedTo['FirstName']">
+                            <user-profile-avatar-two style="cursor: pointer;" *ngIf="noImage"
+                                [name]="todo.AssignedTo['FirstName'][0]" [padding]="1" [height]="30" [width]="30"
+                                [fontSize]="20" [showTip]="false">
+                            </user-profile-avatar-two>
+                        </div>
+                        <ng-template #noAssigned>
+                            <div style="font-size: 13px; color: white;">NA</div>
+                        </ng-template>
+                    </div>
+                    <div>
+                        <div class="todo-title">TIME SPENT</div>
+                        <div class="todo-value">{{todo.TimeSpent}}</div>
+                    </div>
+                    <div class="todo-cell">
+                        <div class="zt-d-flex align-items-center justify-content-end zt-gap-10 zt-pt-05" style="flex-wrap: wrap;">
+                            <div class="todo-button" (click)="rescheduleTodo(todo.Id)">Re-schedule</div>
+                            <ng-template #pauseBtn>
+                                <div class="todo-button" (click)="pauseTimer();">
+                                    <mat-icon class="todo-ico">pause</mat-icon>Pause
+                                </div>
+                            </ng-template>
+                            <div class="todo-button" *ngIf="isPaused; else pauseBtn" (click)="playTimer(todo);">
+                                <mat-icon class="todo-ico">play_arrow</mat-icon>Play
+                            </div>
+                            <div class="todo-button"
+                                (click)="confirmationDialog('Are you sure you want to complete this Todo?', 'complete', todo)">
+                                Complete To-do</div>
+                            <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                                <three-dots [viewBtn]="true" [whiteIcon]="true" [height]="25" [width]="25" name="Todos"
+                                    [id]="todo.Id" (onEdit)="editTodo(todo)" (onDelete)="deleteTodo(todo)"
+                                    (onView)="todoDetails($event)"></three-dots>
+                                <div (click)="todoDetails(todo.Id)"><mat-icon style="color: white;">more_vert</mat-icon></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="todo-button" (click)="rescheduleTodo(todo.Id)">Re-schedule</div>
+
+                <div class="zt-d-flex align-items-center justify-content-end zt-gap-10 zt-pt-05">
+                    <ng-template #pauseBtn>
+                        <div class="todo-button" (click)="pauseTimer();">
+                            <mat-icon class="todo-ico">pause</mat-icon>Pause
+                        </div>
+                    </ng-template>
+                    <div class="todo-button" *ngIf="isPaused; else pauseBtn" (click)="playTimer(todo);">
+                        <mat-icon class="todo-ico">play_arrow</mat-icon>Play
+                    </div>
+                    <div class="todo-button"
+                        (click)="confirmationDialog('Are you sure you want to complete this Todo?', 'complete', todo)">
+                        Complete To-do</div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                        <three-dots [viewBtn]="true" [whiteIcon]="true" [height]="25" [width]="25" name="Todos"
+                            [id]="todo.Id" (onEdit)="editTodo(todo)" (onDelete)="deleteTodo(todo)"
+                            (onView)="todoDetails($event)"></three-dots>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="OVERDUE">
+            <div class="todo-long-card red-card">
+                <div class="todo-others">
+                    <div>
+                        <div class="todo-title">TO-DO SUMMARY</div>
+                        <div class="todo-value">
+                            {{todo.TodoName | slice:0:25}}
+                            <ng-container *ngIf="todo.TodoName.length > 25">...</ng-container>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="todo-title">TODO ID</div>
+                        <div class="todo-value">{{todo.TodoId}}</div>
+                    </div>
+                    <div>
+                        <div class="todo-title">STATUS</div>
+                        <div class="todo-value"><span
+                                class="todo-status dull-amber capitalize_text">{{todo.TodoStatus}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">PRIORITY</div>
+                        <div class="todo-value"><span
+                                class="todo-status dull-amber">{{selectPriorities(todo.Priority)}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">ASSIGNEE</div>
+                        <div *ngIf="todo.AssignedTo; else noAssigned" style="margin-top: 5px;">
+                            <img [src]="todo.AssignedTo['ProfileUrl']" (error)="noImage = true" class="todo-pic"
+                                [alt]="todo.AssignedTo['FirstName']">
+                            <user-profile-avatar-two style="cursor: pointer;" *ngIf="noImage"
+                                [name]="todo.AssignedTo['FirstName'][0]" [padding]="1" [height]="30" [width]="30"
+                                [fontSize]="20" [showTip]="false">
+                            </user-profile-avatar-two>
+                        </div>
+                        <ng-template #noAssigned>
+                            <div style="font-size: 13px; color: white;">NA</div>
+                        </ng-template>
+                    </div>
+                    <div class="todo-cell">
+                        <div class="todo-cell">
+                            <div class="todo-title">DURATION</div>
+                            <div class="todo-value">{{todo.Duration}}</div>
+                        </div>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center cursor-pointer"
+                        (click)="playTimer(todo);">
+                        <i class="ri-play-fill play"></i>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                        <three-dots [viewBtn]="true" [whiteIcon]="true" [height]="25" [width]="25" name="Todos"
+                            [id]="todo.Id" (onEdit)="editTodo(todo)" (onDelete)="deleteTodo(todo)"
+                            (onView)="todoDetails($event)"></three-dots>
+                            <div (click)="todoDetails(todo.Id)"><mat-icon style="color: white;">more_vert</mat-icon></div>
+
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="COMPLETED">
+            <div class="todo-long-card green-card">
+                <div class="todo-completed">
+                    <div>
+                        <div class="todo-title">TO-DO SUMMARY</div>
+                        <div class="todo-value">
+                            {{todo.TodoName | slice:0:25}}
+                            <ng-container *ngIf="todo.TodoName.length > 25">...</ng-container>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="todo-title">TODO ID</div>
+                        <div class="todo-value">{{todo.TodoId}}</div>
+                    </div>
+                    <div>
+                        <div class="todo-title">STATUS</div>
+                        <div class="todo-value"><span class="todo-status dull-amber">{{todo.TodoStatus}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">PRIORITY</div>
+                        <div class="todo-value"><span
+                                class="todo-status dull-amber">{{selectPriorities(todo.Priority)}}</span></div>
+                    </div>
+                    <div>
+                        <div class="todo-title">ASSIGNEE</div>
+                        <div *ngIf="todo.AssignedTo; else noAssigned" style="margin-top: 5px;">
+                            <img [src]="todo.AssignedTo['ProfileUrl']" (error)="noImage = true" class="todo-pic"
+                                [alt]="todo.AssignedTo['FirstName']">
+                            <user-profile-avatar-two style="cursor: pointer;" *ngIf="noImage"
+                                [name]="todo.AssignedTo['FirstName'][0]" [padding]="1" [height]="30" [width]="30"
+                                [fontSize]="20" [showTip]="false">
+                            </user-profile-avatar-two>
+                        </div>
+                        <ng-template #noAssigned>
+                            <div style="font-size: 13px; color: white;">NA</div>
+                        </ng-template>
+                    </div>
+                    <div class="todo-cell">
+                        <div class="todo-cell">
+                            <div class="todo-title">REC. TIME</div>
+                            <div class="todo-value">{{todo.TimeSpent | timestringToTime}}</div>
+                        </div>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                        <three-dots [viewBtn]="true" [whiteIcon]="true" [height]="25" [width]="25" name="Todos"
+                            [id]="todo.Id" (onView)="todoDetails($event)"></three-dots>
+                            <div (click)="todoDetails(todo.Id)"><mat-icon style="color: white;">more_vert</mat-icon></div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </ng-container> -->
+
+
+    <!-- new todo ui -->
+
+    <ng-container>
+        <div class="zt-t-inter todo_time">{{todo.StartDateAndTime | date: 'MMM, dd | h:mm a'}} - {{todo.EndDate| date: 'MMM, dd | h:mm a'}}</div>
+        <div class="todo_cards-container" [ngClass]="{'overdue_todo-container': todo.TodoStatus === 'OverDue'}">
+            <div class="todo_card" (click)="todoDetails(todo.Id)">
+                <div class="zt-d-flex" style="align-items: center; align-content: center;" [ngStyle]="{'pointer-events': lockTodo ? 'none': ''}">
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center cursor-pointer" *ngIf="isPaused" (click)="playTimer(todo); $event.stopPropagation()">
+                        <i class="ri-play-fill play" *ngIf="todo.TodoStatus !== 'Completed' && todo.TodoStatus !== 'OverDue'"></i>
+                        <span *ngIf="todo.TodoStatus === 'Completed'" class="completed_todo-check-btn"><i class="fa-solid fa-check completed_todo-btn"></i></span>
+                        <span *ngIf="todo.TodoStatus === 'OverDue'" class="stop">
+                            <span class="material-symbols-outlined"></span>
+                        </span>
+                    </div>
+                    <div class="todo-cell zt-d-flex justify-content-center align-items-center cursor-pointer" *ngIf="!isPaused" (click)="pauseTimer(); $event.stopPropagation()">
+                        <mat-icon class="todo-ico">pause</mat-icon>
+                    </div>
+                    <div class="todo_title zt-t-inter" [ngClass]="{'strikethrough_completed-todo': todo.TodoStatus === 'Completed'}">
+                        {{todo.TodoName | slice:0:25}}
+                        <ng-container *ngIf="todo.TodoName.length > 25">...</ng-container>
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div class="todo_tag-container" *ngFor="let tag of todo.ProjectTags | slice:0:2">
+                        <span class="todo_tag zt-t-inter">{{tag.TagName}}</span>
+                    </div>
+
+                    <div *ngIf="todo.ProjectTags.length > 2" class="todo_tag-superscript zt-t-inter">
+                        +{{todo.ProjectTags.length - 2}}
+                    </div>
+                </div>
+                <div>
+                    <span class="todo_status zt-t-inter" [ngClass]="{
+                        'todo_status-todo': todo.TodoStatus === 'Todo',
+                        'todo_status-rescheduling': todo.TodoStatus === 'Rescheduling',
+                        'todo_status-inprogress': todo.TodoStatus === 'In Progress',
+                        'todo_status-overdue': todo.TodoStatus === 'OverDue',
+                        'todo_status-completed': todo.TodoStatus === 'Completed'
+                      }">
+                        <i class="fa-regular fa-circle" *ngIf="todo.TodoStatus === 'Todo'"></i>
+                        <i class="fa-solid fa-circle-half-stroke" *ngIf="todo.TodoStatus === 'In Progress'"></i>
+                        <i class="fa-solid fa-circle-check" *ngIf="todo.TodoStatus === 'OverDue' || todo.TodoStatus === 'Completed'"></i>
+                        <i class="fa-solid fa-circle-user" *ngIf="todo.TodoStatus === 'Rescheduling'"></i>
+                        {{ todo.TodoStatus }}
+                    </span>
+                </div>
+                <div>
+                    <span class="todo_priority zt-t-inter" [ngClass]="getPriorityClass(todo.Priority)">
+                        <i class="fa-regular fa-flag"></i>
+                        {{selectPriorities(todo.Priority)}}
+                    </span>
+                </div>
+                <div>
+                    <div *ngIf="todo.AssignedTo; else noAssigned" style="margin-top: 5px;">
+                        <user-profile-avatar-two [imgUrl]="todo.AssignedTo.ProfileUrl" [name]="todo.AssignedTo.FirstName + ' ' + todo.AssignedTo.LastName" [padding]="1"
+                            [height]="24" [width]="24" [fontSize]="14"
+                            [showTip]="false">
+                        </user-profile-avatar-two>
+                    </div>
+                    <ng-template #noAssigned>
+                        <div class="zt-t-inter" style="font-size: 13px; color: #555770;">NA</div>
+                    </ng-template>
+                </div>
+                <div>
+                    <span class="zt-t-rubik todo_duration">{{todo.Duration}}</span>
+                </div>
+                <div class="todo-cell zt-d-flex justify-content-center align-items-center">
+                    <div (click)="todoDetails(todo.Id)"><mat-icon style="color: #292D32;">more_vert</mat-icon></div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

@@ -1,0 +1,120 @@
+:host {
+  .close-btn {
+    border-radius: 100%;
+    box-shadow: var(--box-shadow);
+    border: none;
+    background: #fff;
+    $dimension: 2.5rem;
+    width: $dimension;
+    height: $dimension;
+  }
+
+.go-back-btn{
+  border: none;
+  background: none;
+  background-color: transparent;
+  box-shadow: 0px 1.173px 11.729px 0px rgba(0, 140, 254, 0.14);
+  border-radius: 50%;
+  height: 45px;
+  width: 45px;
+}
+
+  span {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+
+    &.title {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+
+  label,
+  input {
+    font-size: 14px;
+    line-height: 16px;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer{
+    button {
+      border-radius: 70px;
+      cursor: pointer;
+      border: none;
+      
+      &.btn-copy {
+        color: #ffffff;
+        background: #07C0EA;
+        padding: 10px 70px;
+      }
+      
+      &.btn-share {
+        background: #ffffff;
+        color: #07C0EA;
+        margin-right: 1rem;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .successful-meeting-creation-modal mat-dialog-container {
+    .mat-mdc-dialog-surface {
+      background: #fff;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 520px;
+    }
+  }
+}
+
+.input-body{
+  box-sizing: border-box;
+  input{
+    background-color: #F9F9F9;
+    color: #2659BF;
+    border: 1.49px solid #E0E0E0;
+    padding: 17px 21px;
+    border-radius: 14.93px;
+    width: 100%;
+    display: block;
+    padding-right: 6rem;
+    box-sizing: border-box;
+  }
+  
+  .input-container{
+    position: relative;
+    background-color: #F9F9F9;
+    color: #2659BF;
+    border: 1.49px solid #E0E0E0;
+    padding: 17px 21px;
+    border-radius: 14.93px;
+    width: 100%;
+    font-weight: 300;
+    display: block;
+    padding-right: 6rem;
+    box-sizing: border-box;
+    font-weight: 400;
+
+    p{
+      word-break: break-all;
+      margin-bottom: 0px;
+    }
+
+    span.share{
+      color: #A1A1A1;
+      font-size: 14.08px;
+      line-height: 18.77px;
+      padding: 9px;
+      border-radius: 117.29px;
+      border: 1.173px solid #A1A1A1;
+      position: absolute;
+      right: 15.4px;
+      top: 6px;
+      cursor: pointer;
+    }
+  }
+  
+}

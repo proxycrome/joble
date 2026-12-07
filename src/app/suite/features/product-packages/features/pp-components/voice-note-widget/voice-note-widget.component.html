@@ -1,0 +1,13 @@
+<div class="voice-note-widget-wrap zt-d-flex">
+  <button (click)="togglePlayback()">
+    <i class="material-icons">{{ isPlaying ? 'pause' : 'play_arrow' }}</i>
+  </button>
+  <div #waveform class="zt-w-240"></div>
+  <button (click)="toggleRecording()" [disabled]="isPlaying">
+    <i class="material-icons">{{
+      isRecording ? 'stop' : 'fiber_manual_record'
+    }}</i>
+  </button>
+  <!-- <audio controls [src]="audioSrc" (timeupdate)="updateSpeechSignal()"></audio>
+      <canvas #speechSignalCanvas></canvas> -->
+</div>

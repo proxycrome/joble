@@ -1,0 +1,216 @@
+<header>
+  <p class="title">{{ meeting?.MeetingName }}</p>
+
+  <div class="zt-row">
+    <div class="zt-col-12 zt-col-md-5 zt-lg-col-4 mb-2">
+      <div class="zt-d-flex align-items-center zt-gap-10">
+        <div class="icon-pane">
+          <app-svg-icon [icon]="'calendar'" [size]="15"></app-svg-icon>
+        </div>
+
+        <span class="small">{{
+          selectedDate | dateFormat : 'dddd MMMM Do YYYY'
+        }}</span>
+      </div>
+    </div>
+
+    <div class="zt-col-12 zt-col-md-5 zt-lg-col-8 mb-2">
+      <div class="zt-d-flex align-items-center zt-gap-10">
+        <div class="icon-pane">
+          <app-svg-icon [icon]="'timer'" [size]="15"></app-svg-icon>
+        </div>
+
+        <span class="small">{{ meeting?.MeetingDuration }} mins</span>
+      </div>
+    </div>
+
+    <div class="zt-col-12 zt-col-md-5 zt-lg-col-4 mb-2">
+      <div class="zt-d-flex align-items-center zt-gap-10">
+        <div class="icon-pane">
+          <app-svg-icon [icon]="'clock'" [size]="15"></app-svg-icon>
+        </div>
+
+        <span class="small"
+          >{{ selectedTime | timeFormat : 'hh:mm' }} - {{ endTime }}</span
+        >
+      </div>
+    </div>
+
+    <div class="zt-col-12 zt-col-md-5 zt-lg-col-8 mb-2">
+      <div class="zt-d-flex align-items-center zt-gap-10">
+        <div>
+          <div class="icon-pane">
+            <app-svg-icon [icon]="'location'" [size]="15"></app-svg-icon>
+          </div>
+        </div>
+
+        <span class="small">{{ location }}</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="main-content" [formGroup]="bookingForm">
+  <p class="title">Additional Details</p>
+
+  <div class="zt-row">
+    <div
+      class="zt-col-12 zt-col-md-6 zt-d-flex flex-column zt-gap-15 form-sticky zt-mb-1 zt-mb-md-0"
+    >
+      <div>
+        <label for="name">
+          Your Name
+          <small
+            class="zt-t-muted"
+            *ngIf="!meeting?.ExternalMeetingQuestion?.FullNameRequired"
+          >
+            (optional)
+          </small>
+        </label>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+          <input
+            id="name"
+            type="text"
+            matInput
+            formControlName="name"
+            appFirstLetterCapitalize
+          />
+        </mat-form-field>
+      </div>
+
+      <div>
+        <label for="email">
+          Your Email
+          <small
+            class="zt-t-muted"
+            *ngIf="!meeting?.ExternalMeetingQuestion?.EmailRequired"
+          >
+            (optional)
+          </small>
+        </label>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+          <input id="email" type="text" matInput formControlName="email" />
+        </mat-form-field>
+      </div>
+
+      <div>
+        <label for="location">
+          Your Phone
+          <small
+            class="zt-t-muted"
+            *ngIf="!meeting?.ExternalMeetingQuestion?.LocationRequired"
+          >
+            (optional)
+          </small>
+        </label>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+          <input
+            id="location"
+            type="text"
+            matInput
+            formControlName="location"
+            appFirstLetterCapitalize
+          />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="zt-col-12 zt-col-md-6 zt-d-flex flex-column zt-gap-15">
+      <div>
+        <label for="guest-email"
+          >Add Guests (Add a comma after every email)</label
+        >
+
+        <mat-form-field
+          appearance="outline"
+          class="custom-form-outline"
+          style="width: 100%"
+        >
+          <mat-chip-grid #chipGrid aria-label="Enter Tag">
+            <ng-container *ngFor="let guest of guests">
+              <mat-chip-row
+                (removed)="remove(guest)"
+                [editable]="true"
+                (edited)="edit(guest, $event)"
+                [aria-description]="'press enter to edit ' + guest"
+              >
+                {{ guest }}
+                <button matChipRemove [attr.aria-label]="'remove ' + guest">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            </ng-container>
+            <input
+              id="guest-email"
+              [matChipInputFor]="chipGrid"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              [matChipInputAddOnBlur]="true"
+              [readOnly]="isMaxGuestEmail"
+              (matChipInputTokenEnd)="add($event)"
+            />
+          </mat-chip-grid>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <label for="information">
+          Any other information you would like to add
+        </label>
+        <mat-form-field class="custom-form-outline" appearance="outline">
+          <textarea
+            id="information"
+            type="text"
+            matInput
+            formControlName="information"
+            appFirstLetterCapitalize
+          ></textarea>
+        </mat-form-field>
+      </div>
+
+      <div *ngIf="bookingForm" [formGroup]="bookingForm.controls.custom">
+        <div
+          formArrayName="questions"
+          *ngIf="bookingForm.controls.custom"
+          class="zt-d-flex flex-column zt-gap-10"
+        >
+          <div
+            *ngFor="
+              let questionGroup of bookingForm.controls.custom.controls
+                .questions.controls;
+              let i = index
+            "
+            [formGroupName]="i"
+          >
+            <ng-container *ngIf="meeting && meeting.CustomQuestion">
+              <app-form-viewer
+                [inputGroup]="questionGroup"
+                [config]="meeting.CustomQuestion[i]"
+              ></app-form-viewer>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="zt-d-flex justify-content-end">
+  <ng-container *ngIf="processing; else submitBtn">
+    <mat-spinner
+      [mode]="'indeterminate'"
+      [diameter]="20"
+      [style.strokeColor]="'#07c0ea'"
+      [style.color]="'#07c0ea'"
+    ></mat-spinner>
+  </ng-container>
+
+  <ng-template #submitBtn>
+    <button
+      type="submit"
+      class="zt-btn zt-btn-primary cta-btn"
+      [disabled]="bookingForm.invalid"
+      (click)="submit()"
+    >
+      {{ actionText }}
+    </button>
+  </ng-template>
+</div>

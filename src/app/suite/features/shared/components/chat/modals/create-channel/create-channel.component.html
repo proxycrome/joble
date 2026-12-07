@@ -1,0 +1,141 @@
+<mat-card
+  [formGroup]="channelForm"
+  style="
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+  "
+>
+  <!-- <mat-progress-bar
+    *ngIf="isProcessing"
+    mode="indeterminate"
+  ></mat-progress-bar> -->
+  <div
+    id="header"
+    style="
+      display: flex;
+      flex-direction: row;
+      padding: 20px 0 20px 0;
+      background-color: white;
+    "
+  >
+    <div style="display: flex; flex-direction: column; gap: 1">
+      <span class="page-title">Create Circle</span>
+      <span class="mt-1"
+        >Create a place for connecting with your team members</span
+      >
+    </div>
+    <div class="spacer"></div>
+    <button class="btn cancel-icon-btn" (click)="close()">
+      <img src="assets/icons/x-close.png" alt="" class="close-icon" />
+    </button>
+  </div>
+  <div class="input-container">
+    <div>
+      <label for="">Circle name</label>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="eg: General Channel"
+      />
+    </div>
+    <div>
+      <label for=""
+        >Description <span style="font-weight: 300">(optional)</span>
+      </label>
+      <input
+        type="text"
+        formControlName="description"
+        placeholder="eg: a channel for everyone"
+      />
+    </div>
+    <div>
+      <mat-label>Invite team member(s)</mat-label>
+      <mat-form-field>
+        <mat-select
+          [formControl]="membersControl"
+          multiple
+          (selectionChange)="memberSelected($event)"
+        >
+          <div class="menu">
+            <app-searchbox (exportSearchTerm)="search($event)"></app-searchbox>
+          </div>
+          <mat-option
+            *ngFor="let member of members"
+            [value]="member"
+            [ngClass]="{ 'zt-d-none': member.disabled }"
+            (keydown)="$event.stopPropagation()"
+          >
+            {{ getMemberName(member) }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div *ngIf="isLoadingTeams">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <small class="zt-t-muted">Loading team members</small>
+      </div>
+    </div>
+
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      "
+    >
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          width: 100%;
+        "
+      >
+        <span class="form-label">Make circle private</span>
+        <span class="spacer"></span>
+        <label class="switch">
+          <input type="checkbox" formControlName="isPrivate" />
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          width: 100%;
+        "
+      >
+        <span class="form-label">Log all activities</span>
+        <span class="spacer"></span>
+        <label class="switch">
+          <input type="checkbox" formControlName="logAllActivity" />
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <div
+      style="display: flex; flex-direction: row; justify-content: space-between"
+    >
+      <button (click)="close()" class="cancel-btn">
+        <span class="cancel-text">Cancel</span>
+      </button>
+      <button
+        [disabled]="isLoadingTeams"
+        (click)="createChat()"
+        class="bg-primary create-btn"
+        color="primary"
+      >
+        <mat-spinner
+          *ngIf="isProcessing"
+          diameter="60"
+          strokeWidth="3"
+        ></mat-spinner>
+        <span class="create-text">Create</span>
+      </button>
+    </div>
+  </div>
+</mat-card>

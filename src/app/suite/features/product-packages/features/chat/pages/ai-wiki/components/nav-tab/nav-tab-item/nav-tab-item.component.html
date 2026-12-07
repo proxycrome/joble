@@ -1,0 +1,14 @@
+<ng-template #tabItem>
+  <button
+    class="nav-tab-item {{ tabItemClass }}"
+    [ngClass]="{ active: active }"
+    [style]="{
+      color: active ? activeColor : color,
+      borderColor: active ? activeBorderColor : borderColor
+    }"
+    type="button"
+    (click)="onClick()"
+  >
+    <ng-content></ng-content>
+  </button>
+</ng-template>

@@ -1,0 +1,69 @@
+<app-collapse (collapseChanged)="isCollapsed = $event">
+  <div
+    class="circle-item"
+    role="button"
+    [ngClass]="{ 'active-channel': isActive }"
+    collapse-header
+  >
+    <div class="circles">
+      <div class="icon-pane">
+        <app-ai-avatar [size]="25"></app-ai-avatar>
+
+        <div class="heading-pane">
+          <span class="heading-2">
+            {{ botName }}
+          </span>
+        </div>
+      </div>
+
+      <div class="arrow" [attr.aria-expanded]="!isCollapsed">
+        <!-- <button class="mic-btn" type="button" (click)="onBotVoiceRecorder()">
+          <img
+            src="assets/icons/microphone-black.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </button> -->
+        <app-svg-icon [icon]="'chevron-down'" [size]="20"></app-svg-icon>
+      </div>
+    </div>
+  </div>
+  <div collapse-body>
+    <div class="zt-d-flex flex-column zt-gap-10 menu-list" role="menu">
+      <button
+        class="zt-btn zt-d-flex align-items-center zt-gap-5 menu-item"
+        role="menuitem"
+        (click)="newChat()"
+      >
+        <app-svg-icon [icon]="'edit'"></app-svg-icon>
+        <span>New Chat</span>
+      </button>
+
+      <button
+        class="zt-btn zt-d-flex align-items-center zt-gap-5 menu-item"
+        role="menuitem"
+        (click)="onSearch()"
+      >
+        <app-svg-icon [icon]="'search'"></app-svg-icon>
+        <span>Search Chats</span>
+      </button>
+    </div>
+
+    <p class="title">Chat History</p>
+
+    <div class="history-wrapper">
+      <div
+        class="zt-d-flex flex-column zt-gap-10 history-list"
+        [class.open]="isHistoryMenuOpened"
+      >
+        <ng-container *ngFor="let conversation of conversations(); index as i">
+          <app-chat-bot-history-item-card
+            [style.z-index]="conversations().length - i"
+            [conversation]="conversation"
+            (menuOpened)="isHistoryMenuOpened = $event"
+          ></app-chat-bot-history-item-card>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</app-collapse>

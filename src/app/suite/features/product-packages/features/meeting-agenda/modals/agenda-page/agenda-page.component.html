@@ -1,0 +1,1689 @@
+<div
+  class="wrapper"
+  [class.m-0]="no_wrapper"
+  style="
+    margin: 25px auto;
+    padding: 19px;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    max-width: 1200px;
+  "
+>
+  <header class="tm-table">
+    <div class="tm-table-row">
+      <div class="tm-table-cell tm-v-middle">
+        <img
+          [src]="ICONS.logo"
+          style="display: inline-block; vertical-align: middle"
+        />
+      </div>
+      <div class="tm-table-cell tm-v-middle tm-text-center">
+        <p class="title">AGENDA</p>
+      </div>
+      <div class="tm-table-cell tm-v-middle tm-text-right">
+        <img [src]="ICONS.mask" alt="" style="display: inline-block" />
+      </div>
+    </div>
+  </header>
+
+  <div
+    class="body-content dm-sans"
+    [class.p-0]="no_wrapper"
+    style="margin: 34px 0 0 0; padding: 0 56px; box-sizing: border-box"
+  >
+    <div class="inner-header tm-table">
+      <div class="zt-d-flex align-items-center zt-gap-15 zt-mb-2 tm-table-row">
+        <div
+          class="zt-d-flex align-items-center zt-gap-15 tm-table-cell tm-v-middle"
+        >
+          <app-ai-sophia-avatar
+            [size]="58"
+            [src]="ICONS.aiSophia"
+            [style.display]="'inline-block'"
+            [style.verticalAlign]="'middle'"
+            [style.marginRight]="'15px'"
+          ></app-ai-sophia-avatar>
+
+          <span class="title" [style.fontFamily]="FONTS.inter"
+            >{{ meeting_title }}
+          </span>
+        </div>
+      </div>
+      <div
+        class="meta-data tm-table-row"
+        style="border-radius: 8px; background: #fafafc; padding: 4px 8px"
+      >
+        <div
+          class="zt-d-flex align-items-center align-self-stretch zt-gap-20 tm-table-cell"
+        >
+          <span
+            class="location tm-mr-2"
+            style="
+              border-radius: 8px;
+              background: #f5fdff;
+              padding: 8px;
+              color: #07c0ea;
+              font-size: 16px;
+              font-weight: 700;
+              line-height: 103.7%;
+            "
+          >
+            Meeting Location
+          </span>
+
+          <div
+            class="zt-d-flex align-items-center zt-gap-10 address tm-d-inline-block tm-mr-2"
+            style="
+              border-radius: 13px;
+              border: 1px solid #e6e6e6;
+              background: #fbfbfb;
+              padding: 14px;
+              color: #3f698d;
+              gap: 10px;
+            "
+          >
+            <img
+              [src]="ICONS.map"
+              alt=""
+              width="20"
+              height="20"
+              class="tm-d-inline-block tm-v-middle"
+            />
+            <span class="tm-d-inline-block tm-v-middle">{{
+              meeting_location
+            }}</span>
+            <img
+              [src]="ICONS.close"
+              alt=""
+              width="20"
+              height="20"
+              class="tm-d-inline-block tm-v-middle"
+            />
+          </div>
+
+          <div
+            class="zt-d-flex align-items-center zt-gap-10 tm-d-inline-block"
+            *ngIf="meeting_link"
+          >
+            <span
+              class="meeting-link cursor-pointer"
+              style="
+                color: #3880dd;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 116%;
+                text-decoration-line: underline;
+              "
+              (click)="joinMeeting()"
+            >
+              Job Chat Meet conference
+            </span>
+            <img
+              [src]="ICONS.close"
+              alt=""
+              width="20"
+              height="20"
+              class="tm-d-inline-block tm-v-middle"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome -->
+    <div
+      class="grey-agenda-card zt-mb-2"
+      [style]="GREY_CARD + 'margin: 0 0 10px 0;'"
+    >
+      <div [style]="FLEX + CONTENT_BETWEEN + 'margin: 0 0 15px 0;'">
+        <span class="card-tag">Welcome & Purpose</span>
+        <span
+          style="background-color: #f8f9fa; padding: 5px"
+          class="loader all_loader"
+          *ngIf="activeProcess === AgendaRunnerProcess.Welcome"
+        ></span>
+      </div>
+      <p class="body-text">
+        {{ welcome_and_purpose?.welcome_and_purpose }}
+      </p>
+    </div>
+    <!-- Welcome -->
+
+    <!-- Attendees -->
+    <div
+      class="grey-agenda-card zt-mb-2"
+      [style]="GREY_CARD + 'margin: 0 0 10px 0;'"
+      *ngIf="welcome_and_purpose"
+    >
+      <span class="card-tag" [style]="MARGIN(0, { bottom: 10 })"
+        >Attendees</span
+      >
+      <div class="attendees tm-d-block">
+        <span [style]="ATTENDEE_BADGE" *ngFor="let attendee of attendees">
+          <div class="tm-table-cell tm-v-middle tm-mr-2">
+            <app-meeting-team-member-avatar
+              class="selected-team-member tm-d-inline-block tm-v-middle"
+              [teamMemberName]="attendee?.FirstName + '' + attendee?.LastName"
+              [teamMemberImg]="attendee?.ProfilePictureUrl || ''"
+              [teamMemberAvatarText]="
+                (attendee?.FirstName + '' + attendee?.LastName).substr(0, 1)
+              "
+              [dimension]="24"
+              [fontSize]="1"
+            ></app-meeting-team-member-avatar>
+          </div>
+
+          <div class="tm-table-cell tm-v-middle">
+            <span [style]="TEXT_WRAP" class="tm-d-inline-block tm-v-middle">{{
+              attendee?.FirstName + ' ' + attendee?.LastName
+            }}</span>
+          </div>
+
+          <div class="tm-table-cell tm-v-middle">
+            <span
+              *ngIf="attendee?.IsOwner"
+              [style]="HOST_TAG"
+              class="tm-d-inline-block tm-v-middle tm-ml-2"
+              >Host</span
+            >
+          </div>
+        </span>
+      </div>
+    </div>
+    <!-- Attendees -->
+
+    <mat-accordion multi class="agenda-accordion zt-mb-2">
+      <!-- Previous -->
+      <mat-expansion-panel expanded="true" #panel *ngIf="previousAgenda">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="panel-title"
+            >Review of Previous meeting minute</mat-panel-title
+          >
+          <mat-panel-description class="panel-label">
+            <!-- <span style="background-color: #f8f9fa; padding: 5px;" class="loader all_loader" *ngIf="reports_and_update_loader"></span> -->
+          </mat-panel-description>
+
+          <img
+            [class.collapse]="!panel.expanded"
+            [src]="iconBaseUrl + 'arrow-up.png'"
+            class="custom-expansion-icon"
+          />
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div class="accordion-content">
+          <div class="bg-white zt-mb-2">
+            <div class="zt-mb-2">
+              <div
+                class="zt-d-flex justify-content-between align-items-center flex-wrap"
+              >
+                <div class="zt-d-flex align-items-center zt-gap-17 flex-wrap">
+                  <span class="card-tag">Attendees</span>
+                  <div class="attendees">
+                    <span class="attendee">
+                      <app-meeting-team-member-avatar
+                        class="avatar"
+                        [teamMemberName]="
+                          getPreviousOwner().FirstName +
+                          ' ' +
+                          getPreviousOwner().LastName
+                        "
+                        [teamMemberImg]="
+                          getPreviousOwner().ProfilePictureUrl || ''
+                        "
+                        [teamMemberAvatarText]="
+                          (
+                            getPreviousOwner().FirstName +
+                            ' ' +
+                            getPreviousOwner().LastName
+                          ).substr(0, 1)
+                        "
+                        [dimension]="24"
+                      >
+                      </app-meeting-team-member-avatar>
+                      <span>{{
+                        getPreviousOwner().FirstName +
+                          ' ' +
+                          getPreviousOwner().LastName
+                      }}</span>
+                      <span class="host-tag">Host</span></span
+                    >
+                  </div>
+                </div>
+
+                <p class="time-duration">2:30 - 2:40</p>
+              </div>
+            </div>
+
+            <div class="border-bottom zt-pb-1">
+              <div class="zt-mb-1">
+                <span class="outline-tag">Meeting Attendees</span>
+              </div>
+              <div class="attendees borderless-attendees">
+                <span
+                  class="attendee"
+                  *ngFor="let attendee of previousAgendaAttendees"
+                >
+                  <app-meeting-team-member-avatar
+                    class="selected-team-member"
+                    [teamMemberName]="
+                      attendee?.FirstName + '' + attendee?.LastName
+                    "
+                    [teamMemberImg]="attendee?.ProfilePictureUrl || ''"
+                    [teamMemberAvatarText]="
+                      (attendee?.FirstName + '' + attendee?.LastName).substr(
+                        0,
+                        1
+                      )
+                    "
+                    [dimension]="24"
+                    [fontSize]="1"
+                  ></app-meeting-team-member-avatar>
+                  <span>{{
+                    attendee?.FirstName + '' + attendee?.LastName
+                  }}</span>
+                  <span *ngIf="attendee?.IsOwner" class="host-tag"
+                    >Host</span
+                  ></span
+                >
+              </div>
+            </div>
+
+            <div class="zt-py-2">
+              <div class="zt-mb-2">
+                <div class="zt-mb-1">
+                  <span class="outline-tag">Meeting Summary</span>
+                </div>
+                <p>{{ previousAgenda.meeting_summary }}</p>
+              </div>
+              <div class="zt-mb-2">
+                <div class="zt-mb-1">
+                  <span class="outline-tag">Key Points</span>
+                </div>
+                <ol>
+                  <li *ngFor="let item of previousAgenda.meeting_key_points">
+                    {{ item.meeting_key_point }}:
+                    <ul>
+                      <li *ngFor="let bullet of item.bullet_points">
+                        {{ bullet }}
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+              <p>
+                {{ previousAgenda.meeting_conclusion }}
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white">
+            <div class="zt-mb-2">
+              <div
+                class="zt-d-flex justify-content-between align-items-center flex-wrap"
+              >
+                <div class="zt-d-flex align-items-center zt-gap-17 flex-wrap">
+                  <span class="card-tag">Actions:</span>
+                  <div class="attendees">
+                    <span class="attendee">
+                      <app-meeting-team-member-avatar
+                        class="avatar"
+                        [teamMemberName]="
+                          getPreviousOwner().FirstName +
+                          ' ' +
+                          getPreviousOwner().LastName
+                        "
+                        [teamMemberImg]="
+                          getPreviousOwner().ProfilePictureUrl || ''
+                        "
+                        [teamMemberAvatarText]="
+                          (
+                            getPreviousOwner().FirstName +
+                            ' ' +
+                            getPreviousOwner().LastName
+                          ).substr(0, 1)
+                        "
+                        [dimension]="24"
+                      >
+                      </app-meeting-team-member-avatar>
+                      <span>{{
+                        getPreviousOwner().FirstName +
+                          ' ' +
+                          getPreviousOwner().LastName
+                      }}</span>
+                      <span class="host-tag">Host</span>
+                    </span>
+                  </div>
+                </div>
+
+                <p class="time-duration">2:30 - 2:40</p>
+              </div>
+            </div>
+
+            <div class="action-table">
+              <div class="table-head">
+                <div class="grey-background">Last meeting Action Items</div>
+                <div class="grey-background">Assignee</div>
+                <div class="grey-background">Deadline</div>
+              </div>
+
+              <div class="table-content">
+                <div
+                  class="table-row bg-white"
+                  *ngFor="
+                    let action_item of previousAgenda.action_items_assignments
+                  "
+                >
+                  <div class="meeting-action grey-background">
+                    <div class="bg-white zt-h-per-100">
+                      {{ action_item.item }}
+                    </div>
+                  </div>
+                  <div class="assignee grey-background">
+                    <div class="attendees zt-gap-10">
+                      <span
+                        class="attendee"
+                        *ngFor="let speaker of action_item.speaker_id"
+                      >
+                        <app-meeting-team-member-avatar
+                          class="avatar"
+                          [teamMemberName]="
+                            getPreviousProfile(speaker).FirstName +
+                            ' ' +
+                            getPreviousProfile(speaker).LastName
+                          "
+                          [teamMemberImg]="
+                            getPreviousProfile(speaker).ProfilePictureUrl || ''
+                          "
+                          [teamMemberAvatarText]="
+                            (
+                              getPreviousProfile(speaker).FirstName +
+                              ' ' +
+                              getPreviousProfile(speaker).LastName
+                            ).substr(0, 1)
+                          "
+                          [dimension]="24"
+                        >
+                        </app-meeting-team-member-avatar>
+                        <span>{{
+                          getPreviousProfile(speaker).FirstName +
+                            ' ' +
+                            getPreviousProfile(speaker).LastName
+                        }}</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="deadline grey-background">
+                    <div class="bg-white zt-h-per-100">
+                      {{ action_item.deadline }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <!-- Previous -->
+
+      <!-- Report -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #report>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            class="panel-title tm-table-cell tm-v-middle"
+            [style]="PANEL_HEADER_TITLE"
+          >
+            Reports & Updates
+          </mat-panel-title>
+          <mat-panel-description
+            class="panel-label"
+            [style]="PANEL_HEADER_DESC"
+            *ngIf="activeProcess === AgendaRunnerProcess.ReportAndUpdate"
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+          <ng-container
+            *ngIf="activeProcess !== AgendaRunnerProcess.ReportAndUpdate"
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !report.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div
+          class="accordion-content"
+          [style]="ACCORDION_CONTENT"
+          *ngIf="reports_and_update"
+        >
+          <div class="bg-white" [style]="ACCORDION_CONTENT_BODY">
+            <div [style]="MARGIN(0, { bottom: 10 })">
+              <div
+                class="tm-table tm-w-100"
+                [style]="FLEX + CONTENT_BETWEEN + ITEMS_CENTER + WRAP"
+              >
+                <div class="tm-table-cell tm-v-center">
+                  <div [style]="FLEX + ITEMS_CENTER + WRAP + GAP(17)">
+                    <span class="card-tag tm-mr-2">Actions:</span>
+                    <span [style]="ATTENDEE_BADGE">
+                      <ng-container
+                        [ngTemplateOutlet]="profileAvatar"
+                        [ngTemplateOutletContext]="{
+                          profile: owner,
+                          showName: true
+                        }"
+                      ></ng-container>
+                      <div class="tm-table-cell tm-v-middle tm-ml-2">
+                        <span [style]="HOST_TAG"> Host </span>
+                      </div>
+                    </span>
+                  </div>
+                </div>
+
+                <p
+                  class="time-duration tm-table-cell tm-v-center tm-ml-auto tm-text-right"
+                  [style]="ACCORDION_CONTENT_TIME"
+                >
+                  {{ reports_and_update_duration }}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="grey-background action-accordion-wrapper"
+              [style]="BG_GREY + PADDING(20, {left: 10, right: 10, })"
+            >
+              <div class="action-table tm-table tm-w-100">
+                <div [style]="ACTION_TABLE_HEADER" class="tm-table-row">
+                  <div
+                    [style]="'width: 60%; padding-right: 20px'"
+                    class="tm-table-cell"
+                  >
+                    <div [style]="BG_GREY + TABLE_HEADER_CONTENT">Topics</div>
+                  </div>
+                  <div
+                    [style]="'width: 25%; padding-right: 20px'"
+                    class="tm-table-cell"
+                  >
+                    <div [style]="BG_GREY + TABLE_HEADER_CONTENT">Assignee</div>
+                  </div>
+                  <div [style]="'width: 15%;'" class="tm-table-cell">
+                    <div [style]="BG_GREY + TABLE_HEADER_CONTENT">
+                      Time Allotted
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <mat-accordion
+                multi
+                class="action-accordion"
+                *ngIf="reports_and_update"
+              >
+                <mat-expansion-panel
+                  *ngFor="let i of reports_and_update?.reports_and_update"
+                  [expanded]="i.r_and_u_expanded"
+                  (opened)="i.r_and_u_expanded = true"
+                  (closed)="i.r_and_u_expanded = false"
+                  [style]="INNER_PANEL"
+                >
+                  <mat-expansion-panel-header class="tm-table tm-w-100">
+                    <mat-panel-title
+                      class="action-panel-title tm-table-row"
+                      [style]="INNER_PANEL_TITLE"
+                    >
+                      <div
+                        class="tm-table-cell tm-v-middle"
+                        [style]="'width: 60%; padding-right: 20px;'"
+                      >
+                        <div
+                          [style]="
+                            TITLE_PADDED +
+                            BG_WHITE +
+                            MIN_HEIGHT(40) +
+                            GAP(10) +
+                            RADIUS(8)
+                          "
+                        >
+                          <ng-container
+                            [ngTemplateOutlet]="panelArrowTemplate"
+                            [ngTemplateOutletContext]="{
+                              collapsed: !i.r_and_u_expanded,
+                              borderWidth: 0,
+                              display: 'inline-block'
+                            }"
+                          ></ng-container>
+                          <span>{{ i.topic }}</span>
+                        </div>
+                      </div>
+
+                      <div
+                        class="tm-table-cell tm-v-middle"
+                        [style]="'width: 25%; padding-right: 20px'"
+                      >
+                        <div
+                          [style]="
+                            TITLE_PADDED + BG_WHITE + MIN_HEIGHT(40) + RADIUS(8)
+                          "
+                        >
+                          <ng-container
+                            [ngTemplateOutlet]="profileAvatarStack"
+                            [ngTemplateOutletContext]="{
+                              profiles: getProfiles(i.subtopics)
+                            }"
+                          ></ng-container>
+                        </div>
+                      </div>
+
+                      <div
+                        class="tm-table-cell tm-v-middle"
+                        [style]="
+                          TITLE_PADDED +
+                          BG_WHITE +
+                          MIN_HEIGHT(40) +
+                          RADIUS(8) +
+                          'width: 15%;'
+                        "
+                      >
+                        <span>{{ i.topic_time_interval }}</span>
+                      </div>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+
+                  <div class="timeline-wrapper">
+                    <div
+                      class="page"
+                      data-uia-timeline-skin="3"
+                      data-uia-timeline-adapter-skin-3="uia-card-skin-#1"
+                    >
+                      <div class="uia-timeline">
+                        <div
+                          class="uia-timeline__container"
+                          [style]="TIMELINE_CONTAINER"
+                        >
+                          <div
+                            class="uia-timeline__line"
+                            [style]="TIMELINE_VR"
+                          ></div>
+                          <div
+                            class="uia-timeline__annual-sections"
+                            [style]="TIMELINE_SECTION"
+                          >
+                            <span
+                              class="uia-timeline__year"
+                              aria-hidden="true"
+                            ></span>
+                            <div
+                              class="uia-timeline__groups"
+                              [style]="TIMELINE_GROUPS"
+                            >
+                              <section
+                                *ngFor="let m of i.subtopics"
+                                class="uia-timeline__group"
+                                aria-labelledby="timeline-demo-1-heading-1"
+                                [style]="TIMELINE_GROUP"
+                              >
+                                <div
+                                  class="uia-timeline__point uia-card"
+                                  data-uia-card-skin="1"
+                                  data-uia-card-mod="1"
+                                >
+                                  <div class="uia-card__container action-table">
+                                    <div
+                                      class="tm-table tm-w-100"
+                                      [style]="TIMELINE_TABLE_CONTENT"
+                                    >
+                                      <div
+                                        class="tm-table-row"
+                                        [style]="TIMELINE_TABLE_ROW"
+                                      >
+                                        <div
+                                          [style]="
+                                            'width: 60%; padding-right: 20px;'
+                                          "
+                                          class="tm-table-cell tm-v-middle"
+                                        >
+                                          <div [style]="TIMELINE_TABLE_DATA">
+                                            {{ m.subtopic }}
+                                          </div>
+                                        </div>
+                                        <div
+                                          [style]="
+                                            'width: 25%; padding-right: 20px'
+                                          "
+                                          class="tm-table-cell tm-v-middle"
+                                        >
+                                          <div [style]="TIMELINE_TABLE_DATA">
+                                            <div [style]="ATTENDEE_PANE">
+                                              <span
+                                                [style]="
+                                                  ATTENDEE_BADGE + BG_WHITE
+                                                "
+                                              >
+                                                <ng-container
+                                                  [ngTemplateOutlet]="
+                                                    profileAvatar
+                                                  "
+                                                  [ngTemplateOutletContext]="{
+                                                    profile: getProfile(
+                                                      m.assigned_to.member_id
+                                                    ),
+                                                    showName: true
+                                                  }"
+                                                ></ng-container>
+                                              </span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          [style]="'width: 15%;'"
+                                          class="tm-table-cell tm-v-middle"
+                                        >
+                                          <div [style]="TIMELINE_TABLE_DATA">
+                                            {{ m.assigned_to.time }} mins
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </section>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <!-- Report -->
+
+      <!-- Agenda -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #agenda>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            class="panel-title tm-table-cell tm-v-middle"
+            [style]="PANEL_HEADER_TITLE"
+          >
+            Agenda Items
+          </mat-panel-title>
+          <mat-panel-description
+            class="panel-label"
+            [style]="PANEL_HEADER_DESC"
+            *ngIf="activeProcess === AgendaRunnerProcess.ActionItems"
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+          <ng-container
+            *ngIf="activeProcess !== AgendaRunnerProcess.ActionItems"
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !agenda.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div
+          class="accordion-content"
+          [style]="ACCORDION_CONTENT"
+          *ngIf="action_items_update"
+        >
+          <ng-container
+            [ngTemplateOutlet]="accordionContentTitleTemplate"
+            [ngTemplateOutletContext]="{
+              title: 'Actions:',
+              time: action_items_update_duration
+            }"
+          ></ng-container>
+
+          <div [style]="ACCORDION_WRAPPER">
+            <ng-container
+              [ngTemplateOutlet]="accordionHeaderTemplate"
+              [ngTemplateOutletContext]="{
+                options: ['Last meeting Action Items', 'Assignee', 'Deadline']
+              }"
+            ></ng-container>
+
+            <mat-accordion
+              multi
+              class="action-accordion"
+              *ngIf="action_items_update"
+            >
+              <mat-expansion-panel
+                *ngFor="let i of action_items_update?.action_items_update"
+                [expanded]="i.a_and_u_expanded"
+                (opened)="i.a_and_u_expanded = true"
+                (closed)="i.a_and_u_expanded = false"
+                [style]="INNER_PANEL"
+              >
+                <mat-expansion-panel-header class="tm-table tm-w-100">
+                  <ng-container
+                    [ngTemplateOutlet]="accordionPanelHeaderTemplate"
+                    [ngTemplateOutletContext]="{
+                      title: i.topic,
+                      time: i.topic_time_interval,
+                      profiles: getProfiles(i.action_items),
+                      collapsed: !i.a_and_u_expanded
+                    }"
+                  ></ng-container>
+                </mat-expansion-panel-header>
+
+                <div class="timeline-wrapper">
+                  <div
+                    class="page"
+                    data-uia-timeline-skin="3"
+                    data-uia-timeline-adapter-skin-3="uia-card-skin-#1"
+                  >
+                    <div class="uia-timeline">
+                      <div
+                        class="uia-timeline__container"
+                        [style]="TIMELINE_CONTAINER"
+                      >
+                        <div
+                          class="uia-timeline__line"
+                          [style]="TIMELINE_VR"
+                        ></div>
+                        <div
+                          class="uia-timeline__annual-sections"
+                          [style]="TIMELINE_SECTION"
+                        >
+                          <span
+                            class="uia-timeline__year"
+                            aria-hidden="true"
+                          ></span>
+                          <div
+                            class="uia-timeline__groups"
+                            [style]="TIMELINE_GROUPS"
+                          >
+                            <section
+                              *ngFor="let m of i.action_items"
+                              class="uia-timeline__group"
+                              aria-labelledby="timeline-demo-1-heading-1"
+                              [style]="TIMELINE_GROUP"
+                            >
+                              <ng-container
+                                [ngTemplateOutlet]="timelineContentTemplate"
+                                [ngTemplateOutletContext]="{
+                                  title: m.item,
+                                  profile: getProfile(m.speaker_id),
+                                  time: m.time
+                                }"
+                              ></ng-container>
+                            </section>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <!-- Agenda -->
+
+      <!-- Discussion & Decision -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #discussion>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            [style]="PANEL_HEADER_TITLE"
+            class="panel-title tm-table-cell tm-v-middle"
+          >
+            Discussion and Decision Making
+          </mat-panel-title>
+          <mat-panel-description
+            [style]="PANEL_HEADER_DESC"
+            *ngIf="activeProcess === AgendaRunnerProcess.DiscusionAndDecisions"
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+
+          <ng-container
+            *ngIf="activeProcess !== AgendaRunnerProcess.DiscusionAndDecisions"
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !discussion.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div [style]="ACCORDION_CONTENT" *ngIf="discussions_and_decisions">
+          <p style="color: #596780">
+            Facilitate discussion on each agenda item.
+          </p>
+
+          <ng-container
+            [ngTemplateOutlet]="accordionContentTitleTemplate"
+            [ngTemplateOutletContext]="{
+              title: 'Discussions:',
+              time: discussions_and_decisions_duration
+            }"
+          ></ng-container>
+
+          <div [style]="ACCORDION_WRAPPER">
+            <ng-container
+              [ngTemplateOutlet]="accordionHeaderTemplate"
+              [ngTemplateOutletContext]="{
+                options: ['Topics', 'Assignee', 'Deadline']
+              }"
+            ></ng-container>
+
+            <mat-accordion
+              multi
+              class="action-accordion"
+              *ngIf="discussions_and_decisions"
+            >
+              <mat-expansion-panel
+                *ngFor="
+                  let i of discussions_and_decisions?.discussions_and_decisions
+                "
+                [expanded]="i.d_and_d_expanded"
+                (opened)="i.d_and_d_expanded = true"
+                (closed)="i.d_and_d_expanded = false"
+                [style]="INNER_PANEL"
+              >
+                <mat-expansion-panel-header>
+                  <ng-container
+                    [ngTemplateOutlet]="accordionPanelHeaderTemplate"
+                    [ngTemplateOutletContext]="{
+                      title: i.topic,
+                      time: i.topic_time_interval,
+                      profiles: getProfiles(i.discussions),
+                      collapsed: !i.d_and_d_expanded
+                    }"
+                  ></ng-container>
+                </mat-expansion-panel-header>
+
+                <div class="timeline-wrapper">
+                  <div
+                    class="page"
+                    data-uia-timeline-skin="3"
+                    data-uia-timeline-adapter-skin-3="uia-card-skin-#1"
+                  >
+                    <div class="uia-timeline">
+                      <div
+                        class="uia-timeline__container"
+                        [style]="TIMELINE_CONTAINER"
+                      >
+                        <div
+                          class="uia-timeline__line"
+                          [style]="TIMELINE_VR"
+                        ></div>
+                        <div
+                          class="uia-timeline__annual-sections"
+                          [style]="TIMELINE_SECTION"
+                        >
+                          <span
+                            class="uia-timeline__year"
+                            aria-hidden="true"
+                          ></span>
+                          <div
+                            class="uia-timeline__groups"
+                            [style]="TIMELINE_GROUPS"
+                          >
+                            <section
+                              *ngFor="let m of i.discussions"
+                              class="uia-timeline__group"
+                              aria-labelledby="timeline-demo-1-heading-1"
+                              [style]="TIMELINE_GROUP"
+                            >
+                              <ng-container
+                                [ngTemplateOutlet]="timelineContentTemplate"
+                                [ngTemplateOutletContext]="{
+                                  title: m.discussion,
+                                  profile: getProfile(m.speaker_id),
+                                  time: m.time
+                                }"
+                              ></ng-container>
+                            </section>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <!-- Discussion & Decision -->
+
+      <!-- Action Items Assignments -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #assignment>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            class="panel-title"
+            [style]="PANEL_HEADER_TITLE"
+            class="panel-title tm-table-cell tm-v-middle"
+            >Action Items and Assignments</mat-panel-title
+          >
+          <mat-panel-description
+            [style]="PANEL_HEADER_DESC"
+            class="panel-label"
+            *ngIf="activeProcess === AgendaRunnerProcess.ActionItemsAssignment"
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+          <ng-container
+            *ngIf="activeProcess !== AgendaRunnerProcess.ActionItemsAssignment"
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !discussion.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div class="accordion-content" *ngIf="action_items_assignments">
+          <p style="color: #596780">
+            Assign responsibilities and set deadlines.
+          </p>
+
+          <div
+            [style]="
+              BG_WHITE + PADDING(20) + MARGIN(0, { bottom: 10 }) + RADIUS(16)
+            "
+          >
+            <ng-container
+              [ngTemplateOutlet]="accordionContentTitleTemplate"
+              [ngTemplateOutletContext]="{
+                title: 'Action Items:',
+                time: action_items_assignments_duration,
+                padding: 0,
+              }"
+            ></ng-container>
+
+            <div [style]="ACCORDION_CONTENT">
+              <div
+                class="tm-table tm-w-100"
+                [style]="ACCORDION_WRAPPER + RADIUS(16)"
+              >
+                <div
+                  class="tm-table-row"
+                  *ngFor="
+                    let item of action_items_assignments?.action_items_assignments
+                  "
+                >
+                  <div
+                    class="tm-table-cell tm-v-middle"
+                    [style.width.%]="60"
+                    [style]="PADDING(0, { bottom: 10 })"
+                  >
+                    <div
+                      [style]="
+                        BG_WHITE +
+                        RADIUS(0, { topRight: 8, bottomRight: 8 }) +
+                        PADDING(5)
+                      "
+                    >
+                      <span [style]="OUTLINE_TAG">{{ item?.item }}</span>
+                    </div>
+                  </div>
+                  <div
+                    class="tm-table-cell tm-text-right tm-v-middle"
+                    [style.width.%]="40"
+                    [style]="PADDING(0, { bottom: 10 })"
+                  >
+                    <div
+                      class="tm-text-right"
+                      [style.height.%]="100"
+                      [style]="
+                        BG_WHITE +
+                        RADIUS(0, { topRight: 8, bottomRight: 8 }) +
+                        PADDING(5)
+                      "
+                    >
+                      <ng-container
+                        [ngTemplateOutlet]="profileAvatarStack"
+                        [ngTemplateOutletContext]="{
+                          profiles: getProfiles(item)
+                        }"
+                      ></ng-container>
+                      <p
+                        class="tm-d-inline-block"
+                        [style]="ACCORDION_CONTENT_TIME"
+                      >
+                        {{ item.time_interval }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <!-- Action Items -->
+
+      <!-- Summary & Next Steps -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #summary>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            class="panel-title"
+            [style]="PANEL_HEADER_TITLE"
+            class="panel-title tm-table-cell tm-v-middle"
+          >
+            Summary and Next Steps
+          </mat-panel-title>
+          <mat-panel-description
+            [style]="PANEL_HEADER_DESC"
+            class="panel-label"
+            *ngIf="
+              activeProcess === AgendaRunnerProcess.Summary ||
+              activeProcess === AgendaRunnerProcess.NextSteps
+            "
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+          <ng-container
+            *ngIf="
+              activeProcess !== AgendaRunnerProcess.Summary &&
+              activeProcess !== AgendaRunnerProcess.NextSteps
+            "
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !summary.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div
+          class="accordion-content"
+          [style]="ACCORDION_CONTENT"
+          *ngIf="summary_data"
+        >
+          <p style="color: #596780">
+            Summarize the meeting's main points & Schedule the next meeting and
+            outline preliminary agenda items.
+          </p>
+
+          <ng-container
+            [ngTemplateOutlet]="accordionContentTitleTemplate"
+            [ngTemplateOutletContext]="{
+              title: 'Summary:',
+              time: summary_duration
+            }"
+          ></ng-container>
+
+          <div [style]="ACCORDION_WRAPPER + MARGIN(0, { bottom: 10 })">
+            <div class="action-table tm-table tm-w-100">
+              <div class="tm-table-row">
+                <ng-container
+                  *ngFor="
+                    let option of [
+                      'Last meeting Action Items',
+                      'Assignee',
+                      'Deadline'
+                    ];
+                    index as $index;
+                    last as $last
+                  "
+                >
+                  <div
+                    [style.width.%]="$index === 0 ? 60 : $index === 1 ? 25 : 15"
+                    [style.paddingRight.px]="$last ? 20 : 0"
+                    class="tm-table-cell"
+                  >
+                    <div [style]="BG_GREY + TABLE_HEADER_CONTENT">
+                      {{ option }}
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+
+              <div class="tm-table-row" [style]="TABLE_CONTENT">
+                <ng-container *ngFor="let i of summary_data.summary">
+                  <div
+                    class="tm-table-cell tm-v-middle"
+                    [style]="'width: 60%; padding-right: 20px;'"
+                  >
+                    <div
+                      [style]="
+                        TITLE_PADDED +
+                        BG_WHITE +
+                        MIN_HEIGHT(40) +
+                        GAP(10) +
+                        RADIUS(8)
+                      "
+                    >
+                      <span>{{ i.topic }}</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="tm-table-cell tm-v-middle"
+                    [style]="'width: 25%; padding-right: 20px'"
+                  >
+                    <div
+                      [style]="
+                        TITLE_PADDED + BG_WHITE + MIN_HEIGHT(40) + RADIUS(8)
+                      "
+                    >
+                      <ng-container
+                        [ngTemplateOutlet]="profileAvatarStack"
+                        [ngTemplateOutletContext]="{
+                          profiles: getProfiles(i.summaries),
+                          showName: true
+                        }"
+                      ></ng-container>
+                    </div>
+                  </div>
+
+                  <div
+                    class="tm-table-cell tm-v-middle"
+                    [style]="
+                      TITLE_PADDED +
+                      BG_WHITE +
+                      MIN_HEIGHT(40) +
+                      RADIUS(8) +
+                      'width: 15%;'
+                    "
+                  >
+                    <span> {{ i.topic_time_interval }}</span>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Steps -->
+          <ng-container
+            [ngTemplateOutlet]="accordionContentTitleTemplate"
+            [ngTemplateOutletContext]="{
+              title: 'Next Steps:',
+              time: next_steps_duration
+            }"
+          ></ng-container>
+
+          <div [style]="BG_WHITE + PADDING(10) + RADIUS(12)" *ngIf="next_steps">
+            <div [style]="BG_GREY + PADDING(10) + RADIUS(12)">
+              <div [style]="ACCORDION_WRAPPER">
+                <!-- <div class="action-table">
+                  <div class="table-head">
+                    <div class="grey-background">Topics</div>
+                    <div class="grey-background">Assignee</div>
+                    <div class="grey-background">Deadline</div>
+                  </div>
+                </div> -->
+
+                <ng-container
+                  [ngTemplateOutlet]="accordionHeaderTemplate"
+                  [ngTemplateOutletContext]="{
+                    options: ['Topics', 'Assignee', 'Deadline']
+                  }"
+                ></ng-container>
+
+                <mat-accordion multi class="action-accordion">
+                  <mat-expansion-panel
+                    *ngFor="let i of next_steps?.next_steps"
+                    [expanded]="i.expanded"
+                    (opened)="i.expanded = true"
+                    (closed)="i.expanded = false"
+                  >
+                    <mat-expansion-panel-header>
+                      <ng-container
+                        [ngTemplateOutlet]="accordionPanelHeaderTemplate"
+                        [ngTemplateOutletContext]="{
+                          title: i.topic,
+                          time: i.topic_time_interval,
+                          profiles: getProfiles(i.steps),
+                          collapsed: !i.expanded
+                        }"
+                      ></ng-container>
+                    </mat-expansion-panel-header>
+                    <div class="timeline-wrapper">
+                      <div
+                        class="page"
+                        data-uia-timeline-skin="3"
+                        data-uia-timeline-adapter-skin-3="uia-card-skin-#1"
+                      >
+                        <div class="uia-timeline">
+                          <div
+                            class="uia-timeline__container"
+                            [style]="TIMELINE_CONTAINER"
+                          >
+                            <div
+                              class="uia-timeline__line"
+                              [style]="TIMELINE_VR"
+                            ></div>
+                            <div
+                              class="uia-timeline__annual-sections"
+                              [style]="TIMELINE_SECTION"
+                            >
+                              <span
+                                class="uia-timeline__year"
+                                aria-hidden="true"
+                              ></span>
+                              <div
+                                class="uia-timeline__groups"
+                                [style]="TIMELINE_GROUPS"
+                              >
+                                <section
+                                  *ngFor="let m of i.steps"
+                                  class="uia-timeline__group"
+                                  aria-labelledby="timeline-demo-1-heading-1"
+                                  [style]="TIMELINE_GROUP"
+                                >
+                                  <ng-container
+                                    [ngTemplateOutlet]="timelineContentTemplate"
+                                    [ngTemplateOutletContext]="{
+                                      title: m.step,
+                                      profile: getProfile(m.speaker_id),
+                                      time: m.time
+                                    }"
+                                  ></ng-container>
+                                </section>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+            </div>
+          </div>
+          <!-- Next Steps -->
+        </div>
+      </mat-expansion-panel>
+      <!-- Summary & Next Steps -->
+
+      <!-- Q&A -->
+      <mat-expansion-panel [style]="PANEL" expanded="true" #closing>
+        <mat-expansion-panel-header [style]="PANEL_HEADER">
+          <mat-panel-title
+            class="panel-title"
+            [style]="PANEL_HEADER_TITLE"
+            class="panel-title tm-table-cell tm-v-middle"
+            >Q&A Closing</mat-panel-title
+          >
+          <mat-panel-description
+            [style]="PANEL_HEADER_DESC"
+            class="panel-label"
+            *ngIf="activeProcess === AgendaRunnerProcess.QAClosing"
+          >
+            <span
+              style="background-color: #f8f9fa; padding: 5px"
+              class="loader all_loader"
+            ></span>
+          </mat-panel-description>
+          <ng-container
+            *ngIf="activeProcess !== AgendaRunnerProcess.QAClosing"
+            [ngTemplateOutlet]="panelArrowTemplate"
+            [ngTemplateOutletContext]="{
+              collapsed: !closing.expanded,
+              marginLeft: 'auto'
+            }"
+          ></ng-container>
+        </mat-expansion-panel-header>
+
+        <!-- Content inside the panel -->
+        <div class="accordion-content">
+          <p style="color: #596780; margin: 0 0 10px 0">
+            Summarize the meeting's main points & Schedule the next meeting and
+            outline preliminary agenda items.
+          </p>
+
+          <ng-container
+            [ngTemplateOutlet]="accordionContentTitleTemplate"
+            [ngTemplateOutletContext]="{
+              title: 'Closing:',
+              time: qa_closing_duration
+            }"
+          ></ng-container>
+        </div>
+      </mat-expansion-panel>
+      <!-- Q&A -->
+    </mat-accordion>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template
+  let-profiles="profiles"
+  let-showName="showName"
+  #profileAvatarStack
+>
+  <div
+    class="attendee-avatar"
+    style="
+      display: inline-table;
+      border: 0.83px solid #e0e3e6;
+      border-radius: 25px;
+      padding: 5px;
+      vertical-align: middle;
+    "
+    *ngIf="profiles.length > 0"
+  >
+    <ng-container
+      *ngFor="let profile of profiles | slice : 0 : 4; first as first"
+    >
+      <ng-container
+        [ngTemplateOutlet]="profileAvatar"
+        [ngTemplateOutletContext]="{
+          profile: profile,
+          marginLeft: first ? '0' : '-0.5rem',
+          showName: showName
+        }"
+      ></ng-container>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template
+  let-profile="profile"
+  let-size="size"
+  let-showName="showName"
+  let-marginLeft="marginLeft"
+  #profileAvatar
+>
+  <div class="tm-table-cell tm-v-middle">
+    <app-meeting-team-member-avatar
+      class="avatar"
+      [teamMemberName]="
+        (profile?.FirstName || '') + ' ' + (profile?.LastName || '')
+      "
+      [teamMemberImg]="profile?.ProfilePictureUrl || ''"
+      [teamMemberAvatarText]="
+        ((profile?.FirstName || '') + ' ' + (profile?.LastName || '')).substr(
+          0,
+          1
+        )
+      "
+      [dimension]="size ?? 24"
+      [style.marginLeft]="marginLeft"
+    >
+    </app-meeting-team-member-avatar>
+  </div>
+
+  <div class="tm-table-cell tm-v-middle">
+    <span *ngIf="showName" style="display: inline-block; margin-left: 5px">
+      {{ (profile?.FirstName || '') + ' ' + (profile?.LastName || '') }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template
+  #panelArrowTemplate
+  let-collapsed="collapsed"
+  let-borderWidth="borderWidth"
+  let-marginLeft="marginLeft"
+  let-display="display"
+>
+  <img
+    [src]="ICONS.arrowUp"
+    [style]="PANEL_ARROW"
+    [style.borderWidth]="borderWidth"
+    [style.transform]="collapsed ? 'rotate(180deg)' : 'rotate(0deg)'"
+    [style.marginLeft]="marginLeft"
+    [style.display]="display || 'table-cell'"
+    [style.verticalAlign]="'middle'"
+    [width]="15"
+    [height]="15"
+  />
+</ng-template>
+
+<ng-template
+  #accordionContentTitleTemplate
+  let-title="title"
+  let-time="time"
+  let-padding="padding"
+  let-margin="margin"
+>
+  <div
+    [style]="
+      BG_WHITE +
+      PADDING(padding ?? 20) +
+      MARGIN(0, { bottom: margin ?? 10 }) +
+      RADIUS(16)
+    "
+  >
+    <div
+      class="tm-table tm-w-100"
+      [style]="FLEX + CONTENT_BETWEEN + ITEMS_CENTER + WRAP"
+    >
+      <div class="tm-table-cell tm-v-center">
+        <div [style]="FLEX + ITEMS_CENTER + WRAP + GAP(17)">
+          <span class="card-tag tm-mr-2">{{ title }}</span>
+          <span [style]="ATTENDEE_BADGE">
+            <ng-container
+              [ngTemplateOutlet]="profileAvatar"
+              [ngTemplateOutletContext]="{
+                profile: owner,
+                showName: true
+              }"
+            ></ng-container>
+            <div class="tm-table-cell tm-v-middle tm-ml-2">
+              <span [style]="HOST_TAG"> Host </span>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      <p
+        class="time-duration tm-table-cell tm-v-center tm-ml-auto tm-text-right"
+        [style]="ACCORDION_CONTENT_TIME"
+      >
+        {{ time }}
+      </p>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #accordionHeaderTemplate let-options="options">
+  <!-- <div [style]="ACTION_TABLE_HEADER">
+    <ng-container *ngFor="let option of options">
+      <div [style]="BG_GREY + TABLE_HEADER_CONTENT">
+        {{ option }}
+      </div>
+    </ng-container>
+  </div> -->
+
+  <div class="action-table tm-table tm-w-100">
+    <div [style]="ACTION_TABLE_HEADER" class="tm-table-row">
+      <ng-container
+        *ngFor="let option of options; last as $last; index as $index"
+      >
+        <div
+          [style.width.%]="$index === 0 ? 60 : $index === 1 ? 25 : 15"
+          [style.paddingRight.px]="$last ? 20 : 0"
+          class="tm-table-cell"
+        >
+          <div [style]="BG_GREY + TABLE_HEADER_CONTENT">{{ option }}</div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template
+  #accordionPanelHeaderTemplate
+  let-collapsed="collapsed"
+  let-title="title"
+  let-profiles="profiles"
+  let-time="time"
+>
+  <!-- <mat-panel-title class="action-panel-title" [style]="INNER_PANEL_TITLE">
+    <div [style]="TITLE_PANE">
+      <ng-container
+        [ngTemplateOutlet]="panelArrowTemplate"
+        [ngTemplateOutletContext]="{
+          collapsed: collapsed,
+          borderWidth: 0
+        }"
+      ></ng-container>
+      {{ title }}
+    </div>
+
+    <div class="assignee bg-white" [style]="TITLE_PANE">
+      <ng-container
+        [ngTemplateOutlet]="profileAvatarStack"
+        [ngTemplateOutletContext]="{
+          profiles: profiles
+        }"
+      ></ng-container>
+    </div>
+    <div class="time bg-white" [style]="TITLE_PANE">
+      <span>{{ time }}</span>
+    </div>
+  </mat-panel-title> -->
+
+  <mat-panel-title
+    class="action-panel-title tm-table-row"
+    [style]="INNER_PANEL_TITLE"
+  >
+    <div
+      class="tm-table-cell tm-v-middle"
+      [style]="'width: 60%; padding-right: 20px;'"
+    >
+      <div
+        [style]="TITLE_PADDED + BG_WHITE + MIN_HEIGHT(40) + GAP(10) + RADIUS(8)"
+      >
+        <ng-container
+          [ngTemplateOutlet]="panelArrowTemplate"
+          [ngTemplateOutletContext]="{
+            collapsed: collapsed,
+            borderWidth: 0,
+            display: 'inline-block'
+          }"
+        ></ng-container>
+        <span>{{ title }}</span>
+      </div>
+    </div>
+
+    <div
+      class="tm-table-cell tm-v-middle"
+      [style]="'width: 25%; padding-right: 20px'"
+    >
+      <div [style]="TITLE_PADDED + BG_WHITE + MIN_HEIGHT(40) + RADIUS(8)">
+        <ng-container
+          [ngTemplateOutlet]="profileAvatarStack"
+          [ngTemplateOutletContext]="{
+            profiles: profiles
+          }"
+        ></ng-container>
+      </div>
+    </div>
+
+    <div
+      class="tm-table-cell tm-v-middle"
+      [style]="
+        TITLE_PADDED + BG_WHITE + MIN_HEIGHT(40) + RADIUS(8) + 'width: 15%;'
+      "
+    >
+      <span>{{ time }}</span>
+    </div>
+  </mat-panel-title>
+</ng-template>
+
+<ng-template
+  #timelineContentTemplate
+  let-title="title"
+  let-profile="profile"
+  let-time="time"
+>
+  <!-- <div
+    class="uia-timeline__point uia-card"
+    data-uia-card-skin="1"
+    data-uia-card-mod="1"
+  >
+    <div class="uia-card__container action-table">
+      <div class="table-content" [style]="TIMELINE_TABLE_CONTENT">
+        <div class="table-row" [style]="TIMELINE_TABLE_ROW">
+          <div class="meeting-action bg-white" [style]="TIMELINE_TABLE_DATA">
+            {{ title }}
+          </div>
+          <div [style]="TIMELINE_TABLE_DATA">
+            <div [style]="ATTENDEE_PANE">
+              <span [style]="ATTENDEE_BADGE + BG_WHITE">
+                <ng-container
+                  [ngTemplateOutlet]="profileAvatar"
+                  [ngTemplateOutletContext]="{
+                    profile: profile,
+                    showName: true
+                  }"
+                ></ng-container>
+              </span>
+            </div>
+          </div>
+          <div [style]="TIMELINE_TABLE_DATA">{{ time }} mins</div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div
+    class="uia-timeline__point uia-card"
+    data-uia-card-skin="1"
+    data-uia-card-mod="1"
+  >
+    <div class="uia-card__container action-table">
+      <div class="tm-table tm-w-100" [style]="TIMELINE_TABLE_CONTENT">
+        <div class="tm-table-row" [style]="TIMELINE_TABLE_ROW">
+          <div
+            [style]="'width: 60%; padding-right: 20px;'"
+            class="tm-table-cell tm-v-middle"
+          >
+            <div [style]="TIMELINE_TABLE_DATA">
+              {{ title }}
+            </div>
+          </div>
+          <div
+            [style]="'width: 25%; padding-right: 20px'"
+            class="tm-table-cell tm-v-middle"
+          >
+            <div [style]="TIMELINE_TABLE_DATA">
+              <div [style]="ATTENDEE_PANE">
+                <span [style]="ATTENDEE_BADGE + BG_WHITE">
+                  <ng-container
+                    [ngTemplateOutlet]="profileAvatar"
+                    [ngTemplateOutletContext]="{
+                      profile: profile,
+                      showName: true
+                    }"
+                  ></ng-container>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div [style]="'width: 15%;'" class="tm-table-cell tm-v-middle">
+            <div [style]="TIMELINE_TABLE_DATA">{{ time }} mins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<!-- Templates -->

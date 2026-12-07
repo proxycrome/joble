@@ -1,0 +1,14 @@
+<div
+  *ngIf="chat.typingUser?.isTyping && chat.typingUser?.userId !== user.id"
+  class="type-pane"
+>
+  <span class="typing-user zt-t-truncate">
+    {{ username | titlecase }}
+  </span>
+  <span class="typing-container">
+    <div class="is-typing">is typing</div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+  </span>
+</div>

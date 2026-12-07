@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Assuming you've defined the SecondsToTimePipe as mentioned before
+        const callObject = {
+            "files": [],
+            "chatId": "65d4e62ca3fc3d8c4739ab40",
+            "sender": {
+                "jobProUserId": "d1275c5d-f269-41b9-8e3e-c53b98a6ef95",
+                "colorPreference": "#C828C1",
+                "chats": [],
+                "tenantId": [
+                    "6ae459b5-9d7f-4392-431d-08dbf7e4443d"
+                ],
+                "createdAt": "2024-02-19T14:36:37.164Z",
+                "updatedAt": "2024-03-06T13:33:13.870Z",
+                "id": "65d36775a2748db17e7ec9aa"
+            },
+            "mentions": [],
+            "reactions": [],
+            "isPinned": false,
+            "isFirstChatMessage": false,
+            "isDeleted": false,
+            "messageType": "call",
+            "callType": "audio",
+            "readBy": [
+                "65d36775a2748db17e7ec9aa",
+                "65d331a6090042aa587b99fa"
+            ],
+            "callStatus": "Ended",
+            "callId": "06b7375b-7d06-4904-a7f8-4da33114709f",
+            "createdAt": "2024-03-07T14:39:05.009Z",
+            "updatedAt": "2024-03-07T14:42:06.087Z",
+            "id": "65e9d189b5c0688d7468b277"
+        }
+
+        // Convert createdAt and updatedAt to Date objects
+        const startDateTime = new Date(callObject.createdAt);
+        const endDateTime = new Date(callObject.updatedAt);
+
+        // Calculate the duration in seconds
+        const durationInSeconds = Math.abs((endDateTime.getTime() - startDateTime.getTime()) / 1000);
+
+        // Use the custom pipe to format the duration
+        const formattedDuration = durationInSeconds;
+
+        console.log('Duration in Seconds:', durationInSeconds / 60);
+    </script>
+</body>
+
+</html>

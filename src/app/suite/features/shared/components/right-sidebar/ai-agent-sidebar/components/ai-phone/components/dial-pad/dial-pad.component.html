@@ -1,0 +1,81 @@
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="DialPadViews.Main">
+    <div class="dial-pad">
+      <div class="dial-pad-header">
+        <button
+          class="zt-btn zt-btn-primary"
+          type="button"
+          (click)="onGoBack()"
+        >
+          <app-svg-icon [icon]="'arrow-dash-left'" [size]="20"></app-svg-icon>
+        </button>
+        <p class="title">Make a call</p>
+      </div>
+      <div class="dial-pad-body">
+        <div [formGroup]="dialForm" class="dial-screen-pane">
+          <app-form-tel-input
+            [isRequired]="false"
+            [enablePlaceholder]="false"
+            [showSearchCountryFlag]="false"
+            [showFlag]="false"
+            [inputID]="dialInptId"
+            formControlName="phoneNumber"
+          ></app-form-tel-input>
+        </div>
+
+        <!-- Assigned Phone No -->
+        <div class="zt-d-flex flex-column zt-gap-5">
+          <p class="zt-t-small mb-0">Call as</p>
+          <mat-form-field
+            class="custom-form-outline custom-form-select"
+            appearance="outline"
+          >
+            <mat-select
+              placeholder="Call as"
+              [(ngModel)]="selectedPhoneNo"
+              [compareWith]="compare"
+              panelClass="timezone-select"
+            >
+              <!-- <div class="dial-pad-dropdown-search">
+            <input autofocus #searchKey placeholder="Search..." />
+          </div> -->
+
+              <mat-option
+                [value]="contact.PhoneNumber"
+                *ngFor="let contact of contacts()"
+                class="dial-pad-select-option"
+              >
+                {{ contact.PhoneNumber.Number }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- Assigned Phone No. -->
+
+        <!-- Dial Pad -->
+        <div class="dial-container mb-3">
+          <ng-container *ngFor="let item of padItems">
+            <button type="button" (click)="onPressDial(item)">
+              {{ item }}
+            </button>
+          </ng-container>
+        </div>
+        <!-- Dial Pad -->
+
+        <!-- Action -->
+        <button
+          class="zt-btn zt-btn-primary zt-action-btn"
+          type="button"
+          (click)="onCall()"
+        >
+          <app-svg-icon [icon]="'phone'" [size]="20"></app-svg-icon>
+          <span>Call</span>
+        </button>
+        <!-- Action -->
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngSwitchCase="DialPadViews.NoPhoneNumber">
+    <app-no-phone-number (cancel)="onGoBack()"></app-no-phone-number>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,50 @@
+.pinned-container {
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 30px;
+  position: relative;
+  bottom: 3px;
+  padding-left: 12px;
+  align-items: center;
+  width: max-content;
+  max-width: 20em;
+  border: 1px solid #515151;
+  margin-top: 15px;
+  cursor: pointer;
+
+  .pint-text {
+    font-family: 'Rubik';
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 12px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #303030;
+
+    &.zt-t-truncate {
+      height: auto;
+      white-space: nowrap;
+    }
+  }
+
+  .pin-icon-wrapper {
+    position: relative;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    bottom: 10px;
+    left: 5px;
+    background-color: #55b2fe;
+    cursor: pointer;
+    box-shadow: 0px 2px 10px 0px #008cfe1a;
+
+    img {
+      height: 13px;
+      width: 13px;
+    }
+  }
+}

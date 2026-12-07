@@ -1,0 +1,22 @@
+<div class="stack" *ngIf="imagesAndIds.length; else noMember">
+
+    <ng-container  *ngIf="imagesAndIds.length > extasHidden">
+        <span class="extra zt-d-flex justify-content-center align-items-center"
+            [ngStyle]="{'width': width+'px', 'height': height+'px', 'padding': padding+'px', 'font-size': fontSize+'px'}">
+            +{{ imagesAndIds.length - extasHidden }}
+        </span>
+    </ng-container>
+
+    <span *ngFor="let addAvatar of imagesAndIds | slice:0:extasHidden" (click)="exportIdOnClick.emit(addAvatar.id)">
+        <user-profile-avatar class="cursor-pointer" [name]="addAvatar.name" [imgUrl]="addAvatar.image" [padding]="padding" [height]="height" [width]="width"></user-profile-avatar>
+    </span>
+
+</div>
+
+<ng-template #noMember>
+    <div class="stack">
+        <span class="extra zt-d-flex justify-content-center align-items-center"
+        [ngStyle]="{'width': width+'px', 'height': height+'px', 'padding': padding+'px', 'font-size': fontSize+'px'}"
+        >0</span>
+    </div>
+</ng-template>

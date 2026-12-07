@@ -1,0 +1,49 @@
+<div class="meeting-card">
+  <div class="meeting-card-body">
+    <div class="zt-d-flex justify-content-between align-items-center">
+      <div class="date-pane">
+        <span>
+          {{ '12-10-2025 11:00:00' | dateFormat : 'do MMMM YYYY, hh:mmA' }} -
+          {{ '12-10-2025 12:00:00' | dateFormat : 'hh:mmA' }}
+        </span>
+      </div>
+
+      <div class="zt-d-flex align-items-center">
+        <div class="creator-badge zt-d-flex align-items-center">
+          <app-svg-icon [icon]="'calendar'"></app-svg-icon>
+          <app-avatar [user]="{ username: 'Andrew' }" [size]="25"></app-avatar>
+        </div>
+        <button type="button" class="zt-btn more-btn">
+          <app-svg-icon [icon]="'ellipsis-v'"></app-svg-icon>
+        </button>
+      </div>
+    </div>
+
+    <p class="title">In-Person Consultation</p>
+
+    <div class="zt-d-flex align-items-center justify-content-between">
+      <div class="zt-d-flex align-items-center participant-pane">
+        <app-avatar-stack
+          [size]="4"
+          [shapeSize]="24"
+          [teamMembers]="[
+            { username: 'John Doe' },
+            { username: 'Peter Griffin' },
+            { username: 'Quagmire' },
+            { username: 'James Bond' }
+          ]"
+        ></app-avatar-stack>
+
+        <p>4 meeting participants</p>
+      </div>
+
+      <button
+        class="zt-btn btn-opaque zt-d-flex zt-gap-5 flex-nowrap align-items-center"
+      >
+        <app-svg-icon [icon]="'note'" [size]="15"></app-svg-icon>
+        <span>Meeting Agenda</span>
+        <app-svg-icon [icon]="'arrow-right'" [size]="15"></app-svg-icon>
+      </button>
+    </div>
+  </div>
+</div>

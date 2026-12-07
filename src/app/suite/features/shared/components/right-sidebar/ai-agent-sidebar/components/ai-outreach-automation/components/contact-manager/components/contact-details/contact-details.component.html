@@ -1,0 +1,104 @@
+<ng-container [ngSwitch]="view">
+  <ng-container
+    *ngSwitchCase="DetailViews.Main"
+    [ngTemplateOutlet]="mainTemplate"
+  ></ng-container>
+  <ng-container *ngSwitchCase="DetailViews.Form">
+    <app-create-contact
+      [contact]="contact"
+      (goBack)="exit()"
+    ></app-create-contact>
+  </ng-container>
+  <ng-container *ngSwitchCase="DetailViews.History">
+    <app-contact-history
+      [contact]="contact"
+      (goBack)="exit()"
+    ></app-contact-history>
+  </ng-container>
+  <ng-container *ngSwitchCase="DetailViews.Chat">
+    <app-contact-sms (goBack)="exit()"></app-contact-sms>
+  </ng-container>
+  <ng-container *ngSwitchCase="DetailViews.Phone">
+    <app-ai-phone [contact]="contact" (goBack)="exit()"></app-ai-phone>
+  </ng-container>
+</ng-container>
+
+<!-- Templates -->
+<ng-template #mainTemplate>
+  <div class="contact-card">
+    <div class="contact-card-header">
+      <div class="zt-d-flex align-items-center zt-gap-10 mb-3">
+        <button
+          type="button"
+          class="zt-btn zt-btn-primary menu-btn-circle"
+          (click)="onGoBack()"
+        >
+          <app-svg-icon [icon]="'arrow-dash-left'" [size]="15"></app-svg-icon>
+        </button>
+      </div>
+    </div>
+    <div class="contact-card-body">
+      <div
+        class="zt-d-flex flex-column align-items-center justify-content-center zt-gap-10 profile mb-3"
+      >
+        <app-svg-icon [icon]="'user-circle'" [size]="90"></app-svg-icon>
+        <p class="title">{{ contact.Name }}</p>
+      </div>
+
+      <div class="details-pane zt-d-flex flex-column zt-gap-10">
+        <div class="details-card zt-d-flex justify-content-between">
+          <div class="zt-d-flex flex-column">
+            <p class="title">Phone number</p>
+            <p>{{ contact.PhoneNumber }}</p>
+          </div>
+
+          <div class="zt-d-flex align-items-center">
+            <button
+              class="zt-btn icon-btn"
+              type="button"
+              (click)="setView(DetailViews.Chat)"
+            >
+              <app-svg-icon [icon]="'comment-dot-solid'"></app-svg-icon>
+            </button>
+            <button
+              class="zt-btn icon-btn"
+              type="button"
+              (click)="setView(DetailViews.Phone)"
+            >
+              <app-svg-icon [icon]="'phone-solid'"></app-svg-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="details-card">
+          <p class="title">Email address</p>
+          <p>{{ contact.Email }}</p>
+        </div>
+
+        <div class="details-card">
+          <p class="title">Industry</p>
+          <p>{{ contact.Industry }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card-footer">
+      <button
+        class="zt-btn zt-btn-primary"
+        type="button"
+        (click)="setView(DetailViews.Form)"
+      >
+        Edit
+      </button>
+
+      <button
+        class="zt-btn zt-btn-outline-primary"
+        type="button"
+        (click)="setView(DetailViews.History)"
+      >
+        History
+      </button>
+    </div>
+  </div>
+</ng-template>
+<!-- Templates -->

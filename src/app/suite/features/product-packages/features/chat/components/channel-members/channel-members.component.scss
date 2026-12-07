@@ -1,0 +1,184 @@
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.textbox {
+  width: 100%;
+}
+
+.textbox input {
+  padding-left: 40px;
+  padding-right: 10px;
+  box-sizing: border-box;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #bdd4f1;
+  border-radius: 8px;
+}
+
+.search-input {
+  text-align: left;
+  width: 100%;
+}
+
+.search-container {
+  margin-bottom: 1rem;
+}
+
+.textbox svg {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  fill: #171a1fff;
+}
+
+.textbox svg.left {
+  left: 16px;
+}
+
+/* hover */
+.textbox input:hover {
+  color: #171a1fff;
+  border-color: #54b2feff;
+}
+
+/* focused */
+.textbox input:focused {
+  color: #171a1fff;
+  border-color: #54b2feff;
+}
+
+.textbox :disabled + .icon,
+.textbox :disabled + .icon + .icon {
+  fill: rgb(198, 203, 212);
+}
+
+.icon {
+  left: 10px;
+  top: 10px;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: rgb(150, 158, 171);
+}
+
+.add-container {
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.add-icon {
+  height: 24px;
+  width: 24px;
+}
+
+.add-container span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #303030;
+  align-self: center;
+}
+
+.member-body {
+  height: 20rem;
+  overflow: auto;
+}
+
+.members-container {
+  height: 54px;
+  width: auto;
+  margin-bottom: 10px;
+  justify-content: space-between;
+  align-content: center;
+  flex-wrap: wrap;
+  padding-right: 20px;
+}
+
+.member-avatar-container {
+  height: 36px;
+  align-self: center;
+}
+
+.member-avatar {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+}
+
+.member-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.member-details-container {
+  gap: 15px;
+  align-content: center;
+  flex-wrap: wrap;
+}
+
+.member-name {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #303030;
+}
+
+.member-role {
+  font-size: 13px;
+  font-weight: 100;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #303030;
+}
+
+.remove {
+  align-self: center;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #d44333;
+  cursor: pointer;
+}
+
+.initials {
+  height: 34px;
+  width: 34px;
+  border-radius: 50px;
+  padding: 0.3125rem;
+  color: #ffffff;
+  background: #07c0ea;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+::ng-deep.menu {
+  .searchbox-wrap {
+    border-radius: 20px !important;
+
+    .search-input {
+      input {
+        width: auto !important;
+      }
+    }
+  }
+}

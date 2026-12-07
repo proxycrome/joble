@@ -1,0 +1,26 @@
+<div class="empty-dashboard-wrap zt-d-flex justify-content-center zt-mt-6">
+    <div class="dashboard-wrap zt-mr-2">
+        
+        <div class="leading-text">
+            <span class="zt-fs-26 fw-500">Welcome to your Dashboard!</span>
+        </div>
+
+        <div class="sub-text zt-t-center zt-py-05">
+            <span class="zt-fs-18 zt-fw-200">Get started by creating a new project</span>
+        </div>
+
+        <div class="image-placeholder zt-pt-1 zt-d-flex justify-content-center">
+            <!-- <img class="zt-max-h-270" [src]="imageBaseUrl + 'dashboard_placeholder_pmgt.png'" alt=""> -->
+            <img class="zt-max-h-270" style="height: 256px; width: 256px;"src="assets/images/jobproject.gif" alt="" />
+        </div>
+
+        
+
+        <div class="add-project-btn zt-d-flex justify-content-center zt-mt-2 cursor-pointer"  *ngIf="checkPerm(permissions.PROJECTS)" (click)="createProject()" tourAnchor="add-project">
+            <span class="zt-py-05 zt-fs-18">+ Create Project</span>
+        </div>
+
+    </div>
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,84 @@
+$red: #d44333;
+$grey: #555770;
+$grey-light: #797979;
+
+.document-card {
+  background-color: #ffffff;
+  box-shadow: 0px 1px 10px 0px #008cfe24;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+
+  .document-card-body {
+    flex: 1 1;
+    flex-wrap: nowrap;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.35rem;
+    align-items: center;
+
+    .content-pane {
+      width: 65%;
+    }
+
+    .document-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      width: 100%;
+
+      .title {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+      }
+
+      .foot-note {
+        font-size: 0.75rem;
+        color: $grey-light;
+      }
+
+      .mdc-linear-progress__buffer {
+        border-radius: 20px;
+      }
+      .mdc-linear-progress__bar-inner {
+        border-color: #07c0ea;
+        border-radius: 20px;
+      }
+    }
+
+    .cta-btn {
+      align-items: center;
+      background-color: transparent;
+      border-radius: 12px;
+      border: 1px solid $grey;
+      cursor: pointer;
+      display: flex;
+      height: 2rem;
+      justify-content: center;
+      width: 2rem;
+
+      img {
+        width: 1.05rem;
+        height: 1.05rem;
+      }
+
+      &.danger {
+        border-color: $red;
+      }
+    }
+  }
+
+  .zt-btn {
+    padding: 10px;
+    background-color: #fafafc;
+    border-radius: 6px;
+  }
+
+  .action-btn {
+    font-size: 0.65rem;
+    white-space: nowrap;
+    border-radius: 20px;
+    border: 1px solid #c3d4e9;
+  }
+}

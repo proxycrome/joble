@@ -1,0 +1,11 @@
+<div class="anim-cover">
+    <div *ngFor="let anim of animals" style="padding-left: 5px;">
+        <img [src]="'assets/icons/ranks/' + anim.link" width="20">
+    </div>
+</div>
+
+<div class="cover">
+    <div *ngFor="let bar of speedbars; let last = last" [ngClass]="{'bar': true, 'active': bar.active}" [ngStyle]="{'background-color': bar.active ? bar.color: ''}">
+        <div *ngIf="last" class="txt">{{bar.number + '%'}}</div>
+    </div>
+</div>

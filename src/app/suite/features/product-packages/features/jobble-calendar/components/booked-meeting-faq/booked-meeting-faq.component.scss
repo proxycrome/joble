@@ -1,0 +1,32 @@
+.question-tree-invisible {
+  display: none;
+}
+
+.question-tree ul,
+.question-tree li {
+  margin-top: 0;
+  margin-bottom: 0;
+  list-style-type: none;
+}
+
+/*
+   * This padding sets alignment of the nested nodes.
+   */
+.question-tree .mat-nested-tree-node div[role='group'] {
+  padding-left: 40px;
+}
+
+/*
+   * Padding for leaf nodes.
+   * Leaf nodes need to have padding so as to align with other non-leaf nodes
+   * under the same parent.
+   */
+.question-tree div[role='group'] > .mat-tree-node {
+  padding-left: 40px;
+}
+
+::ng-deep .question-tree {
+  .mat-tree-node {
+    min-height: 5px;
+  }
+}

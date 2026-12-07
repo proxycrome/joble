@@ -1,0 +1,61 @@
+<div class="main-notification-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+    
+    <div class="main-notification zt-mx-3 zt-my-2 zt-d-flex justify-content-between align-items-center">
+        <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+            <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+            </div>
+            <div class="zt-fs-24 zt-fw-300">All Notifications</div>
+        </div>
+
+        <div class="make-blue">Mark all as read</div>
+    </div>
+
+    <div class="notifications zt-mx-3 zt-mb-2 zt-gap-25 zt-d-grid">
+        <div class="today" *ngIf="dates?.Today.length">
+            <div class="today-marker">
+                <div class="marker">Today</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="zt-d-grid zt-gap-15">
+                <ng-container  *ngFor="let card of dates.Today">
+                    <app-main-card [cardType]="card.Notification?.Event" [data]="card" timeVariation="Today"></app-main-card>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="today" *ngIf="dates?.Yesterday.length">
+            <div class="today-marker">
+                <div class="marker make-orange">Yesterday</div>
+                <div class="line make-orange"></div>
+            </div>
+
+            <div class="zt-d-grid zt-gap-15">
+                <ng-container  *ngFor="let card of dates.Yesterday">
+                    <app-main-card [cardType]="card.Notification?.Event" [data]="card" timeVariation="Yesterday"></app-main-card>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="today" *ngIf="dates?.Older.length">
+            <div class="today-marker">
+                <div class="marker red">Older</div>
+                <div class="line red"></div>
+            </div>
+
+            <div class="zt-d-grid zt-gap-15">
+                <ng-container  *ngFor="let card of dates.Older">
+                    <app-main-card [cardType]="card.Notification?.Event" [data]="card" timeVariation="Older"></app-main-card>
+                </ng-container>
+            </div>
+        </div>
+
+    </div>
+
+</div>

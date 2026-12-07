@@ -1,0 +1,178 @@
+<div class="project-dashboard-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="projects-content">
+
+        <div class="zt-mx-3 zt-my-2">
+            <div class="zt-d-flex justify-content-between align-items-center">
+                <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                    <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+                        (click)="goBack()">
+                        <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                    </div>
+                    <div class="zt-fs-28 zt-fw-600 make-blue" *ngIf="project?.Name; else noProject">{{project.Name}}
+                    </div>
+
+                    <ng-template #noProject>
+                        <div class="zt-fs-28">Project Dashboard</div>
+                    </ng-template>
+                </div>
+
+                <!-- <div class="project-action-pane zt-d-flex justify-content-between align-items-center zt-gap-15 " >
+                    <div class="header-btn editBtn" [routerLink]="'/suite/pkg/project/edit-project/'+project.Id">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.3333 10.8333V12.5C18.3333 16.6666 16.6666 18.3333 12.5 18.3333H7.49996C3.33329 18.3333 1.66663 16.6666 1.66663 12.5V11.2333" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.16663 1.66669H7.49996C3.33329 1.66669 1.66663 3.33335 1.66663 7.50002" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.6084 7.50836L17.4834 6.63336C18.6167 5.50003 19.15 4.18336 17.4834 2.51669C15.8167 0.850027 14.5 1.38336 13.3667 2.51669L6.80002 9.08336C6.55002 9.33336 6.30002 9.82503 6.25002 10.1834L5.89169 12.6917C5.75835 13.6 6.40002 14.2334 7.30835 14.1084L9.81669 13.75C10.1667 13.7 10.6584 13.45 10.9167 13.2L13.5667 10.55L14.175 9.94169" stroke="#9D3CB5" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.425 3.45831C12.9834 5.44998 14.5417 7.00831 16.5417 7.57498" stroke="#9D3CB5" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>                    
+                    </div>
+                    <div class="header-btn deleteBtn" (click)="confirmationDialog('Are you sure you want to delete this todo?','delete', project.Id)">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.5 4.98332C14.725 4.70832 11.9333 4.56665 9.15 4.56665C7.5 4.56665 5.85 4.64998 4.2 4.81665L2.5 4.98332" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.08337 4.14169L7.26671 3.05002C7.40004 2.25835 7.50004 1.66669 8.90837 1.66669H11.0917C12.5 1.66669 12.6084 2.29169 12.7334 3.05835L12.9167 4.14169" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.675 18.3333H7.32496C4.99996 18.3333 4.92496 17.3166 4.83329 16.0083L4.29163 7.61664" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15.7083 7.61664L15.1666 16.0083" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.60828 13.75H11.3833" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10.6833 10.4167H12.0833" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.91663 10.4167H8.60829" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="header-btn" routerLink="/suite/pkg/project/company-dashboard/add-project">
+                        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.00008 1.16666V12.8333M1.16675 7H12.8334" stroke="#9D3CB5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+    
+                    <div class="make-txt-blue cursor-pointer" routerLink="/suite/pkg/project/all">Go to Projects</div>
+                </div> -->
+
+            </div>
+
+            <div
+                class="project-sprint-stats zt-d-flex zt-mt-1 justify-content-between align-items-center zt-gap-10 flex-wrap-reverse">
+                <div class="stats-wrap zt-d-flex zt-gap-40 align-items-center">
+                    <span *ngIf="project.IsBillable">Expected Project Value: {{$any(project).ExpectedProjectValue | number}}
+                        {{project.CurrencySymbol}}</span>
+                    <span *ngIf="project.IsBillable">Actual Project Value:
+                        <span *ngFor="let currency of currencies">{{projectValue?.Currency == currency.name ?
+                            currency.alias : ''}}</span>
+                        {{(projectValue?.Value | number: '1.2-2') || 0}} {{projectValue?.Currency}}</span>
+                    <span>Start Date: {{project.StartDate | date : 'mediumDate'}}</span>
+                    <span>End Date: {{project.EndDate | date : 'mediumDate'}}</span>
+                    <form-button *ngIf="project.IsBillable" btnText="Set Project Rate" (click)="openMembersDialog()"></form-button>
+                </div>
+
+                <div class="project-action-pane zt-d-flex justify-content-between align-items-center zt-gap-15 ">
+                    <div class="header-btn editBtn" [routerLink]="'/suite/pkg/project/edit-project/'+project.Id">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.3333 10.8333V12.5C18.3333 16.6666 16.6666 18.3333 12.5 18.3333H7.49996C3.33329 18.3333 1.66663 16.6666 1.66663 12.5V11.2333"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M9.16663 1.66669H7.49996C3.33329 1.66669 1.66663 3.33335 1.66663 7.50002"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M16.6084 7.50836L17.4834 6.63336C18.6167 5.50003 19.15 4.18336 17.4834 2.51669C15.8167 0.850027 14.5 1.38336 13.3667 2.51669L6.80002 9.08336C6.55002 9.33336 6.30002 9.82503 6.25002 10.1834L5.89169 12.6917C5.75835 13.6 6.40002 14.2334 7.30835 14.1084L9.81669 13.75C10.1667 13.7 10.6584 13.45 10.9167 13.2L13.5667 10.55L14.175 9.94169"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M12.425 3.45831C12.9834 5.44998 14.5417 7.00831 16.5417 7.57498" stroke="#9D3CB5"
+                                stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="header-btn deleteBtn"
+                        (click)="confirmationDialog('Are you sure you want to delete this project?','delete', project.Id)">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.5 4.98332C14.725 4.70832 11.9333 4.56665 9.15 4.56665C7.5 4.56665 5.85 4.64998 4.2 4.81665L2.5 4.98332"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M7.08337 4.14169L7.26671 3.05002C7.40004 2.25835 7.50004 1.66669 8.90837 1.66669H11.0917C12.5 1.66669 12.6084 2.29169 12.7334 3.05835L12.9167 4.14169"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M12.675 18.3333H7.32496C4.99996 18.3333 4.92496 17.3166 4.83329 16.0083L4.29163 7.61664"
+                                stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M15.7083 7.61664L15.1666 16.0083" stroke="#9D3CB5" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M8.60828 13.75H11.3833" stroke="#9D3CB5" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M10.6833 10.4167H12.0833" stroke="#9D3CB5" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M7.91663 10.4167H8.60829" stroke="#9D3CB5" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="header-btn" (click)="openCreateProject()">
+                        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.00008 1.16666V12.8333M1.16675 7H12.8334" stroke="#9D3CB5" stroke-width="1"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <div class="make-txt-blue cursor-pointer" routerLink="/suite/pkg/project/all">Go to Projects</div>
+                </div>
+            </div>
+
+            <div class="table-container zt-p-relative">
+
+                <div class="tabs-wrap zt-d-flex justify-content-between align-items-center zt-py-2 zt-gap-10">
+                    <div class="tabs zt-d-flex">
+                        <!-- <div class="tab active cursor-pointer" [class.selected]="selectedTab == 'active'" (click)="selectedTab = 'active'">Active</div>
+                        <div class="tab inactive cursor-pointer" [class.selected]="selectedTab == 'inactive'" (click)="selectedTab = 'inactive'">Inactive</div>
+                        <div class="tab overdue cursor-pointer" [class.selected]="selectedTab == 'overdue'" (click)="selectedTab = 'overdue'">Overdue</div> -->
+
+                        <div *ngFor="let sprintKey of adaptedSprintsKeys" class="tab cursor-pointer zt-t-capitalize"
+                            [class.selected]="selectedTab == sprintKey" (click)="selectedTab = sprintKey">{{ sprintKey === '0' ? 'completed' : sprintKey }}
+                            Sprints
+                        </div>
+                    </div>
+
+                    <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end">
+                        <form-button class="make-purple" btnText="+ New Sprint" [solidBlue]="true"
+                            (submit)="createSprint()"></form-button>
+                        <!-- <form-button btnText="+ Add Team Members" [solidBlue]="false" (click)="openMembersDialog()"></form-button> -->
+                    </div>
+                </div>
+
+                <div class="zt-p-relative">
+                    <!-- Backdrop -->
+                    <backdrop-one *ngIf="isLoading"></backdrop-one>
+
+                    <!--/End Backdrop -->
+                    <!-- Empty Dashboard -->
+                    <div class="zt-d-grid justify-content-center align-items-center zt-row-gap-20"
+                        *ngIf="sprints.length < 1; else displaySprints">
+                        <img class="zt-max-w-320" [src]="imageBaseUrl + 'no-sprint.png'" alt="">
+
+                        <div class="zt-t-center zt-fs-22 zt-fw-500" style="color:#464646">You have no sprints yet</div>
+
+                        <form-button btnText="+ New Sprint" [solidBlue]="true" (submit)="createSprint()"></form-button>
+                    </div>
+                    <!-- End Empty Dashboard -->
+
+                    <ng-template #displaySprints>
+                        <div class="tab-body-wrap">
+                            <div class="tab-body active" *ngIf="selectedTab == selectedTab">
+                                <div class="sprint-wrap zt-d-flex zt-gap-20">
+
+                                    <ng-container *ngFor="let sprint of adaptedSprints[selectedTab]">
+                                        <sprint-card [Sprint]="sprint" (click)="navigateToSprintPage(sprint)"></sprint-card>
+                                    </ng-container>
+
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<router-outlet></router-outlet>

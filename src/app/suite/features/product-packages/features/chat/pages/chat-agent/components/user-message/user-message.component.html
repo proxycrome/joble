@@ -1,0 +1,13 @@
+<div class="message-card">
+  <div class="message-card-body">
+    <p class="content" [innerHTML]="message.content | safe : 'html'"></p>
+  </div>
+</div>
+<div class="zt-d-flex align-items-center zt-gap-5">
+  <button class="zt-btn action-btn" type="button">
+    <app-svg-icon [icon]="'edit'" [size]="20"></app-svg-icon>
+  </button>
+  <button class="zt-btn action-btn" type="button" (click)="copy()">
+    <app-svg-icon [icon]="'copy'" [size]="20"></app-svg-icon>
+  </button>
+</div>

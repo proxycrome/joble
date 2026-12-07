@@ -1,0 +1,36 @@
+<div class="message-panel">
+  <div class="panel-header">
+    <div class="zt-d-flex align-items-center">
+      <app-avatar
+        [user]="senderProfile"
+        [filled]="true"
+        [statusSize]="8"
+      ></app-avatar>
+      <div>
+        <!-- Username and Text time -->
+        <div>
+          <span class="username">
+            {{ senderFullName }}
+          </span>
+          <span class="time">
+            {{ message.createdAt | date : 'shortTime' }}
+          </span>
+        </div>
+        <!-- Username and Text time -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div class="text" [innerHTML]="text"></div>
+    <app-file-layout [files]="files"></app-file-layout>
+    <img
+      class="pinned-icon"
+      src="assets/icons/pinned-purple.png"
+      alt="unpin message"
+      (click)="unpinMessage()"
+      role="button"
+      matToolTip="Unpin message"
+    />
+  </div>
+</div>

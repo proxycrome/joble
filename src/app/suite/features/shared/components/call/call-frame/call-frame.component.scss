@@ -1,0 +1,55 @@
+.frame-pane {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-height: 100vh;
+  color: #ffffff;
+
+  .loading {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  #rtc-call-iframe {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.alert-text {
+  color: #ffffff;
+  font-family: 'Rubik';
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+
+.maximize {
+  height: calc(100vh - 70px) !important;
+  width: calc(100vw - 40px) !important;
+}
+
+.fullScreen {
+  height: 100vh !important;
+  width: 100vw !important;
+}
+
+::ng-deep #rtc-call-iframe {
+  &.maximize {
+    iframe {
+      height: calc(100vh - 70px) !important;
+      width: calc(100vw - 40px) !important;
+    }
+  }
+
+  &.fullScreen {
+    iframe {
+      height: 100vh !important;
+      width: 100vw !important;
+    }
+  }
+}

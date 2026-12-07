@@ -1,0 +1,93 @@
+<div class="log-share-wrap">
+    <div class="title layer1 zt-fs-20 zt-fw-300">Share Activity Log</div>
+
+    <div class="layer2 zt-d-grid zt-gap-14">
+        <div class="zt-d-grid zt-gap-14 content-border">
+            <graph-date (fieldValue)="filterbyDate($event)"
+                [config]="{ labelTextRight: true, placeholder: 'Select date range', value: this.dateArray}"></graph-date>
+        </div>
+
+        <app-searchbox (exportSearchTerm)="searchUsers($event)" placeHolder="Search..."></app-searchbox>
+    </div>
+    <div class="layer3 zt-d-grid zt-gap-22">
+        <div class="result-list">
+            <div *ngIf="!teamMemberLists.length" class="zt-fs-12">Getting Members...</div>
+            <ng-container *ngFor="let user of teamMemberLists; let i = index">
+                <div class="result-item zt-d-flex zt-column-gap-40 zt-mb-1 justify-content-between">
+                    <div class="zt-d-flex zt-column-gap-10">
+                        <div class="user-selection zt-d-flex justify-content-center align-items-center">
+                            <!-- <span class="radio-btn cursor-pointer" (click)="user.selected = !user.selected">
+                                <i class="ri-mark" *ngIf="user.selected"></i>
+                                <i class="ri-check-line" *ngIf="!user.selected"></i>
+                            </span> -->
+                            <mat-checkbox class="mat-check" color="primary" [value]="user.selected"
+                                (change)="user.selected = !user.selected"></mat-checkbox>
+                        </div>
+
+                        <!-- <div class="user-avatar zt-d-flex justify-content-center align-items-center">
+                            <img [src]="imageBaseUrl + 'avatar-2.jpg'" alt="">
+                        </div> -->
+                        <div *ngIf="user.photoURL"><img [src]="user.photoURL"
+                                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';" class="img-circle"
+                                alt=""></div>
+                        <div *ngIf="!user.photoURL" class="img-circle txt"
+                            [ngStyle]="{'background-color': colors ? colors[i] : '#07C0EA'}" id="txt">
+                            {{user.avatarText}}</div>
+
+                        <div class="user-details zt-fs-13 zt-d-block">
+                            <div class="zt-fs-13 zt-fw-400">{{user.name}}</div>
+                            <div class="zt-fs-11 zt-fw-400 make-grey">{{user.email}}</div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="permission">
+                        <i class="ri-lock-unlock-line zt-fs-22"></i>
+                        <span class="zt-fs-13 zt-fw-400" style="color: #797979;">Set Permissions</span>
+                    </div> -->
+                </div>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="layer4">
+        <div class="zt-d-flex align-items-center zt-gap-10">
+            <div class="make-blue blue-circle">
+                <ng-container *ngTemplateOutlet="copySVGTemplate"></ng-container>
+            </div>
+
+            <span class="zt-fs-13 zt-fw-400">Anyone with link can</span>
+        </div>
+    </div>
+
+    <div class="layer5" *ngIf="link">
+        <form-shareable-link [labelFontSize]="'14px'" [config]="{
+            label: 'Activity Log Link', 
+            value: link, 
+            valueType: 'text', 
+            disabled: true,
+        }" [shareableLink]="link"></form-shareable-link>
+
+    </div>
+
+    <div class="layer6">
+        <button mat-flat-button color="primary" class="mat-submit-btn" [disabled]="activityLoading"
+            (click)="shareLog()">
+            <span *ngIf="!activityLoading">Share Activity Log</span>
+            <mat-progress-spinner *ngIf="activityLoading" diameter="18" color="accent"
+                mode="indeterminate"></mat-progress-spinner>
+        </button>
+    </div>
+</div>
+
+<ng-template #copySVGTemplate>
+    <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M10.2949 8.20508C11.9824 9.89258 11.9824 12.6226 10.2949 14.3026C8.60739 15.9826 5.87738 15.9901 4.19738 14.3026C2.51738 12.6151 2.50988 9.88508 4.19738 8.20508"
+            stroke="currentcolor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+            d="M11.7275 2.37744C12.845 2.39994 13.955 2.84244 14.8025 3.69744C16.5575 5.45244 16.5575 8.30244 14.8025 10.0649"
+            stroke="currentcolor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8.44223 10.0574C6.68723 8.30244 6.68723 5.45244 8.44223 3.68994" stroke="currentcolor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+</ng-template>

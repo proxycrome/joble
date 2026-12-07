@@ -1,0 +1,43 @@
+<div
+  [style.height]="height"
+  class="searchbox-wrap zt-d-flex align-items-center zt-p-relative"
+  [ngStyle]="{
+    border: hasBorder ? '1px solid ' + borderColor : 'none',
+    'border-radius': curvedBorder ? borderRadius : '0'
+  }"
+>
+  <!-- Search Icon -->
+  <!-- <i
+    class="search ri-search-2-line zt-fs-20 zt-mx-05"
+    [ngStyle]="{ color: borderColor }"
+  ></i> -->
+  <img
+    src="assets/icons/search.svg"
+    alt="search icon"
+    class="search ri-search-2-line zt-fs-20 zt-ml-1"
+    *ngIf="showSearchIcon"
+    [style.height]="imgHeight"
+    [style.width]="imgWidth"
+  />
+
+  <div class="search-input" [ngClass]="{ expanded: !showSearchIcon }">
+    <!-- Search Box -->
+    <input
+      [placeholder]="placeHolder"
+      #searchbox
+      type="text"
+      (keyup)="searchTerm$.next($any($event.target).value)"
+      class="zt-h-36 zt-fs-14"
+    />
+
+    <!-- Clear Search Field Btn -->
+    <button
+      autofocus="false"
+      class="close-btn"
+      *ngIf="showClearBtn"
+      (click)="clearSearchBox()"
+    >
+      <i class="ri-close-line"></i>
+    </button>
+  </div>
+</div>

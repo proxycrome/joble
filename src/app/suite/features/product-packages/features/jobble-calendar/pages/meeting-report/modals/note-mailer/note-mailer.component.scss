@@ -1,0 +1,55 @@
+:host {
+  width: 650px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    justify-content: center;
+    text-align: center;
+
+    p {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  }
+
+  .dialog-body {
+    flex: 1 1;
+    max-height: 75vh;
+    overflow: auto;
+
+    mat-hint {
+      color: #8a999f;
+    }
+
+    .zt-t-danger {
+      color: red;
+    }
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .send-btn {
+      min-width: 10em;
+      border-radius: 8px;
+
+      &:disabled {
+        background-color: #f5fdff;
+        color: #e0e0e0;
+      }
+    }
+  }
+}
+
+::ng-deep .dialog-body {
+  .mat-mdc-form-field-hint-wrapper {
+    padding: 0 !important;
+  }
+}

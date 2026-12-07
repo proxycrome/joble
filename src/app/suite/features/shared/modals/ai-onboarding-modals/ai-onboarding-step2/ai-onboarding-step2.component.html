@@ -1,0 +1,44 @@
+<div class="ai_onboarding">
+  <div class="ai_onboarding-modal1">
+    <svg class="eclipse_1" xmlns="http://www.w3.org/2000/svg" width="88" height="57" viewBox="0 0 88 57" fill="none">
+      <path d="M86.2879 56.3273C89.0983 45.37 87.2491 33.5643 81.1473 23.5075C75.0454 13.4506 65.1907 5.9663 53.751 2.70104C42.3113 -0.564222 30.2237 0.657023 20.1474 6.09612C10.0711 11.5352 2.83139 20.7466 0.0210085 31.7039L43.1544 44.0156L86.2879 56.3273Z" fill="#FFA8A7"/>
+    </svg>
+
+    <svg class="eclipse_2" xmlns="http://www.w3.org/2000/svg" width="32" height="29" viewBox="0 0 32 29" fill="none">
+      <ellipse cx="16" cy="14.5" rx="16" ry="14.5" fill="#5EE5AE"/>
+    </svg>
+
+    <svg class="eclipse_3" xmlns="http://www.w3.org/2000/svg" width="89" height="84" viewBox="0 0 89 84" fill="none">
+      <ellipse cx="44.5" cy="41.8824" rx="44.5" ry="41.8824" fill="#55B2FE"/>
+    </svg>
+
+    <svg class="eclipse_4" xmlns="http://www.w3.org/2000/svg" width="82" height="55" viewBox="0 0 82 55" fill="none">
+      <path d="M88.4206 32.0157C85.5698 21.1105 78.2488 11.851 68.0682 6.27423C57.8876 0.69749 45.6813 -0.739708 34.1346 2.27881C22.5879 5.29733 12.6466 12.5243 6.49766 22.3699C0.348732 32.2155 -1.50412 43.8731 1.3467 54.7784L44.8836 43.397L88.4206 32.0157Z" fill="#BD75EE"/>
+    </svg>
+    <div class="ai_onboarding-close" (click)="skip()">SKIP</div>
+    <div class="ai_onboarding-image">
+      <img *ngIf="!avatarCharacter$" src="assets/icons/ai_onboarding.png" alt="">
+      <img 
+        *ngIf="avatarCharacter$" 
+        [src]="avatarCharacter$.image_url" 
+        alt="AI Avatar" 
+        (error)="onImageError($event)"
+        class="ai_avatar">
+    </div>
+    <div class="ai_onboarding-greetings">
+      Give me a cool nickname
+    </div>
+    <div class="nickname_input">
+      <input type="text" class="ai_name" [(ngModel)]="aiName">
+    </div>
+    <!-- <div class="name_empty" *ngIf="!aiName">
+      Name cannot be empty
+    </div> -->
+    <div class="ai_onboarding-action">
+      <div class="previous" (click)="previous()">PREVIOUS</div>
+      <div class="next">
+        <button [disabled]="!aiName" (click)="next()">NEXT</button>
+      </div>
+    </div>
+  </div>
+</div>

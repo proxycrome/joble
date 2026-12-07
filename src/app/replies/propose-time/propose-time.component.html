@@ -1,0 +1,69 @@
+<div class="cover">
+  <div>
+    <h1 style="text-align: center">{{ meetingName }}</h1>
+
+    <div class="box">
+      <div class="desig">
+        Designated Meeting Time: <b>{{ date | date : 'mediumDate' }}</b>
+      </div>
+
+      <div class="zt-mt-3" [formGroup]="proposeForm">
+        <div class="zt-d-flex flex-column">
+          <div class="label">Select Proposed time:</div>
+          <app-calendar-picker
+            [selectedRangeValue]="proposedDate"
+            (selectedRangeValueChange)="setProposedDate($event)"
+          >
+            <mat-form-field appearance="outline" class="zt-w-per-100">
+              <input
+                matInput
+                autocomplete="off"
+                placeholder="Select new proposed time"
+                type="text"
+                [value]="selectedProposedDate"
+                style="font-size: 0.85rem"
+                readonly
+              />
+            </mat-form-field>
+          </app-calendar-picker>
+        </div>
+
+        <div *ngIf="!acceptedUserEmail">
+          <div class="label">Email</div>
+          <mat-form-field appearance="outline" class="zt-w-per-100">
+            <input
+              matInput
+              placeholder="Email"
+              type="email"
+              formControlName="email"
+            />
+          </mat-form-field>
+        </div>
+
+        <div>
+          <div class="label">Reason</div>
+          <mat-form-field appearance="outline" class="zt-w-per-100">
+            <textarea
+              matInput
+              placeholder="Write you reason"
+              row="2"
+              formControlName="reason"
+            ></textarea>
+          </mat-form-field>
+        </div>
+
+        <div>
+          <button
+            mat-flat-button
+            color="primary"
+            class="mat-submit-btn"
+            [disabled]="processing"
+            (click)="changeTime()"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

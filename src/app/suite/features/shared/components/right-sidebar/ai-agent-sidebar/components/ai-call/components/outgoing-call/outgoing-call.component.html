@@ -1,0 +1,58 @@
+<div class="call-card">
+  <div
+    class="call-card-header zt-d-flex flex-column align-items-center justify-content-center zt-gap-5"
+  >
+    <div class="call-badge zt-d-flex align-items-center zt-gap-5">
+      <app-svg-icon [icon]="'arrow-dash-up'" [size]="10"></app-svg-icon>
+      <span>Outgoing</span>
+    </div>
+
+    <app-call-timer></app-call-timer>
+  </div>
+  <div class="call-card-body">
+    <div
+      class="zt-d-flex flex-column justify-content-center align-items-center zt-gap-20"
+    >
+      <div
+        class="zt-d-flex flex-column justify-content-center align-items-center user-profile"
+      >
+        <app-svg-icon [icon]="'user-line-frame'" [size]="150"></app-svg-icon>
+        <p class="title">{{ session?.to }}</p>
+      </div>
+
+      <!-- Call state -->
+      <div [style.minHeight.px]="50">
+        <ng-container *ngIf="errorMessage; else stateTemplate">
+          <p class="error">{{ errorMessage }}</p>
+        </ng-container>
+      </div>
+      <!-- Call state -->
+    </div>
+  </div>
+  <div class="call-card-footer">
+    <app-call-actions></app-call-actions>
+    <!-- <button type="button" class="zt-btn zt-btn-primary">
+      <app-svg-icon [icon]="'speaker'"></app-svg-icon>
+    </button>
+
+    <button type="button" class="zt-btn zt-btn-danger" (click)="endCall()">
+      <app-svg-icon [icon]="'phone-down'"></app-svg-icon>
+    </button>
+
+    <button
+      type="button"
+      class="zt-btn zt-btn-primary mute-btn"
+      [class.muted]="isMuted"
+      (click)="toggleMute()"
+    >
+      <app-svg-icon [icon]="micIcon"></app-svg-icon>
+    </button> -->
+  </div>
+</div>
+
+
+<!-- Templates -->
+<ng-template #stateTemplate>
+  <app-call-status [status]="status"></app-call-status>
+</ng-template>
+<!-- Templates -->

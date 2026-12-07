@@ -1,0 +1,131 @@
+<div class="avatar_setup">
+  <div class="avatar_display">
+    <div
+      class="avatar_empty-img"
+      *ngIf="avatarImg === '' && !imagePreview && !avatarCharacter?.image_url"
+    >
+      <img src="assets/icons/user-01.png" alt="" />
+    </div>
+    <div
+      class="avatar_select-img"
+      *ngIf="avatarImg !== '' && !imagePreview"
+      [ngStyle]="{ 'background-color': avatarBackgroundColor }"
+    >
+      <img
+        [src]="avatarIconBaseUrl + avatarImg + '.png'"
+        class="avatar_character"
+        alt=""
+      />
+    </div>
+    <div *ngIf="imagePreview" class="avatar_select-img">
+      <img [src]="imagePreview" class="avatar_character" />
+    </div>
+    <div
+      *ngIf="avatarCharacter?.image_url && !imagePreview"
+      class="avatar_select-img"
+    >
+      <img
+        [src]="avatarCharacter?.image_url"
+        (error)="onImageError($event)"
+        class="avatar_character"
+      />
+    </div>
+    <div class="arrow_icon">
+      <span>
+        <img src="assets/icons/backward-arrow.png" alt="" />
+      </span>
+      <span>
+        <img src="assets/icons/forward-arrow.png" alt="" />
+      </span>
+    </div>
+    <div class="skin_color-container">
+      <div class="container_header rubik">Skin Color</div>
+      <div class="skin_color-div d-flex-wrap tooltip-container">
+        <div
+          class="skin_color disable_click"
+          *ngFor="let color of skinColor"
+          [ngStyle]="{ 'background-color': color }"
+        ></div>
+      </div>
+    </div>
+    <div class="or poppins">OR</div>
+    <div class="upload_image" (click)="fileInput.click()">
+      <img src="assets/icons/upload.png" alt="" />
+      <span class="poppins upload_image-text">UPLOAD IMAGE</span>
+      <input
+        type="file"
+        #fileInput
+        style="display: none"
+        (change)="onFileChange($event)"
+      />
+    </div>
+  </div>
+  <div class="avatar_list-container">
+    <div class="avatar_list-heading rubik">Choose Avatar</div>
+    <div class="all_avatars d-flex-wrap" tourAnchor="chooseAvatar">
+      <div
+        class="avatar_list"
+        *ngFor="let avatar of avatarLists; index as i"
+        (click)="toggleAvatar(avatar, i)"
+      >
+        <img
+          [src]="avatarIconBaseUrl + avatar + '.png'"
+          alt=""
+          [class.active]="selectedAvatarIndex === i"
+        />
+      </div>
+    </div>
+    <div class="avatar_list-heading rubik mt-5">Background Color</div>
+    <div
+      class="background_color-container d-flex-wrap tooltip-container"
+      tourAnchor="backgroundColor"
+    >
+      <div
+        class="background_color disable_click"
+        *ngFor="let color of backgroundColor"
+        [ngStyle]="{ 'background-color': color }"
+        (click)="toggleAvatarBackgroundColor(color)"
+      ></div>
+      <div class="background_color add_color">+</div>
+    </div>
+    <div class="avatar_list-heading rubik mt-5">Hair and Beard</div>
+    <div class="hair_beard-container d-flex-wrap tooltip-container">
+      <div class="hair_beard" *ngFor="let hair of hairAndBeards">
+        <img
+          class="disable_click"
+          [src]="avatarIconBaseUrl + hair + '.png'"
+          alt=""
+          (click)="selctHair(hair)"
+        />
+      </div>
+    </div>
+    <div class="avatar_list-heading rubik mt-5">Eye Color</div>
+    <div class="eye_color-container d-flex-wrap tooltip-container">
+      <div class="eye_color disable_click" *ngFor="let eye of eyeColor">
+        <img [src]="eye.eyeColorImage" alt="" />
+      </div>
+    </div>
+    <div class="avatar_list-heading rubik mt-5">Eye Glasses</div>
+    <div class="eye_glasses-container d-flex-wrap tooltip-container">
+      <div class="eye_glasses">None</div>
+      <div
+        class="eye_glasses disable_click"
+        *ngFor="let eyeGlass of eyeGlasses"
+      >
+        <img [src]="eyeGlass" alt="" />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="setup_action">
+  <div class="previous" (click)="previous()">PREVIOUS</div>
+  <div class="next">
+    <button *ngIf="!isLoading" (click)="createAvatar()">NEXT</button>
+    <!-- <button *ngIf="isLoading">Loading...</button> -->
+    <div *ngIf="isLoading" class="speedbar_loader">
+      <div class="loader"></div>
+    </div>
+  </div>
+</div>
+
+<tour-step-template></tour-step-template>

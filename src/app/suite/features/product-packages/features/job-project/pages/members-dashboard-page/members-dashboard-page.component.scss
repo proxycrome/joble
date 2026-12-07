@@ -1,0 +1,39 @@
+// // 
+
+.members-dashboard-wrap {
+    .tabs {
+        // column-gap: 24px;
+        flex-flow: wrap;
+        background-color: #eff8ff;
+
+        .tab {
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 70px;
+            text-align: center;
+            padding-bottom: 6px;
+            letter-spacing: normal;
+            padding: 10px 20px 7px;
+
+            &:hover {
+                background: rgb(102 51 153 / 7%);
+            }
+
+            &.selected {
+                color: var(--purple);
+                border-bottom: 2px solid var(--purple);
+            }
+        }
+    }
+
+    form-button ::ng-deep .add-project-btn span {
+        font-size: 14px !important;
+    }
+}
+.tab-body-wrap {
+    .tab-body {
+      .sprint-wrap {
+        flex-wrap: wrap;
+      }
+    }
+}

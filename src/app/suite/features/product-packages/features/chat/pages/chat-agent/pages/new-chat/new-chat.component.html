@@ -1,0 +1,59 @@
+<div class="chat-panel">
+  <!-- Chat Panel Header -->
+  <div class="chat-panel-header">
+    <div>
+      <!-- Chat Head -->
+      <div class="zt-d-flex align-items-center">
+        <app-ai-avatar></app-ai-avatar>
+        <span class="username-label">{{ agent.username }}</span>
+      </div>
+      <!-- Chat Head -->
+    </div>
+  </div>
+  <!-- Chat Panel Header -->
+
+  <!-- Chat Panel Body -->
+  <div class="chat-panel-body" #scrollContainer>
+    <p class="zt-t-center title">What can i help you with today?</p>
+    <div class="editor-pane">
+      <app-editor-v2
+        [mode]="'agent'"
+        [inputControl]="inputControl"
+        [showAddLink]="false"
+        [showAlign]="false"
+        [showEmoji]="false"
+        [showList]="false"
+        [showMention]="false"
+        [showFormat]="false"
+        [actionMenuTemplate]="actionTemplate"
+        [headerTemplate]="editorHeaderTemplate"
+        [placeholderText]="'Ask Anything'"
+        [resetEditor$]="resetEditor"
+        (emitSend)="startConversation()"
+      ></app-editor-v2>
+    </div>
+  </div>
+  <!-- Chat Panel Body -->
+
+  <!-- Chat Panel Footer -->
+  <div class="chat-panel-footer"></div>
+  <!-- Chat Panel Footer -->
+</div>
+
+<!-- Templates -->
+<ng-template #actionTemplate>
+  <button
+    type="button"
+    class="zt-btn zt-btn-primary action-btn"
+    (click)="startConversation()"
+  >
+    <app-svg-icon
+      [icon]="processing ? 'stop-circle' : 'paper-plane'"
+    ></app-svg-icon>
+  </button>
+</ng-template>
+
+<ng-template #editorHeaderTemplate>
+  <div class="editor-header"></div>
+</ng-template>
+<!-- Templates -->

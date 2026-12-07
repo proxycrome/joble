@@ -1,0 +1,71 @@
+.race-container {
+    width: 100%;
+    // height: 300px;
+    background: linear-gradient(to bottom, #87CEEB, #1E90FF);
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 5px;
+  }
+  .lanes {
+    height: 16rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .lane {
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+  }
+  .racer_container {
+    height: 90%;
+    padding: 10px 0;
+    background-color: #87CEEB;
+  }
+  .racer {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+  }
+  .racer-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+  .finish-line {
+    position: absolute;
+    right: 60px;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background-image: linear-gradient(45deg, #000 25%, #fff 25%, #fff 50%, #000 50%, #000 75%, #fff 75%, #fff 100%);
+    background-size: 20px 20px;
+  }
+  .trophies {
+    position: absolute;
+    right: 15px;
+    top: 10%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .trophy {
+    width: 30px;
+    height: 30px;
+  }
+
+  @media (max-width: 600px) {
+    .race-container {
+      height: 200px;
+    }
+    .racer-image {
+      width: 30px;
+      height: 30px;
+    }
+    .trophy {
+      width: 20px;
+      height: 20px;
+    }
+  }

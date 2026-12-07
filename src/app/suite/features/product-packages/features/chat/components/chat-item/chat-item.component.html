@@ -1,0 +1,158 @@
+<div
+  class="circle-item"
+  [ngClass]="{ active: chat.id === activeChatId }"
+  (click)="onSelectChat()"
+  [matMenuTriggerFor]="userDialog"
+  (mouseover)="openDialog()"
+  (mouseleave)="closeDialog()"
+>
+  <div class="circles">
+    <div
+      class="icon-pane"
+      [ngClass]="{
+        'zt-w-per-90': unReadMessageCount || isActiveCall,
+        'zt-w-per-70': unReadMessageCount && isActiveCall,
+        'zt-w-per-100': !unReadMessageCount && !isActiveCall
+      }"
+    >
+      <ng-container
+        [ngTemplateOutlet]="chatAvatarTemplate"
+        [ngTemplateOutletContext]="{ size: 28 }"
+      ></ng-container>
+
+      <div
+        class="heading-pane zt-d-flex flex-column"
+        [ngClass]="{ unread: !!unReadMessageCount }"
+      >
+        <span class="heading-2 zt-t-truncate">{{ chatName | titlecase }}</span>
+        <ng-container *ngIf="activeChatId !== chat.id">
+          <app-typing-user [chat]="chat"></app-typing-user>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center cta-pane">
+      <div *ngIf="canShowCount" class="dialog-badge filled-dialog-badge">
+        {{ unReadCount || 9 }}
+      </div>
+
+      <!-- On going call -->
+      <button
+        class="call-btn"
+        *ngIf="isActiveCall"
+        (click)="restore($event)"
+      ></button>
+      <!-- On going call -->
+    </div>
+  </div>
+</div>
+
+<mat-menu
+  #userDialog="matMenu"
+  [hasBackdrop]="false"
+  class="chat-profile-dialog"
+>
+  <ng-template matMenuContent>
+    <div (mouseleave)="closeDialog()" (mouseover)="openDialog()">
+      <!-- Body -->
+      <div class="profile-body">
+        <div class="menu-header">
+          <ng-container
+            [ngTemplateOutlet]="chatAvatarTemplate"
+            [ngTemplateOutletContext]="{ size: 40 }"
+          ></ng-container>
+          <div class="zt-d-flex flex-column">
+            <p class="title">{{ chatName | titlecase }}</p>
+          </div>
+        </div>
+      </div>
+      <!-- Body -->
+
+      <!-- Footer -->
+      <div class="profile-footer">
+        <button class="zt-btn cta-btn" type="button" (click)="togglePin()">
+          <app-svg-icon
+            [icon]="chat.isPinned ? 'pin-slash' : 'pin'"
+            [size]="15"
+          ></app-svg-icon>
+          <span>Pin</span>
+        </button>
+
+        <button
+          class="zt-btn zt-btn-danger cta-btn"
+          type="button"
+          (click)="deleteChat()"
+          *ngIf="isDM"
+        >
+          <app-svg-icon [icon]="'trash-alt'" [size]="15"></app-svg-icon>
+          <span>Delete</span>
+        </button>
+
+        <ng-container *ngIf="isCircle">
+          <button
+            class="zt-btn zt-btn-primary cta-btn"
+            type="button"
+            (click)="joinChat()"
+            *ngIf="!isCircleMember"
+          >
+            <app-svg-icon [icon]="'sign-out'" [size]="15"></app-svg-icon>
+            <span>Join</span>
+          </button>
+
+          <button
+            class="zt-btn zt-btn-danger cta-btn"
+            type="button"
+            (click)="leaveChat()"
+            *ngIf="isCircleMember && !chat.isGeneral"
+          >
+            <app-svg-icon [icon]="'sign-out'" [size]="15"></app-svg-icon>
+            <span>Leave</span>
+          </button>
+        </ng-container>
+      </div>
+      <!-- Footer -->
+    </div>
+  </ng-template>
+</mat-menu>
+
+<!-- Templates -->
+<ng-template #chatAvatarTemplate let-size="size">
+  <ng-container *ngIf="isCircle">
+    <ng-container *ngIf="!chat.isPrivate">
+      <img
+        *ngIf="!isActive"
+        src="assets/icons/hash-circle-grey.svg"
+        class="icon"
+      />
+
+      <img
+        *ngIf="isActive"
+        src="assets/icons/hash-circle-blue.svg"
+        class="icon"
+      />
+    </ng-container>
+
+    <ng-container *ngIf="chat.isPrivate">
+      <img
+        *ngIf="!isActive"
+        src="assets/icons/lock-circle-grey.svg"
+        class="icon"
+      />
+
+      <img
+        *ngIf="isActive"
+        src="assets/icons/lock-circle-blue.svg"
+        class="icon"
+      />
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="isDM">
+    <app-avatar-stack
+      [teamMembers]="teamMembers"
+      [shapeSize]="size"
+      [showStatus]="canShowStatus"
+    ></app-avatar-stack>
+  </ng-container>
+</ng-template>
+<!-- Templates -->

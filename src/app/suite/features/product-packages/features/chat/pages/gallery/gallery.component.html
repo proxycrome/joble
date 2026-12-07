@@ -1,0 +1,11 @@
+<div class="gallery-pane">
+  <ng-container *ngIf="chat">
+    <app-chat-menubar
+      [chat]="chat"
+      [showBack]="true"
+      (goBack)="onGoBack()"
+    ></app-chat-menubar>
+
+    <app-gallery-slider></app-gallery-slider>
+  </ng-container>
+</div>

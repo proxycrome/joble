@@ -1,0 +1,112 @@
+.zt-grid-col-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.zt-grid-col-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.zt-grid-col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.zt-grid-col-1 {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+// Boiler Plate
+.zt-grid-col-4-3-2-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.zt-grid-col-4-3-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.zt-grid-col-3-2-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.zt-grid-col-2-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 1200px) {
+    .zt-grid-col-4-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .zt-grid-col-4-3-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .zt-grid-col-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .zt-grid-col-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+
+}
+
+@media screen and (max-width: 768px) {
+    .zt-grid-col-4-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .zt-grid-col-4-3-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .zt-grid-col-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .zt-grid-col-2-1 {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .zt-grid-col-4-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .zt-grid-col-4-3-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .zt-grid-col-3-2-1 {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .zt-grid-col-2-1 {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+.zt-row {
+  @include make-row;
+}
+
+@include make-grid-columns();

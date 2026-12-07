@@ -1,0 +1,59 @@
+<div class="panel">
+  <div class="panel-header">
+    <div class="zt-d-flex justify-content-between">
+      <!-- Title -->
+      <div class="zt-d-flex align-items-center title-pane">
+        <button class="zt-btn back-btn" (click)="onGoBack()">
+          <mat-icon>keyboard_double_arrow_left</mat-icon>
+        </button>
+        <img
+          src="assets/icons/pin.svg"
+          alt="pinned messages"
+          class="icon-lg"
+        />
+        <h1>Pinned Messages</h1>
+      </div>
+      <!-- Title -->
+
+      <div class="zt-d-flex align-items-center">
+        <span class="unread-label">Unread</span>
+        <app-switch
+          [switchState]="unReadOnly"
+          (switchStateEmitter)="toggleUnRead()"
+        ></app-switch>
+      </div>
+    </div>
+
+    <!-- Message Count -->
+    <div class="message-count" *ngIf="pinCount">
+      <span class="label-text zt-t-small"> {{ pinCount }} New Messages </span>
+    </div>
+    <!-- Message Count -->
+  </div>
+
+  <div class="panel-body">
+    <ng-container *ngFor="let group of dateGroups">
+      <div class="date-wrapper">
+        <div class="date-demarcation"></div>
+        <span style="margin: 0 5px 0 5px">
+          {{ timeFromNow(group) }}
+        </span>
+        <div class="date-demarcation"></div>
+      </div>
+
+      <ng-container *ngFor="let message of groupedMessages[group]">
+        <app-pinned-message [message]="message"></app-pinned-message>
+      </ng-container>
+    </ng-container>
+
+    <!-- Empty State -->
+    <ng-container *ngIf="dateGroups.length === 0">
+      <app-chat-empty-state
+        message="Your pinned messages will show up here"
+        [iconWidth]="150"
+        [iconHeight]="120"
+      ></app-chat-empty-state>
+    </ng-container>
+    <!-- Empty State -->
+  </div>
+</div>

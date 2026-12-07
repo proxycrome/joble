@@ -1,0 +1,30 @@
+<header class="zt-d-flex align-items-center zt-gap-5">
+  <app-svg-icon [icon]="'joble'" [size]="30"></app-svg-icon>
+  <p class="mb-0 title">Joble</p>
+</header>
+
+<div class="booking-container">
+  <router-outlet></router-outlet>
+</div>
+
+<ng-container
+  [ngTemplateOutlet]="frameTemplate"
+  [ngTemplateOutletContext]="{ position: 'top-right' }"
+></ng-container>
+
+<ng-container
+  [ngTemplateOutlet]="frameTemplate"
+  [ngTemplateOutletContext]="{ position: 'bottom-left' }"
+></ng-container>
+
+<!-- Templates -->
+<ng-template #frameTemplate let-position="position">
+  <div class="frame" [ngClass]="position">
+    <img
+      alt=""
+      [src]="imageAssets + 'booking_pattern.svg'"
+      [draggable]="true"
+    />
+  </div>
+</ng-template>
+<!-- Templates -->

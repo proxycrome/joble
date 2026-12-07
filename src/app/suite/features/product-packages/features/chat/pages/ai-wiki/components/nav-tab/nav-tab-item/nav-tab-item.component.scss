@@ -1,0 +1,28 @@
+.nav-tab-item {
+  background-color: transparent;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.65rem;
+  padding: 4px 8px;
+  color: #7e858b;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+
+  &:focus,
+  &:active {
+    box-shadow: none;
+    outline: 0;
+  }
+
+  &.active {
+    background-color: #ffffff;
+    color: #40454a;
+    font-weight: 500;
+  }
+}

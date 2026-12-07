@@ -1,0 +1,81 @@
+<div class="main-container">
+  <div class="content-header">
+    <span class="header-title">Invite people</span>
+    <span class="header-subtitle"
+      >Add people to your JobChat for smooth communications</span
+    >
+  </div>
+  <div class="content-body">
+    <div
+      class="dropdown-wrapper"
+      *ngFor="let invitee of inviteesForm; let i = index"
+    >
+      <span class="dropdown-label">Invitee's Email</span>
+      <div class="zt-d-flex align-items-center zt-w-per-100">
+        <div class="dropdown-input-wrapper zt-w-per-100">
+          <input
+            class="dropdown-input"
+            [(ngModel)]="invitee.email"
+            required
+            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+            #email="ngModel"
+          />
+          <!-- <div class="dropdown-btn">
+            <span class="dropdown-btn-text">{{ invitee.role }}</span>
+            <img
+              src="assets/icons/chevron-down.png"
+              alt=""
+              [matMenuTriggerFor]="menuRef"
+            />
+            <mat-menu
+              class="mat-menu-content menu-content"
+              #menuRef="matMenu"
+              x-position="after"
+              y-position="above"
+              [overlapTrigger]="false"
+            >
+              <div class="option-container">
+                <div class="option" (click)="selectRole(i, 'Admin')">
+                  <span class="option-title">Admin</span>
+                  <span class="option-subtitle">Can see and manage events</span>
+                </div>
+                <div class="option" (click)="selectRole(i, 'User')">
+                  <span class="option-title">User</span>
+                  <span class="option-subtitle"
+                    >Can not manage events. Can only chat</span
+                  >
+                </div>
+              </div>
+            </mat-menu>
+          </div> -->
+        </div>
+        <button
+          class="zt-btn delete-btn"
+          (click)="removeInvitee(i)"
+          type="button"
+          *ngIf="inviteesForm.length > 1"
+        >
+          <img src="assets/icons/trash.png" width="24" height="24" />
+        </button>
+      </div>
+
+      <div
+        *ngIf="email.invalid && (email.dirty || email.touched)"
+        class="error"
+      >
+        <div *ngIf="email.errors?.['required']">Email is required.</div>
+        <div *ngIf="email.errors?.['pattern']">Invalid email</div>
+      </div>
+    </div>
+
+    <div class="add-person-btn" (click)="addInvitee()">
+      <img src="assets/icons/invite-add.png" alt="" />
+      <span>Add new person</span>
+    </div>
+  </div>
+
+  <div class="content-footer">
+    <div class="cancel-btn" (click)="closeModal()">Cancel</div>
+    <div class="send-btn" (click)="sendInvite()">Send Invite</div>
+  </div>
+</div>

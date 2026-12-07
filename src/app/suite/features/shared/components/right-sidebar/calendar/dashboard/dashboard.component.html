@@ -1,0 +1,79 @@
+<div class="panel-container">
+  <div class="panel">
+    <div class="panel-header zt-d-flex justify-content-between">
+      <div class="panel-title">
+        <!-- Option and Date Picker -->
+        <div class="select-option-pane">
+          <form-select
+            [config]="{ options: dateOptions, value: selectedOption.value }"
+            (fieldObject)="onSelect($event)"
+          ></form-select>
+          <input
+            class="date-picker-input"
+            [(ngModel)]="selectedDate"
+            [matDatepicker]="datePicker"
+            (dateChange)="onDateChange()"
+          />
+          <mat-datepicker class="calendar" #datePicker></mat-datepicker>
+        </div>
+        <!-- Option and Date Picker -->
+
+        <p>{{ selectedDate | dateFormat : 'Do MMMM YYYY' }}</p>
+      </div>
+
+      <div>
+        <button class="zt-btn zt-close-btn" (click)="close()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+    <div class="panel-body" #panelBody>
+      <mwl-calendar-day-view
+        [viewDate]="selectedDate"
+        [hourSegments]="hourSegment"
+        [hourSegmentHeight]="hourSegmentHeight"
+        (hourSegmentClicked)="onNewMeeting($event)"
+        [hourDuration]="30"
+        [events]="events"
+        [eventTemplate]="templateContainer"
+        (mousedown)="startDrag($event)"
+        (mousemove)="onMouseMove($event)"
+        (mouseup)="endDrag()"
+        (eventTimesChanged)="eventTimesChanged($event)"
+        [snapDraggedEvents]="true"
+        [refresh]="refresh"
+      >
+      </mwl-calendar-day-view>
+    </div>
+  </div>
+</div>
+
+<!-- Event Template -->
+<ng-template #templateContainer let-locale="locale" let-weekEvent="weekEvent">
+  <ng-container [ngSwitch]="weekEvent.event.type">
+    <ng-container *ngSwitchCase="'meeting'">
+      <app-meeting-event
+        [meeting]="weekEvent.event.meta"
+        mwlDraggable
+        [dropData]="{ event: weekEvent.event }"
+        [dragAxis]="{ x: false, y: weekEvent.event.draggable, }"
+        [dragSnapGrid]="{ x: 0, y: 0.5 }"
+        (mousemove)="draggedEvent($event)"
+      ></app-meeting-event>
+    </ng-container>
+    <ng-container *ngSwitchCase="'todo'">
+      <app-todo-event
+        [todo]="weekEvent.event.meta"
+        mwlDraggable
+        [dropData]="{ event: weekEvent.event }"
+        [dragAxis]="{ x: false, y: weekEvent.event.draggable, }"
+        [dragSnapGrid]="{ x: 0, y: 0.5 }"
+        (mousemove)="draggedEvent($event)"
+      ></app-todo-event>
+    </ng-container>
+    <ng-container *ngSwitchCase="'new'">
+      <app-new-meeting-event [event]="weekEvent.event"></app-new-meeting-event>
+    </ng-container>
+  </ng-container>
+</ng-template>
+<!-- Event Template -->

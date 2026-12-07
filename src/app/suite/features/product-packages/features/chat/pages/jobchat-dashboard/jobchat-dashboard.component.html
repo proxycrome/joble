@@ -1,0 +1,299 @@
+<product-package-layout (mousemove)="getMousePosition($event)">
+  <div sidebar-v2>
+    <sidebar-v2></sidebar-v2>
+  </div>
+  <div submenu>
+    <submenu></submenu>
+  </div>
+  <div
+    main-area
+    class="zt-of-y-auto chat-main-container"
+    style="width: 100vw"
+    *ngIf="teamMembersUserNames && teamMembersUserNames?.size! > 0 && user"
+  >
+    <div
+      style="
+        padding-top: 11px;
+        display: flex;
+        justify-content: flex-end;
+        position: absolute;
+        right: 0;
+        padding-right: 10px;
+      "
+    ></div>
+
+    <div class="main-container">
+      <div class="left-col" [ngClass]="{ opened: views.sidebar }">
+        <div class="left-panel-header">
+          <span class="chat-text">CHAT</span>
+          <div class="header-icons">
+            <app-ai-avatar
+              [size]="17"
+              (click)="openProfileSetting()"
+            ></app-ai-avatar>
+
+            <button
+              class="zt-btn menu-btn"
+              type="button"
+              (click)="setView(JobChatDashboardViews.PinnedMessages)"
+            >
+              <img
+                src="assets/icons/pin-white.svg"
+                alt=""
+                style="cursor: pointer"
+              />
+            </button>
+
+            <button
+              class="zt-btn menu-btn"
+              type="button"
+              (click)="navToSettings()"
+            >
+              <img
+                src="assets/icons/setting-white.svg"
+                class="setting-icon"
+                alt=""
+              />
+            </button>
+          </div>
+        </div>
+        <div class="options-container scrollable">
+          <div
+            class="dialog-box"
+            [ngClass]="{ 'dialog-box-active': isActivities }"
+            (click)="setView(JobChatDashboardViews.Activities)"
+          >
+            <div class="dialog-row">
+              <img
+                style="width: 20px; height: 20px"
+                src="assets/icons/dialog-black.png"
+                alt=""
+                srcset=""
+              />
+              <span class="title">Activities</span>
+            </div>
+            <div
+              class="dialog-badge filled-dialog-badge"
+              *ngIf="activityUnReadCount"
+            >
+              {{ activityUnReadCountMsg }}
+            </div>
+          </div>
+
+          <div class="card-item">
+            <div class="card-item-header">
+              <span class="item-title">Personal Messages</span>
+              <div style="display: flex; align-items: center; gap: 16px">
+                <img
+                  src="assets/icons/search-circle.svg"
+                  alt=""
+                  srcset=""
+                  class="add-fab"
+                  (click)="togglePrivateSearch()"
+                  [ngStyle]="{ color: '#BDD4F1', cursor: 'pointer' }"
+                />
+                <img
+                  src="assets/icons/plus-circle.svg"
+                  alt=""
+                  srcset=""
+                  class="add-fab"
+                  (click)="addConnection()"
+                />
+              </div>
+            </div>
+
+            <app-searchbox
+              *ngIf="showPrivateMessageSearch"
+              (emitToggleSearch)="togglePrivateSearch()"
+              (exportSearchTerm)="searchPrivateMembers($event)"
+              style="background-color: #ffffff; border-radius: 11px"
+            ></app-searchbox>
+
+            <!-- Chat Bot -->
+            <app-chat-item-bot [isActive]="isChatBot"></app-chat-item-bot>
+            <!-- Chat Bot -->
+
+            <div class="card-item-content-empty" *ngIf="(dms ?? []).length < 1">
+              <img src="assets/icons/message-text.svg" alt="" />
+
+              <span class="text">No personal Messages Yet</span>
+              <button mat-button class="start-text" (click)="addConnection()">
+                Start a Chat
+              </button>
+            </div>
+
+            <app-chat-list
+              [activeChatId]="activeChatId"
+              [chats]="dms"
+            ></app-chat-list>
+          </div>
+
+          <div class="card-item">
+            <div class="card-item-header">
+              <span class="item-title">Circles</span>
+              <div class="spacer"></div>
+
+              <div style="display: flex; align-items: center; gap: 16px">
+                <img
+                  src="assets/icons/search-circle.svg"
+                  alt=""
+                  srcset=""
+                  class="add-fab"
+                  (click)="toggleGroupSearch()"
+                  [ngStyle]="{ color: '#BDD4F1', cursor: 'pointer' }"
+                />
+                <img
+                  src="assets/icons/plus-circle.svg"
+                  alt=""
+                  srcset=""
+                  class="add-fab"
+                  (click)="showCreateDialog()"
+                />
+              </div>
+            </div>
+
+            <app-searchbox
+              *ngIf="showGroupMessageSearch"
+              style="background-color: #ffffff; border-radius: 11px"
+              (exportSearchTerm)="searchGroups($event)"
+            ></app-searchbox>
+            <!-- AI Wiki -->
+            <app-chat-item-ai-wiki></app-chat-item-ai-wiki>
+            <!-- AI Wiki -->
+            <div class="card-item-content-empty" *ngIf="circles.length < 1">
+              <img src="assets/icons/message-text.svg" alt="" srcset="" />
+              <span class="text">No Circles Yet</span>
+              <button
+                mat-button
+                (click)="showCreateDialog()"
+                class="start-text"
+              >
+                Create a Circle
+              </button>
+            </div>
+
+            <app-chat-list
+              [activeChatId]="activeChatId"
+              [chats]="circles"
+            ></app-chat-list>
+          </div>
+          <div
+            class="card-item"
+            [ngClass]="{ 'zt-mb-0': scheduledMessages.length === 0 }"
+          >
+            <div class="card-item-header">
+              <span class="item-title">Schedule Messages</span>
+              <div class="spacer"></div>
+
+              <div style="display: flex; align-items: center; gap: 16px">
+                <img
+                  src="assets/icons/search-circle.svg"
+                  alt=""
+                  class="add-fab"
+                  (click)="toggleScheduleMessagesSearch()"
+                />
+                <img
+                  src="assets/icons/plus-circle.svg"
+                  alt=""
+                  class="add-fab"
+                  (click)="addScheduledMessage()"
+                />
+              </div>
+            </div>
+
+            <app-searchbox
+              *ngIf="showScheduleMessageSearch"
+              style="background-color: #ffffff; border-radius: 11px"
+              (exportSearchTerm)="searchScheduledMessages($event)"
+            >
+            </app-searchbox>
+
+            <div class="list-connection">
+              <ng-container *ngFor="let schedule of scheduledMessages">
+                <app-scheduled-message
+                  [message]="schedule"
+                ></app-scheduled-message>
+              </ng-container>
+            </div>
+          </div>
+          <div
+            class="card-item-content-empty zt-my-1"
+            *ngIf="scheduledMessages.length === 0"
+          >
+            <img src="assets/icons/message-time.svg" alt="" srcset="" />
+
+            <span class="text">No Scheduled Messages Yet</span>
+            <button
+              mat-button
+              class="start-text"
+              (click)="addScheduledMessage()"
+            >
+              Schedule a message
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="invite-btn" (click)="showInvitePeopleModal()">
+            <img src="assets/icons/user-add.png" alt="" />
+            <span>Invite People</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col" [ngClass]="{ opened: views.main }">
+        <div class="top-nav">
+          <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        </div>
+
+        <!-- Outlet-->
+        <div class="content-box">
+          <router-outlet></router-outlet>
+        </div>
+        <!-- Outlet -->
+      </div>
+    </div>
+    <div
+      *ngIf="!teamMembersUserNames || teamMembersUserNames?.size! == 0"
+      class="loading"
+    >
+      <img class="lg" src="assets/loader/loader.gif" alt="loading" />
+    </div>
+  </div>
+  <div main-area class="user-load-error" *ngIf="!teamMembersUserNames || !user">
+    <span *ngIf="!showLoading"> Sorry we could not load your chats </span>
+    <button
+      *ngIf="!showLoading"
+      (click)="reload()"
+      mat-raised-button
+      style="width: fit-content; padding: 10px"
+    >
+      Reload
+    </button>
+
+    <mat-progress-bar
+      color="accent"
+      *ngIf="showLoading"
+      mode="indeterminate"
+      style="width: 400px"
+    ></mat-progress-bar>
+  </div>
+
+  <div right-sidebar *ngIf="isShowRightBar">
+    <right-sidebar></right-sidebar>
+  </div>
+  <div right-sidebar *ngIf="!isShowRightBar && showToggle">
+    <div
+      class="right_bar-button"
+      (click)="toggleIcon()"
+      (mouseenter)="changeImageUrl()"
+      (mouseleave)="resetImageUrl()"
+    >
+      <img
+        class="zt-h-20 zt-w-30 zt-w-auto cursor-pointer zt-txn-05"
+        [src]="iconBaseUrl + toggleIconUrl"
+        alt=""
+      />
+    </div>
+  </div>
+</product-package-layout>

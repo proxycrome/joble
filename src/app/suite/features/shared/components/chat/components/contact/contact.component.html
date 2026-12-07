@@ -1,0 +1,99 @@
+<div class="panel">
+  <div class="panel-header">
+    <div
+      class="zt-d-flex align-items-center justify-content-between zt-w-per-100"
+    >
+      <div class="zt-d-flex align-items-center justify-content-between">
+        <div>
+          <button class="zt-btn btn-transparent zt-pl-0" (click)="goBack()">
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+        </div>
+
+        <div class="zt-d-flex align-items-center justify-content-between">
+          <!-- Title -->
+          <div class="title-pane">
+            <p class="title">All Contacts</p>
+          </div>
+          <!-- Title-->
+        </div>
+      </div>
+
+      <!-- CTA Pane -->
+      <div>
+        <button class="zt-btn zt-close-btn" (click)="goBack()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <!-- CTA Pane -->
+    </div>
+
+    <div class="search-pane">
+      <app-searchbox (exportSearchTerm)="search($event)"></app-searchbox>
+    </div>
+  </div>
+  <div class="panel-body">
+    <!-- Loading -->
+    <ng-container *ngIf="isLoading">
+      <div
+        class="zt-d-flex flex-column align-items-center justify-content-center loading-pane"
+      >
+        <mat-spinner diameter="40" strokeWidth="3"></mat-spinner>
+        <span class="member-name"> Loading Team Members </span>
+      </div>
+    </ng-container>
+    <!-- Loading -->
+
+    <!-- Empty State -->
+    <div *ngIf="!hasContacts && !isLoading" class="empty-container">
+      <div class="placeholder">
+        <div class="image-pane">
+          <img src="assets/icons/empty-chat.png" alt="" />
+        </div>
+        <span class="empty-chat"> Your contacts will show up here </span>
+      </div>
+    </div>
+    <!-- Empty State -->
+
+    <!-- Contacts -->
+    <ng-container *ngIf="hasContacts && !isLoading">
+      <div *ngFor="let member of members" class="member-card">
+        <label class="contact-btn">
+          <div class="member-details">
+            <app-avatar
+              [filled]="true"
+              [size]="35"
+              [user]="{
+                username: member.FirstName + ' ' + member.LastName,
+                profilePictureUrl: member.ProfilePictureUrl
+              }"
+            ></app-avatar>
+            <span class="member-name">
+              {{ member.FirstName }} {{ member.LastName }}
+            </span>
+          </div>
+
+          <input
+            type="checkbox"
+            (click)="selectMember(member)"
+            [checked]="member.selected"
+            name="selectedUser"
+            class="zt-input-check"
+          />
+        </label>
+      </div>
+    </ng-container>
+    <!-- Contacts -->
+  </div>
+  <div class="panel-footer">
+    <button
+      class="zt-btn zt-btn-primary"
+      type="submit"
+      (click)="sendRequest()"
+      [disabled]="processing"
+    >
+      <span *ngIf="!processing">Start Chat</span>
+      <mat-spinner [diameter]="22" *ngIf="processing"></mat-spinner>
+    </button>
+  </div>
+</div>

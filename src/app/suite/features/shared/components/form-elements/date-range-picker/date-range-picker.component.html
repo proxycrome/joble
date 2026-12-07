@@ -1,0 +1,29 @@
+<mat-form-field appearance="outline">
+  <mat-label>{{ placeholder }}</mat-label>
+  <mat-date-range-input
+    [formGroup]="rangeForm"
+    [rangePicker]="picker"
+    [min]="minDate"
+    [max]="maxDate"
+  >
+    <input
+      matStartDate
+      formControlName="start"
+      placeholder="Start date"
+      [min]="minDate"
+    />
+    <input
+      matEndDate
+      formControlName="end"
+      placeholder="End date"
+      [max]="maxDate"
+    />
+  </mat-date-range-input>
+  <mat-datepicker-toggle matPrefix [for]="picker">
+    <mat-icon matDatepickerToggleIcon>
+      <img src="assets/icons/new-calendar.svg" alt="" />
+    </mat-icon>
+  </mat-datepicker-toggle>
+  <mat-date-range-picker #picker></mat-date-range-picker>
+  <mat-error>Date range must be between 3 months window</mat-error>
+</mat-form-field>

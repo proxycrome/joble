@@ -1,0 +1,48 @@
+<div class="swiffy-pane">
+  <div
+    class="swiffy-slider slider-indicators-round slider-indicators-outside slider-indicators-highlight"
+    [ngClass]="config"
+    #slider
+  >
+    <ul class="slider-container" #sliderContainer>
+      <ng-content></ng-content>
+    </ul>
+
+    <ng-container *ngIf="showNav">
+      <button
+        type="button"
+        class="slider-nav"
+        aria-label="Go previous"
+        (click)="prev()"
+      ></button>
+      <button
+        type="button"
+        class="slider-nav slider-nav-next"
+        aria-label="Go next"
+        (click)="next()"
+      ></button>
+    </ng-container>
+
+    <div
+      #slideIndicators
+      class="slider-indicators slider-indicators-dark"
+      [ngClass]="{ hidden: !showIndicators }"
+    >
+      <ng-container *ngFor="let item of indicators; index as i">
+        <button
+          aria-label="Go to slide"
+          type="button"
+          [attr.data-index]="i"
+          [ngClass]="{ active: i === slideIndex }"
+          (click)="slideTo(i)"
+        ></button>
+      </ng-container>
+    </div>
+  </div>
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading && showLoading">
+    <mat-spinner [diameter]="30"></mat-spinner>
+    <p>Please&nbsp;wait...</p>
+  </div>
+  <!-- Loading -->
+</div>

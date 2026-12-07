@@ -1,0 +1,24 @@
+<div class="bot-todo-card">
+  <div class="card-body">
+    <div class="time-frame">
+      <p class="title">{{ todo.due_date | date : 'hh:mm a' }}</p>
+      <p class="subtitle">{{ todo.due_date | date : 'MMMM, y' }}</p>
+    </div>
+
+    <div class="content zt-d-flex align-items-center">
+      <div class="zt-d-flex flex-column align-items-center">
+        <p class="dot"></p>
+      </div>
+      <p class="title">{{ todo.title }}</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <button type="button" class="zt-btn">
+      <img [src]="iconAssets + 'trash-red.svg'" alt="" />
+    </button>
+
+    <button type="button" class="zt-btn" (click)="onViewCalendar()">
+      View in calendar
+    </button>
+  </div>
+</div>

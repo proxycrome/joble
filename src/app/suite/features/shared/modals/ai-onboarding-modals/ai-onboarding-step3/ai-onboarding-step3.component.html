@@ -1,0 +1,26 @@
+<div class="ai_onboarding">
+  <div class="avatar_customization-modal">
+    <div class="modal_title">
+      <div class="modal_main-heading">
+        Customize Your Personal Assistant
+      </div>
+      <div class="skip poppins" (click)="skip()">SKIP</div>
+    </div>
+    <div class="customization_steps">
+      <div class="steps rubik" [class.active_step]="currentCustomizationStep === 1" (click)="changeStep(1)">Profile Settings</div>
+      <div class="steps rubik" [class.active_step]="currentCustomizationStep === 2" (click)="changeStep(2)">Email Settings</div>
+      <div class="steps rubik" [class.active_step]="currentCustomizationStep === 3" (click)="changeStep(3)">Schedule Settings</div>
+    </div>
+    <div class="all_steps">
+      <div *ngIf="currentCustomizationStep === 1">
+        <app-profile-settings (previousClicked)="previous()"></app-profile-settings>
+      </div>
+      <div *ngIf="currentCustomizationStep === 2">
+        <app-email-setting></app-email-setting>
+      </div>
+      <div *ngIf="currentCustomizationStep === 3">
+        <app-scheduler-setting (skipClicked)="skip()"></app-scheduler-setting>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,372 @@
+<div class="scheduler_setting">
+  <div class="">
+    <div class="zt-t-rubik font_16 zt-t-dark-gray">
+      Schedule Settings for Your Personal Assistant
+    </div>
+    <div class="zt-t-rubik font_14 zt-t-dark-gray">
+      This is where you configure the schedule settings for
+      <span>{{
+        avatarCharacter?.name ? avatarCharacter?.name : 'Britney'
+      }}</span>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!scheduleCreated; else ScheduleCreated"
+    class="schedule_created-container"
+  >
+    <div class="zt-d-flex mt-4 justify-content-lg-start">
+      <div
+        class="font_14 zt-t-rubik mr-5 p-1 zt-t-black cursor-pointer zt-fw-bold"
+        [class.border_buttom]="type === 'work'"
+        (click)="toggleTime('work')"
+      >
+        Working Hours
+      </div>
+      <div
+        class="font_14 zt-t-rubik p-1 zt-t-black cursor-pointer zt-fw-bold"
+        [class.border_buttom]="type === 'emergency'"
+        (click)="toggleTime('emergency')"
+      >
+        Emergency Hours
+      </div>
+    </div>
+
+    <div class="mt-3" *ngIf="type === 'work'">
+      <div class="font_14 zt-fw-400 zt-t-rubik zt-t-black zt-fw-bolder">
+        Set Working Hours
+      </div>
+      <div class="zt-d-flex flex-row align-items-center zt-mb-1 zt-pb-05">
+        <div class="pt-5 mr-3"><span class="label">Timezone:</span></div>
+        <form-select-search
+          class="select-time-zone zt-h-15"
+          [config]="{
+            options: timeZones,
+            noBorder: true
+          }"
+          (fieldValue)="updateTimezone($event)"
+        >
+        </form-select-search>
+      </div>
+      <div>
+        <div
+          class="zt-d-flex justify-content-between horizontal_rule mb-2"
+          *ngFor="let day of daysOptions"
+        >
+          <div>
+            <mat-slide-toggle
+              [(ngModel)]="day.available"
+              (change)="toggleSlider($event, day)"
+            ></mat-slide-toggle>
+            <span class="zt-t-black zt-t-rubik font_14 zt-fw-lighter">{{
+              day.name
+            }}</span>
+          </div>
+
+          <div>
+            <div
+              class="zt-d-flex justify-content-between mb-3"
+              *ngFor="let time of day.time; let i = index"
+            >
+              <div class="">
+                <app-input-mat-dropdown
+                  [config]="{
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    width: inputWidth,
+                    value: time.startTime
+                  }"
+                  [noBottomMargin]="true"
+                  (fieldObject)="setTimeValue('startTime', $event, day.name, i)"
+                >
+                </app-input-mat-dropdown>
+              </div>
+              <div class="mr-3 ml-3">-</div>
+              <div class="">
+                <app-input-mat-dropdown
+                  [config]="{
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    width: inputWidth,
+                    value: time.endTime
+                  }"
+                  [noBottomMargin]="true"
+                  (fieldObject)="setTimeValue('endTime', $event, day.name, i)"
+                >
+                </app-input-mat-dropdown>
+              </div>
+              <div class="plus_icon" (click)="addNewTime(day.name)">+</div>
+              <div
+                class="plus_icon"
+                [class.disabled]="i === 0"
+                (click)="removeTime(day.name, i)"
+              >
+                -
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4" *ngIf="type === 'emergency'">
+      <div class="font_14 zt-fw-400 zt-t-rubik zt-t-black zt-fw-bolder">
+        Set Emergency Hours
+      </div>
+      <div class="zt-d-flex flex-row align-items-center zt-mb-1 zt-pb-05">
+        <div class="pt-5 mr-3"><span class="label">Timezone:</span></div>
+        <form-select-search
+          class="select-time-zone height_15"
+          [config]="{
+            options: timeZones,
+            noBorder: true
+          }"
+          (fieldValue)="updateTimezone($event)"
+          [isGrouped]="true"
+        >
+        </form-select-search>
+      </div>
+      <div>
+        <div
+          class="zt-d-flex justify-content-between horizontal_rule mb-2"
+          *ngFor="let day of daysOptions"
+        >
+          <div>
+            <mat-slide-toggle
+              [(ngModel)]="day.available"
+              (change)="toggleSlider($event, day)"
+            ></mat-slide-toggle>
+            <span class="zt-t-black zt-t-rubik font_14 zt-fw-lighter">{{
+              day.name
+            }}</span>
+          </div>
+
+          <div>
+            <div
+              class="zt-d-flex justify-content-between mb-3"
+              *ngFor="let time of day.time; let i = index"
+            >
+              <div class="">
+                <app-input-mat-dropdown
+                  [config]="{
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    width: inputWidth,
+                    value: time.startTime
+                  }"
+                  [noBottomMargin]="true"
+                  (fieldObject)="setTimeValue('startTime', $event, day.name, i)"
+                >
+                </app-input-mat-dropdown>
+              </div>
+              <div class="mr-3 ml-3">-</div>
+              <div class="">
+                <app-input-mat-dropdown
+                  [config]="{
+                    placeholder: 'hh:mm',
+                    options: timeSlots,
+                    z_index: '2001',
+                    width: inputWidth,
+                    value: time.endTime
+                  }"
+                  [noBottomMargin]="true"
+                  (fieldObject)="setTimeValue('endTime', $event, day.name, i)"
+                >
+                </app-input-mat-dropdown>
+              </div>
+              <div class="plus_icon" (click)="addNewTime(day.name)">+</div>
+              <div
+                class="plus_icon"
+                [class.disabled]="i === 0"
+                (click)="removeTime(day.name, i)"
+              >
+                -
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #ScheduleCreated>
+    <div class="py-3 schedule_created-container">
+      <div class="zt-d-flex justify-content-between">
+        <div class="work_created zt-w-45p px-5 py-3">
+          <div class="zt-d-flex justify-content-between zt">
+            <span class="zt-t-rubik zt-fs-15 zt-fw-500">Working Hours</span>
+            <mat-slide-toggle
+              [checked]="isWorkSchedulePublic"
+              (change)="toggleWorkSchedule($event)"
+            ></mat-slide-toggle>
+          </div>
+          <div class="zt-t-poppins zt-fs-12 zt-fw-100 py-5">
+            Set your working hours. JobProject uses your availability to
+            schedule your meetings and tasks.
+          </div>
+          <div class="zt-d-flex pt-5" *ngFor="let schedule of workSchedule">
+            <span class="zt-t-rubik zt-fs-13 zt-fw-300"
+              >{{ schedule.StartTime }} - {{ schedule.EndTime }}</span
+            >
+            <span class="zt-t-rubik zt-fs-13 zt-fw-300 ml-3">{{
+              schedule.Day
+            }}</span>
+          </div>
+          <div
+            class="edit_btn zt-t-rubik zt-fw-300 zt-fs-14"
+            (click)="editSchedule('work')"
+          >
+            Edit
+          </div>
+        </div>
+        <div class="emergency_created zt-w-45p px-5 py-3">
+          <div class="zt-d-flex justify-content-between zt">
+            <span class="zt-t-rubik zt-fs-15 zt-fw-500">Emergency Hours</span>
+            <mat-slide-toggle
+              [checked]="isEmergencySchedulePublic"
+              (change)="toggleEmergencySchedule($event)"
+            ></mat-slide-toggle>
+          </div>
+          <div class="zt-t-poppins zt-fs-12 zt-fw-100 py-5">
+            Set your Emergency hours. These are hours outside your working hours
+            in which you only work on emergency tasks.
+          </div>
+          <div
+            class="zt-d-flex pt-5"
+            *ngFor="let schedule of emergencySchedule"
+          >
+            <span class="zt-t-rubik zt-fs-13 zt-fw-300"
+              >{{ schedule.StartTime }} - {{ schedule.EndTime }}</span
+            >
+            <span class="zt-t-rubik zt-fs-13 zt-fw-300 ml-3">{{
+              schedule.Day
+            }}</span>
+          </div>
+          <div
+            class="edit_btn zt-t-rubik zt-fw-300 zt-fs-14"
+            (click)="editSchedule('emergency')"
+          >
+            Edit
+          </div>
+        </div>
+      </div>
+
+      <div class="zt-t-muted">
+        <div class="zt-d-flex justify-content-between mt-4">
+          <div>
+            <div class="zt-t-rubik zt-fs-13 zt-fw-400">
+              Allow Britney Join meetings <span class="badge">Coming soon</span>
+            </div>
+            <div class="zt-t-rubik zt-fs-12 zt-fw-200">
+              Britney will join meetings to work as your personal assistant
+            </div>
+          </div>
+          <div>
+            <form-select
+              [readonly]="true"
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: joinMeetingOptions,
+                z_index: '2001',
+                value: joinMeetingOptions[0].value
+              }"
+              (fieldObject)="updateJoinMeetingOption('join', $event)"
+            >
+            </form-select>
+          </div>
+        </div>
+        <div class="zt-d-flex justify-content-between mt-3">
+          <div>
+            <div class="zt-t-rubik zt-fs-13 zt-fw-400">
+              Set Rescheduling Priority <span class="badge">Coming soon</span>
+            </div>
+            <div class="zt-t-rubik zt-fs-12 zt-fw-200">
+              Should Joble reschedule meetings or to-dos into free time?
+            </div>
+          </div>
+          <div>
+            <form-select
+              [readonly]="true"
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: reschedulePriority,
+                z_index: '2001',
+                value: reschedulePriority[0].value
+              }"
+              (fieldObject)="updateJoinMeetingOption('join', $event)"
+            >
+            </form-select>
+          </div>
+        </div>
+        <div class="zt-d-flex justify-content-between mt-3">
+          <div>
+            <div class="zt-t-rubik zt-fs-13 zt-fw-400">
+              Set Rescheduling Limitations
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="zt-t-rubik zt-fs-12 zt-fw-200">
+              Joble cannot reschedule meetings/tasks within
+            </div>
+          </div>
+          <div>
+            <form-select
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: rescheduleLimitation,
+                z_index: '2001',
+                value: rescheduleLimitation[0].value
+              }"
+              [readonly]="true"
+              (fieldObject)="updateJoinMeetingOption('join', $event)"
+            >
+            </form-select>
+          </div>
+        </div>
+        <div class="zt-d-flex justify-content-between mt-3">
+          <div>
+            <div class="zt-t-rubik zt-fs-13 zt-fw-400">
+              Set Overdue To-Do Waiting Period
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="zt-t-rubik zt-fs-12 zt-fw-200">
+              Set the number of hours or days a to-do can
+            </div>
+          </div>
+          <div>
+            <form-select-search
+              [readonly]="true"
+              [config]="{
+                label: '',
+                placeholder: '',
+                options: reschedulePriority,
+                z_index: '2001',
+                value: reschedulePriority[0].id
+              }"
+              (fieldObject)="updateJoinMeetingOption('join', $event)"
+            >
+            </form-select-search>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <div class="setup_action">
+    <div *ngIf="!isScheduleModal" class="previous" (click)="previous()">
+      PREVIOUS
+    </div>
+    <div class="next" *ngIf="!scheduleCreated">
+      <button *ngIf="!saveLoading" (click)="save()">Save Changes</button>
+      <!-- <button *ngIf="saveLoading">Loading...</button> -->
+      <div *ngIf="saveLoading" class="speedbar_loader">
+        <div class="loader"></div>
+      </div>
+    </div>
+  </div>
+</div>

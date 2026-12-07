@@ -1,0 +1,257 @@
+<!-- <app-topbar></app-topbar> -->
+
+<div class="body" (click)="saveSkills()">
+    <div class="title">Profile</div>
+    <div class="left-body">
+        <div><img [src]="imagesBaseUrl + 'jobid-bg.png' " class="banner" alt=""></div>
+        <div class="banner-profile">
+            <div class="profile">
+                <div style="position: relative;">
+                    <img [src]="fileURL ? (fileURL.url | safe: 'url') : currentUser?.ProfilePictureUrl"
+                        class="profile-pic" alt="" *ngIf="currentUser?.ProfilePictureUrl || fileURL">
+                    <div class="profile-pic text" *ngIf="!currentUser?.ProfilePictureUrl && !fileURL">{{currentUser.FirstName + ' ' + currentUser.LastName | initials}}</div>
+                    <img [src]="iconBaseUrl + 'edit.svg' " width="20" (click)="profilepic.click()"
+                        style="cursor: pointer;" alt="">
+                    <input type="file" hidden #profilepic (change)="uploadImg($event)">
+                </div>
+                <div>
+                    <div class="name" contenteditable (keyup)="enterName($event)">{{currentUser.FirstName + ' ' +
+                        currentUser.LastName}}</div>
+                    <div class="pos" contenteditable (keyup)="enterPos($event)">{{currentUser.Designation}}</div>
+                    <div class="bio" contenteditable (keyup)="enterBio($event)"
+                        [innerHTML]="currentUser.Bio || 'Type here to edit bio'"></div>
+                </div>
+            </div>
+
+            <div class="logo-banner">
+                <div class="logo-flex"><img [src]="iconBaseUrl + 'share/lkt.svg' " alt=""><span
+                        style="font-size: 12px; color: green;">Verified</span></div>
+                <div class="logo-flex"><img [src]="iconBaseUrl + 'share/pht.svg' " alt=""></div>
+                <div class="logo-flex"><img [src]="iconBaseUrl + 'share/em.svg' " alt=""></div>
+            </div>
+        </div>
+
+        <div class="f-box">
+            <div class="f-cards">
+                <div class="f-text">
+                    <img [src]="iconBaseUrl + 'fol.svg' " alt="">
+                    Followers
+                </div>
+                <div class="value">0</div>
+            </div>
+            <div class="f-cards">
+                <div class="f-text">
+                    <img [src]="iconBaseUrl + 'chains.svg' " alt="">
+                    Chains
+                </div>
+                <div class="value">0</div>
+            </div>
+            <div class="f-cards full">
+                <div class="fol">Follow</div>
+                <div class="fol">Follow</div>
+            </div>
+        </div>
+
+        <div class="zt-mt-1" style="padding: 10px;">
+            <div class="s-shade">
+                <div class="s-cover">
+                    <div class="s-title act">Profile</div>
+                    <div class="s-title">Post</div>
+                    <div class="s-title">Resume <i class="ph ph-lock-laminated"></i></div>
+                </div>
+                <div class="s-average">
+                    <div>Average Rating: <span>4.0</span></div>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-cover">
+                    <div class="m-title">Overview</div>
+                    <div><i class="ph ph-caret-down" style="font-size: 20px;"></i></div>
+                </div>
+                <div class="o-box">
+                    <div class="o-cards">
+                        <div class="o-title">
+                            <div>Work Experience</div>
+                            <div><img [src]="iconBaseUrl + 'edit.svg'" style="cursor: pointer;" width="20" alt=""></div>
+                        </div>
+                        <div *ngFor="let work of workList" class="o-table">
+                            <div>{{work.name}}</div>
+                            <div>{{work.timeline}}</div>
+                        </div>
+                    </div>
+                    <div class="o-cards">
+                        <div class="o-title">
+                            <div>Industry</div>
+                            <div><img [src]="iconBaseUrl + 'edit.svg'" style="cursor: pointer;" width="20" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="o-cards">
+                        <div class="o-title">
+                            <div>Skills</div>
+                            <div (click)="editSkills = true; $event.stopPropagation()"><img
+                                    [src]="iconBaseUrl + 'edit.svg'" style="cursor: pointer;" width="20" alt=""></div>
+                        </div>
+                        <div class="chips">
+                            <div *ngFor="let chip of rawskills" class="chip">{{chip}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-cover">
+                    <div class="m-title">Personalties</div>
+                    <div><i class="ph ph-caret-down" style="font-size: 20px;"></i></div>
+                </div>
+
+                <div class="o-box">
+                    <div class="o-cards">
+                        <div class="p-title">
+                            <div>Oceans test</div>
+                            <div class="ele">Your Element</div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-img">
+                                <div *ngIf="!personalityTestResult">
+                                    <div class="inner_circle"></div>
+                                </div>
+                                <div *ngIf="personalityTestResult">
+                                    <img [src]="personalityTestResult.oceanTestResult?.elementImg" class="score_img">
+                                </div>
+                            </div>
+                            <div class="p-txt"><b>Personality Summary:</b> High openness to varied experiences,
+                                imaginative,
+                                curious, and
+                                receptive to new ideas.</div>
+                        </div>
+                    </div>
+                    <div class="o-cards">
+                        <div class="p-title">
+                            <div>Animal test</div>
+                            <div class="ele">Your Element</div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-img">
+                                <div *ngIf="personalityTestResult">
+                                    <img [src]="personalityTestResult.animalTestResult?.animalImg" class="score_img">
+                                </div>
+                                <div *ngIf="!personalityTestResult">
+                                    <div class="inner_circle"></div>
+                                </div>
+                            </div>
+                            <div class="p-txt"><b>A Fox:</b> Foxes are crafty and intelligent creatures known for their
+                                strategic thinking. You devise plans, and plot the course for success.</div>
+                        </div>
+                    </div>
+                    <div class="o-cards">
+                        <div class="p-title">
+                            <div>Disc test</div>
+                            <div class="ele">Your Element</div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-img">
+                                <div *ngIf="!personalityTestResult">
+                                    <div class="inner_circle"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-card about">
+                <div style="font-weight: 600;">About me</div>
+                <div>
+                    I'm passionate about telling stories to connect people with brands and ideas. My approach to
+                    work is
+                    a blend of creativity and strategy, having worked across multiple specialities throughout my
+                    career.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="popup-edit" *ngIf="editSkills">
+    <!-- <input type="text" placeholder="Type skill..." *ngIf="editSkills" [(ngModel)]="skill" (keyup)="enterSkill($event)"> -->
+    <div style="position: relative;">
+        <input type="text" style="width: 87%;" placeholder="Search Skill" matInput [formControl]="skillGroup"
+            (keyup)="enterSkill($event)" required>
+        <div class="chips">
+            <div *ngFor="let chip of rawskills" class="chip" (click)="removeChip(chip)">{{chip}}</div>
+        </div>
+        <div class="cover">
+            <ng-container *ngFor="let group of skillGroupOptions | async">
+                <div [innerHTML]="group.category" class="parent"></div>
+                <ng-container *ngFor="let name of group.skills">
+                    <div (click)="selectSkill(name, group)" class="child"
+                        [ngClass]="{'selected': rawskills.includes(name)}">{{name}}</div>
+                </ng-container>
+            </ng-container>
+            <div class="zt-d-flex flex-column" *ngIf="skillGroupOptions | async as group">
+                <ng-container *ngIf="!group[0]" [ngTemplateOutlet]="noMatch"></ng-container>
+            </div>
+
+            <ng-template #noMatch>
+                <div class="note"><b>Note:</b> Skill not found, Press enter to add as new skill.</div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+<!-- <div class="right-body">
+    <div class="right-profile">
+        <div>
+            <img [src]="imagesBaseUrl + 'avatar.png' " class="profile-pic" alt="">
+        </div>
+        <div>
+            <div class="name">Mubeen Abdulhameed</div>
+            <div class="jobid"><span class="tag">JobID:</span> ASDKD3232A</div>
+        </div>
+    </div>
+
+    <div class="fs-box">
+        <div class="f-cards">
+            <div class="f-text">Followers</div>
+            <div class="value">0</div>
+        </div>
+        <div class="f-cards">
+            <div class="f-text">Chains</div>
+            <div class="value">0</div>
+        </div>
+    </div>
+
+    <div class="t-box">
+        <div class="t-header">
+            <div class="h">Meetings</div>
+            <div class="l">View All</div>
+        </div>
+        <div *ngFor="let meet of meetings" class="t-cards">
+            <div style="font-size: 14px; font-weight: 500; line-height: 2; padding: 5px 0;">{{meet.name}}</div>
+            <div class="t-bottom">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div *ngFor="let p of meet.people" class="p">{{p}}</div>
+                    </div>
+                    <div>{{meet.time}}</div>
+                </div>
+                <button mat-flat-button color="primary" class="join">Join</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="c-box">
+        <div class="c-header">
+            <div class="h">Chats</div>
+            <div class="l">View All</div>
+        </div>
+        <div *ngFor="let chat of chats" class="c-cards">
+            <div>
+                <div style="font-size: 14px; font-weight: 500; line-height: 2;">{{chat.name}}</div>
+                <div class="p">{{chat.chat}}</div>
+            </div>
+            <button mat-flat-button class="join">Reply</button>
+        </div>
+    </div>
+</div> -->

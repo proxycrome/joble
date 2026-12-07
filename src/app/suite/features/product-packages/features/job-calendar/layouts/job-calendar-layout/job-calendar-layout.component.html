@@ -1,0 +1,28 @@
+<div class="calandar-dashboard-wrap">
+  <product-package-layout>
+      <!-- <div sidebar>
+          <sidebar></sidebar>
+      </div> -->
+      <div sidebar-v2>
+        <sidebar-v2></sidebar-v2>
+      </div>
+      <div submenu>
+          <submenu></submenu>
+      </div>
+      <div main-area [ngStyle]="{'width': widthStyle, 'height': '100vh', 'padding-bottom': '50px'}" class="zt-of-y-auto">
+        <div class="calandar-dashboard-container mx-auto">
+          <!-- <app-job-calendar-layout-topbar></app-job-calendar-layout-topbar> -->
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+      <div right-sidebar *ngIf="isShowRightBar">
+        <right-sidebar></right-sidebar>
+      </div>
+      <div drawer>
+          <todo-details-page [openAside]="openAside"></todo-details-page>
+      </div>
+      <!-- <div drawer>
+          <app-todo-details></app-todo-details>
+        </div> -->
+  </product-package-layout>
+</div>

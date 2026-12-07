@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 5px;
+}
+
+.chat-message-media-file {
+  height: 8em;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #fafafa;
+
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.empty-state {
+  padding: 5rem 0;
+
+  .title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.45rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 0rem;
+  }
+}

@@ -1,0 +1,20 @@
+<div class="circle-call-card">
+  <div class="call-icon">
+    <img [src]="iconAssets + 'call-white.svg'" alt="" />
+  </div>
+  <div class="card-body">
+    <p class="title">Incoming call</p>
+    <p class="subtitle">Not answered yet</p>
+  </div>
+  <div class="zt-d-flex align-items-center action-container">
+    <button class="zt-btn zt-btn-danger" type="button" (click)="onReject()">
+      <img [src]="iconAssets + 'call-remove-white.svg'" alt="" />
+      <span>Reject</span>
+    </button>
+
+    <button class="zt-btn zt-btn-danger" type="button" (click)="onAccept()">
+      <img [src]="iconAssets + 'call-calling-white.svg'" alt="" />
+      <span>Accept</span>
+    </button>
+  </div>
+</div>

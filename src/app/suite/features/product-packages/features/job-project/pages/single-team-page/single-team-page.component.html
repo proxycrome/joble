@@ -1,0 +1,89 @@
+<div class="members-dashboard-wrap zt-p-relative">
+    <div class="top-bar">
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="members-content">
+
+        <div class="members-filters zt-mx-3 zt-d-flex justify-content-between align-items-center zt-py-2 zt-gap-10">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+                <div class="zt-fs-26 ">{{teamName ?  teamName : 'Single Team' }}</div>
+            </div>
+
+            <div class="move-right zt-d-flex zt-gap-10">
+                <div class="invite-btn">
+                    <form-button btnText="+ Add team member" [solidBlue]="true" (submit)="addMember()"></form-button>
+                </div>
+                <!-- <div class="invite-btn">
+                    <form-button btnText="Map with Recruitment Module" [solidBlue]="false"></form-button>
+                </div> -->
+                <div class="view-type zt-d-flex zt-gap-10 align-items-center cursor-pointer">
+                    <div class="list-icon zt-d-flex zt-gap-10 align-items-center" 
+                        (click)="viewType = 'list'"
+                        *ngIf="viewType == 'grid'; else gridIcon">
+                        <i class="ri-list-check  zt-fs-24"></i> List View
+                    </div>
+                    
+                    <ng-template #gridIcon>
+                        <div class="grid-icon zt-d-flex zt-gap-10 align-items-center" (click)="viewType = 'grid'">
+                            <i class="ri-grid-line zt-fs-24"></i> Grid View
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+
+        <div class="zt-d-flex justify-content-between zt-mx-3 zt-my-2 flex-wrap zt-gap-20">
+            <div class="table-filters-wrap zt-d-flex zt-gap-40 justify-content-between flex-wrap">
+                <div>Filter by:</div>
+        
+                <!-- <app-multi-select [options]="teamMembers" name="Team Members"
+                (exportSelectedIds)="selectedMembers($event)">
+                </app-multi-select> -->
+                <select name="entries" id="entries" 
+                    [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '130px'}">
+                    <option value="all" selected>Team member</option>
+                    <option *ngFor="let user of cachedUsers" [value]="user?.Id">{{user?.FirstName}} {{user?.LastName}}</option>
+                </select>
+        
+                <!-- <select name="entries" id="entries" 
+                    [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '80px'}">
+                    <option value="all" selected>Project</option>
+                </select> -->
+                <app-multi-select [options]="projects" name="Project"
+                        (exportSelectedIds)="selectedProjects($event)">
+                </app-multi-select>
+        
+                <select name="entries" id="entries" 
+                    [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png)', 'width': '70px'}">
+                    <option value="all" selected>Roles</option>
+                    <option value="Admin" selected>Admin</option>
+                    <option value="Users" selected>Users</option>
+                </select>
+            </div>
+        
+            <div class="select-all zt-d-flex zt-gap-10 align-items-center">
+                <div class="btn">Select all</div>
+                <div class="btn" (click)="onDelete()">Delete Team</div>
+            </div>
+        </div>
+
+        <div class="members-body">
+            <div class="view-types">
+                <members-gridview [teamMembers]="cachedUsers" *ngIf="viewType == 'grid', else listView"></members-gridview>
+    
+                <ng-template #listView>
+                    <members-listview [teamMembers]="cachedUsers"></members-listview>
+                </ng-template>
+    
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<router-outlet></router-outlet>

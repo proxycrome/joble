@@ -1,0 +1,16 @@
+<div style="background-color: #FAFAFC; border-radius: 12px; padding: 20px;">
+    <div class="line-chart-wrap" style="position: relative; width: 100%;">
+        <canvas id="myChart2"></canvas>
+    </div>
+    <div class="label-cover">
+        <ng-container *ngFor="let name of chartLabel; let i = index">
+            <div class="label" [ngStyle]="{'background-color': colorArray[i]}" [title]="name.FirstName + ' ' + name.LastName">
+                <div *ngIf="!name.ProfilePictureUrl">{{name.FirstName[0]}}</div>
+                <div *ngIf="name.ProfilePictureUrl">
+                    <img [src]="name.ProfilePictureUrl"
+                        onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';">
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</div>

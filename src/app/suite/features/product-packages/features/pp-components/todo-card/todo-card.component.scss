@@ -1,0 +1,87 @@
+//
+
+.sprint-card {
+    width: 260px;
+    border: 1px solid #f8f9fa;
+    box-shadow: 0px 2px 10px rgba(0, 140, 254, 0.08);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #ecf0f4;
+    padding: 14px;
+
+    &:hover, &:active, &:focus {
+        border: 1px solid rgb(189, 212, 241);
+    }
+
+    img {
+        width: 40px;
+        height: auto;
+    }
+
+    .section_color_code {
+        color: #4164AD;
+
+        &.red {
+            color: red;
+        }
+    }
+
+    .card-title  {
+        color: #797979cc;
+    }
+
+    .card-text {
+        color: black;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .progress-bar {
+        background-color: #FCFCFC;
+        box-shadow: 0px 4px 4px rgba(211, 219, 238, 0.2);
+        border-radius: 10px;
+        width: 100%;
+        height: 8px;
+        position: relative;
+        
+        .progress {
+            background-color: var(--purple);
+            height: 8px;
+            border-radius: 10px;
+            transition: 1s ease-in-out all;
+
+        }
+        &.red {
+            background-color: #ff000021;
+            .progress {
+                background-color: #ef2c17
+            }
+        }
+        &.amber {
+            background-color: #FDEAD3;
+            .progress {
+                background-color: #F79521
+            }
+        }
+        &.light-blue {
+            background-color: #D4DEF2;
+            .progress {
+                background-color: #07C0EA
+            }
+        }
+        &.all-green {
+            background-color: #0E8D45;
+            .progress {
+                background-color: #0E8D45
+            }
+        }
+    }
+}
+
+.play-cell{
+    background: #07c0ea;
+    border-radius: 50%;
+    width: 20px;
+    color: white;
+}

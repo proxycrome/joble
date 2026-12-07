@@ -1,0 +1,24 @@
+<div class="company-dashboard-wrap" *ngIf="(projects$ | async)?.length else noProject">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        <!-- <add-project-topbar></add-project-topbar> -->
+    </div>
+
+    <div class="dashboard-content zt-mt-2">
+        <company-dashboard></company-dashboard>
+    </div>
+</div>
+
+<ng-template #noProject>
+    <div class="company-dashboard-wrap">
+        <div class="top-bar">
+            <!-- <dashboard-topbar></dashboard-topbar> -->
+            <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+        </div>
+
+        <div class="dashboard-content zt-mt-2">
+            <company-dashboard-empty></company-dashboard-empty>
+        </div>
+    </div>
+</ng-template>

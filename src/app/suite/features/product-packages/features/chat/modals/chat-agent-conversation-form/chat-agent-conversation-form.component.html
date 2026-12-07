@@ -1,0 +1,22 @@
+<div class="dialog-header">
+  <p class="title">Edit Conversation</p>
+
+  <button class="zt-btn btn-close" [mat-dialog-close]="true">
+    <app-svg-icon [icon]="'times-circle'"></app-svg-icon>
+  </button>
+</div>
+
+<div class="dialog-body zt-d-flex flex-column zt-gap-10" [formGroup]="form">
+  <mat-form-field [appearance]="'outline'">
+    <input type="text" formControlName="title" matInput placeholder="Title" />
+  </mat-form-field>
+
+  <button class="zt-btn zt-btn-primary btn-save" type="button" (click)="save()">
+    <mat-spinner
+      [diameter]="18"
+      [mode]="'indeterminate'"
+      *ngIf="processing"
+    ></mat-spinner>
+    <span *ngIf="!processing">Save</span>
+  </button>
+</div>

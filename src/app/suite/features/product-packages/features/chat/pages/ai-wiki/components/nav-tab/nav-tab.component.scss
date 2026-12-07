@@ -1,0 +1,13 @@
+.nav-tab {
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  overflow: hidden;
+  justify-content: space-evenly;
+
+  &:hover {
+    overflow: auto;
+  }
+}

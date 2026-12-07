@@ -1,0 +1,90 @@
+<div class="uploader-panel">
+  <div class="panel-header">
+    <div
+      class="title-pane zt-d-flex align-items-center justify-content-between"
+    >
+      <app-ai-wiki-avatar></app-ai-wiki-avatar>
+      <div class="zt-d-flex flex-column">
+        <p class="title">Upload Document</p>
+        <p class="subtitle">Acceptable files: doc, xls, pdf</p>
+      </div>
+    </div>
+
+    <div class="zt-d-flex align-items-center cta-pane">
+      <button class="zt-btn-close" [matDialogClose]="">
+        <img [src]="iconAssets + 'close.svg'" />
+      </button>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="main-pane uploader" [ngClass]="{ uploader: views.upload }">
+      <!-- Main -->
+      <ng-container *ngIf="views.main">
+        <app-file-uploader
+          [uploadOnly]="true"
+          (upload)="onSelectFiles($event)"
+        ></app-file-uploader>
+
+        <!-- List documents -->
+        <div class="document-list">
+          <ng-container *ngFor="let document of documents; trackBy: trackById">
+            <app-document-card
+              [document]="document"
+              (remove)="removeDocument($event)"
+              (update)="updateDocument($event)"
+              (cancelUpload)="cancelUpload($event, document)"
+            ></app-document-card>
+          </ng-container>
+        </div>
+        <!-- List documents -->
+      </ng-container>
+
+      <!-- Main -->
+      <ng-container *ngIf="views.upload">
+        <!-- Link uploads -->
+        <ng-container *ngIf="mode === UploadModes.Link">
+          <app-link-uploader></app-link-uploader>
+        </ng-container>
+        <!-- Link uploads -->
+
+        <!-- Files Upload -->
+        <ng-container *ngIf="mode === UploadModes.File">
+          <app-file-uploader
+            (upload)="onSelectFiles($event)"
+          ></app-file-uploader>
+        </ng-container>
+        <!-- Files Upload -->
+      </ng-container>
+    </div>
+    <div class="aside">
+      <app-departments-access
+        [selectedDepartments]="selectedDepartments"
+        (selectionChange)="onSelectDepartments($event)"
+      ></app-departments-access>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button
+      [matDialogClose]=""
+      class="zt-btn zt-btn-outline-light"
+      type="button"
+    >
+      Cancel
+    </button>
+
+    <ng-container
+      *ngIf="uploadTracker.size > 0 || processing; else sendFileTemplate"
+    >
+      <mat-spinner [mode]="'indeterminate'" [diameter]="22"></mat-spinner>
+    </ng-container>
+    <ng-template #sendFileTemplate>
+      <button
+        class="zt-btn zt-btn-cta zt-btn-primary"
+        type="button"
+        (click)="save()"
+      >
+        Send
+      </button>
+    </ng-template>
+  </div>
+</div>

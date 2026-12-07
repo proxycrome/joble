@@ -1,0 +1,100 @@
+//
+
+.dynamic-field-wrap {
+    
+    &.isEven {
+        background: var(--is-even-bg-color);
+        padding: 15px 20px 5px;
+    }
+
+    .dynamic-field {
+        grid-template-columns: 1fr;
+        // margin-bottom: 4px;
+
+        label {
+            &.gray-label {
+                color: var(--gray-label-color);
+                font-weight: 300;
+            }
+            &.text-right {
+                text-align: right;
+            }
+        }
+
+        &.form-element-wrap{
+            border: 1px solid !important;
+            border-radius: 4px !important;
+            padding: 1px 8px !important;
+            border-color: #DADCE0 !important;
+        }
+    
+        .form-element {
+            // width: 100%;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            padding: 5px 5px 5px 0;
+            color: var(--gray-text-color);
+            border-radius: 8px;
+
+            background-repeat: no-repeat;
+            background-position: 0%;
+            background-size: 20px;
+
+            &.moveIconLeft {
+                background-position: 0%;
+                padding-left: 35px;
+            }
+
+            &:focus {
+                color: var(--black);
+            }
+
+            &.ng-invalid.ng-dirty.ng-touched {
+                border-color: var(--red)-field-border;
+            }
+
+        }
+    }
+    
+}
+// DatePicker Style Override
+
+::ng-deep .bs-datepicker {
+    box-shadow: 0px 1px 10px rgb(0 140 254 / 14%) !important;
+    border: 1px solid #eee !important;
+    border-top: none !important;
+    // right: 250px !important;
+}
+::ng-deep .theme-green .bs-datepicker-head {
+    background-color: var(--blue) !important;
+}
+
+::ng-deep .theme-green .bs-datepicker-body table td span.selected, 
+.theme-green .bs-datepicker-body table td.selected span, 
+.theme-green .bs-datepicker-body table td span[class*=select-]:after, 
+.theme-green .bs-datepicker-body table td[class*=select-] span:after {
+    background-color: var(--blue) !important;
+}
+
+::ng-deep .bs-datepicker-body table td span {
+    border-radius: 5px;
+    font-family: 'Inter' !important;
+}
+
+::ng-deep .theme-green .bs-datepicker-body table td.week span {
+    color: var(--white);
+    background-color: #193B7F;
+    border-radius: 0;
+}
+
+::ng-deep .bs-datepicker-body table th, 
+::ng-deep .bs-datepicker-head button {
+    font-family: 'Inter' !important;
+}
+
+::ng-deep bs-days-calendar-view{
+    // min-width: 320px !important;
+    min-width: 320px;
+}
+

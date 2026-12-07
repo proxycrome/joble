@@ -1,0 +1,24 @@
+<div class="member-list-item">
+  <div class="member-detail zt-d-flex align-items-center">
+    <form-checkbox
+      (changed)="onSelectMember()"
+      [checked]="selected"
+    ></form-checkbox>
+    <app-avatar [user]="profile" [filled]="true" [size]="25"></app-avatar>
+
+    <div class="zt-d-flex flex-column justify-content-center">
+      <span class="title">
+        {{ profile.username }}
+      </span>
+      <span class="subtitle">{{ member.Email }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="currentUser()?.Id !== member.UserId" class="access-menu">
+    <app-access-menu (select)="updateAccessStatus($event)">
+      <button class="zt-btn access-btn" type="button">
+        {{ WikiAccessStatusMap[accessStatus] }}
+      </button>
+    </app-access-menu>
+  </div>
+</div>

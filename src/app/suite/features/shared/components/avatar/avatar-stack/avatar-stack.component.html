@@ -1,0 +1,40 @@
+<div class="avatar-stack-pane">
+  <ng-container
+    *ngFor="
+      let member of members;
+      trackBy: trackBy;
+      let index = index;
+      first as first
+    "
+  >
+    <div
+      class="avatar-stack"
+      [style.marginLeft]="first ? marginLeft + 'px' : '-30px'"
+      [style.width]="median === index ? midShapeSize + 'px' : shapeSize + 'px'"
+      [style.height]="median === index ? midShapeSize + 'px' : shapeSize + 'px'"
+      [style.z-index]="median === index ? 1 : 0"
+      *ngIf="member"
+    >
+      <app-avatar
+        [user]="member"
+        [filled]="true"
+        [size]="median === index ? midShapeSize : shapeSize"
+        [showStatus]="showStatus"
+        [statusSize]="statusSize"
+        [showShadow]="showShadow"
+      ></app-avatar>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="teamMembers.length > size">
+    <div
+      class="avatar-stack"
+      [style.width]="shapeSize + 'px'"
+      [style.height]="shapeSize + 'px'"
+    >
+      <span class="count" [style.fontSize]="fontSize + 'px'">
+        +{{ remainder }}
+      </span>
+    </div>
+  </ng-container>
+</div>

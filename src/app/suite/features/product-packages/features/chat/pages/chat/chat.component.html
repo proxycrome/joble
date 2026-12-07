@@ -1,0 +1,124 @@
+<div
+  class="chat-panel-container"
+  *ngIf="chat"
+  appDragDrop
+  [decorated]="true"
+  (onFileDropped)="processFiles($event)"
+>
+  <div class="chat-panel">
+    <app-chat-menubar
+      [chat]="chat"
+      [showBack]="views.isGallery"
+      (goBack)="onGoBack()"
+    ></app-chat-menubar>
+
+    <div
+      #viewPort
+      class="chat-panel-body"
+      (mousemove)="checkScrollable($event)"
+      [ngClass]="{
+        'zt-d-none': !views.isMain,
+        'zt-chat-scroll': isScrollable,
+        'virtual-scroll': canChat() && hasMessages,
+        'zt-d-flex align-items-center justify-content-center flex-column zt-py-0 zt-px-0':
+          !canChat() || !hasMessages
+      }"
+    >
+      <!-- Content -->
+      <ng-container *ngIf="canChat(); else joinChat">
+        <!-- Empty -->
+        <ng-container *ngIf="!hasMessages; else messageContainer">
+          <app-chat-empty-state
+            [icon]="'assets/images/chat-hello.gif'"
+            [iconHeight]="150"
+            [iconWidth]="150"
+            [showAlert]="true"
+          ></app-chat-empty-state>
+        </ng-container>
+        <!-- Empty -->
+
+        <!-- Messages -->
+        <ng-template #messageContainer>
+          <app-chat-messages
+            [chat]="chat"
+            [activeChatId]="activeChatId!"
+            [addMessage$]="addMessage$"
+            [fixScroll$]="fixScroll$"
+            [fixScrollToBottom$]="fixScrollToBottom$"
+            [messageCount]="messageCount"
+            [reload$]="reload$"
+            [totalMessageCount]="totalMessageCount"
+            (scrollToBottom)="scrollToBottom()"
+            (reply)="reply($event)"
+            (itemCount)="itemCount = $event"
+            (isEndOfPage)="isEndOfPage = $event"
+          ></app-chat-messages>
+        </ng-template>
+        <!-- Messages -->
+      </ng-container>
+      <!-- Content -->
+
+      <!-- Join Chat -->
+      <ng-template #joinChat>
+        <app-join-chat [chat]="chat" (joined)="onJoin()"></app-join-chat>
+      </ng-template>
+      <!-- Join Chat -->
+    </div>
+
+    <!-- Footer -->
+    <div
+      role="document"
+      class="chat-pane-footer"
+      *ngIf="views.isMain && canChat()"
+    >
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <app-chat-status-bar [chat]="chat"></app-chat-status-bar>
+      </div>
+      <!-- Status Bar -->
+
+      <!-- Editor -->
+      <app-editor-v2
+        [chat]="chat"
+        [selectedMessage]="selectedMessage"
+        [canShow]="canShow"
+        [resetEditor$]="resetEditor$"
+        [setText$]="setText$"
+        [processFiles$]="processFiles$"
+        (emitCancel)="cancelReply($event)"
+        (emitSend)="setMessage($event)"
+        (emitMentions)="setMentions($event)"
+        (emitTyping)="typingEvent($event)"
+        (draft)="saveToDraft($event)"
+        [draftFiles]="draftFiles"
+      ></app-editor-v2>
+      <!-- Editor -->
+    </div>
+    <!-- Footer -->
+
+    <!-- Gallery -->
+    <ng-container *ngIf="views.isGallery">
+      <app-gallery-slider></app-gallery-slider>
+    </ng-container>
+    <!-- Gallery -->
+  </div>
+
+  <div class="message-suggestion-pane" *ngIf="canChat() && views.isMain">
+    <app-message-suggestion
+      [conversations]="conversations"
+      [user]="user"
+      [setExpanded$]="toggleMessageSuggection$"
+      (suggestion)="setText($event)"
+    ></app-message-suggestion>
+  </div>
+
+  <!-- Scroll To Bottom -->
+  <ng-container *ngIf="showScrollToBottom">
+    <div class="to-bottom-container">
+      <button type="button" class="zt-btn" (click)="scrollToBottom()">
+        <img [src]="iconAssets + 'long-arrow-down-grey.svg'" alt="" />
+      </button>
+    </div>
+  </ng-container>
+  <!-- Scroll To Bottom -->
+</div>

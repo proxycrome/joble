@@ -1,0 +1,49 @@
+.not-found{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    position: relative;
+
+    .image-bkg{
+        display: flex;
+        justify-content: center;
+
+        img{
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+    }
+}
+
+.logo{
+    position: absolute;
+    right: 5em;
+    top: 5em;
+
+    img{
+        width: 10em;
+    }
+}
+
+.back{
+    position: absolute;
+    bottom: 5em;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    p{
+        color: white;
+        padding-bottom: 20px;
+        font-size: 18px;
+    }
+
+    button{
+        width: fit-content !important;
+        padding: 10px 90px !important;
+        border-radius: 10px;
+    }
+}

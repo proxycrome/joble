@@ -1,0 +1,39 @@
+<div class="dynamic-field-wrap" [class.isEven]="isEven">
+    <div class="dynamic-field zt-d-grid zt-row-gap-10 align-items-center zt-fw-400 zt-pr-0 zt-p-relative" 
+        [ngStyle]="{'width ' : + width + 'px'}"
+        (clickOutside)="closeOnly()">
+       
+        <ng-container *ngIf="config.label">
+            <label [class.text-right]="config.labelTextRight" [class.gray-label]="isGrouped">{{ config.label }}</label>
+        </ng-container>
+
+        <div class="form-element-wrap zt-d-flex align-items-center">
+            <input class="form-element zt-d-block cursor-pointer" 
+            [type]="config.valueType" 
+            [attr.placeholder]="config.placeholder" 
+            readonly 
+            [formControl]="inputControl"
+            (click)="toggleSelect()">
+    
+            <!-- <span class="chevron-down" [ngStyle]="{'background-image' : 'url(' + iconBaseUrl + 'chevron_down_small.png);', 'top': '10px'}"></span> -->
+            <div class="zt-d-flex">
+                <img [src]="iconBaseUrl + 'chevron_down_small.png'" alt="" class="zt-w-18">
+            </div>
+        </div>
+
+        <div class="zt-p-relative">
+            <div class="triangle zt-box-shadow-4 " [class.open-select]="showOptions"></div>
+
+            <div class="select-options zt-box-shadow-4 zt-fs-14 zt-p-absolute zt-w-per-100" 
+            [class.open-select]="showOptions"
+            [style.z-index]="config.z_index">
+                <ng-container *ngFor="let option of config.options">
+                    <div class="select-option zt-py-05 zt-px-1 zt-t-of-ellipsis zt-of-hidden" [title]="option.name"
+                        [ngClass]="option == selectedOption ? 'selected' : ''" (click)="updateSelectValue(option)">
+                        {{ option.name }}
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.date-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.date-wrapper span {
+  font-family: 'Inter';
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: center;
+  color: #332419;
+  width: auto;
+  min-width: 8rem;
+}
+
+.date-demarcation {
+  border: 1px solid #ece2e2;
+  width: 44%;
+}

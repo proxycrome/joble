@@ -1,0 +1,44 @@
+<div class="join-chat-pane {{ panelClass }}">
+  <div class="zt-d-flex align-items-center flex-column zt-py-3">
+    <p>
+      <img
+        src="assets/images/group-training-for-staff.gif"
+        class="join-chat-gif"
+      />
+    </p>
+    <p class="title-text">Start conversation</p>
+  </div>
+  <div class="zt-card">
+    <div class="zt-card-body">
+      <div
+        class="zt-d-flex justify-content-between align-items-center flex-wrap message-pane"
+      >
+        <div class="zt-d-flex flex-wrap content">
+          <div class="comment-pane">
+            <img src="assets/images/comments.gif" width="50" height="50" />
+          </div>
+
+          <div>
+            <p class="zt-fw-bold card-title-text">Circle</p>
+            <p class="card-subtitle-text">
+              Join <strong>#{{ chat.name }}</strong> circle
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <button class="zt-btn zt-btn-primary cta-btn" (click)="joinCircle()">
+            <div class="zt-d-flex justify-content-center align-items-center">
+              <mat-spinner
+                diameter="20"
+                strokeWidth="3"
+                *ngIf="processing"
+              ></mat-spinner>
+              <span>Join</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

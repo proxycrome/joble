@@ -1,0 +1,11 @@
+<ng-container [ngSwitch]="view">
+  <ng-container *ngSwitchCase="OutboundViews.Main">
+    <app-outbound-call-dashboard
+      (goBack)="onGoBack()"
+      (create)="setView(OutboundViews.Form)"
+    ></app-outbound-call-dashboard>
+  </ng-container>
+  <ng-container *ngSwitchCase="OutboundViews.Form">
+    <app-outbound-call-form (goBack)="backToMain()"></app-outbound-call-form>
+  </ng-container>
+</ng-container>

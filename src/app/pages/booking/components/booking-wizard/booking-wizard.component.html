@@ -1,0 +1,276 @@
+<div
+  class="top-header zt-d-flex flex-column justify-content-center align-items-center zt-gap-5"
+>
+  <app-avatar
+    [user]="{
+      username: meetingOwner?.CompanyDetails?.CompanyName,
+      profilePictureUrl: meetingOwner?.CompanyDetails?.LogoUrl
+    }"
+    [size]="50"
+    [backgroundColor]="'#07C0EA'"
+  ></app-avatar>
+  <p>{{ meetingOwner?.CompanyDetails?.CompanyName }}</p>
+</div>
+
+<ng-container *ngIf="currentView === BookMeetingViews.Form">
+  <div class="header zt-d-flex">
+    <div class="zt-d-flex align-items-center zt-gap-5">
+      <button type="button" class="icon-pane icon-btn" (click)="goBack()">
+        <app-svg-icon [icon]="'arrow-dash-left'"></app-svg-icon>
+      </button>
+      <span>Back</span>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container [ngSwitch]="currentView">
+  <ng-container
+    [ngTemplateOutlet]="dashboardTemplate"
+    *ngSwitchCase="BookMeetingViews.Dashboard"
+  ></ng-container>
+  <ng-container *ngSwitchCase="BookMeetingViews.Form">
+    <div class="book-meeting-container">
+      <app-booking-form
+        [infoStatus]="infoStatus"
+        [bookingForm]="bookingForm"
+        [bookedMeeting]="bookedMeeting"
+        [meeting]="meeting"
+        [selectedDate]="selectedDate!"
+        [selectedTime]="selectedTime!"
+        [selectedTimezone]="selectedTimezone!"
+        [location]="meetingLocation"
+        (completed)="onCompletedSchedule($event)"
+      >
+      </app-booking-form>
+    </div>
+  </ng-container>
+  <ng-container *ngSwitchCase="BookMeetingViews.Information">
+    <app-booking-information
+      [status]="infoStatus"
+      [bookedMeeting]="bookedMeeting!"
+      [meeting]="meeting"
+      [selectedDate]="selectedDate!"
+      [selectedTime]="selectedTime!"
+      [selectedTimezone]="selectedTimezone?.name ?? ''"
+      [location]="meetingLocation"
+    ></app-booking-information>
+  </ng-container>
+</ng-container>
+
+<!-- Templates -->
+<ng-template #dashboardTemplate>
+  <div class="book-meeting-container">
+    <div class="book-meeting-card">
+      <div class="book-meeting-card-body profile-pane">
+        <header>
+          <app-avatar
+            [innerBackground]="'#ffffff'"
+            [backgroundColor]="'#07C0EA'"
+            [size]="58"
+            [user]="{
+              username: meetingOwner?.FirstName,
+              profilePictureUrl: meetingOwner?.ProfileUrl
+            }"
+          ></app-avatar>
+          <p class="title">
+            {{ meetingOwner?.FirstName }} {{ meetingOwner?.LastName }}
+          </p>
+          <p class="subtitle">{{ meetingOwner?.Designation }}</p>
+        </header>
+
+        <div class="content">
+          <p class="title">{{ meeting?.MeetingName }}</p>
+
+          <ng-container *ngIf="meeting?.Description">
+            <p>Note:</p>
+            <p>{{ meeting?.Description }}</p>
+          </ng-container>
+        </div>
+
+        <ng-container *ngIf="bookedMeeting; else meetingTimeInfoTemplate">
+          <p class="title">Previous Selection</p>
+          <div class="zt-d-flex flex-column zt-gap-10">
+            <div class="zt-d-flex align-items-center zt-gap-10">
+              <div>
+                <div class="icon-pane">
+                  <app-svg-icon [icon]="'clock'" [size]="15"></app-svg-icon>
+                </div>
+              </div>
+
+              <span class="small"
+                >{{
+                  bookedMeeting.SelectedDateAndTime | timeFormat : 'hh:mm'
+                }}
+                - {{ bookedEndTime }}
+              </span>
+            </div>
+
+            <div class="zt-d-flex align-items-center zt-gap-10">
+              <div>
+                <div class="icon-pane">
+                  <app-svg-icon [icon]="'calendar'" [size]="15"></app-svg-icon>
+                </div>
+              </div>
+
+              <span class="small">{{
+                bookedMeeting.SelectedDateAndTime | dateFormat : 'dddd MMMM Do'
+              }}</span>
+            </div>
+
+            <div class="zt-d-flex align-items-center zt-gap-10">
+              <div>
+                <div class="icon-pane">
+                  <app-svg-icon [icon]="'location'" [size]="15"></app-svg-icon>
+                </div>
+              </div>
+
+              <span class="small">{{ meetingLocation }}</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="book-meeting-card-body calendar-pane">
+        <div class="calendar-pane-header">
+          <p class="title">{{ meeting?.MeetingName }}</p>
+          <p class="subtitle">Please select date and time</p>
+        </div>
+
+        <div class="calendar-pane-body">
+          <mat-calendar
+            [(selected)]="selectedDate"
+            [maxDate]="maxDate"
+            [minDate]="minDate"
+            [dateFilter]="dateFilter"
+            (selectedChange)="onSelectDate()"
+          ></mat-calendar>
+        </div>
+
+        <div class="calendar-pane-footer">
+          <div class="zt-d-flex align-items-center zt-gap-10">
+            <div>
+              <span class="icon-pane">
+                <app-svg-icon
+                  [icon]="'globe-timezone'"
+                  [size]="15"
+                ></app-svg-icon>
+              </span>
+            </div>
+            <mat-form-field
+              class="custom-form-outline custom-form-select"
+              appearance="outline"
+            >
+              <mat-select
+                placeholder="Select Time Zone"
+                [(ngModel)]="selectedTimezone"
+                panelClass="timezone-select"
+                #timezoneSelect
+              >
+                <div class="timezone-dropdown-search">
+                  <input
+                    autofocus
+                    #searchKey
+                    placeholder="Search.."
+                    (keyup)="search(searchKey.value)"
+                  />
+                </div>
+
+                <mat-option
+                  [value]="time"
+                  *ngFor="let time of timeZoneList"
+                  class="timezone-option"
+                >
+                  {{ time.id }} {{ time.name }} (GMT{{ time.value }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+      <!-- Time Picker -->
+      <ng-container *ngIf="selectedDate">
+        <div class="book-meeting-card-body time-picker-pane">
+          <div class="time-picker-header">
+            <p class="title">
+              Select time on {{ selectedDate | dateFormat : 'dddd Do MMMM' }}
+            </p>
+          </div>
+
+          <div class="time-picker-body">
+            <div class="zt-row">
+              <div class="zt-col-12 zt-col-lg-6 mb-3">
+                <p class="subtitle">AM</p>
+                <div class="zt-d-flex flex-column zt-gap-5">
+                  <ng-container *ngFor="let slot of selectedSlot?.am">
+                    <button
+                      type="button"
+                      class="zt-btn time-slot-btn"
+                      [class.active]="selectedTime === slot"
+                      (click)="selectTime(slot, 'am')"
+                    >
+                      {{ slot }}
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+              <div class="zt-col-12 zt-col-lg-6 mb-3">
+                <p class="subtitle">PM</p>
+
+                <div class="zt-d-flex flex-column zt-gap-5">
+                  <ng-container *ngFor="let slot of selectedSlot?.pm">
+                    <button
+                      type="button"
+                      class="zt-btn time-slot-btn"
+                      [class.active]="selectedTime === slot"
+                      (click)="selectTime(slot, 'pm')"
+                    >
+                      {{ slot | timeFormat : 'hh:mm' }}
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ng-container *ngIf="selectedTime">
+            <div class="time-picker-footer">
+              <button
+                type="button"
+                class="zt-btn cta-btn zt-d-flex zt-gap-5 align-items-center justify-content-center"
+                (click)="confirm()"
+              >
+                <span>Confirm</span>
+                <app-svg-icon [icon]="'arrow-right'" [size]="20"></app-svg-icon>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+      <!-- Time Picker -->
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #meetingTimeInfoTemplate>
+  <div class="zt-d-flex flex-column zt-gap-10">
+    <div class="zt-d-flex align-items-center zt-gap-10">
+      <div>
+        <div class="icon-pane">
+          <app-svg-icon [icon]="'timer'" [size]="15"></app-svg-icon>
+        </div>
+      </div>
+
+      <span class="small">{{ meeting?.MeetingDuration }} Mins</span>
+    </div>
+
+    <div class="zt-d-flex align-items-center zt-gap-10">
+      <div>
+        <div class="icon-pane">
+          <app-svg-icon [icon]="'location'" [size]="15"></app-svg-icon>
+        </div>
+      </div>
+
+      <span class="small">{{ meetingLocation }}</span>
+    </div>
+  </div>
+</ng-template>
+<!-- Templates -->

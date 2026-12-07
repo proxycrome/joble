@@ -1,0 +1,21 @@
+<ng-container>
+  <div
+    class="zt-toggle-btn-wrapper"
+    style="
+  --zt-toggle-length: {{ buttonValues.length }};
+  --zt-selected: {{ selectedIndex }};"
+  >
+    <button
+      *ngFor="let btn of buttonValues; let i = index"
+      class="zt-toggle-btn"
+      type="button"
+      [ngClass]="{ active: selectedIndex === i }"
+      (click)="setSelectedValues(btn, i)"
+    >
+      <span>
+        {{ btn.label }}
+      </span>
+    </button>
+    <div class="zt-toggle-highlight"></div>
+  </div>
+</ng-container>

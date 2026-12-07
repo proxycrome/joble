@@ -1,0 +1,92 @@
+:host {
+  .cl-title {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .cl-nav-button {
+    border: 1px solid transparent;
+    background: #ffffff;
+    box-shadow: var(--box-shadow);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease-in-out;
+    min-width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+
+    img {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    &:hover {
+      cursor: pointer;
+      box-shadow: none;
+    }
+  }
+
+  .cl-date-scroll-bar {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+    overflow: hidden;
+  }
+
+  .cl-date-wrapper {
+    scroll-snap-align: center;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    user-select: none;
+    overflow-x: scroll;
+    transition: all 0.3s ease-in-out;
+
+    &::-webkit-scrollbar {
+      -webkit-appearance: none;
+      display: none;
+    }
+  }
+
+  .cl-date-btn-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.25rem;
+    direction: ltr;
+  }
+
+  .cl-date {
+    padding: 0.5rem 1.4375rem;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--box-shadow);
+    border-radius: 0.5rem;
+    background: #fff;
+    border: 1px solid transparent;
+    min-width: var(--card-width, fit-content);
+    width: var(--card-width);
+    scroll-snap-align: start;
+    direction: ltr;
+    &.today {
+      border-radius: 0;
+      background: #D285E633;
+      border-color: #2B9FFE;
+    }
+
+    span {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      font-weight: 500;
+      text-align: center;
+      min-width: 1.625rem;
+    }
+
+    .day {
+      margin-top: 0.5625rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+  }
+}

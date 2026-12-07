@@ -1,0 +1,2 @@
+# If Roles and permissions are consistent with JOB ID's, see /services/admin-role-and-permission.service.ts in 
+JobID Project for reference.

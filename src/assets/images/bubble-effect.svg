@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="378"
+   height="113"
+   viewBox="0 0 378 113"
+   fill="none"
+   version="1.1"
+   id="svg14"
+   sodipodi:docname="bubble-effect.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview14"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.2029941"
+     inkscape:cx="192.02089"
+     inkscape:cy="154.61422"
+     inkscape:window-width="1440"
+     inkscape:window-height="847"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg14" />
+  <rect
+     x="0.72474462"
+     y="-15.58002"
+     width="36.1306"
+     height="36.1306"
+     rx="18.0653"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect5"
+     clip-path="url(#clipPath18)" />
+  <rect
+     x="35.880547"
+     y="37.78727"
+     width="21.0912"
+     height="21.0912"
+     rx="10.5456"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect6" />
+  <rect
+     x="108.47134"
+     y="53.025837"
+     width="32.353699"
+     height="32.353699"
+     rx="16.1768"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect7" />
+  <rect
+     x="243.41142"
+     y="-50.074009"
+     width="32.353699"
+     height="32.353699"
+     rx="16.1768"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect8"
+     clip-path="url(#clipPath17)" />
+  <rect
+     x="275.189"
+     y="2.0334487"
+     width="15.2324"
+     height="15.2324"
+     rx="7.6161799"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect9" />
+  <rect
+     x="322.27191"
+     y="28.812733"
+     width="10.3676"
+     height="10.3676"
+     rx="5.1838198"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect10" />
+  <rect
+     x="94.901428"
+     y="-13.080857"
+     width="10.3676"
+     height="10.3676"
+     rx="5.1838198"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect11"
+     clip-path="url(#clipPath16)" />
+  <rect
+     x="333.10669"
+     y="-21.4394"
+     width="20.3664"
+     height="20.3664"
+     rx="10.1832"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect12"
+     clip-path="url(#clipPath15)" />
+  <rect
+     x="325.25632"
+     y="-85.649841"
+     width="49.014801"
+     height="49.014801"
+     rx="24.507401"
+     transform="rotate(13.2387)"
+     fill="#ffffff"
+     fill-opacity="0.33"
+     id="rect13"
+     clip-path="url(#clipPath14)" />
+  <defs
+     id="defs14">
+    <linearGradient
+       id="paint0_linear_16173_400245"
+       x1="189"
+       y1="0"
+       x2="189"
+       y2="113"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#07C0EA"
+         id="stop13" />
+      <stop
+         offset="1"
+         stop-color="#4A96FC"
+         id="stop14" />
+    </linearGradient>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath14">
+      <rect
+         width="378"
+         height="113"
+         fill="#ffffff"
+         id="rect15"
+         x="0"
+         y="0"
+         transform="rotate(-13.2387)" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath15">
+      <rect
+         width="378"
+         height="113"
+         fill="#ffffff"
+         id="rect16"
+         x="0"
+         y="0"
+         transform="rotate(-13.2387)" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath16">
+      <rect
+         width="378"
+         height="113"
+         fill="#ffffff"
+         id="rect17"
+         x="0"
+         y="0"
+         transform="rotate(-13.2387)" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath17">
+      <rect
+         width="378"
+         height="113"
+         fill="#ffffff"
+         id="rect18"
+         x="0"
+         y="0"
+         transform="rotate(-13.2387)" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath18">
+      <rect
+         width="378"
+         height="113"
+         fill="#ffffff"
+         id="rect19"
+         x="0"
+         y="0"
+         transform="rotate(-13.2387)" />
+    </clipPath>
+  </defs>
+</svg>

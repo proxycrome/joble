@@ -1,0 +1,41 @@
+<div class="workspace-otp-wrap">
+    <div class="zt-d-grid zt-gap-10">
+        <div class="zt-fs-20 zt-fw-500 zt-t-center">Switch Workspaces</div>
+        <div class="zt-t-center zt-fw-200">An OTP has been sent to your Email ({{workspace.Email}}). Please enter the OTP to switch your
+            workspace</div>
+    </div>
+
+    <div class="zt-d-flex zt-gap-10 justify-content-center align-items-center">
+        <img [src]="workspace.imgUrl" alt="" class="zt-max-h-50 zt-max-w-50">
+        <span class="zt-fs-16 zt-fw-400">{{ workspace.name }}</span>
+    </div>
+
+    <div class="otp-boxes">
+        <div class="zt-d-flex justify-content-center">
+            <div class="zt-d-flex justify-content-between zt-gap-10 zt-w-360">
+                <input type="text" (keyup)="addCode(0, text1.value, $event)" matInput [(ngModel)]="code[0]" #text1 autofocus="true">
+                <input type="text" (keyup)="addCode(1, text2.value, $event)" matInput [(ngModel)]="code[1]" #text2>
+                <input type="text" (keyup)="addCode(2, text3.value, $event)" matInput [(ngModel)]="code[2]" #text3>
+                <input type="text" (keyup)="addCode(3, text4.value, $event)" matInput [(ngModel)]="code[3]" #text4>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <!-- <form-button btnText="Enter Workspace" [solidBlue]="true" (submit)="onSubmit()"></form-button> -->
+        <button mat-flat-button class="mat-submit-btn zt-fs-15" (click)="verifyCode()"
+            [disabled]="codeLoading || code.length < 4">
+            <div *ngIf="codeLoading">
+                <mat-progress-spinner diameter="18" color="accent" mode="indeterminate"></mat-progress-spinner>
+            </div>
+            <span *ngIf="!codeLoading">Enter Workspace</span>
+        </button>
+
+        <div class="zt-d-flex justify-content-center zt-gap-10">
+            <div class="sub-message zt-fs-12 zt-mt-1 zt-fw-500 make-blue zt-t-center">Didn't receive code?</div>
+            <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-500" *ngIf="!timerComplete">Resend in {{timer}}</div>
+            <div class="timer sub-message zt-fs-12 zt-mt-1 zt-fw-600 make-blue cursor-pointer" *ngIf="timerComplete"
+                (click)="sendEmail()">Resend</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,194 @@
+<div id="team-calendar-page">
+  <div class="calendar-container zt-mt-3" *ngIf="meetings$ | async as events">
+    <app-calendar-view [eventsData]="events" [view]="view" [showViewSelection]="true"
+      (currentViewEmitter)="changeView($event)">
+      <div calendarTitle class="w-full zt-mb-05">
+        <div class="zt-d-flex justify-content-between align-items-center">
+          <div class="zt-d-flex flex-wrap align-items-center">
+            <button
+              class="go-back-btn zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center"
+              (click)="goBack()">
+              <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="" />
+            </button>
+            <div class="zt-d-flex flex-column zt-pl-1">
+              <h1 class="zt-fs-28 flex-1">Team Calendar</h1>
+            </div>
+          </div>
+
+          <div class="zt-d-flex flex-wrap align-items-center">
+            <ng-container *ngIf="selectedTeamMembers$ | async as teamMembers">
+              <div class="zt-ml-1 zt-d-flex mr-auto" *ngIf="teamMembers && teamMembers.length">
+                <ng-container *ngFor="let member of teamMembers">
+                  <app-meeting-team-member-avatar class="team-member-avatar" [teamMemberName]="member.name"
+                    [teamMemberImg]="member.photoURL" [teamMemberAvatarText]="member.avatarText"
+                    [matMenuTriggerFor]="memberOptionMenu"
+                    style="--team-member-avatar-font-size: 0.75rem; --team-member-border-width: 4px; --team-member-avatar-color: {{member.color}}"></app-meeting-team-member-avatar>
+                  <mat-menu #memberOptionMenu="matMenu" class="custom-mat-menu">
+                    <button mat-menu-item (click)="removeMember(member)">
+                      Remove
+                    </button>
+                  </mat-menu>
+                </ng-container>
+              </div>
+            </ng-container>
+
+            <div class="zt-ml-1">
+              <input type="text" class="team-members-auto-complete-input" placeholder="Search Team member"
+                [formControl]="teamMemberSearchCtrl" [matAutocomplete]="auto" />
+              <mat-autocomplete #auto="matAutocomplete" class="team-members-auto-complete-list"
+                (optionSelected)="onTeamMemberSelectionChange($event)">
+                <ng-container *ngIf="
+                    teamMembers$ | async as teamMembers;
+                    else loadingTemplate">
+                  <mat-option *ngFor="let member of teamMembers" [value]="member" class="team-member-option">
+                    <div class="team-member">
+                      <app-meeting-team-member-avatar class="team-member-avatar" [teamMemberName]="member.name"
+                        [teamMemberImg]="member.photoURL" [teamMemberAvatarText]="member.avatarText" [showTip]="false"
+                        style="--team-member-avatar-font-size: 1rem; --team-member-border-width: 2px;
+                        --team-member-avatar-color: {{ member.color }}"></app-meeting-team-member-avatar>
+                      <span class="zt-d-flex flex-column">
+                        <span class="team-member-name">{{ member.name }}</span>
+                        <span class="team-member-email">{{ member.email }}</span>
+                      </span>
+                    </div>
+                  </mat-option>
+                </ng-container>
+                <ng-template #loadingTemplate>
+                  <mat-option disabled>Loading...</mat-option>
+                </ng-template>
+              </mat-autocomplete>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template calendarViewCustomCellTemplate let-context>
+        <ng-container [ngSwitch]="context.view">
+          <ng-container *ngSwitchCase="monthCalendarView">
+            <ng-container [ngTemplateOutlet]="monthEventTemplate" [ngTemplateOutletContext]="{
+                $implicit: { day: context?.day }
+              }"></ng-container>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <ng-container [ngTemplateOutlet]="eventTemplate" [ngTemplateOutletContext]="{
+                $implicit: { event: context?.weekEvent?.event }
+              }"></ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-template>
+    </app-calendar-view>
+  </div>
+</div>
+
+<ng-template #eventTemplate let-context>
+  <ng-container *ngIf="context.event as event">
+    <div #meetingMenuTrigger="matMenuTrigger" [matMenuTriggerFor]="meetingMenu" [matTooltip]="event.title | titlecase"
+      class="meeting-view schedule-view zt-px-05 {{ view }}-view" style="
+      --meeting-view-background: {{ event.meta?.createdBy?.color }}
+    ">
+      <div class="zt-d-flex flex-row align-items-center">
+        <div class="dot"></div>
+        <span class="event-title">
+          {{ event.title | titlecase }}
+        </span>
+      </div>
+    </div>
+    <mat-menu #meetingMenu="matMenu" class="custom-mat-menu" xPosition="after" yPosition="above" [hasBackdrop]="false">
+      <div (click)="$event.stopPropagation()" class="zt-d-flex flex-column">
+        <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+          <span class="meeting-title">{{ event.title }}</span>
+          <button type="button" class="close-btn" (click)="meetingMenuTrigger.closeMenu()">
+            <img height="24" width="24" ngSrc="{{ iconBaseUrl }}x-close.svg" alt="more actions" />
+          </button>
+        </div>
+        <div *ngIf="event.meta as meeting" class="zt-d-flex flex-column zt-mb-3">
+          <span class="zt-d-flex flex-column zt-mb-3" *ngIf="meeting.createdBy as member">
+            <span class="zt-mb-05">
+              <b> Created By: </b>
+            </span>
+            <div class="zt-d-flex">
+              <app-meeting-team-member-avatar class="team-member-avatar" [teamMemberName]="member.name"
+                [teamMemberImg]="member.photoURL" [teamMemberAvatarText]="member.avatarText" [showTip]="false"
+                [dimension]="48" style="--team-member-avatar-font-size: 1rem; --team-member-border-width: 2px;
+                --dimension:48px;
+                --team-member-avatar-color: {{ member.color }}"></app-meeting-team-member-avatar>
+              <span class="zt-d-flex flex-column zt-pl-05">
+                <span class="team-member-name">{{ member.name }}</span>
+                <span class="team-member-email">{{ member.email }}</span>
+              </span>
+            </div>
+          </span>
+          <ng-container *ngIf="meeting.Members as teamMembers">
+            <div class="popup-team-members" *ngIf="teamMembers && teamMembers.length">
+              <app-meeting-team-member-avatar *ngFor="let member of teamMembers" class="team-member-avatar"
+                [teamMemberName]="member.name" [teamMemberImg]="member.photoURL"
+                [teamMemberAvatarText]="member.avatarText"
+                style="--team-member-avatar-font-size: 0.75rem"></app-meeting-team-member-avatar>
+            </div>
+          </ng-container>
+
+          <span class="zt-d-flex align-items-center zt-mb-2">
+            <img ngSrc="{{ iconBaseUrl }}timer.svg" class="zt-mr-05 key-icon" width="24" height="24" alt="time" />
+            <span class="value">{{ meeting?.StartDate | date : "shortTime" }} -
+              {{ meeting?.EndDate | date : "shortTime" }}
+            </span>
+          </span>
+          <span class="zt-d-flex align-items-center zt-mb-2">
+            <img ngSrc="{{ iconBaseUrl }}calendar-2.svg" class="zt-mr-05 key-icon" width="24" height="24" alt="time" />
+            <span class="value">{{ meeting?.StartDate | date : "EEEE, MMMM d, y" }}
+            </span>
+          </span>
+        </div>
+        <div class="w-full" *ngIf="false">
+          <div class="zt-d-flex justify-content-end align-items-center">
+            <button type="button" class="footer-btn btn-edit" (click)="meetingMenuTrigger.closeMenu()">
+              <span class="zt-d-flex align-items-center justify-content-center">
+                <img ngSrc="{{ iconBaseUrl }}edit-02.svg" class="zt-mr-05 key-icon" width="14" height="14" alt="time" />
+                <span>Edit</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-menu>
+  </ng-container>
+</ng-template>
+
+<ng-template #monthEventTemplate let-context>
+  <ng-container *ngIf="context?.day as day">
+    <div class="cal-cell-top">
+      <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{
+        day.badgeTotal
+        }}</span>
+      <span class="cal-day-number">{{
+        day.date | calendarDate : "monthViewDayNumber" : locale
+        }}</span>
+    </div>
+    <ng-container *ngIf="day.events as dayEvents">
+      <ng-container *ngFor="let item of dayEvents | slice : 0 : 3">
+        <div style="margin-bottom: 0.25rem" *ngIf="item as event">
+          <ng-container [ngTemplateOutlet]="eventTemplate" [ngTemplateOutletContext]="{
+              $implicit: { event }
+            }"></ng-container>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="dayEvents.length > 3">
+        <div #moreMenuTrigger="matMenuTrigger" [matMenuTriggerFor]="moreMenu">
+          <p style="text-align: center; color: #07C0EA">
+            {{ dayEvents.length - 3 }} more
+          </p>
+        </div>
+        <mat-menu #moreMenu="matMenu" custom-mat-menu [hasBackdrop]="true">
+          <ng-container *ngFor="let item of dayEvents | slice : 3">
+            <div style="padding-bottom: 0.25rem" *ngIf="$any(item) as event" style="
+            --meeting-view-background: {{ event?.meta?.createdBy?.color }}
+          ">
+              <ng-container [ngTemplateOutlet]="eventTemplate" [ngTemplateOutletContext]="{
+                  $implicit: { event }
+                }"></ng-container>
+            </div>
+          </ng-container>
+        </mat-menu>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-template>

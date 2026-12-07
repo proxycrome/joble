@@ -1,0 +1,93 @@
+
+
+@font-face {
+    font-family: rubik;
+    src: url('../../../../../../../../assets/fonts/Rubik/static/Rubik-Regular.ttf');
+}
+
+.title {
+    color: #303030;
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 10px;
+}
+
+.sub-title {
+    color: #303030;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    padding-bottom: 20px;
+}
+
+.action-button {
+    padding: 0.75rem 2rem;
+    // margin: auto;
+    color: #001c33;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid #001c33;
+    border-radius: 0.5rem;
+    background: #fff;
+    cursor: pointer;
+
+    .icon {
+        margin-right: 0.625rem;
+    }
+}
+
+.btn-select-view {
+    $dimension: 2.5rem;
+    height: $dimension;
+    background: #fff;
+    padding: 0.325rem 0.875rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+}
+
+.menu-sub{
+    font-size: 12px;
+    color: #797979;
+}
+
+.schedule-card{
+    width: 30em;
+    padding: 20px;
+    border: 1px solid #797979;
+    border-radius: 10px;
+}
+
+.sub-txt{
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0 5px;
+}
+
+.txt{
+    font-size: 12px;
+    line-height: 2;
+    padding: 10px 0;
+}
+
+.time{
+    font-size: 13px;
+    line-height: 2;
+    padding: 10px 0;
+    font-family: rubik;
+}
+
+.hours{
+    width: 10em;
+    color: #001c33;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 0 10px;
+
+    .time{
+        font-size: 12px;
+        line-height: 2;
+        cursor: pointer;
+    }
+}

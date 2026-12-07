@@ -1,0 +1,22 @@
+<div class="list-connections">
+  <ng-container *ngFor="let chat of chats.slice(0, size); trackBy: trackBy">
+    <ng-container>
+      <app-chat-item
+        [chat]="chat"
+        [activeChatId]="activeChatId"
+        (selectChat)="onSelect($event)"
+      ></app-chat-item>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="canShowMore">
+    <button
+      class="zt-btn btn-light zt-d-flex align-items-center justify-content-center more-btn"
+      (click)="toggleMore()"
+    >
+      <img [src]="iconAssets + 'add-dark.svg'" alt="more" *ngIf="!more" />
+      <img [src]="iconAssets + 'minus-dark.svg'" alt="less" *ngIf="more" />
+      <span>See {{ label }}</span>
+    </button>
+  </ng-container>
+</div>

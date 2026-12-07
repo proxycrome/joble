@@ -1,0 +1,86 @@
+<div class="call-card">
+  <div
+    class="call-card-header zt-d-flex flex-column align-items-center justify-content-center zt-gap-5"
+  >
+    <ng-container [ngSwitch]="session?.status">
+      <ng-container *ngSwitchCase="CallStatus.Ringing">
+        <div class="call-badge zt-d-flex align-items-center zt-gap-5">
+          <app-ai-avatar [size]="17"></app-ai-avatar>
+          <span>{{ aiProfile()?.name }} is transferring a call to you</span>
+        </div>
+        <span class="header-text"
+          >Customer requested to speak with a human</span
+        >
+      </ng-container>
+
+      <ng-container *ngSwitchDefault>
+        <div class="call-badge zt-d-flex align-items-center zt-gap-5">
+          <app-svg-icon [icon]="'arrow-dash-down'" [size]="10"></app-svg-icon>
+          <span>AI Incoming</span>
+          <app-ai-avatar [size]="17"></app-ai-avatar>
+        </div>
+
+        <app-call-timer></app-call-timer>
+      </ng-container>
+    </ng-container>
+  </div>
+  <div class="call-card-body">
+    <div
+      class="zt-d-flex flex-column justify-content-center align-items-center zt-gap-20"
+    >
+      <div
+        class="zt-d-flex flex-column justify-content-center align-items-center user-profile"
+      >
+        <app-svg-icon [icon]="'user-line-frame'" [size]="150"></app-svg-icon>
+        <p class="title">{{ session?.from }}</p>
+      </div>
+
+      <!-- Call state -->
+      <div [style.minHeight.px]="50">
+        <ng-container *ngIf="errorMessage; else stateTemplate">
+          <p class="error">{{ errorMessage }}</p>
+        </ng-container>
+      </div>
+      <!-- Call state -->
+    </div>
+  </div>
+  <div class="call-card-footer">
+    <ng-container [ngSwitch]="session?.status">
+      <ng-container *ngSwitchCase="CallStatus.Ringing">
+        <div class="zt-d-flex justify-content-center zt-gap-30">
+          <div class="zt-d-flex justify-content-center flex-column zt-gap-5">
+            <button
+              type="button"
+              class="zt-btn zt-btn-danger"
+              (click)="reject()"
+            >
+              <app-svg-icon [icon]="'phone-slash'"></app-svg-icon>
+            </button>
+            <span>Decline</span>
+          </div>
+
+          <div class="zt-d-flex justify-content-center flex-column zt-gap-5">
+            <button
+              type="button"
+              class="zt-btn zt-btn-success"
+              [disabled]="processing"
+              (click)="accept()"
+            >
+              <app-svg-icon [icon]="'phone'"></app-svg-icon>
+            </button>
+            <span>Accept</span>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngSwitchDefault>
+        <app-call-actions></app-call-actions>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Templates -->
+<ng-template #stateTemplate>
+  <app-call-status [status]="session?.status"></app-call-status>
+</ng-template>
+<!-- Templates -->

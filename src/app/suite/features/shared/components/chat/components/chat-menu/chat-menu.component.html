@@ -1,0 +1,109 @@
+<!-- Menu Tigger -->
+<ng-container *ngIf="useTrigger; else chatMenuContent">
+  <button class="zt-btn chat-menu-icon" [matMenuTriggerFor]="menuRef">
+    <img src="assets/icons/more.svg" />
+  </button>
+</ng-container>
+<!-- Menu Tigger -->
+
+<!-- Menu Options -->
+<ng-template #chatMenuContent>
+  <div class="chat-menu-content chat-menu">
+    <ng-container [ngTemplateOutlet]="chatMenuOptions"></ng-container>
+  </div>
+</ng-template>
+<!-- Menu Options -->
+
+<mat-menu
+  class="mat-menu-content chat-menu-content"
+  #menuRef="matMenu"
+  x-position="after"
+  y-position="above"
+  [overlapTrigger]="false"
+  [hasBackdrop]="true"
+>
+  <ng-container [ngTemplateOutlet]="chatMenuOptions"></ng-container>
+</mat-menu>
+<!-- Menu -->
+
+<!-- Templates -->
+<ng-template #chatMenuOptions>
+  <div class="chat-options">
+    <!-- Edit -->
+    <ng-container [ngTemplateOutlet]="editBtn" *ngIf="showEdit"></ng-container>
+    <!-- Edit -->
+
+    <!-- Reply -->
+    <ng-container
+      [ngTemplateOutlet]="replyBtn"
+      *ngIf="showReply"
+    ></ng-container>
+    <!-- Reply -->
+
+    <ng-container *ngIf="showPin" [ngTemplateOutlet]="pinBtn"></ng-container>
+
+    <ng-container *ngIf="showReact" [ngTemplateOutlet]="reactBtn">
+    </ng-container>
+
+    <ng-container
+      *ngIf="showRemove"
+      [ngTemplateOutlet]="deleteBtn"
+    ></ng-container>
+  </div>
+</ng-template>
+
+<ng-template #editBtn>
+  <div
+    class="chat-option-wrapper"
+    role="button"
+    (click)="onEdit()"
+    matTooltip="Edit"
+  >
+    <img class="chat-option" src="assets/icons/pen.svg" alt="" />
+  </div>
+</ng-template>
+
+<ng-template #pinBtn>
+  <div
+    class="chat-option-wrapper"
+    role="button"
+    (click)="onPin()"
+    matTooltip="Pin"
+  >
+    <img class="chat-option" src="assets/icons/pin.svg" alt="" />
+  </div>
+</ng-template>
+
+<ng-template #replyBtn>
+  <div
+    class="chat-option-wrapper"
+    role="button"
+    (click)="onReply()"
+    matTooltip="Reply"
+  >
+    <img class="chat-option" src="assets/icons/reply.svg" alt="" />
+  </div>
+</ng-template>
+
+<ng-template #reactBtn>
+  <div
+    class="chat-option-wrapper"
+    role="button"
+    (click)="onReact()"
+    matTooltip="Reaction"
+  >
+    <img class="chat-option" src="assets/icons/grin-emoji.svg" alt="" />
+  </div>
+</ng-template>
+
+<ng-template #deleteBtn>
+  <div
+    class="chat-option-wrapper"
+    role="button"
+    (click)="onRemove()"
+    matTooltip="Delete"
+  >
+    <img class="chat-option" src="assets/icons/trash-black.svg" alt="" />
+  </div>
+</ng-template>
+<!-- Templates -->

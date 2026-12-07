@@ -1,0 +1,345 @@
+<!-- <div class="zt-d-flex flex-column">
+    <ng-container [ngTemplateOutlet]="horizontalCalendar"></ng-container>
+</div> -->
+
+<!-- <div class="zt-d-flex flex-column">
+    <ng-template #horizontalCalendar>
+        <app-horizontal-calendar [displayTitle]="false" [dateCardWidth]="165" (selectedDateEmitter)="test($event)"></app-horizontal-calendar>
+    </ng-template>
+</div> -->
+
+<ng-container *ngIf="allCalender$ | async as events; else emptyView">
+    <app-calendar-view [eventsData]="events" [showDate]="goDate" (emptyclick)="tester($event)">
+        <ng-template calendarViewCustomCellTemplate let-context>
+            <ng-container *ngIf="context?.view == 'month' ">
+                <ng-container *ngIf="context?.day as day">
+
+                    <div class="cal-cell-top custom-cell">
+                        <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{
+                            day.badgeTotal
+                            }}</span> -->
+                        <span class="cal-day-number">{{
+                            day.date | calendarDate : "monthViewDayNumber" : locale
+                            }}</span>
+                    </div>
+                    <ng-container *ngFor="let item of day?.events.slice(0, 3); let i = index">
+                        <ng-container *ngIf="item as event">
+                            <div class="schedule-view month-view zt-px-05 zt-py-05 custom-cell" style="position: relative;"
+                            [ngStyle]="{'background-color': event.type == 'todo' ? '#FDEAD3' : event.type == 'meeting' ? '#CCE8FF' : event.type == 'external' ? '#F1C0BB' : '#CCE8FF'}"
+                            *ngIf="event.type != 'trigger' " (click)="testing(event)">
+                                <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%;" #trigger
+                                [matMenuTriggerFor]="menu" *ngIf="event.type != 'todo' "></div>
+                                <div class="zt-d-flex">
+                                    <div class="type" [ngStyle]="{'color': event.type == 'todo' ? '#BC48D9' : '#07C0EA'}">
+                                        {{event.type}}
+                                    </div>
+                                    <span class="title" style="margin-left: 5px;" [ngStyle]="{'color': event.type == 'external' ? '#fff' : '000'}">{{event.title | titlecase | reduceText : '20'}}</span>
+                                </div>
+                            </div>
+
+                            <div class="zt-d-flex align-items-center" *ngIf="event.type == 'trigger' "
+                                (click)="testing(event)" [matMenuTriggerFor]="menu">
+                                <div class="dot" [ngStyle]="{'background-color' : event.meta.Status == 'Overdue' ? 'red' : '#07c0ea'}"></div>
+                                <div class="dot-title">{{event.title}} &dash; {{event.meta.Status}}</div>
+                            </div>
+                            <div *ngIf="i == 2" class="view-more" (click)="gotoday(day)">view more</div>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+
+            <ng-container *ngIf="context?.view == 'week'">
+                <ng-container *ngIf="context?.weekEvent as time">
+                    <div class="schedule-view zt-px-05 zt-py-05 custom-cell" style="position: relative;"
+                        (click)="testing(time.event)" *ngIf="time.event.type != 'trigger' ">
+                        <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%;" #trigger
+                            [matMenuTriggerFor]="menu" *ngIf="time.event.type != 'todo' "></div>
+                        <div class="zt-d-flex justify-content-between">
+                            <div class="type" [ngStyle]="{'color': time.event.type == 'todo' ? '#BC48D9' : time.event.type == 'meeting' ? '#07C0EA' : time.event.type == 'external' ? '#0E8D45' : '#07C0EA'}">
+                                {{time.event.type | titlecase}}
+                            </div>
+
+                            <div *ngIf="time.event.type == 'todo' " class="sub-txt">{{time.event.meta.Duration}}</div>
+
+                            <div *ngIf="time.event.type == 'meeting' " class="zt-d-flex">
+                                <ng-container *ngIf="time.event.meta.Members?.length">
+                                    <div *ngFor="let img of time.event.meta.Members.slice(0, 3); let i = index">
+                                        <div *ngIf="img.ProfilePictureUrl"><img [src]="img.ProfilePictureUrl"
+                                                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                                                class="img-circle" alt="">
+                                        </div>
+                                        <div *ngIf="!img.ProfilePictureUrl" class="img-circle txt-img" [ngStyle]="{'background-color': time.event.colorArrays[i]}" id="txt">
+                                            {{getInitials(img) | uppercase}}</div>
+                                    </div>
+                                </ng-container>
+                            </div>
+
+                            <div *ngIf="time.event.type == 'external' " class="zt-d-flex">
+                                <ng-container *ngIf="time.event.meta.FullName">
+                                    <div class="img-circle txt-img" [ngStyle]="{'background-color': time.event.colorArrays[0]}" id="txt" [title]="time.event.meta.FullName">
+                                        {{getInitials2(time.event.meta.FullName) | uppercase}}</div>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <div class="zt-d-flex align-items-center">
+                            <span class="title" style="margin-left: 5px;">{{time.event.title | titlecase | reduceText : '15'}}</span>
+                        </div>
+                        <!-- <div class="zt-d-flex align-items-center">
+                            <img [src]="iconBaseUrl + 'incoming.svg' " width="20" alt="">
+                            <span class="zt-d-flex align-items-center subtitle" style="margin-left: 5px;">
+                                {{time.event.start | date : "shortTime" }}
+                                &dash;
+                                {{time.event.end | date : "shortTime" }}
+                            </span>
+                        </div> -->
+                    </div>
+
+                    <div class="zt-d-flex align-items-center" *ngIf="time.event.type == 'trigger' "
+                        (click)="testing(time.event)" [matMenuTriggerFor]="menu">
+                        <div class="dot"></div>
+                        <div class="dot-title">{{time.event.title}} &dash; {{time.event.meta.Status}}</div>
+                    </div>
+                </ng-container>
+            </ng-container>
+
+            <ng-container *ngIf="context?.view == 'day' ">
+                <ng-container *ngIf="context?.weekEvent as time">
+                    <div class="schedule-view day-view zt-px-05 zt-py-05 custom-cell" 
+                        [ngClass]="{'todo': time.event.type == 'todo', 'meeting': time.event.type == 'meeting'}" 
+                        style="position: relative;" (click)="testing(time.event)" *ngIf="time.event.type != 'trigger' ">
+                        <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%;" #trigger
+                            [matMenuTriggerFor]="menu" *ngIf="time.event.type != 'todo' "></div>
+                        <div class="zt-d-flex justify-content-between">
+                            <div class="type" [ngStyle]="{'color': time.event.type == 'todo' ? '#BC48D9' : '#07C0EA'}">
+                                {{time.event.type | titlecase}}
+                            </div>
+
+                            <div *ngIf="time.event.type == 'todo' " class="sub-txt">{{time.event.meta.Duration}}</div>
+
+                            <div *ngIf="time.event.type == 'meeting' ">
+                                <ng-container *ngIf="time.event.meta.Members?.length">
+                                    <div *ngFor="let img of time.event.meta.Members; let i = index" class="zt-d-flex">
+                                        <div *ngIf="img.ProfilePictureUrl"><img [src]="img.ProfilePictureUrl"
+                                                onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+                                                class="img-circle" alt="">
+                                        </div>
+                                        <div *ngIf="!img.ProfilePictureUrl" class="img-circle txt-img" [ngStyle]="{'background-color': time.event.colorArrays[i]}" id="txt">
+                                            {{getInitials(img)}}</div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <div class="zt-d-flex align-items-center">
+                            <span class="title" style="margin-left: 5px;">{{time.event.title | titlecase}}</span>
+                        </div>
+                        <!-- <div class="zt-d-flex align-items-center">
+                            <img [src]="iconBaseUrl + 'incoming.svg' " width="20" alt="">
+                            <span class="zt-d-flex align-items-center subtitle" style="margin-left: 5px;">
+                                {{time.event.start | date : "shortTime" }}
+                                &dash;
+                                {{time.event.end | date : "shortTime" }}
+                            </span>
+                        </div> -->
+                    </div>
+
+                    <div class="zt-d-flex align-items-center" *ngIf="time.event.type == 'trigger' "
+                        (click)="testing(time.event)" [matMenuTriggerFor]="menu">
+                        <div class="dot"></div>
+                        <div class="dot-title">{{time.event.title}} &dash; {{time.event.meta.Status}}</div>
+                    </div>
+                </ng-container>
+            </ng-container>
+
+            <mat-menu #menu="matMenu" class="custom-mat-menu" yPosition="above">
+                <ng-container *ngIf="selectedEvent?.type == 'trigger' ">
+                    <div (click)="$event.stopPropagation()" class="menu-cover">
+                        <div class="trig-title">Project {{selectedEvent.meta.Status}}</div>
+                        <div class="sub-txt">{{selectedEvent.title}}</div>
+
+                        <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+                            <div class="">
+                                <div class="subtitle">Date</div>
+                                <div class="sub-txt">{{selectedEvent.start | date : 'fullDate'}}</div>
+                            </div>
+
+                            <div class="">
+                                <div class="subtitle">Time</div>
+                                <div class="sub-txt">{{selectedEvent.start | date : 'shortTime'}}</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="txt">Recipients</div>
+
+                        </div>
+
+                        <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+                            <button mat-stroked-button class="trig-but">
+                                <mat-icon class="material-symbols-outlined">visibility</mat-icon>
+                                <div class="txt">Review Trigger</div>
+                            </button>
+
+                            <button mat-icon-button>
+                                <mat-icon class="material-symbols-outlined">delete</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="selectedEvent?.type == 'external' ">
+                    <div (click)="$event.stopPropagation()" class="menu-cover">
+                        <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+                            <div class="pop-title">{{selectedEvent.title}}</div>
+                            <div (click)="trigger()" style="cursor: pointer;"><mat-icon>close</mat-icon></div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center justify-content-between zt-mb-2">
+                            <img [src]="iconBaseUrl + 'video.svg' " width="30" alt="">
+                            <button mat-flat-button color="primary" class="mat-submit-btn"
+                                (click)="meetingLink(selectedEvent.meta.ExternalMeeting.MeetingLink)">Join Meeting</button>
+                            <img [src]="iconBaseUrl + 'copy.svg' " width="30" alt="" style="cursor: pointer;" *ngIf="!copied"
+                                [cdkCopyToClipboard]="link(selectedEvent.meta.ExternalMeeting.MeetingLink)"
+                                (cdkCopyToClipboardCopied)="copy($event)">
+                            <div class="copied" *ngIf="copied">
+                                <img [src]="iconBaseUrl + 'checkbox-fill.png' " width="30" alt="">
+                            </div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1" *ngIf="selectedEvent?.type != 'external' ">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'timer.svg' " alt=""></div>
+                            <div class="txt">{{selectedEvent.start | date : "shortTime" }} &dash; {{selectedEvent.end |
+                                date : "shortTime" }}</div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'document.png' " alt=""></div>
+                            <div class="txt">{{selectedEvent.start | date : "fullDate" }}</div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'calendar.png' " alt=""></div>
+                            <div class="txt">{{selectedEvent.meta?.ExternalMeeting?.ExternalMeetingType + ' Meeting' | titlecase}}</div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'user.png' " alt=""></div>
+                            <div class="txt zt-d-flex">
+                                <ng-container *ngIf="selectedEvent.meta">
+                                    <div class="zt-d-flex" style="flex-wrap: wrap;">
+                                        <div class="name-tag" [ngStyle]="{'background-color': selectedEvent.colorArrays[0] + '1A', 'color': selectedEvent.colorArrays[0]}" [title]="selectedEvent.meta.FullName">
+                                            {{selectedEvent.meta?.FullName.split(' ').length > 1 ? selectedEvent.meta?.FullName.split(' ')[1]?.slice(0,1) + ' ' + selectedEvent.meta?.FullName.split(' ')[1] : selectedEvent.meta?.FullName | titlecase}}
+                                        </div>
+                                        <ng-container *ngIf="selectedEvent.meta.GuestEmails">
+                                            <ng-container *ngFor="let img of selectedEvent.meta.GuestEmails.split(','); let i = index">
+                                                <div class="name-tag" [ngStyle]="{'background-color': selectedEvent.colorArrays[i + 1] + '1A', 'color': selectedEvent.colorArrays[i + 1]}" id="txt" [title]="img.FirstName + ' ' + img.LastName ">
+                                                    {{img.FirstName + ' ' + img.slice(0, 1) + '.' | titlecase}}
+                                                </div>
+                                            </ng-container>
+                                        </ng-container>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                        <!-- <div class="zt-d-flex justify-content-between align-items-center">
+                            <div class="pop-icon"><img [src]="iconBaseUrl + 'note-text.svg' " width="30" alt=""></div>
+                            <div class="txt">{{selectedEvent.event.start}}</div>
+                        </div> -->
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="selectedEvent?.type == 'meeting'">
+                    <div (click)="$event.stopPropagation()" class="menu-cover">
+                        <div class="zt-d-flex justify-content-between align-items-center zt-mb-2">
+                            <div class="pop-title">{{selectedEvent.title}}</div>
+                            <div (click)="trigger()" style="cursor: pointer;"><mat-icon>close</mat-icon></div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center justify-content-between zt-mb-2">
+                            <img [src]="iconBaseUrl + 'video.svg' " width="30" alt="">
+                            <button mat-flat-button color="primary" class="mat-submit-btn"
+                                (click)="meeting(selectedEvent.meta)">Join Meeting</button>
+                            <img [src]="iconBaseUrl + 'copy.svg' " width="30" alt="" style="cursor: pointer;" *ngIf="!copied"
+                                [cdkCopyToClipboard]="link(selectedEvent.meta.MeetingLink)"
+                                (cdkCopyToClipboardCopied)="copy($event)">
+                            <div class="copied" *ngIf="copied">
+                                <img [src]="iconBaseUrl + 'checkbox-fill.png' " width="30" alt="">
+                            </div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1" *ngIf="selectedEvent?.type != 'external' ">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'timer.svg' " alt=""></div>
+                            <div class="txt">{{selectedEvent.start | date : "shortTime" }} &dash; {{selectedEvent.end |
+                                date : "shortTime" }}</div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'calendar.png' " alt=""></div>
+                            <div class="txt">{{selectedEvent.start | date : "fullDate" }}</div>
+                        </div>
+
+                        <div class="zt-d-flex align-items-center zt-mb-1">
+                            <div><img class="pop-icon" [src]="iconBaseUrl + 'user.png' " alt=""></div>
+                            <div class="txt zt-d-flex">
+                                <ng-container *ngIf="selectedEvent.meta.Members?.length">
+                                    <div *ngFor="let img of selectedEvent.meta.Members; let i = index" class="zt-d-flex" style="flex-wrap: wrap;">
+                                        <div class="name-tag" [ngStyle]="{'background-color': selectedEvent.colorArrays[i] + '1A', 'color': selectedEvent.colorArrays[i]}" id="txt" [title]="img.FirstName + ' ' + img.LastName ">
+                                            {{img.FirstName + ' ' + img.LastName.slice(0, 1) + '.' | titlecase}}</div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                        <!-- <div class="zt-d-flex justify-content-between align-items-center">
+                            <div class="pop-icon"><img [src]="iconBaseUrl + 'note-text.svg' " width="30" alt=""></div>
+                            <div class="txt">{{selectedEvent.event.start}}</div>
+                        </div> -->
+
+                        <!-- <ng-container *ngIf="selectedEvent?.type != 'external' ">
+                            <div class="zt-d-flex justify-content-between align-items-center zt-mt-2 zt-mb-2" *ngIf="selectedEvent.meta.CreatedBy != userId">
+                                <div class="txt">Going?</div>
+                                <div class="option">
+                                    <span [ngClass]="{'act': going == 'Yes'}" (click)="isgoing('Yes')">Yes</span>
+                                    <span [ngClass]="{'act': going == 'No'}" (click)="isgoing('No')">No</span>
+                                    <span [ngClass]="{'act': going == 'Maybe'}" (click)="isgoing('Maybe')">Maybe</span>
+                                </div>
+                            </div>
+    
+                            <div class="zt-d-flex justify-content-between align-items-center zt-mb-2" *ngIf="selectedEvent.meta.CreatedBy != userId">
+                                <div class="zt-d-flex align-items-center">
+                                    <div class="pop-icon"><img [src]="iconBaseUrl + 'alarm.svg' " width="30" alt=""></div>
+                                    <div class="txt">Remind me</div>
+                                </div>
+    
+                                <div>
+                                    <app-switch (switchStateEmitter)="remind == $event;"></app-switch>
+                                </div>
+                            </div>
+    
+                            <div class="zt-d-flex justify-content-between align-items-center zt-mb-2" *ngIf="selectedEvent.meta.CreatedBy == userId ">
+                                <button mat-button class="edit-but" (click)="editMeeting(selectedEvent.meta)">
+                                    <mat-icon class="material-symbols-outlined">edit</mat-icon>
+                                    <div class="txt">Edit Meeting</div>
+                                </button>
+    
+                                <button mat-stroked-button color="warn" class="warn-btn"
+                                    (click)="deleteMeeting(selectedEvent.meta)">
+                                    <mat-icon>close</mat-icon>
+                                    <div class="txt">Cancel Meeting</div>
+                                </button>
+                            </div>
+                        </ng-container> -->
+                    </div>
+                </ng-container>
+            </mat-menu>
+        </ng-template>
+    </app-calendar-view>
+</ng-container>
+
+<ng-template #emptyView>
+    <ng-container>
+        <app-calendar-view [eventsData]="[]" [showDate]="goDate" (emptyclick)="tester($event)">
+        <ng-template calendarViewCustomCellTemplate let-context>
+        </ng-template>
+        </app-calendar-view>
+    </ng-container>
+  </ng-template>

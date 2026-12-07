@@ -1,0 +1,47 @@
+.header-wrapper {
+  margin-right: 3rem;
+}
+
+.top-title {
+  font-weight: 500;
+  font-size: 17px;
+}
+.selected-team-members {
+  app-meeting-team-member-avatar {
+    margin-right: -1rem;
+  }
+
+  .team-count {
+    font-size: 10px;
+  }
+
+  .avatar-count {
+    width: 36px;
+    height: 36px;
+    background-color: #303030;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+  }
+}
+
+.page-wrapper {
+  padding: 0 3rem;
+
+  .navigation {
+    span {
+      border-radius: 30px;
+      padding: 8px 29.892px;
+      cursor: pointer;
+    }
+
+    span.active {
+      background: #07c0ea;
+
+      color: #ffffff;
+    }
+  }
+}

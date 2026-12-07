@@ -1,0 +1,41 @@
+.ai-action-card{
+    &.todo{
+        background: #0E8D45;
+    }
+    
+    min-width: 318px;
+    height: 189px;
+    padding: 19px;
+    line-height: 21.465px;
+    background: #2B9FFE;
+    color: #FFF;
+    border-radius: 12px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    
+    .content{
+        max-height: 65px;
+        overflow-y: auto;
+        p{
+            margin: 0px;
+        }
+    }
+    .footer{
+        margin-top: auto;
+    }
+    .button{
+        border-radius: 65.71px;
+        background: #FFF;
+        width: 134px;
+        padding: 9px 0;
+
+        &.danger{
+            color: #D44333;
+        }
+
+        &.primary{
+            color: #07C0EA;
+        }
+    }
+}

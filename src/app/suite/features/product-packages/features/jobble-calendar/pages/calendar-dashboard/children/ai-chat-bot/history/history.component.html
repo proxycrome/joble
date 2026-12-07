@@ -1,0 +1,92 @@
+<div class="ai-history" *ngIf="showHistory; else eventDetail">
+  <div class="zt-d-flex justify-content-between align-items-center zt-mb-2 history-header">
+      <span>Activities</span>
+      <div class="block-option">
+          <span class="cursor">All</span>
+          <span class="disable">Meetings</span>
+          <span class="disable">To-Dos</span>
+      </div>
+  </div>
+
+  <div class="history-list zt-mx-1">
+      <div *ngFor="let item of meetings" class="history-card zt-mb-1 cursor-pointer" (click)="selectedEvent = item; showHistory = false">
+          <!-- History Item Component -->
+          <div class="history-card-header zt-d-flex justify-content-between align-items-center">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                  <div class="ai-avater">
+                      <span>
+                          <img  *ngIf="!avatarCharacter" src="{{ imgBaseUrl }}britney.svg" alt="AI Avatar" class="ai_image">
+                          <img 
+                              *ngIf="avatarCharacter" 
+                              [src]="avatarCharacter?.image_url" 
+                              alt="AI Avatar" 
+                              (error)="onImageError($event)"
+                              class="ai_image">
+                      </span>
+                  </div>
+                  <!-- <div class="history-type history-badge" [ngClass]="{'meeting': item.type == 'Meeting', 'todo': item.type == 'To-do', 'email': item.type == 'Email'}">
+                      <span>{{ item.type }}</span>
+                  </div> -->
+              </div>
+              <span>{{item.StartDate | date}}</span>
+          </div>
+
+          <div class="history-card-content zt-d-flex justify-content-between">
+              <div class="zt-d-flex align-items-center zt-gap-10">
+                  <div class="history-icon">    
+                      <!-- <div>
+                          <img *ngIf="item.type == 'Meeting'" [src]="iconBaseUrl + 'calendar-orange.svg'" alt="" class="zt-w-16 zt-h-16">
+                          <img *ngIf="item.type == 'Email'" [src]="iconBaseUrl + 'email-blue.svg'" alt="" class="zt-w-16 zt-h-16">
+                          <img *ngIf="item.type == 'To-do'" [src]="iconBaseUrl + 'task-green.svg'" alt="" class="zt-w-16 zt-h-16">
+                          <img *ngIf="item.type == 'Rescheduled To-do'" [src]="iconBaseUrl + 'task-red.svg'" alt="" class="zt-w-16 zt-h-16">
+                      </div>                    -->
+                  </div>
+                  <div class="history-info">
+                      <p class="history-title zt-mb-0">{{ item.Name }}</p>
+                      <p class="history-description zt-mb-0" *ngIf="item.StartDate && item.EndDate">{{ item.StartDate | date:'medium' }} - {{ item.EndDate | date:'mediumTime' }}</p>
+                      <p class="history-description zt-mb-0" *ngIf="item.StartDate">{{ item.StartDate | date:'medium' }}</p>
+                  </div>
+              </div>
+
+              <div class="history-participants zt-d-flex align-items-center justify-content-end" *ngIf="item.Members">
+                  <div class="assignee radius-8 zt-d-flex">
+                      <div class="attendee-avatar" *ngIf="item.Members.length > 1">
+                        <ng-container
+                          *ngFor="let member of item.Members | slice : 0 : 5"
+                        >
+                        <app-meeting-team-member-avatar
+                          class="selected-team-member"
+                          [teamMemberName]="member.FirstName +' ' + member.LastName"
+                          [teamMemberImg]="member?.ProfilePictureUrl || ''"
+                          [teamMemberAvatarText]="(member?.FirstName + ' ' + member?.LastName).substr(0, 1)"
+                          [dimension]="24">
+                        </app-meeting-team-member-avatar>
+                        </ng-container>
+                      </div>
+                      <div
+                        class="attendees zt-gap-10 text-right"
+                        *ngIf="item.Members.length < 2"
+                      >
+                        <span *ngFor="let m of item.Members" class="attendee">
+                          <app-meeting-team-member-avatar
+                            class="selected-team-member"
+                            [teamMemberName]="m.FirstName +' ' + m.LastName"
+                            [teamMemberImg]="m?.ProfilePictureUrl || ''"
+                            [teamMemberAvatarText]="(m?.FirstName + ' ' + m?.LastName).substr(0, 1)"
+                            [dimension]="24">
+                          </app-meeting-team-member-avatar>
+                          <span>{{ m.FirstName + ' ' + m.LastName }}</span>
+                        </span>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+<!-- Event Detail Component -->
+<ng-template #eventDetail>
+  <app-event-detail (closeEvent)="showHistory = $event; selectedEvent = null" [event]="selectedEvent"></app-event-detail>
+</ng-template>

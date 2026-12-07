@@ -1,0 +1,52 @@
+<div class="sprint-card cursor-pointer">
+    <div class="section1 zt-d-flex justify-content-between">
+        <!-- <span class=""> (CR-001)</span> -->
+        <span class=""> ({{Todo.TodoId}})</span>
+
+        <div class="zt-d-flex align-items-center" (click)="$event.stopPropagation()">
+            <span class="zt-fs-12 zt-mr-05 section_color_code"
+            [class.red]="Todo.Status == 'OverDue'">{{timeDiff(Todo.DueDate)}}</span>
+
+            <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="20" [width]="20" name="Sprints" [id]="Todo.Id"></three-dots>
+        </div>
+    </div>
+    <div class="section2 zt-mt-1 zt-pt-05">
+        <div class="zt-d-flex align-items-center justify-content-between">
+            <div class="card-title zt-fs-16 zt-fw-500">
+                {{Todo.TodoSummary}}
+                <!-- Crypto Project -->
+            </div>
+            <div *ngIf="checkExist()"  class="play-cell zt-d-flex justify-content-center align-items-center cursor-pointer">
+                <ng-container *ngIf="status !== 'Completed'">
+                <i class="ri-play-fill" *ngIf="isPaused; else pauseTimerRef" (click)="playTimer(Todo); $event.stopPropagation()"></i>
+                <ng-template #pauseTimerRef>
+                    <i class="ri-pause-fill" (click)="pauseTimer(); $event.stopPropagation()"></i>
+                </ng-template>
+                </ng-container>
+            </div>
+        </div>
+        <!-- <div class="card-text zt-fs-13 zt-mt-05 zt-fw-400"> -->
+            <!-- {{Todo.TodoStatus}} -->
+            <!-- Redesign Onboarding flow -->
+        <!-- </div> -->
+    </div>
+    <div class="section3 zt-mt-1">
+        <div class="zt-d-flex justify-content-between zt-fs-11 zt-fw-200">
+            <span>Progress</span>
+            <span>{{progress || 0 | number}}%</span>
+        </div>
+
+        <div class="progress-bar" [ngClass]="sectionIndex > 20 ? 'red' : (progress < 40 ? 'amber': (progress < 100) ? 'light-blue': (Todo.TodoStatus.trim().toLowerCase() == 'overdue') ? 'red' : 'all-green')">
+            <div class="progress" [ngStyle]="{'width': progress+'%'}"></div>
+        </div>
+    </div>
+    <div class="section4 zt-mt-1 zt-d-flex justify-content-between">
+        <div class="calendar zt-d-flex align-items-end zt-column-gap-5">
+            <span class="zt-fs-12">Assigned to:</span>
+        </div>
+
+        <div class="" *ngIf="avatars.length">
+            <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="avatars" [fontSize]="12"></stacked-avatars>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,214 @@
+<div class="timelog-project-single-wrap">
+    <div class="table-controls zt-d-flex align-items-center justify-content-between">
+        <div class="date-wrap zt-d-flex align-items-center">
+            <graph-date [config]="{ labelTextRight: true, placeholder: 'Select date range' }"
+                placement="right"
+                (fieldValue)="graphDateRange.emit($event)"></graph-date>
+            <img [src]="iconBaseUrl + 'chevron_down_small.png'" />
+            <img [src]="iconBaseUrl + 'chevron_down_small.png'" />
+        </div>
+
+        <div class="table-btns zt-d-flex align-items-center zt-gap-10">
+
+            <div [ngSwitch]="selectedTodoIds.length > 0">
+                <div *ngSwitchCase="false" class="zt-d-flex align-items-center zt-gap-10">
+                    <form-button btnText="+ Add Entry" [solidBlue]="true" (submit)="addEntry()"></form-button>
+
+                    <div class="zt-d-flex auto-time">
+                        <div class="new">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M3.68108 2.96673C3.63095 2.94623 3.58538 2.916 3.547 2.87779C3.50861 2.83959 3.47817 2.79416 3.45743 2.74413L3.12459 1.98849C3.06229 1.86844 2.88309 1.86844 2.82429 1.98849L2.49109 2.74448C2.44597 2.84312 2.36664 2.92207 2.2678 2.96673L1.8429 3.15013C1.81495 3.16311 1.79129 3.18381 1.77471 3.20979C1.75813 3.23578 1.74932 3.26595 1.74932 3.29677C1.74932 3.32759 1.75813 3.35777 1.77471 3.38375C1.79129 3.40974 1.81495 3.43044 1.8429 3.44342L2.2678 3.62682C2.37034 3.66917 2.45084 3.75037 2.49109 3.84942L2.82429 4.60856C2.88659 4.72861 3.06579 4.72861 3.12459 4.60856L3.45778 3.84907C3.50188 3.75037 3.58238 3.67267 3.68108 3.62682L4.10598 3.44342C4.13393 3.43044 4.15759 3.40974 4.17417 3.38375C4.19074 3.35777 4.19955 3.32759 4.19955 3.29677C4.19955 3.26595 4.19074 3.23578 4.17417 3.20979C4.15759 3.18381 4.13393 3.16311 4.10598 3.15013L3.68108 2.96673ZM8.94993 5.24275C8.64563 5.10637 8.40498 4.85883 8.27723 4.55081L7.27554 2.18204C7.2346 2.09707 7.1705 2.02539 7.09064 1.97522C7.01077 1.92505 6.91837 1.89844 6.82405 1.89844C6.72973 1.89844 6.63733 1.92505 6.55746 1.97522C6.47759 2.02539 6.4135 2.09707 6.37255 2.18204L5.37051 4.55081C5.2407 4.85735 5.00085 5.10419 4.69817 5.24275L3.43048 5.81675C3.05529 6.00225 3.05529 6.54474 3.43048 6.73024L4.69817 7.30423C5.00234 7.44079 5.24294 7.68827 5.37086 7.99618L6.37255 10.365C6.4135 10.4499 6.47759 10.5216 6.55746 10.5718C6.63733 10.6219 6.72973 10.6486 6.82405 10.6486C6.91837 10.6486 7.01077 10.6219 7.09064 10.5718C7.1705 10.5216 7.2346 10.4499 7.27554 10.365L8.27758 7.99618C8.40739 7.68964 8.64724 7.4428 8.94993 7.30423L10.2176 6.73024C10.5928 6.54474 10.5928 6.00225 10.2176 5.81675L8.94993 5.24275ZM2.89744 7.61398C2.95344 7.75118 3.05634 7.85758 3.18514 7.91918L3.72763 8.17292C3.76432 8.19202 3.79506 8.22082 3.81652 8.25618C3.83798 8.29154 3.84932 8.33211 3.84932 8.37347C3.84932 8.41483 3.83798 8.4554 3.81652 8.49076C3.79506 8.52612 3.76432 8.55492 3.72763 8.57402L3.18514 8.82777C3.05634 8.88937 2.95379 8.99927 2.89744 9.13297L2.46764 10.1749C2.45048 10.2118 2.42315 10.243 2.38886 10.2648C2.35457 10.2867 2.31476 10.2983 2.2741 10.2983C2.23343 10.2983 2.19362 10.2867 2.15933 10.2648C2.12504 10.243 2.09771 10.2118 2.08055 10.1749L1.6511 9.13297C1.59666 8.99888 1.49404 8.89002 1.3634 8.82777L0.82091 8.57402C0.784223 8.55492 0.753478 8.52612 0.732021 8.49076C0.710565 8.4554 0.699219 8.41483 0.699219 8.37347C0.699219 8.33211 0.710565 8.29154 0.732021 8.25618C0.753478 8.22082 0.784223 8.19202 0.82091 8.17292L1.3634 7.91918C1.4922 7.85758 1.59475 7.74768 1.6511 7.61398L2.0809 6.57204C2.09806 6.53518 2.12539 6.50398 2.15968 6.48213C2.19397 6.46027 2.23378 6.44866 2.27445 6.44866C2.31511 6.44866 2.35492 6.46027 2.38921 6.48213C2.4235 6.50398 2.45083 6.53518 2.46799 6.57204L2.89744 7.61398Z"
+                                    fill="white" />
+                            </svg> New
+                        </div>
+                        <div>Auto-fill timesheet</div>
+                    </div>
+
+                    <form-button btnText="View Dashboard" [solidBlue]="false"
+                        routerLink="/suite/pkg/project/timesheet/dashboard"></form-button>
+
+                    <div class="zt-p-relative" (clickOutside)="showDowloadOptions = false">
+                        <form-button class="make-purple" btnText="Download Timesheet Report"
+                            (click)="showDowloadOptions = !showDowloadOptions"></form-button>
+
+                        <div class="zt-p-absolute download-options" *ngIf="showDowloadOptions">
+                            <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10"
+                                (click)="reportAction('download', 'PDF')">
+                                <svg width="14" height="18" viewBox="0 0 14 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z"
+                                        fill="#DB6255" />
+                                </svg>
+                                <span>As PDF</span>
+                            </div>
+
+                            <div class="zt-d-flex cursor-pointer align-items-center zt-gap-10"
+                                (click)="reportAction('download', 'CSV')">
+                                <svg width="14" height="18" viewBox="0 0 14 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M0 2.25C0 1.65326 0.245833 1.08097 0.683417 0.65901C1.121 0.237053 1.71449 0 2.33333 0H7.68367C8.30245 0.000127434 8.89585 0.237264 9.33333 0.65925L13.3163 4.5C13.7539 4.92186 13.9999 5.49406 14 6.09075V15.75C14 16.3467 13.7542 16.919 13.3166 17.341C12.879 17.7629 12.2855 18 11.6667 18H2.33333C1.71449 18 1.121 17.7629 0.683417 17.341C0.245833 16.919 0 16.3467 0 15.75V2.25ZM2.33333 9C2.33333 8.70163 2.45625 8.41548 2.67504 8.2045C2.89383 7.99353 3.19058 7.875 3.5 7.875H10.5C10.8094 7.875 11.1062 7.99353 11.325 8.2045C11.5437 8.41548 11.6667 8.70163 11.6667 9C11.6667 9.29837 11.5437 9.58452 11.325 9.7955C11.1062 10.0065 10.8094 10.125 10.5 10.125H3.5C3.19058 10.125 2.89383 10.0065 2.67504 9.7955C2.45625 9.58452 2.33333 9.29837 2.33333 9ZM3.5 12.375C3.19058 12.375 2.89383 12.4935 2.67504 12.7045C2.45625 12.9155 2.33333 13.2016 2.33333 13.5C2.33333 13.7984 2.45625 14.0845 2.67504 14.2955C2.89383 14.5065 3.19058 14.625 3.5 14.625H10.5C10.8094 14.625 11.1062 14.5065 11.325 14.2955C11.5437 14.0845 11.6667 13.7984 11.6667 13.5C11.6667 13.2016 11.5437 12.9155 11.325 12.7045C11.1062 12.4935 10.8094 12.375 10.5 12.375H3.5Z"
+                                        fill="#36A064" />
+                                </svg>
+                                <span>As Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngSwitchCase="true" class="zt-d-flex align-items-center zt-gap-10">
+                    <form-button class="make-green" btnText="Lock Todos"
+                        (submit)="toggleMultipleLocks.emit(true)"></form-button>
+                </div>
+            </div>
+<!-- 
+            <div class="select-btn cursor-pointer" (click)="toggleSelectAll()">{{!selectedTodoIds.length ? 'Select All'
+                : 'Deselect All'}}</div> -->
+        </div>
+    </div>
+
+    <div class="zt-mt-2 zt-of-x-auto">
+        <ng-container *ngIf="allTimesheetEntries.length; else noTimeSheetData">
+            <div class="zt-table">
+                <div class="table-header">
+                    <!-- Original Table -->
+                    <div class="table-cell">
+                        <div class="key">Project</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Start Date</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Proposed End Date</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">To-Dos</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Assigned To</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Project Status</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Project Value</div>
+                    </div>
+                    <div class="table-cell">
+                        <div class="key">Time Spent</div>
+                    </div>
+                    <!-- <div class="table-cell"></div> -->
+                </div>
+
+                <div class="table-rows">
+                    <div class="table-row" *ngFor="let entry of allTimesheetEntries;">
+
+                        <!-- Original Table -->
+                        <div class="table-cell">
+                            <div class="value">{{entry.ProjectName}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="value">{{entry.StartDate | date}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="value">{{entry.EndDate | date}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="value">{{entry.ToDosCount | number}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="value">{{entry.AssignedTo ? entry.AssignedTo.length + 'Teams' : 'Null'}}</div>
+                        </div>
+                        <div class="table-cell">
+                            <!-- <div class="key">Task Status</div> -->
+                            <div class="value">
+                                <span class="status-pill"
+                                    [class.green]="entry.Status == 'Todo' || entry.Status == 'Completed' || entry.Status == 'Active' "
+                                    [class.amber]="entry.Status == 'In Progress' || entry.Status == 'Inprogress'"
+                                    [class.red]="entry.Status == 'Over Due' || entry.Status == 'Overdue' ">{{entry.Status || 'No Status'}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="value money-input">
+                                <span class="cursor-pointer" [class.isBillable]="entry?.IsBillable">$</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <!-- <div class="key">Proposed Duration</div> -->
+                            <div class="value">{{timeToHours(entry?.TimeSpent)}} hours</div>
+                        </div>
+                        <!-- <div class="table-cell">
+                            <three-dots (onDelete)="onDelete($event)" (onEdit)="onEdit($event)" [height]="24"
+                                [width]="24" name="Projects" [id]="entry.Id"></three-dots>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-pagination zt-d-flex justify-content-start">
+                <table-pagination-two [totalResults]="totalSize" [pageNumber]="pageNumber" [pageSize]="pageSize"
+                    (exportPageNumber)="updatePageNumber($event)">
+                </table-pagination-two>
+            </div>
+        </ng-container>
+        <ng-template #noTimeSheetData>
+            <div class="zt-d-flex justify-content-center align-items-center zt-w-per-100">
+                <div style="align-items: center; display: flex; flex-direction: column;">
+                    <img [src]="iconBaseUrl + 'timesheet-empty.gif' " alt="" style="max-height: 30vh;">
+                    <div class="zt-fs-20 zt-fw-500">You have no timesheet entries</div>
+                    <div class="zt-fs-13">Complete a task or add a new timesheet entry</div>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>
+
+
+<!-- New Download Table -->
+<ng-container *ngIf="allTimesheetEntries">
+    <div id="print_table_02" class="newDownloadTable zt-my-2 zt-d-none" *ngIf="allTimesheetEntries?.length">
+        <!-- <img src="assets/icons/logos/joble.png" alt="logo"> -->
+        <img src="https://zarttech.joble.jobpro.app/assets/icons/logos/joble.png" width="100" alt="logo">
+
+        <section class="one">
+            <div class="zt-fs-22 zt-fw-600">Details Report</div>
+        </section>
+
+        <section class="three">
+            <div class="export-table-wrap">
+                <div class="export-table-title zt-d-flex justify-content-between">
+                    <div>{{calculatedTime | discardDecimal | doubledigit}} Hours</div>
+                </div>
+
+                <div id="export-table" class="export-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Due Date</th>
+                                <th>Description</th>
+                                <th>Duration</th>
+                                <th>User</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="allTimesheetEntries?.length">
+                            <tr *ngFor="let todo of allTimesheetEntries;let i=index">
+                                <td>{{ todo.DueDate | date }}</td>
+                                <td>{{ todo.TodoSummary }}</td>
+                                <td class="">
+                                    <div class="zt-fw-600">{{ todo.Duration ? todo.Duration : '1 Hours' }}</div>
+                                    <div class="zt-fs-12 make-grey">{{ todo.StartDate | date:'hh:mm' }} - {{
+                                        todo.DueDate | date:'hh:mm' }}</div>
+                                </td>
+                                <td>{{ todo.AssignedTo ?  todo.AssignedTo[0]?.FirstName + ' ' + todo?.AssignedTo[0]?.LastName : 'N/A'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</ng-container>

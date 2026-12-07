@@ -1,0 +1,120 @@
+<div class="top">
+  <div class="flex-el">
+    <div class="img-circle">
+      <img [src]="iconBaseUrl + 'user-add.svg'" width="20" alt="" />
+    </div>
+    <div>
+      <div class="topic">Add Team members</div>
+      <!-- <div class="det">Choose the people who will participate with you in this Round Robin</div> -->
+    </div>
+  </div>
+  <div (click)="close()" class="close-icon"><mat-icon>close</mat-icon></div>
+</div>
+
+<div *ngIf="data.type == 'external'" style="padding: 0 20px">
+  <ng-container>
+    <label class="zt-d-block zt-mb-033 zt-mt-1"
+      >Enter External Email(s) (<span style="font-size: 11px; color: red"
+        >Type space or comma to add multiple emails</span
+      >)</label
+    >
+    <mat-form-field
+      appearance="outline"
+      class="custom-form"
+      appearance="outline"
+      style="width: 100%"
+    >
+      <mat-chip-grid #chipGrid aria-label="Enter Email">
+        <ng-container *ngFor="let email of emails">
+          <mat-chip-row
+            (removed)="remove(email)"
+            [editable]="true"
+            (edited)="edit(email, $event)"
+            [aria-description]="'press enter to edit ' + email"
+          >
+            {{ email }}
+            <button matChipRemove [attr.aria-label]="'remove ' + email">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+        </ng-container>
+        <input
+          placeholder="Enter Email"
+          [matChipInputFor]="chipGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="add($event)"
+          [(ngModel)]="examp"
+          (change)="update()"
+        />
+      </mat-chip-grid>
+    </mat-form-field>
+  </ng-container>
+  <div class="hint" *ngIf="erroremail">{{ erroremail }}</div>
+</div>
+
+<div style="padding: 20px" class="flex-el">
+  <app-searchbox
+    (exportSearchTerm)="searchUser($event)"
+    [curvedBorder]="true"
+    [borderRadius]="'10px'"
+    [height]="'40px'"
+  ></app-searchbox>
+  <div class="filter">
+    <mat-icon>tune</mat-icon>
+  </div>
+</div>
+
+<mat-divider style="border-color: #cacaca"></mat-divider>
+
+<div class="list-wrap">
+  <app-modal-loading *ngIf="listLoading"></app-modal-loading>
+
+  <div
+    class="list"
+    *ngFor="let user of userTeamMembers; let i = index"
+    (click)="select(user)"
+  >
+    <div class="flex-el">
+      <div *ngIf="user.photoURL">
+        <img
+          [src]="user.photoURL"
+          onerror="this.onerror=null;this.src='assets/icons/avatar-2.jpg';"
+          class="img-circle"
+          alt=""
+        />
+      </div>
+      <div
+        *ngIf="!user.photoURL"
+        class="img-circle txt"
+        [ngStyle]="{ 'background-color': colors ? colors[i] : '#07C0EA' }"
+        id="txt"
+      >
+        {{ user.avatarText }}
+      </div>
+      <div>
+        <div class="topic">{{ user.name }}</div>
+        <div class="det">{{ user.email }}</div>
+      </div>
+    </div>
+
+    <div>
+      <div *ngIf="!selectedMembers[user.id]">
+        <mat-icon>radio_button_unchecked</mat-icon>
+      </div>
+      <div *ngIf="selectedMembers[user.id]">
+        <mat-icon style="color: #07c0ea">check_circle</mat-icon>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="zt-mt-1 zt-py-1 zt-px-1">
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="save()"
+    class="mat-submit-btn"
+  >
+    Save
+  </button>
+</div>

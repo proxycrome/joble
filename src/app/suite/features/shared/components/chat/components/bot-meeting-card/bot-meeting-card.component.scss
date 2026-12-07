@@ -1,0 +1,53 @@
+$bg-color: #2b9ffe;
+$fg-color: #ffffff;
+$fg-color-light: #07c0ea;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background-color: $bg-color;
+  color: $fg-color;
+
+  .card-body {
+    flex: 1 1;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .join-cta {
+      display: block;
+      width: 100%;
+      border-radius: 50px;
+      color: $fg-color-light;
+      background-color: #ffffff;
+    }
+
+    .agenda-cta {
+      border: 1px solid #ffffff;
+      background-color: transparent;
+      color: #ffffff;
+      display: inline-block;
+    }
+
+    .title {
+      margin-bottom: 0rem;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .badge {
+      padding: 0.35rem;
+      border-radius: 50px;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      font-size: 0.75rem;
+    }
+
+    .group-pane {
+      gap: 0.45rem;
+    }
+  }
+}

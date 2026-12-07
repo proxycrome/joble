@@ -1,0 +1,63 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  .dialog-content {
+    flex: 1 1;
+    display: flex;
+    flex-direction: column;
+
+    .dialog-header {
+      padding: 1rem 1rem 0 1rem;
+
+      h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #000000;
+        margin-bottom: 0;
+      }
+
+      p {
+        font-size: 0.8rem;
+        color: #5e5e5e;
+      }
+
+      .zt-btn-close {
+        border-radius: 50%;
+        width: 2.5em;
+        height: 2.5em;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #eee;
+        background-color: #fff;
+        transition: all 200ms ease-in;
+      }
+    }
+
+    .dialog-body {
+      flex: 1 1;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      .content-list {
+        max-height: 50vh;
+        min-height: 22em;
+        overflow: auto;
+      }
+    }
+
+    .dialog-footer {
+      padding: 0 1rem 1rem 1rem;
+    }
+
+    .label {
+      text-align: left;
+      font-weight: 500;
+      font-size: 13px;
+    }
+  }
+}

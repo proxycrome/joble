@@ -1,0 +1,175 @@
+<div class="logjam-dashboard-wrap">
+    <div class="top-bar">
+        <!-- <dashboard-topbar></dashboard-topbar> -->
+        <!-- <add-project-topbar></add-project-topbar> -->
+        <app-dashboard-topbar-v2 class="w-full"></app-dashboard-topbar-v2>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="zt-mx-3 zt-my-2">
+            <div class="title-container zt-d-flex align-items-center zt-gap-18 zt-fw-200">
+                <div class="go-back zt-box-shadow-4 zt-w-44 zt-h-40 zt-d-flex justify-content-center align-items-center" (click)="goBack()">
+                    <img class="zt-w-24" [src]="iconBaseUrl + 'go-back.png'" alt="">
+                </div>
+
+                <div class="zt-fs-24">Logjam</div>
+
+            </div>
+            <div class="logjam-desc zt-fs-12">
+                Logjam is a place where all to-dos that are not under a project yet are logged and can be moved to a project at any time. Uncompleted tasks on a sprint are also automatically moved to Logjam.
+            </div>
+
+            <div class="table-container zt-p-relative">
+                
+                <div class="tabs-wrap zt-d-flex justify-content-between align-items-center zt-py-1 zt-gap-10">
+                    <div class="tabs zt-d-flex"></div>
+                    
+                    <div class="zt-d-flex zt-gap-10 flex-wrap justify-content-end">
+                        <div class="filterBy zt-d-flex zt-gap-10 align-items-center">
+                            Filter By: 
+                            <graph-select class="" [config]="{ options: [
+                                    {name: 'All todos', value: 'All todos'},
+                                    {name: 'Todo one', value: 'Todo one'},
+                                    {name: 'Todo two', value: 'Todo two'},
+                                ]}">
+                            </graph-select>
+                        </div>
+
+                        <form-button btnText="Clear Logjam" [solidBlue]="false"></form-button>
+                        <form-button btnText="Create Sprint" [solidBlue]="true" (submit)="createSprint()"></form-button>
+                    </div>
+                </div>
+
+                <div class="project-section zt-pb-1">
+                    <div class="zt-d-flex justify-content-between align-items-center zt-p-1">
+                        <span class="zt-fs-16">Crypto Sprint (Sprint #1)</span>
+                        <span class="zt-fs-14 make-blue cursor-pointer">See All</span>
+                    </div>
+
+                    <div class="logjam-long-card card-structure">
+                        <div class="logjam-cell">
+                            <div class="logjam-title">To-do summary</div>
+                            <div class="logjam-value">Redesign Onboarding flow</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Tag</div>
+                            <div class="logjam-value">CR-001</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Status</div>
+                            <div class="logjam-value"><span class="logjam-status dull-amber">In Progress</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Priority</div>
+                            <div class="logjam-value"><span class="logjam-status dull-pink">Medium</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Assign to</div>
+                            <div class="logjam-value zt-d-flex zt-ml-1">
+                                <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="[]" [fontSize]="12"></stacked-avatars>
+                            </div>
+                        </div>
+                        <div class="logjam-cell zt-d-flex justify-content-center align-items-center">
+                            <three-dots [height]="20" [width]="20" name="Todos" ></three-dots>
+                        </div>
+                    </div>
+                    
+                    <div class="logjam-long-card card-structure">
+                        <div class="logjam-cell">
+                            <div class="logjam-title">To-do summary</div>
+                            <div class="logjam-value">Redesign Onboarding flow</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Tag</div>
+                            <div class="logjam-value">CR-001</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Status</div>
+                            <div class="logjam-value"><span class="logjam-status dull-amber">In Progress</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Priority</div>
+                            <div class="logjam-value"><span class="logjam-status dull-pink">Medium</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Assign to</div>
+                            <div class="logjam-value zt-d-flex zt-ml-1">
+                                <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="[]" [fontSize]="12"></stacked-avatars>
+                            </div>
+                        </div>
+                        <div class="logjam-cell zt-d-flex justify-content-center align-items-center">
+                            <three-dots [height]="20" [width]="20" name="Todos" ></three-dots>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-section zt-pb-1">
+                    <div class="zt-d-flex justify-content-between align-items-center zt-p-1">
+                        <span class="zt-fs-16">Crypto Sprint (Sprint #1)</span>
+                        <span class="zt-fs-14 make-blue cursor-pointer">See All</span>
+                    </div>
+
+                    <div class="logjam-long-card card-structure">
+                        <div class="logjam-cell">
+                            <div class="logjam-title">To-do summary</div>
+                            <div class="logjam-value">Redesign Onboarding flow</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Tag</div>
+                            <div class="logjam-value">CR-001</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Status</div>
+                            <div class="logjam-value"><span class="logjam-status dull-amber">In Progress</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Priority</div>
+                            <div class="logjam-value"><span class="logjam-status dull-pink">Medium</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Assign to</div>
+                            <div class="logjam-value zt-d-flex zt-ml-1">
+                                <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="[]" [fontSize]="12"></stacked-avatars>
+                            </div>
+                        </div>
+                        <div class="logjam-cell zt-d-flex justify-content-center align-items-center">
+                            <three-dots [height]="20" [width]="20" name="Todos" ></three-dots>
+                        </div>
+                    </div>
+
+                    <div class="logjam-long-card card-structure">
+                        <div class="logjam-cell">
+                            <div class="logjam-title">To-do summary</div>
+                            <div class="logjam-value">Redesign Onboarding flow</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Tag</div>
+                            <div class="logjam-value">CR-001</div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Status</div>
+                            <div class="logjam-value"><span class="logjam-status dull-amber">In Progress</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Priority</div>
+                            <div class="logjam-value"><span class="logjam-status dull-pink">Medium</span></div>
+                        </div>
+                        <div class="logjam-cell">
+                            <div class="logjam-title">Assign to</div>
+                            <div class="logjam-value zt-d-flex zt-ml-1">
+                                <stacked-avatars [padding]=1 [height]=24 [width]=24 [imagesAndIds]="[]" [fontSize]="12"></stacked-avatars>
+                            </div>
+                        </div>
+                        <div class="logjam-cell zt-d-flex justify-content-center align-items-center">
+                            <three-dots [height]="20" [width]="20" name="Todos" ></three-dots>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<router-outlet></router-outlet>

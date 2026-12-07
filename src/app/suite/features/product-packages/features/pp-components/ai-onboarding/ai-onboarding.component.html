@@ -1,0 +1,11 @@
+<div [ngSwitch]="currentStep">
+  <ng-container *ngSwitchCase="1">
+    <app-ai-onboarding-step1 (nextClicked)="next()" (skipClicked)="skip()"></app-ai-onboarding-step1>
+  </ng-container>
+  <ng-container *ngSwitchCase="2">
+    <app-ai-onboarding-step2 (nextClicked)="next()" (previousClicked)="previous()" (skipClicked)="skip()"></app-ai-onboarding-step2>
+  </ng-container>
+  <ng-container *ngSwitchCase="3">
+    <app-ai-onboarding-step3 (skipClicked)="skip()" (previousClicked)="previous()"></app-ai-onboarding-step3>
+  </ng-container>
+</div>
